@@ -1,0 +1,72 @@
+#!/bin/sh
+# periksa: pub get, analyze, dan test untuk seluruh pub workspace JeniuzKids.
+# Berjalan di macOS dan Ubuntu (POSIX sh). Berhenti di galat pertama.
+# Daftar anggota dibaca dari `workspace:` di pubspec.yaml root.
+
+set -eu
+
+ROOT=$(cd "$(dirname "$0")" && pwd)
+cd "$ROOT"
+
+gagal() {
+  echo "periksa: GAGAL — $1" >&2
+  exit 1
+}
+
+langkah() {
+  echo
+  echo "==> $1"
+}
+
+# Cetak path anggota workspace, satu per baris.
+anggota_workspace() {
+  awk -v kutip="'" '
+    /^workspace:[ \t]*$/ { di_workspace = 1; next }
+    di_workspace && /^[^ \t#]/ { di_workspace = 0 }
+    di_workspace && /^[ \t]+-/ {
+      sub(/^[ \t]+-[ \t]*/, "")
+      sub(/[ \t]+#.*$/, "")
+      gsub(/"/, ""); gsub(kutip, "")
+      sub(/[ \t]+$/, "")
+      if ($0 != "") print
+    }
+  ' pubspec.yaml
+}
+
+ANGGOTA=$(anggota_workspace)
+[ -n "$ANGGOTA" ] || gagal "tidak ada anggota di bagian workspace: pubspec.yaml root"
+
+langkah "dart pub get (root)"
+dart pub get || gagal "dart pub get"
+
+langkah "dart analyze --fatal-infos (seluruh workspace)"
+LOG_ANALYZE=$(mktemp)
+trap 'rm -f "$LOG_ANALYZE"' EXIT
+status_analyze=0
+dart analyze --fatal-infos >"$LOG_ANALYZE" 2>&1 || status_analyze=$?
+cat "$LOG_ANALYZE"
+if [ "$status_analyze" -ne 0 ]; then
+  bermasalah=""
+  for paket in $ANGGOTA; do
+    grep -q " - $paket/" "$LOG_ANALYZE" && bermasalah="$bermasalah $paket"
+  done
+  gagal "dart analyze${bermasalah:+ di}${bermasalah:- (lihat keluaran di atas)}"
+fi
+
+for paket in $ANGGOTA; do
+  [ -f "$paket/pubspec.yaml" ] || gagal "$paket tidak punya pubspec.yaml"
+  if [ ! -d "$paket/test" ]; then
+    langkah "$paket: tidak ada folder test/, dilewati"
+    continue
+  fi
+  if grep -Eq '^[ 	]+sdk:[ 	]*["'"'"']?flutter["'"'"']?[ 	]*(#.*)?$' "$paket/pubspec.yaml"; then
+    langkah "$paket: flutter test"
+    (cd "$paket" && flutter test) || gagal "test di $paket"
+  else
+    langkah "$paket: dart test"
+    (cd "$paket" && dart test) || gagal "test di $paket"
+  fi
+done
+
+echo
+echo "periksa: semua hijau."
