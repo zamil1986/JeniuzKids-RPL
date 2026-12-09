@@ -5,7 +5,9 @@ library;
 
 export 'src/hasil_domain.dart';
 export 'src/kode_galat.dart';
+export 'src/pembatas_percobaan.dart';
 export 'src/pembulatan.dart';
+export 'src/pin.dart';
 export 'src/status_bab.dart';
 export 'src/status_belajar.dart';
 export 'src/tipe_dasar.dart';
