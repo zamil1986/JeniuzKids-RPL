@@ -1,8 +1,9 @@
 # 05 — `docker compose` PostgreSQL 16 dan `.env.example`
 
-Status: ready-for-agent
+Status: done (8211e72)
 Blocked by: 01
-Spec: ../spec.md (user stories 16, 17, 18)
+Fase: F0 Fondasi repo · Spec: ../spec.md
+Pemilik (usulan): Muhammad Zamil
 
 ## Yang dibangun
 - `docker compose` di root dengan satu layanan `postgres`: image PostgreSQL 16, volume bernama, healthcheck `pg_isready`, serta port dan kredensial dari `.env`.

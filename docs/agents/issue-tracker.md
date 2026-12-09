@@ -10,6 +10,15 @@ Issues and specs for this repo live as markdown files in `.scratch/`.
 - Triage state is recorded as a `Status:` line near the top of each issue file (see `triage-labels.md` for the role strings)
 - Comments and conversation history append to the bottom of the file under a `## Comments` heading
 
+## Closing a ticket
+
+A ticket is closed when its work is committed and every acceptance criterion is checked (`- [x]`).
+
+- Set the status line to `Status: done (<short-hash>)`, naming the commit that finished the work.
+- Mention the ticket path in the commit body as `Ticket: .scratch/<feature>/issues/NN-<slug>.md`.
+- A `Blocked by:` edge is satisfied only when the listed ticket is `done`.
+- **Next ticket**: the lowest-numbered file that is not `done`, not `ready-for-human`, and whose blockers are all `done`.
+
 ## When a skill says "publish to the issue tracker"
 
 Create a new file under `.scratch/<feature-slug>/` (creating the directory if needed).

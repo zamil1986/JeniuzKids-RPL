@@ -1,0 +1,30 @@
+# 17 — Domain: Nilai Total asesmen ulang, keputusan, Remedial Bab, dan pendampingan
+
+Status: ready-for-agent
+Blocked by: 15, 16
+Fase: F1 packages/domain · Spec: ../spec.md
+Pemilik (usulan): Naylla Aura Prastica
+Rujukan: PRD §5.6 butir 5–6, §5.7; REQ-F08, REQ-D07; AT-7, AT-8, AT-10, AT-11
+
+## Yang dibangun
+Fungsi murni "evaluasi asesmen ulang". Input:
+- level yang diuji;
+- skor per bab (dari jawaban dan kunci; sediakan juga fungsi skor per bab dari daftar jawaban);
+- Observasi Lisan, yang wajib untuk Level 1 (`ERR_OBSERVASI_WAJIB`);
+- status bab siswa saat ini, gagal beruntun, dan waktu pengesahan.
+
+Output:
+- Nilai Total: Level 2/3 memakai rata-rata per bab; Level 1 memakai 0,4 × rata-rata observasi + 0,6 × rata-rata bab;
+- keputusan: `NAIK_LEVEL`, `LULUS_FASE`, atau `TETAP_PADA_LEVEL_REMEDIAL`;
+- status bab baru. Saat gagal: bab < 80 mendapat remedial bertanggal waktu pengesahan, dan bab ≥ 80 menjadi tuntas dengan sumber ASESMEN;
+- status belajar dan level baru;
+- gagal beruntun: +1 saat gagal, reset 0 saat lulus;
+- Perlu Pendampingan Khusus: hidup bila gagal beruntun ≥ 3, mati saat lulus.
+
+## Kriteria penerimaan
+- [ ] Level 2: 90 & 55 → 72,50, hanya Bab 2 remedial, Bab 1 tuntas, progres turun.
+- [ ] Level 1: observasi 85/80/85 dengan bab 90 & 55 → 76,83 → gagal.
+- [ ] 85,00 di Level 1 → Level 2, progres 0, gagal beruntun 0. Lulus di Level 3 → `LULUS_FASE`.
+- [ ] Gagal ke-3 berturut → pendampingan hidup, dan teksnya "Perlu Pendampingan Khusus Guru & Orang Tua".
+- [ ] 9/10 (Bab 10 tidak pernah dilatih), gagal, skor Bab 10 = 85 → Bab 10 tuntas dengan sumber ASESMEN.
+- [ ] Level 1 tanpa observasi → `ERR_OBSERVASI_WAJIB`.

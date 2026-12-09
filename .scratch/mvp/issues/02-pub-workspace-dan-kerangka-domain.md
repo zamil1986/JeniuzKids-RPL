@@ -1,8 +1,9 @@
 # 02 — Pub workspace root dan kerangka `packages/domain`
 
-Status: ready-for-agent
+Status: done (10c0bd4)
 Blocked by: 01
-Spec: ../spec.md (user stories 2, 3, 12)
+Fase: F0 Fondasi repo · Spec: ../spec.md
+Pemilik (usulan): Muhammad Zamil
 
 ## Yang dibangun
 - Pub workspace di root yang anggotanya hanya `packages/tampilan` dan `packages/domain`. Server dan kedua app ditambahkan oleh F2, F4, dan F5.

@@ -1,8 +1,9 @@
 # 01 — Inisialisasi git dan `.gitignore` (termasuk K-6)
 
-Status: ready-for-agent
+Status: done (7da87f3)
 Blocked by: —
-Spec: ../spec.md (user stories 1, 23, 24, 25)
+Fase: F0 Fondasi repo · Spec: ../spec.md
+Pemilik (usulan): Muhammad Zamil
 
 ## Yang dibangun
 Repo berada di bawah git pada branch `main`. Ada satu `.gitignore` di root yang mengecualikan:
