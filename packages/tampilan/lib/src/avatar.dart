@@ -99,12 +99,15 @@ class AvatarProfil extends StatelessWidget {
                   color: WarnaJeniuzKids.tinta,
                   shape: BoxShape.circle,
                 ),
-                child: Text(
-                  inisial.characters.take(1).toString().toUpperCase(),
-                  style: TeksAnak.label.copyWith(
-                    color: WarnaJeniuzKids.kertas,
-                    fontSize: lencana * 0.5,
-                    height: 1,
+                // Inisial hanya penanda visual; label aksesibilitasnya "Avatar <hewan>".
+                child: ExcludeSemantics(
+                  child: Text(
+                    inisial.characters.take(1).toString().toUpperCase(),
+                    style: TeksAnak.label.copyWith(
+                      color: WarnaJeniuzKids.kertas,
+                      fontSize: lencana * 0.5,
+                      height: 1,
+                    ),
                   ),
                 ),
               ),
