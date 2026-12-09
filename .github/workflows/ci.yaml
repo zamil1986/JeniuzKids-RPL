@@ -1,0 +1,66 @@
+# CI JeniuzKids (.scratch/mvp/issues/06-ci-github-actions.md).
+# Nama job `periksa` dan `basis-data` dijadikan status wajib di proteksi
+# branch (tiket 09, .scratch/mvp/issues/). Jangan mengganti namanya tanpa
+# memperbarui proteksi itu.
+# Semua analyze/test ada di skrip ./periksa, bukan di YAML ini.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # Run lama dibatalkan hanya di PR; setiap commit di main tetap diperiksa.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  periksa:
+    name: periksa
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+
+      # Dikunci ke 3.47.x, sama dengan mesin tim (alasannya di ADR-0010).
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.x
+          cache: true
+
+      - name: Versi Flutter
+        run: flutter --version
+
+      - name: ./periksa
+        run: ./periksa
+
+  basis-data:
+    name: basis-data
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Siapkan .env
+        run: cp .env.example .env
+
+      # --wait menunggu healthcheck `postgres` berstatus healthy dan gagal
+      # bila batas waktu (detik) terlewat. Hanya `postgres` yang ditunggu,
+      # agar layanan F2/F5 nanti tidak ikut menentukan job ini.
+      - name: Jalankan postgres dan tunggu sampai sehat
+        run: docker compose up -d --wait --wait-timeout 120 postgres
+
+      - name: Status layanan
+        if: always()
+        run: docker compose ps
+
+      - name: Log postgres bila gagal
+        if: failure()
+        run: docker compose logs postgres
