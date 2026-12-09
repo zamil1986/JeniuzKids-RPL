@@ -13,7 +13,6 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_svg: ^2.0.10
-  phosphor_flutter: ^2.1.0
 
 dev_dependencies:
   flutter_test:
@@ -27,3 +26,9 @@ flutter:
     - family: Nunito
       fonts:
         - asset: assets/huruf/Nunito-VariableFont_wght.ttf
+    - family: PhosphorBold
+      fonts:
+        - asset: assets/ikon/Phosphor-Bold.ttf
+    - family: PhosphorFill
+      fonts:
+        - asset: assets/ikon/Phosphor-Fill.ttf

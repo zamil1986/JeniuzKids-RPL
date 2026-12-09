@@ -1,6 +1,6 @@
 /// Design system JeniuzKids: satu-satunya sumber warna, ukuran, huruf, ikon,
 /// dan avatar untuk JeniuzKids (`apps/mobile`) dan JeniuzKids Sekolah (`apps/web`).
-/// Keputusannya ada di ADR-0007 dan ADR-0008.
+/// Keputusannya ada di ADR-0007, ADR-0008, dan ADR-0010 (ikon Phosphor dibundel).
 library;
 
 export 'src/avatar.dart';

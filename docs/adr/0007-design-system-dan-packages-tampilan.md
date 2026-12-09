@@ -1,6 +1,6 @@
 # Design system CeRiMut di `packages/tampilan`, dengan merah hanya untuk galat
 
-> **Status: digantikan sebagian oleh [ADR-0008](0008-flutter-serverpod-semua-dart.md) (2026-11-18).** Produk kini bernama JeniuzKids, dan `packages/tampilan` akan menjadi paket Dart (ThemeData + ThemeExtension, `phosphor_flutter`), bukan CSS/Tailwind. Semua aturan visual di bawah ini tetap berlaku.
+> **Status: digantikan sebagian oleh [ADR-0008](0008-flutter-serverpod-semua-dart.md) (2026-11-18).** Produk kini bernama JeniuzKids, dan `packages/tampilan` akan menjadi paket Dart (ThemeData + ThemeExtension, ikon Phosphor), bukan CSS/Tailwind. Huruf ikon Phosphor kini dibundel sendiri tanpa paket `phosphor_flutter` ([ADR-0010](0010-ikon-phosphor-dibundel-tanpa-phosphor-flutter.md)). Semua aturan visual di bawah ini tetap berlaku.
 >
 > **Nilai warna digantikan oleh [ADR-0009](0009-palet-dan-logo-maskot.md) (2026-11-19).** Palet hangat (krem, terakota) diganti palet sejuk turunan logo. Aturan semantik (merah hanya galat, amber untuk Wajib Ulang, status = warna + ikon + label, level tanpa warna) tidak berubah. Sebutan "bata/terakota" di bawah adalah riwayat.
 

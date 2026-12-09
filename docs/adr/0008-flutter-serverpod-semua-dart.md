@@ -18,7 +18,7 @@ Tim ingin memakai proyek ini untuk belajar Flutter. Kami memilih **semua bagian 
 - **Offline di HP:** drift (SQLite) menggantikan Dexie. Tabel lokal `profil_anak`, `paket_level`, dan `antrean_latihan` tidak berubah. PIN diverifikasi offline dengan PBKDF2-SHA256 dari paket kriptografi Dart.
 - **Audio soal** berupa file (Opus/MP3) yang dibuat lebih dulu, lalu masuk ke paket bab dan dihitung ke batas 1.536 KB. TTS bawaan HP tidak dipakai, karena suara bahasa Indonesia sering tidak terpasang di HP Android murah.
 - **State management:** Riverpod di kedua app.
-- **`packages/tampilan`** menjadi paket Dart: ThemeData + ThemeExtension untuk register Anak/Pendamping, ikon `phosphor_flutter` dengan nama domain yang sama, serta aset Nunito dan 12 avatar yang dipakai ulang. Semua aturan visual ADR-0007 (merah hanya untuk galat, status = warna + ikon + label, target 64/48) tetap berlaku. `tokens.css`, `tailwind.css`, dan `ikon.ts` dihapus saat paket Dart dibuat.
+- **`packages/tampilan`** menjadi paket Dart: ThemeData + ThemeExtension untuk register Anak/Pendamping, ikon Phosphor dengan nama domain yang sama (semula paket `phosphor_flutter`; kini hurufnya dibundel sendiri, lihat [ADR-0010](0010-ikon-phosphor-dibundel-tanpa-phosphor-flutter.md)), serta aset Nunito dan 12 avatar yang dipakai ulang. Semua aturan visual ADR-0007 (merah hanya untuk galat, status = warna + ikon + label, target 64/48) tetap berlaku. `tokens.css`, `tailwind.css`, dan `ikon.ts` dihapus saat paket Dart dibuat.
 - **Nama teknis** memakai `jeniuzkids` (paket, DB lokal `jeniuzkids_offline_db`, proyek Serverpod).
 - **Demo G2:** APK dipasang di HP Android kelompok, dan JeniuzKids Sekolah dibuka lewat tautan HTTPS. Hosting belum diputuskan. Untuk sementara dipakai `docker compose` lokal.
 
