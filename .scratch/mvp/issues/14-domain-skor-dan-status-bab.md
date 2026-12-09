@@ -1,6 +1,6 @@
 # 14 — Domain: skor percobaan, Skor Bab, Bab Tuntas, dan penghapusan remedial
 
-Status: ready-for-agent
+Status: done (39f20b5)
 Blocked by: 13
 Fase: F1 packages/domain · Spec: ../spec.md
 Pemilik (usulan): Muhammad Zamil
@@ -18,7 +18,7 @@ Fungsi murni:
 Status bab dimodelkan sebagai value object yang mencerminkan kolom `status_bab_siswa`.
 
 ## Kriteria penerimaan
-- [ ] Percobaan 80 lalu 90 (urutan bebas) → Skor Bab 90.
-- [ ] Remedial dipasang Selasa. Percobaan skor 90 dari hari Senin → remedial tetap. Percobaan dari hari Rabu → remedial hilang dan bab tuntas (sumber LATIHAN).
-- [ ] Bab yang tidak pernah dilatih, dengan skor asesmen 85 → tuntas (sumber ASESMEN).
-- [ ] Invarian: remedial dan tuntas tidak pernah bernilai benar bersamaan.
+- [x] Percobaan 80 lalu 90 (urutan bebas) → Skor Bab 90.
+- [x] Remedial dipasang Selasa. Percobaan skor 90 dari hari Senin → remedial tetap. Percobaan dari hari Rabu → remedial hilang dan bab tuntas (sumber LATIHAN).
+- [x] Bab yang tidak pernah dilatih, dengan skor asesmen 85 → tuntas (sumber ASESMEN).
+- [x] Invarian: remedial dan tuntas tidak pernah bernilai benar bersamaan.
