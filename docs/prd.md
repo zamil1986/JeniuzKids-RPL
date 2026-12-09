@@ -114,6 +114,7 @@ Per siswa per bab:
 - **Bab Tuntas** jika tidak sedang remedial **dan** salah satu kondisi berikut terpenuhi:
   - Skor Bab ≥ ambang lulus bab (default 80), atau
   - skor bab tersebut di asesmen ulang terakhir ≥ 80. Ketuntasan dari asesmen ini berlaku walaupun bab belum tuntas di latihan.
+- Sumber tuntas `ASESMEN` bila skor asesmen ulang terakhir ≥ 80 (§5.7), selain itu `LATIHAN`.
 - **Progres Level** = jumlah Bab Tuntas ÷ jumlah bab di level aktif × 100.
 
 ### 5.5 Status belajar siswa

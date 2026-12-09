@@ -5,4 +5,5 @@ library;
 
 export 'src/kode_galat.dart';
 export 'src/pembulatan.dart';
+export 'src/status_bab.dart';
 export 'src/tipe_dasar.dart';
