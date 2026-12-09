@@ -2,6 +2,8 @@
 
 Status: diterima (2026-11-18). Menggantikan bagian stack di [ADR-0001](0001-monorepo-ts-rule-engine-bersama.md) dan bentuk paket di [ADR-0007](0007-design-system-dan-packages-tampilan.md).
 
+> **Digantikan sebagian:** butir "Demo G2" digantikan oleh [ADR-0012](0012-demo-uas-jaringan-lokal-tanpa-internet.md) (2026-12-09): demo berlangsung saat UAS di jaringan lokal tanpa internet, tanpa hosting publik. Pilihan `phosphor_flutter` digantikan oleh [ADR-0010](0010-ikon-phosphor-dibundel-tanpa-phosphor-flutter.md).
+
 Produk berganti nama dari CeRiMut menjadi **JeniuzKids**. Produk ini punya dua permukaan dengan kebutuhan yang berbeda:
 
 - **JeniuzKids**: aplikasi Android untuk pendamping (wali, relawan TBM), profil anak, dan perangkat kelas. Bagian ini harus bisa berjalan offline berhari-hari.
@@ -20,7 +22,7 @@ Tim ingin memakai proyek ini untuk belajar Flutter. Kami memilih **semua bagian 
 - **State management:** Riverpod di kedua app.
 - **`packages/tampilan`** menjadi paket Dart: ThemeData + ThemeExtension untuk register Anak/Pendamping, ikon Phosphor dengan nama domain yang sama (semula paket `phosphor_flutter`; kini hurufnya dibundel sendiri, lihat [ADR-0010](0010-ikon-phosphor-dibundel-tanpa-phosphor-flutter.md)), serta aset Nunito dan 12 avatar yang dipakai ulang. Semua aturan visual ADR-0007 (merah hanya untuk galat, status = warna + ikon + label, target 64/48) tetap berlaku. `tokens.css`, `tailwind.css`, dan `ikon.ts` dihapus saat paket Dart dibuat.
 - **Nama teknis** memakai `jeniuzkids` (paket, DB lokal `jeniuzkids_offline_db`, proyek Serverpod).
-- **Demo G2:** APK dipasang di HP Android kelompok, dan JeniuzKids Sekolah dibuka lewat tautan HTTPS. Hosting belum diputuskan. Untuk sementara dipakai `docker compose` lokal.
+- ~~**Demo G2:** APK dipasang di HP Android kelompok, dan JeniuzKids Sekolah dibuka lewat tautan HTTPS.~~ Digantikan oleh [ADR-0012](0012-demo-uas-jaringan-lokal-tanpa-internet.md): demo UAS memakai `docker compose` di laptop dan jaringan lokal tanpa internet.
 
 ## Considered Options
 

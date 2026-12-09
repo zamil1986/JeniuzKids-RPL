@@ -15,7 +15,7 @@ Sumber: `Dokumen Proyek RPL/Instructions/Dokumen-Proyek-RPL.pdf`.
 
 Temuan brief yang bertentangan dengan PRD dan ADR-0008 (perlu ADR baru + pembaruan PRD §1, §4, §13 #6, lihat K-1):
 
-- Aplikasi dinilai saat **UAS**, bukan saat G2. G2 hanya dokumen model OO. Sebutan "demo G2" di PRD dan ADR-0008 perlu diganti menjadi "demo UAS".
+- Aplikasi dinilai saat **UAS**, bukan saat G2. G2 hanya dokumen model OO. Sebutan "demo G2" di PRD dan ADR-0008 sudah diganti menjadi "demo UAS" (ADR-0012).
 - **Hosting publik tidak wajib.** Usulan: server dan JeniuzKids Sekolah jalan dengan `docker compose` di laptop kelompok, dan HP Android tersambung ke laptop lewat hotspot atau Wi-Fi lokal tanpa internet. ADR-0008 menyebut tautan HTTPS, jadi perubahan ini butuh ADR baru. Bila tanpa HTTPS, APK perlu mengizinkan cleartext HTTP ke alamat LAN (Android 9+ menolaknya secara default) atau memakai sertifikat lokal.
 - Brief mewajibkan **jejak perubahan**: perubahan status penting harus tercatat (siapa, kapan). PRD §7 sudah mencatat asesmen (`riwayat_asesmen`), latihan (`riwayat_latihan`), `waktu_persetujuan`, `waktu_izin_tbm_dicabut`, dan `dianonimkan_pada`. Yang belum ada: **siapa** yang menjalankan anonimisasi, serta **siapa dan kapan** status keanggotaan diubah (Lulus/Pindah). Keputusan K-2: tabel ke-12 `jejak_perubahan` ([ADR-0011](adr/0011-jejak-perubahan-tabel-ke-12.md)).
 
@@ -195,11 +195,11 @@ Kolom pemilik adalah usulan, sama seperti §6.
 
 | ID | Keputusan | Batas | Pemilik (usulan) |
 | :--- | :--- | :--- | :--- |
-| K-1 | ADR baru + pembaruan PRD §1/§4/§13 #6: demo di UAS, tanpa hosting publik, jaringan lokal tanpa internet, cara APK menjangkau server di LAN | M1 | Zamil |
+| K-1 | ~~ADR baru + pembaruan PRD §1/§4/§13 #6: demo di UAS, tanpa hosting publik, jaringan lokal tanpa internet, cara APK menjangkau server di LAN~~ **Diputuskan:** compose di laptop, hotspot HP tanpa data, HTTP polos, alamat server bisa diganti di layar login (ADR-0012) | M1 | Zamil |
 | K-2 | ~~Jejak perubahan untuk status keanggotaan dan pelaku anonimisasi~~ **Diputuskan:** tabel ke-12 `jejak_perubahan`, siswa boleh kembali ke Aktif sebelum dianonimkan (ADR-0011) | Sebelum F2 selesai (M2) | Tim |
 | K-3 | Konfirmasi asumsi PRD §13 #1–#5 ke dosen | Sebelum G2 | Nadine |
 | K-4 | Tanggal pasti P13 dan tenggat APP dari Kulino | M1 | Nadine |
-| K-5 | Alat TTS untuk audio Level 1 yang bisa dipakai offline/sekali jalan saat seed | M1 | In Sola |
+| K-5 | ~~Alat TTS untuk audio Level 1 yang bisa dipakai offline/sekali jalan saat seed~~ **Diputuskan:** MMS-TTS `facebook/mms-tts-ind` (CC-BY-NC-4.0) → MP3 mono 32 kbps (tiket 12) | M1 | In Sola |
 | K-6 | Konten Dokumen Proyek RPL yang boleh masuk repo publik | Sebelum push pertama | Zamil |
 
 ## 8. Garis potong bila waktu habis

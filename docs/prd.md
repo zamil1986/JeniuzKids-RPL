@@ -11,7 +11,7 @@
 
 JeniuzKids menyambungkan seluruh siklus TaRL dalam satu alur: **Asesmen Awal → Level → Latihan Bab offline di HP Bersama → Sinkronisasi → Progres Level ≥ 85% → Asesmen Ulang → Naik Level atau Remedial Bab**. Penggunanya guru kelas, wali, relawan TBM, dan kepala sekolah di SD semi-rural, dengan studi kasus SD Negeri Jlarem 1.
 
-**Scope v1 adalah prototipe untuk demo G2 dengan mesin yang benar-benar berjalan.** Latihan offline, sinkronisasi, aturan bisnis, RBAC, dan consent gate berjalan nyata. Ada juga Mode Demo bagi dosen penguji. Hosting cukup satu instance HTTPS, dan aspek produksi (backup, observability, skala) belum ditargetkan.
+**Scope v1 adalah prototipe untuk demo UAS dengan mesin yang benar-benar berjalan.** Latihan offline, sinkronisasi, aturan bisnis, RBAC, dan consent gate berjalan nyata. Ada juga Mode Demo bagi dosen penguji. Demo berjalan di perangkat kelompok pada jaringan lokal tanpa internet. Tidak ada hosting publik ([ADR-0012](adr/0012-demo-uas-jaringan-lokal-tanpa-internet.md)), dan aspek produksi (backup, observability, skala) belum ditargetkan.
 
 ### Non-goals (dilarang dibangun)
 - Mata pelajaran selain Literasi Membaca & Numerasi Dasar; katalog perpustakaan.
@@ -73,7 +73,7 @@ Detailnya ada di [ADR-0008](adr/0008-flutter-serverpod-semua-dart.md). Prinsip r
   - `apps/web` (**JeniuzKids Sekolah**): Flutter web responsif + Riverpod untuk guru kelas dan kepala sekolah. Selalu online.
   - `packages/tampilan`: design system sebagai paket Dart (ThemeData + ThemeExtension register Anak/Pendamping, ikon Phosphor dengan nama domain (huruf dibundel, [ADR-0010](adr/0010-ikon-phosphor-dibundel-tanpa-phosphor-flutter.md)), huruf Nunito, avatar profil anak). Satu-satunya sumber nilai visual untuk kedua app ([ADR-0007](adr/0007-design-system-dan-packages-tampilan.md), [ADR-0008](adr/0008-flutter-serverpod-semua-dart.md)).
   - Semua antarmuka berbahasa Indonesia.
-- **Lingkungan:** `docker compose` (Postgres + Serverpod + JeniuzKids Sekolah) untuk pengembangan. Demo G2 memakai APK di HP Android kelompok dan satu instance HTTPS untuk server dan website. **Tempat hosting belum diputuskan** (§13).
+- **Lingkungan:** `docker compose` (Postgres + Serverpod + JeniuzKids Sekolah) untuk pengembangan dan demo UAS ([ADR-0012](adr/0012-demo-uas-jaringan-lokal-tanpa-internet.md)). Saat demo, compose berjalan di laptop kelompok, dan laptop serta HP Android tersambung ke hotspot HP tanpa data seluler. APK menjangkau server lewat HTTP polos. Alamat bawaannya dari `--dart-define=ALAMAT_SERVER`, dan bisa diganti lewat tautan "Ganti alamat server" di layar login. Tidak ada hosting publik.
 - **Mode Demo** (`DEMO_MODE=true`), ada di tiap app sesuai perannya. Pengalih peran selalu **login sungguhan** ke akun seed, sehingga RBAC server tetap teruji. Semua kontrol ini tidak tampil bila flag mati.
   - **JeniuzKids:** pengalih Wali / Relawan TBM / Perangkat Kelas, toggle **Offline** yang memutus semua panggilan server dari aplikasi untuk menyimulasikan Airplane Mode, dan tombol **Reset Data Demo**.
   - **JeniuzKids Sekolah:** pengalih Guru Kelas / Kepala Sekolah dan tombol **Reset Data Demo**.
@@ -201,7 +201,7 @@ Jika asesmen ulang gagal:
 
 ### 5.13 Validasi materi (REQ-F03)
 - Bab Literasi: minimal 40% soal latihannya berjenis `PEMAHAMAN_ISI`.
-- Soal Level 1 wajib punya **file audio** prompt (Opus/MP3 ≤ 50 KB), dibuat lebih dulu dari teks audio (TTS saat seed atau rekaman). JeniuzKids memutar file ini offline dan tidak memakai TTS bawaan HP ([ADR-0008](adr/0008-flutter-serverpod-semua-dart.md)).
+- Soal Level 1 wajib punya **file audio** prompt (Opus/MP3 ≤ 50 KB), dibuat lebih dulu dari teks audio (TTS saat seed atau rekaman). Seed v1 memakai MP3 mono 32 kbps dari MMS-TTS `facebook/mms-tts-ind` (CC-BY-NC-4.0), karena MP3 pasti bisa diputar di Android 8. JeniuzKids memutar file ini offline dan tidak memakai TTS bawaan HP ([ADR-0008](adr/0008-flutter-serverpod-semua-dart.md)).
 - Ukuran paket per bab **dihitung server** saat pengemasan (JSON + WebP ≤ 30 KB/gambar + audio). Paket di atas 1.536 KB ditolak.
 
 ### 5.14 Kata sandi & pembatasan login (REQ-N02)
@@ -638,6 +638,7 @@ Konten bab dan soal adalah **DRAF buatan AI**. Setiap item ditandai `draf: true`
 | 32 | G1 v2: audio soal dibacakan Web Speech TTS | File audio dibuat lebih dulu dan masuk paket bab | ADR-0008 |
 | 33 | Palet hangat (krem/terakota) tidak serasi dengan logo dan maskot JeniuzKids | Palet sejuk turunan logo: aksi biru, Bab Tuntas hijau, Bab Siap nila; aturan semantik ADR-0007 tetap | ADR-0009 |
 | 34 | Tidak ada catatan siapa/kapan untuk status keanggotaan dan anonimisasi | Tabel ke-12 `jejak_perubahan` (hanya INSERT); siswa boleh kembali ke `AKTIF` sebelum dianonimkan | K-2, ADR-0011 |
+| 35 | PRD awal: demo G2 lewat satu instance HTTPS | Demo UAS di laptop kelompok dengan `docker compose`, jaringan lokal tanpa internet, HTTP polos dari APK | ADR-0012 |
 
 ## 13. Asumsi yang perlu dikonfirmasi dosen
 1. **Dasar hukum consent:** pemrosesan data belajar oleh sekolah untuk tugas pembelajaran tidak menunggu persetujuan wali. Persetujuan (UU PDP Ps. 25) hanya menjadi gerbang untuk berbagi ke pihak di luar sekolah (Relawan TBM).
@@ -645,4 +646,4 @@ Konten bab dan soal adalah **DRAF buatan AI**. Setiap item ditandai `draf: true`
 3. Satu level gabungan Literasi+Numerasi diterima sebagai penyederhanaan prototipe.
 4. Deviasi skema G1 (9 → 12 tabel) dapat diterima selama tercatat di §12.
 5. Batas 28 siswa aktif per rombel diberlakukan kaku, walaupun Permendikbudristek 47/2023 Ps. 8 ayat (4) membolehkan pengecualian di wilayah dengan akses atau jumlah pendidik terbatas. Bila dosen menganggap pengecualian ini penting untuk konteks 3T, `kuota_maksimal` perlu dibuat bisa diatur di atas 28.
-6. **Hosting demo belum diputuskan.** Untuk sementara server dan JeniuzKids Sekolah berjalan dengan `docker compose` lokal. Sebelum G2 perlu dipilih satu instance HTTPS (§4).
+6. ~~Hosting demo belum diputuskan.~~ **Sudah diputuskan** ([ADR-0012](adr/0012-demo-uas-jaringan-lokal-tanpa-internet.md)): demo UAS di laptop kelompok dengan `docker compose` di jaringan lokal tanpa internet, tanpa hosting publik.
