@@ -13,10 +13,14 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:serverpod/protocol.dart' as _isp;
 import 'package:serverpod/serverpod.dart' as _is;
+import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
+    as _iacs;
 import 'galat_jeniuzkids.dart' as _il5xf3vz;
+import 'hasil_login.dart' as _i8ygdml8;
 import 'jawaban_sesi.dart' as _ik4bshbc;
 import 'jejak_perubahan.dart' as _i25hr5gz;
 import 'level_pembelajaran.dart' as _iyivjlai;
+import 'login_gagal.dart' as _irql0dai;
 import 'materi_bab.dart' as _i3hf9ts8;
 import 'pengguna.dart' as _ih72qjt8;
 import 'persetujuan_wali.dart' as _iyznchs6;
@@ -28,9 +32,11 @@ import 'siswa.dart' as _ijkgezli;
 import 'soal.dart' as _icz042aj;
 import 'status_bab_siswa.dart' as _icdt435a;
 export 'galat_jeniuzkids.dart';
+export 'hasil_login.dart';
 export 'jawaban_sesi.dart';
 export 'jejak_perubahan.dart';
 export 'level_pembelajaran.dart';
+export 'login_gagal.dart';
 export 'materi_bab.dart';
 export 'pengguna.dart';
 export 'persetujuan_wali.dart';
@@ -48,7 +54,7 @@ class Protocol extends _is.DatabaseSerializationManager
 
   factory Protocol() => _instance;
 
-  static final Protocol _instance = Protocol._();
+  static final Protocol _instance = Protocol._().._registerHostProtocols();
 
   @override
   _is.ProtocolDeserialization get deserializationMetadata =>
@@ -56,9 +62,11 @@ class Protocol extends _is.DatabaseSerializationManager
         this,
         types: const [
           _is.getType<_il5xf3vz.GalatJeniuzKids>,
+          _is.getType<_i8ygdml8.HasilLogin>,
           _is.getType<_ik4bshbc.JawabanSesi>,
           _is.getType<_i25hr5gz.JejakPerubahan>,
           _is.getType<_iyivjlai.LevelPembelajaran>,
+          _is.getType<_irql0dai.LoginGagal>,
           _is.getType<_i3hf9ts8.MateriBab>,
           _is.getType<_ih72qjt8.Pengguna>,
           _is.getType<_iyznchs6.PersetujuanWali>,
@@ -70,9 +78,11 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_icz042aj.Soal>,
           _is.getType<_icdt435a.StatusBabSiswa>,
           _is.getType<_il5xf3vz.GalatJeniuzKids?>,
+          _is.getType<_i8ygdml8.HasilLogin?>,
           _is.getType<_ik4bshbc.JawabanSesi?>,
           _is.getType<_i25hr5gz.JejakPerubahan?>,
           _is.getType<_iyivjlai.LevelPembelajaran?>,
+          _is.getType<_irql0dai.LoginGagal?>,
           _is.getType<_i3hf9ts8.MateriBab?>,
           _is.getType<_ih72qjt8.Pengguna?>,
           _is.getType<_iyznchs6.PersetujuanWali?>,
@@ -88,12 +98,17 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<List<_ik4bshbc.JawabanSesi>>,
           _is.getType<List<_ik4bshbc.JawabanSesi>?>,
         ],
-        modules: const [_isp.Protocol.new],
+        modules: const [
+          _iacs.Protocol.new,
+          _isp.Protocol.new,
+        ],
         classNames: const [
           'GalatJeniuzKids',
+          'HasilLogin',
           'JawabanSesi',
           'JejakPerubahan',
           'LevelPembelajaran',
+          'LoginGagal',
           'MateriBab',
           'Pengguna',
           'PersetujuanWali',
@@ -109,6 +124,7 @@ class Protocol extends _is.DatabaseSerializationManager
 
   static List<_isp.TableDefinition> get targetTableDefinitions => [
     ..._ownTableDefinitions,
+    ..._iacs.Protocol().getOwnTableDefinitions(),
     ..._isp.Protocol.targetTableDefinitions,
   ];
 
@@ -255,6 +271,54 @@ class Protocol extends _is.DatabaseSerializationManager
           ],
           type: 'btree',
           isUnique: true,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'login_gagal',
+      dartName: 'LoginGagal',
+      schema: 'public',
+      module: 'jeniuzkids',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'username',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'waktu',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'idx_login_gagal_username',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'username',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'waktu',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
           isPrimary: false,
         ),
       ],
@@ -1347,6 +1411,9 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _il5xf3vz.GalatJeniuzKids) {
       return _il5xf3vz.GalatJeniuzKids.fromJson(data) as T;
     }
+    if (t == _i8ygdml8.HasilLogin) {
+      return _i8ygdml8.HasilLogin.fromJson(data) as T;
+    }
     if (t == _ik4bshbc.JawabanSesi) {
       return _ik4bshbc.JawabanSesi.fromJson(data) as T;
     }
@@ -1355,6 +1422,9 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == _iyivjlai.LevelPembelajaran) {
       return _iyivjlai.LevelPembelajaran.fromJson(data) as T;
+    }
+    if (t == _irql0dai.LoginGagal) {
+      return _irql0dai.LoginGagal.fromJson(data) as T;
     }
     if (t == _i3hf9ts8.MateriBab) {
       return _i3hf9ts8.MateriBab.fromJson(data) as T;
@@ -1390,6 +1460,9 @@ class Protocol extends _is.DatabaseSerializationManager
       return (data != null ? _il5xf3vz.GalatJeniuzKids.fromJson(data) : null)
           as T;
     }
+    if (t == _is.getType<_i8ygdml8.HasilLogin?>()) {
+      return (data != null ? _i8ygdml8.HasilLogin.fromJson(data) : null) as T;
+    }
     if (t == _is.getType<_ik4bshbc.JawabanSesi?>()) {
       return (data != null ? _ik4bshbc.JawabanSesi.fromJson(data) : null) as T;
     }
@@ -1400,6 +1473,9 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _is.getType<_iyivjlai.LevelPembelajaran?>()) {
       return (data != null ? _iyivjlai.LevelPembelajaran.fromJson(data) : null)
           as T;
+    }
+    if (t == _is.getType<_irql0dai.LoginGagal?>()) {
+      return (data != null ? _irql0dai.LoginGagal.fromJson(data) : null) as T;
     }
     if (t == _is.getType<_i3hf9ts8.MateriBab?>()) {
       return (data != null ? _i3hf9ts8.MateriBab.fromJson(data) : null) as T;
@@ -1481,9 +1557,11 @@ class Protocol extends _is.DatabaseSerializationManager
   static String? getClassNameForType(Type type) {
     return switch (type) {
       _il5xf3vz.GalatJeniuzKids => 'GalatJeniuzKids',
+      _i8ygdml8.HasilLogin => 'HasilLogin',
       _ik4bshbc.JawabanSesi => 'JawabanSesi',
       _i25hr5gz.JejakPerubahan => 'JejakPerubahan',
       _iyivjlai.LevelPembelajaran => 'LevelPembelajaran',
+      _irql0dai.LoginGagal => 'LoginGagal',
       _i3hf9ts8.MateriBab => 'MateriBab',
       _ih72qjt8.Pengguna => 'Pengguna',
       _iyznchs6.PersetujuanWali => 'PersetujuanWali',
@@ -1510,12 +1588,16 @@ class Protocol extends _is.DatabaseSerializationManager
     switch (data) {
       case _il5xf3vz.GalatJeniuzKids():
         return 'GalatJeniuzKids';
+      case _i8ygdml8.HasilLogin():
+        return 'HasilLogin';
       case _ik4bshbc.JawabanSesi():
         return 'JawabanSesi';
       case _i25hr5gz.JejakPerubahan():
         return 'JejakPerubahan';
       case _iyivjlai.LevelPembelajaran():
         return 'LevelPembelajaran';
+      case _irql0dai.LoginGagal():
+        return 'LoginGagal';
       case _i3hf9ts8.MateriBab():
         return 'MateriBab';
       case _ih72qjt8.Pengguna():
@@ -1537,6 +1619,12 @@ class Protocol extends _is.DatabaseSerializationManager
       case _icdt435a.StatusBabSiswa():
         return 'StatusBabSiswa';
     }
+    className = _iacs.Protocol().getClassNameForObject(data);
+    if (className != null) {
+      return className.contains('.')
+          ? className
+          : 'serverpod_auth_core.$className';
+    }
     className = _isp.Protocol().getClassNameForObject(data);
     if (className != null) {
       return className.contains('.') ? className : 'serverpod.$className';
@@ -1553,6 +1641,9 @@ class Protocol extends _is.DatabaseSerializationManager
     if (dataClassName == 'GalatJeniuzKids') {
       return deserialize<_il5xf3vz.GalatJeniuzKids>(data['data']);
     }
+    if (dataClassName == 'HasilLogin') {
+      return deserialize<_i8ygdml8.HasilLogin>(data['data']);
+    }
     if (dataClassName == 'JawabanSesi') {
       return deserialize<_ik4bshbc.JawabanSesi>(data['data']);
     }
@@ -1561,6 +1652,9 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (dataClassName == 'LevelPembelajaran') {
       return deserialize<_iyivjlai.LevelPembelajaran>(data['data']);
+    }
+    if (dataClassName == 'LoginGagal') {
+      return deserialize<_irql0dai.LoginGagal>(data['data']);
     }
     if (dataClassName == 'MateriBab') {
       return deserialize<_i3hf9ts8.MateriBab>(data['data']);
@@ -1592,6 +1686,12 @@ class Protocol extends _is.DatabaseSerializationManager
     if (dataClassName == 'StatusBabSiswa') {
       return deserialize<_icdt435a.StatusBabSiswa>(data['data']);
     }
+    if (dataClassName.startsWith('serverpod_auth_core.')) {
+      return _iacs.Protocol().deserializeByClassName({
+        ...data,
+        'className': dataClassName.substring(20),
+      });
+    }
     if (dataClassName.startsWith('serverpod.')) {
       return _isp.Protocol().deserializeByClassName({
         ...data,
@@ -1601,8 +1701,18 @@ class Protocol extends _is.DatabaseSerializationManager
     return super.deserializeByClassName(data);
   }
 
+  void _registerHostProtocols() {
+    _iacs.Protocol().registerHostProtocol('jeniuzkids', this);
+  }
+
   @override
   _is.Table? getTableForType(Type t) {
+    {
+      var table = _iacs.Protocol().getTableForType(t);
+      if (table != null) {
+        return table;
+      }
+    }
     {
       var table = _isp.Protocol().getTableForType(t);
       if (table != null) {
@@ -1614,6 +1724,8 @@ class Protocol extends _is.DatabaseSerializationManager
         return _i25hr5gz.JejakPerubahan.t;
       case _iyivjlai.LevelPembelajaran:
         return _iyivjlai.LevelPembelajaran.t;
+      case _irql0dai.LoginGagal:
+        return _irql0dai.LoginGagal.t;
       case _i3hf9ts8.MateriBab:
         return _i3hf9ts8.MateriBab.t;
       case _ih72qjt8.Pengguna:
@@ -1658,7 +1770,7 @@ class Protocol extends _is.DatabaseSerializationManager
       return null;
     }
     try {
-      return _isp.Protocol().mapRecordToJson(record);
+      return _iacs.Protocol().mapRecordToJson(record);
     } catch (_) {}
     throw Exception('Unsupported record type ${record.runtimeType}');
   }

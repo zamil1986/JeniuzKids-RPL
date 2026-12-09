@@ -129,6 +129,10 @@ _Hindari_: pending, data offline
 Hanya ada lima peran: Guru Kelas, Wali, Relawan TBM, Kepala Sekolah, dan Perangkat Kelas. Tidak ada peran admin. Pekerjaan "kontrol dan admin" adalah wewenang guru kelas dan kepala sekolah di JeniuzKids Sekolah.
 _Hindari_: admin, operator, superuser
 
+**Akun**:
+Identitas login di server milik orang dewasa (guru kelas, wali, relawan TBM, kepala sekolah) atau perangkat kelas, berupa username/no. HP dan kata sandi. Siswa tidak punya akun.
+_Hindari_: user, pengguna (dalam teks UI; `pengguna` hanya nama tabel)
+
 **Guru Kelas**:
 Guru yang mengampu satu rombel, mendaftarkan siswa, dan memegang satu-satunya wewenang pengesahan.
 

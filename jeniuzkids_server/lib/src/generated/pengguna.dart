@@ -116,18 +116,7 @@ abstract class Pengguna
 
   @override
   Map<String, dynamic> toJsonForProtocol() {
-    return {
-      '__className__': 'Pengguna',
-      if (id != null) 'id': id?.toJson(),
-      'namaLengkap': namaLengkap,
-      'noHpAtauUsername': noHpAtauUsername,
-      'passwordHash': passwordHash,
-      'peran': peran,
-      if (idRombelPerangkat != null)
-        'idRombelPerangkat': idRombelPerangkat?.toJson(),
-      'statusAktif': statusAktif,
-      'createdAt': createdAt.toJson(),
-    };
+    return {};
   }
 
   static PenggunaInclude include() {

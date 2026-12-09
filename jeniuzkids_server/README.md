@@ -43,3 +43,8 @@ Model ada di `lib/src/models/*.spy.yaml`. CHECK, constraint lintas kolom, partia
 Saat server menyala, Serverpod mencatat `WARNING: The database does not match the target database: - Missing Index "uq_token_aktif"`. Index itu ada di basis data. Serverpod hanya tidak mengenalnya karena tidak ada di model. Peringatan ini memang diharapkan.
 
 Galat bisnis dilempar lewat `galatDari(KodeGalat)` atau `isiAtauLempar(hasilDomain)` di `lib/src/galat.dart`, yang menghasilkan `GalatJeniuzKids { kode, kategori, pesan }` (PRD §8).
+
+## Akun dan peran
+
+Login memakai `akun.login` dan token JWT dari modul `serverpod_auth_core` (ADR-0014). Akun dibuat dengan `buatAkun` (`lib/src/akun/akun.dart`); tidak ada endpoint pendaftaran umum. Endpoint yang butuh login menyatakan `requireLogin => true`, lalu memanggil `pastikanPeran(session, {Peran.guruKelas})` atau `identitasPengguna(session, {...})` dari `lib/src/akun/peran.dart`. Kunci JWT diisi dari `.env` (`JWT_HMAC_SHA512_KEY`, `JWT_REFRESH_TOKEN_PEPPER`).
+

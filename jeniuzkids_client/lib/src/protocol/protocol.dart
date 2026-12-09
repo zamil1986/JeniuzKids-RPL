@@ -11,13 +11,15 @@
 // ignore_for_file: dead_code, unnecessary_type_check
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
+    as _iacc;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 import 'galat_jeniuzkids.dart' as _il5xf3vz;
+import 'hasil_login.dart' as _i8ygdml8;
 import 'jawaban_sesi.dart' as _ik4bshbc;
 import 'jejak_perubahan.dart' as _i25hr5gz;
 import 'level_pembelajaran.dart' as _iyivjlai;
 import 'materi_bab.dart' as _i3hf9ts8;
-import 'pengguna.dart' as _ih72qjt8;
 import 'persetujuan_wali.dart' as _iyznchs6;
 import 'riwayat_asesmen.dart' as _ih6po2fq;
 import 'riwayat_latihan.dart' as _iiobrg3q;
@@ -27,11 +29,11 @@ import 'siswa.dart' as _ijkgezli;
 import 'soal.dart' as _icz042aj;
 import 'status_bab_siswa.dart' as _icdt435a;
 export 'galat_jeniuzkids.dart';
+export 'hasil_login.dart';
 export 'jawaban_sesi.dart';
 export 'jejak_perubahan.dart';
 export 'level_pembelajaran.dart';
 export 'materi_bab.dart';
-export 'pengguna.dart';
 export 'persetujuan_wali.dart';
 export 'riwayat_asesmen.dart';
 export 'riwayat_latihan.dart';
@@ -48,7 +50,7 @@ class Protocol extends _isc.SerializationManager
 
   factory Protocol() => _instance;
 
-  static final Protocol _instance = Protocol._();
+  static final Protocol _instance = Protocol._().._registerHostProtocols();
 
   @override
   _isc.ProtocolDeserialization get deserializationMetadata =>
@@ -56,11 +58,11 @@ class Protocol extends _isc.SerializationManager
         this,
         types: const [
           _isc.getType<_il5xf3vz.GalatJeniuzKids>,
+          _isc.getType<_i8ygdml8.HasilLogin>,
           _isc.getType<_ik4bshbc.JawabanSesi>,
           _isc.getType<_i25hr5gz.JejakPerubahan>,
           _isc.getType<_iyivjlai.LevelPembelajaran>,
           _isc.getType<_i3hf9ts8.MateriBab>,
-          _isc.getType<_ih72qjt8.Pengguna>,
           _isc.getType<_iyznchs6.PersetujuanWali>,
           _isc.getType<_ih6po2fq.RiwayatAsesmen>,
           _isc.getType<_iiobrg3q.RiwayatLatihan>,
@@ -70,11 +72,11 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_icz042aj.Soal>,
           _isc.getType<_icdt435a.StatusBabSiswa>,
           _isc.getType<_il5xf3vz.GalatJeniuzKids?>,
+          _isc.getType<_i8ygdml8.HasilLogin?>,
           _isc.getType<_ik4bshbc.JawabanSesi?>,
           _isc.getType<_i25hr5gz.JejakPerubahan?>,
           _isc.getType<_iyivjlai.LevelPembelajaran?>,
           _isc.getType<_i3hf9ts8.MateriBab?>,
-          _isc.getType<_ih72qjt8.Pengguna?>,
           _isc.getType<_iyznchs6.PersetujuanWali?>,
           _isc.getType<_ih6po2fq.RiwayatAsesmen?>,
           _isc.getType<_iiobrg3q.RiwayatLatihan?>,
@@ -88,14 +90,14 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<List<_ik4bshbc.JawabanSesi>>,
           _isc.getType<List<_ik4bshbc.JawabanSesi>?>,
         ],
-        modules: const [],
+        modules: const [_iacc.Protocol.new],
         classNames: const [
           'GalatJeniuzKids',
+          'HasilLogin',
           'JawabanSesi',
           'JejakPerubahan',
           'LevelPembelajaran',
           'MateriBab',
-          'Pengguna',
           'PersetujuanWali',
           'RiwayatAsesmen',
           'RiwayatLatihan',
@@ -134,6 +136,9 @@ class Protocol extends _isc.SerializationManager
     if (t == _il5xf3vz.GalatJeniuzKids) {
       return _il5xf3vz.GalatJeniuzKids.fromJson(data) as T;
     }
+    if (t == _i8ygdml8.HasilLogin) {
+      return _i8ygdml8.HasilLogin.fromJson(data) as T;
+    }
     if (t == _ik4bshbc.JawabanSesi) {
       return _ik4bshbc.JawabanSesi.fromJson(data) as T;
     }
@@ -145,9 +150,6 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _i3hf9ts8.MateriBab) {
       return _i3hf9ts8.MateriBab.fromJson(data) as T;
-    }
-    if (t == _ih72qjt8.Pengguna) {
-      return _ih72qjt8.Pengguna.fromJson(data) as T;
     }
     if (t == _iyznchs6.PersetujuanWali) {
       return _iyznchs6.PersetujuanWali.fromJson(data) as T;
@@ -177,6 +179,9 @@ class Protocol extends _isc.SerializationManager
       return (data != null ? _il5xf3vz.GalatJeniuzKids.fromJson(data) : null)
           as T;
     }
+    if (t == _isc.getType<_i8ygdml8.HasilLogin?>()) {
+      return (data != null ? _i8ygdml8.HasilLogin.fromJson(data) : null) as T;
+    }
     if (t == _isc.getType<_ik4bshbc.JawabanSesi?>()) {
       return (data != null ? _ik4bshbc.JawabanSesi.fromJson(data) : null) as T;
     }
@@ -190,9 +195,6 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _isc.getType<_i3hf9ts8.MateriBab?>()) {
       return (data != null ? _i3hf9ts8.MateriBab.fromJson(data) : null) as T;
-    }
-    if (t == _isc.getType<_ih72qjt8.Pengguna?>()) {
-      return (data != null ? _ih72qjt8.Pengguna.fromJson(data) : null) as T;
     }
     if (t == _isc.getType<_iyznchs6.PersetujuanWali?>()) {
       return (data != null ? _iyznchs6.PersetujuanWali.fromJson(data) : null)
@@ -252,17 +254,27 @@ class Protocol extends _isc.SerializationManager
               : null)
           as T;
     }
+    final modules = deserializationMetadata.modulesForDeserialization(
+      t,
+      className: rawDataClassName,
+    );
+    for (final module in modules) {
+      try {
+        return module.deserialize<T>(data, t);
+      } on _isc.DeserializationTypeNotFoundException catch (_) {}
+    }
+
     return super.deserialize<T>(data, t);
   }
 
   static String? getClassNameForType(Type type) {
     return switch (type) {
       _il5xf3vz.GalatJeniuzKids => 'GalatJeniuzKids',
+      _i8ygdml8.HasilLogin => 'HasilLogin',
       _ik4bshbc.JawabanSesi => 'JawabanSesi',
       _i25hr5gz.JejakPerubahan => 'JejakPerubahan',
       _iyivjlai.LevelPembelajaran => 'LevelPembelajaran',
       _i3hf9ts8.MateriBab => 'MateriBab',
-      _ih72qjt8.Pengguna => 'Pengguna',
       _iyznchs6.PersetujuanWali => 'PersetujuanWali',
       _ih6po2fq.RiwayatAsesmen => 'RiwayatAsesmen',
       _iiobrg3q.RiwayatLatihan => 'RiwayatLatihan',
@@ -287,6 +299,8 @@ class Protocol extends _isc.SerializationManager
     switch (data) {
       case _il5xf3vz.GalatJeniuzKids():
         return 'GalatJeniuzKids';
+      case _i8ygdml8.HasilLogin():
+        return 'HasilLogin';
       case _ik4bshbc.JawabanSesi():
         return 'JawabanSesi';
       case _i25hr5gz.JejakPerubahan():
@@ -295,8 +309,6 @@ class Protocol extends _isc.SerializationManager
         return 'LevelPembelajaran';
       case _i3hf9ts8.MateriBab():
         return 'MateriBab';
-      case _ih72qjt8.Pengguna():
-        return 'Pengguna';
       case _iyznchs6.PersetujuanWali():
         return 'PersetujuanWali';
       case _ih6po2fq.RiwayatAsesmen():
@@ -314,6 +326,12 @@ class Protocol extends _isc.SerializationManager
       case _icdt435a.StatusBabSiswa():
         return 'StatusBabSiswa';
     }
+    className = _iacc.Protocol().getClassNameForObject(data);
+    if (className != null) {
+      return className.contains('.')
+          ? className
+          : 'serverpod_auth_core.$className';
+    }
     return null;
   }
 
@@ -326,6 +344,9 @@ class Protocol extends _isc.SerializationManager
     if (dataClassName == 'GalatJeniuzKids') {
       return deserialize<_il5xf3vz.GalatJeniuzKids>(data['data']);
     }
+    if (dataClassName == 'HasilLogin') {
+      return deserialize<_i8ygdml8.HasilLogin>(data['data']);
+    }
     if (dataClassName == 'JawabanSesi') {
       return deserialize<_ik4bshbc.JawabanSesi>(data['data']);
     }
@@ -337,9 +358,6 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'MateriBab') {
       return deserialize<_i3hf9ts8.MateriBab>(data['data']);
-    }
-    if (dataClassName == 'Pengguna') {
-      return deserialize<_ih72qjt8.Pengguna>(data['data']);
     }
     if (dataClassName == 'PersetujuanWali') {
       return deserialize<_iyznchs6.PersetujuanWali>(data['data']);
@@ -365,7 +383,17 @@ class Protocol extends _isc.SerializationManager
     if (dataClassName == 'StatusBabSiswa') {
       return deserialize<_icdt435a.StatusBabSiswa>(data['data']);
     }
+    if (dataClassName.startsWith('serverpod_auth_core.')) {
+      return _iacc.Protocol().deserializeByClassName({
+        ...data,
+        'className': dataClassName.substring(20),
+      });
+    }
     return super.deserializeByClassName(data);
+  }
+
+  void _registerHostProtocols() {
+    _iacc.Protocol().registerHostProtocol('jeniuzkids', this);
   }
 
   @override
@@ -380,6 +408,9 @@ class Protocol extends _isc.SerializationManager
     if (record == null) {
       return null;
     }
+    try {
+      return _iacc.Protocol().mapRecordToJson(record);
+    } catch (_) {}
     throw Exception('Unsupported record type ${record.runtimeType}');
   }
 }

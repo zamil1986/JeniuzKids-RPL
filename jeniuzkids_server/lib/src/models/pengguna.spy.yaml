@@ -1,6 +1,9 @@
 # Akun manusia dan Perangkat Kelas (PRD §7). Peran memakai kode `Peran.kode`
 # dari jeniuzkids_domain; CHECK-nya ditulis tangan di migrations/sql_tangan.sql.
+# `id` sama dengan id AuthUser modul auth Serverpod (ADR-0014). Model ini
+# hanya ada di server agar `passwordHash` tidak pernah ikut ke klien.
 class: Pengguna
+serverOnly: true
 table: pengguna
 fields:
   id: UuidValue?, defaultPersist=random

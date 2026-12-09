@@ -14,6 +14,10 @@ enum KategoriGalat {
 enum KodeGalat {
   unauthorizedRole('ERR_UNAUTHORIZED_ROLE', KategoriGalat.tidakBerhak),
   tidakBerhak('ERR_TIDAK_BERHAK', KategoriGalat.tidakBerhak),
+
+  /// Username, no. HP, atau kata sandi salah, atau akun nonaktif. Sengaja
+  /// tidak membedakan penyebabnya.
+  loginGagal('ERR_LOGIN_GAGAL', KategoriGalat.tidakBerhak),
   prerequisiteNotMet('ERR_PREREQUISITE_NOT_MET', KategoriGalat.aturanBisnis),
   clinicalTermForbidden(
     'ERR_CLINICAL_TERM_FORBIDDEN',

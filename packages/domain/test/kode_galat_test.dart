@@ -8,6 +8,7 @@ void main() {
       {
         'ERR_UNAUTHORIZED_ROLE': 403,
         'ERR_TIDAK_BERHAK': 403,
+        'ERR_LOGIN_GAGAL': 403,
         'ERR_PREREQUISITE_NOT_MET': 422,
         'ERR_CLINICAL_TERM_FORBIDDEN': 422,
         'ERR_OBSERVASI_WAJIB': 422,

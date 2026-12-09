@@ -24,6 +24,8 @@ T isiAtauLempar<T>(HasilDomain<T> hasil) => switch (hasil) {
 String _pesanBawaan(KodeGalat kode) => switch (kode) {
   KodeGalat.unauthorizedRole => 'Akun Anda tidak bisa membuka bagian ini.',
   KodeGalat.tidakBerhak => 'Anda tidak berhak melihat atau mengubah data ini.',
+  KodeGalat.loginGagal =>
+    'Nama pengguna atau kata sandi salah. Periksa lalu coba lagi.',
   KodeGalat.prerequisiteNotMet =>
     'Langkah ini belum bisa dilakukan. Selesaikan langkah sebelumnya dulu.',
   KodeGalat.clinicalTermForbidden =>
