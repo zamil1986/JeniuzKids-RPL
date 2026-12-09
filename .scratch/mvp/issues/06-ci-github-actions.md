@@ -1,6 +1,6 @@
 # 06 — CI GitHub Actions
 
-Status: ready-for-agent
+Status: done (fe4e526)
 Blocked by: 04, 05
 Fase: F0 Fondasi repo · Spec: ../spec.md
 Pemilik (usulan): Muhammad Zamil
@@ -13,6 +13,10 @@ Satu workflow yang berjalan saat `push` ke `main` dan saat `pull_request` ke `ma
 CI belum membangun APK.
 
 ## Kriteria penerimaan
-- [ ] Workflow valid (lolos `actionlint` bila tersedia).
-- [ ] Nama job stabil (`periksa`, `basis-data`), karena keduanya akan dijadikan status wajib di proteksi branch (tiket 09).
+- [x] Workflow valid (lolos `actionlint` bila tersedia).
+- [x] Nama job stabil (`periksa`, `basis-data`), karena keduanya akan dijadikan status wajib di proteksi branch (tiket 09).
 - [ ] Hijau di CI setelah push pertama. Ini diverifikasi di tiket 09.
+
+## Comments
+
+**2026-12-09 (agen):** Workflow ada di `.github/workflows/ci.yaml`. `actionlint` 1.7.12 (lewat Docker) lolos tanpa galat. Penantian healthy memakai `docker compose up -d --wait --wait-timeout 120 postgres`: hanya `postgres` yang ditunggu, agar layanan F2/F5 nanti tidak ikut menentukan job ini. Disimulasikan lokal di proyek compose terpisah: healthy dalam ±6 detik, dan dengan `--wait-timeout 1` perintah keluar dengan kode 1 ("application not healthy after 1s"). `./periksa` hijau lokal. `cancel-in-progress` hanya berlaku untuk PR, jadi setiap commit di `main` tetap diperiksa. Kriteria "hijau di CI setelah push pertama" belum dicentang karena diverifikasi di tiket 09.
