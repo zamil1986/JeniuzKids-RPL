@@ -1,0 +1,63 @@
+import 'package:flutter/widgets.dart';
+
+import 'warna.dart';
+
+/// Skala ruang (padding, gap) dalam dp.
+abstract final class Ruang {
+  static const double r1 = 4;
+  static const double r2 = 8;
+  static const double r3 = 12;
+  static const double r4 = 16;
+  static const double r6 = 24;
+  static const double r8 = 32;
+}
+
+/// Radius sudut.
+abstract final class RadiusJeniuzKids {
+  static const kecil = Radius.circular(8);
+  static const sedang = Radius.circular(12);
+  static const besar = Radius.circular(20);
+  static const penuh = Radius.circular(9999);
+}
+
+/// Target sentuh minimum per register (dp).
+abstract final class TargetSentuh {
+  /// Layar anak (Latihan Anak, Perangkat Kelas): ≥ 64 dp.
+  static const double anak = 64;
+
+  /// Layar pendamping, guru, dan kepala sekolah: ≥ 48 dp.
+  static const double pendamping = 48;
+}
+
+/// Bayangan kartu dan elemen melayang.
+abstract final class Bayangan {
+  static const kartu = [
+    BoxShadow(color: Color(0x1414303C), offset: Offset(0, 1), blurRadius: 2),
+    BoxShadow(color: Color(0x0F14303C), offset: Offset(0, 2), blurRadius: 6),
+  ];
+
+  static const melayang = [
+    BoxShadow(color: Color(0x1414303C), offset: Offset(0, 4), blurRadius: 8),
+    BoxShadow(
+      color: Color(0x2914303C),
+      offset: Offset(0, 16),
+      blurRadius: 32,
+      spreadRadius: -4,
+    ),
+  ];
+}
+
+/// Cincin fokus: celah warna kertas 2 dp lalu garis tinta 3 dp.
+abstract final class CincinFokus {
+  static const celah = 2.0;
+  static const tebal = 3.0;
+  static const warnaCelah = WarnaJeniuzKids.kertas;
+  static const warna = WarnaJeniuzKids.tinta;
+}
+
+/// Gerak: satu transisi lembut ≤ 300 ms, tanpa kilat atau kedip.
+abstract final class Gerak {
+  static const durasiMaksimal = Duration(milliseconds: 300);
+  static const durasi = Duration(milliseconds: 200);
+  static const kurva = Curves.easeOut;
+}

@@ -1,0 +1,157 @@
+[
+ {
+  "level": 1,
+  "teks": "BAB 0 IDENTITAS, RIWAYAT VERSI, DAN PEMBAGIAN KERJA",
+  "cari": "BAB 0"
+ },
+ {
+  "level": 2,
+  "teks": "0.1 Identitas dan Ruang Lingkup",
+  "cari": "0.1 Identitas dan Ruang Lingkup"
+ },
+ {
+  "level": 2,
+  "teks": "0.2 Riwayat Versi",
+  "cari": "0.2 Riwayat Versi"
+ },
+ {
+  "level": 2,
+  "teks": "0.3 Pembagian Kerja",
+  "cari": "0.3 Pembagian Kerja"
+ },
+ {
+  "level": 2,
+  "teks": "0.4 Koreksi Rujukan dan Penutupan Kekosongan P05",
+  "cari": "0.4 Koreksi Rujukan dan Penutupan Kekosongan P05"
+ },
+ {
+  "level": 1,
+  "teks": "BAB III KEBUTUHAN DAN RENCANA METRIK DAMPAK",
+  "cari": "BAB III"
+ },
+ {
+  "level": 2,
+  "teks": "3.1 Ringkasan Klasifikasi dan Prioritas",
+  "cari": "3.1 Ringkasan Klasifikasi dan Prioritas"
+ },
+ {
+  "level": 2,
+  "teks": "3.2 Spesifikasi Kebutuhan",
+  "cari": "3.2 Spesifikasi Kebutuhan"
+ },
+ {
+  "level": 2,
+  "teks": "3.3 Validasi dan Jejak Revisi",
+  "cari": "3.3 Validasi dan Jejak Revisi"
+ },
+ {
+  "level": 2,
+  "teks": "3.4 Rencana Metrik Dampak",
+  "cari": "3.4 Rencana Metrik Dampak"
+ },
+ {
+  "level": 1,
+  "teks": "BAB IV MODEL TERSTRUKTUR",
+  "cari": "BAB IV"
+ },
+ {
+  "level": 2,
+  "teks": "4.1 Use Case",
+  "cari": "4.1 Use Case"
+ },
+ {
+  "level": 2,
+  "teks": "4.2 Flow Map As-Is dan To-Be",
+  "cari": "4.2 Flow Map As-Is dan To-Be"
+ },
+ {
+  "level": 2,
+  "teks": "4.3 Data Flow Diagram",
+  "cari": "4.3 Data Flow Diagram"
+ },
+ {
+  "level": 2,
+  "teks": "4.4 Entity Relationship Diagram",
+  "cari": "4.4 Entity Relationship Diagram"
+ },
+ {
+  "level": 2,
+  "teks": "4.5 Spesifikasi Proses (PSPEC)",
+  "cari": "4.5 Spesifikasi Proses (PSPEC)"
+ },
+ {
+  "level": 2,
+  "teks": "4.6 Silang-Periksa Antar-Model",
+  "cari": "4.6 Silang-Periksa Antar-Model"
+ },
+ {
+  "level": 1,
+  "teks": "BAB V DESAIN KONSEPTUAL",
+  "cari": "BAB V"
+ },
+ {
+  "level": 2,
+  "teks": "5.1 Arsitektur",
+  "cari": "5.1 Arsitektur"
+ },
+ {
+  "level": 2,
+  "teks": "5.2 Wireframe",
+  "cari": "5.2 Wireframe"
+ },
+ {
+  "level": 2,
+  "teks": "5.3 Matriks Peran–Hak Akses",
+  "cari": "5.3 Matriks Peran–Hak Akses"
+ },
+ {
+  "level": 2,
+  "teks": "5.4 Keputusan Keamanan",
+  "cari": "5.4 Keputusan Keamanan"
+ },
+ {
+  "level": 2,
+  "teks": "5.5 Spesifikasi Teknis: Tiga Endpoint API",
+  "cari": "5.5 Spesifikasi Teknis: Tiga Endpoint API"
+ },
+ {
+  "level": 1,
+  "teks": "BAB IX MATRIKS KETERTELUSURAN",
+  "cari": "BAB IX"
+ },
+ {
+  "level": 1,
+  "teks": "BAB X DEKLARASI PEMANFAATAN AI",
+  "cari": "BAB X"
+ },
+ {
+  "level": 1,
+  "teks": "LAMPIRAN A — KAMUS DATA",
+  "cari": "LAMPIRAN A — KAMUS DATA"
+ },
+ {
+  "level": 1,
+  "teks": "LAMPIRAN B — DDL POSTGRESQL 16",
+  "cari": "LAMPIRAN B — DDL POSTGRESQL 16"
+ },
+ {
+  "level": 1,
+  "teks": "LAMPIRAN C — DAFTAR PUSTAKA",
+  "cari": "LAMPIRAN C — DAFTAR PUSTAKA"
+ },
+ {
+  "level": 1,
+  "teks": "LAMPIRAN D — BERKAS SUMBER DIAGRAM",
+  "cari": "LAMPIRAN D — BERKAS SUMBER DIAGRAM"
+ },
+ {
+  "level": 1,
+  "teks": "LAMPIRAN E — KOREKSI RUJUKAN DAN KEKOSONGAN P05",
+  "cari": "LAMPIRAN E — KOREKSI RUJUKAN DAN KEKOSONGAN P05"
+ },
+ {
+  "level": 1,
+  "teks": "LAMPIRAN F — TABEL PENDUKUNG DFD",
+  "cari": "LAMPIRAN F — TABEL PENDUKUNG DFD"
+ }
+]

@@ -1,0 +1,92 @@
+[
+ {
+  "level": 1,
+  "teks": "BAB 0 IDENTITAS, RIWAYAT VERSI, DAN PEMBAGIAN KERJA",
+  "cari": "BAB 0"
+ },
+ {
+  "level": 2,
+  "teks": "0.1 Identitas dan Ruang Lingkup",
+  "cari": "0.1 Identitas dan Ruang Lingkup"
+ },
+ {
+  "level": 2,
+  "teks": "0.2 Riwayat Versi",
+  "cari": "0.2 Riwayat Versi"
+ },
+ {
+  "level": 2,
+  "teks": "0.3 Pembagian Kerja G2",
+  "cari": "0.3 Pembagian Kerja G2"
+ },
+ {
+  "level": 2,
+  "teks": "0.4 Tindak Lanjut Review G1",
+  "cari": "0.4 Tindak Lanjut Review G1"
+ },
+ {
+  "level": 1,
+  "teks": "BAB VI MODEL BERORIENTASI OBJEK",
+  "cari": "BAB VI"
+ },
+ {
+  "level": 2,
+  "teks": "6.1 Peta Model menurut 4+1 View",
+  "cari": "6.1 Peta Model menurut 4+1 View"
+ },
+ {
+  "level": 2,
+  "teks": "6.2 Perbandingan Pendekatan dan Identifikasi Objek",
+  "cari": "6.2 Perbandingan Pendekatan dan Identifikasi Objek"
+ },
+ {
+  "level": 2,
+  "teks": "6.3 View Logis: Class Diagram",
+  "cari": "6.3 View Logis: Class Diagram"
+ },
+ {
+  "level": 2,
+  "teks": "6.4 View Proses: Sequence, Activity, dan State Machine",
+  "cari": "6.4 View Proses: Sequence, Activity, dan State Machine"
+ },
+ {
+  "level": 2,
+  "teks": "6.5 View Pengembangan dan View Fisik",
+  "cari": "6.5 View Pengembangan dan View Fisik"
+ },
+ {
+  "level": 2,
+  "teks": "6.6 View Skenario",
+  "cari": "6.6 View Skenario"
+ },
+ {
+  "level": 2,
+  "teks": "6.7 Validasi Konsistensi",
+  "cari": "6.7 Validasi Konsistensi"
+ },
+ {
+  "level": 2,
+  "teks": "6.8 Perubahan dari G1 dan Keselarasan dengan Aplikasi",
+  "cari": "6.8 Perubahan dari G1 dan Keselarasan dengan Aplikasi"
+ },
+ {
+  "level": 1,
+  "teks": "BAB IX MATRIKS KETERTELUSURAN",
+  "cari": "BAB IX"
+ },
+ {
+  "level": 1,
+  "teks": "BAB X DEKLARASI PEMANFAATAN AI",
+  "cari": "BAB X"
+ },
+ {
+  "level": 1,
+  "teks": "LAMPIRAN A — BERKAS SUMBER DIAGRAM",
+  "cari": "LAMPIRAN A — BERKAS SUMBER DIAGRAM"
+ },
+ {
+  "level": 1,
+  "teks": "LAMPIRAN B — IDENTIFIKASI OBJEK DAN KAMUS KELAS",
+  "cari": "LAMPIRAN B — IDENTIFIKASI OBJEK DAN KAMUS KELAS"
+ }
+]

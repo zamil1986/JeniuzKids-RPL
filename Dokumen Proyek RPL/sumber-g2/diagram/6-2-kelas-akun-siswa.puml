@@ -1,0 +1,125 @@
+@startuml 6-2-kelas-akun-siswa
+skinparam dpi 150
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  ArrowColor #333333
+}
+skinparam stereotypeCBackgroundColor #DEEAF6
+hide empty members
+hide <<rujukan>> members
+hide <<rujukan>> circle
+top to bottom direction
+abstract class Akun {
+  -idPengguna: UuidValue
+  -username: String
+  -statusAktif: bool
+  --
+  +bolehMelihat(s): bool {abstract}
+}
+class GuruKelas {
+  +mengampu(r): bool
+  +bolehMengesahkan(s): bool
+}
+class Wali {
+  +waliDari(s): bool
+}
+class RelawanTbm {
+  +membina(s, p): bool
+}
+class KepalaSekolah {
+  +bolehMenganonimkan(s): bool
+}
+class PerangkatKelas {
+  -idRombel: UuidValue
+  --
+  +terikatKe(r): bool
+}
+class Rombel {
+  -idRombel: UuidValue
+  -namaRombel: String
+  -tingkatKelas: int
+  -tahunAjaran: String
+  -kuotaMaksimal: int = 28
+  --
+  +jumlahSiswaAktif(): int
+  +bisaMenerima(): bool
+  +daftarkan(data): Siswa
+}
+class Siswa {
+  -idSiswa: UuidValue
+  -nisnLokal: String
+  -namaLengkap: String
+  -namaPanggilan: String
+  -tanggalLahir: DateTime?
+  -levelAktif: Level?
+  -statusBelajar: StatusBelajar
+  -persentaseProgres: double
+  -gagalBeruntun: int
+  -perluPendampinganKhusus: bool
+  -statusKeanggotaan: StatusKeanggotaan
+  -dianonimkanPada: DateTime?
+  --
+  +bisaBerlatih(): bool
+  +tetapkanLevelAwal(l)
+  +hitungUlangStatus(sb, jumlahBab)
+  +terapkanHasilAsesmenUlang(k, levelBaru)
+  +ubahKeanggotaan(st)
+  +anonimkan(pseudonim, waktu)
+}
+class PinProfil {
+  -hash: String
+  -salt: String
+  --
+  +cocok(pin): bool
+  {static} +buat(pin, salt): PinProfil
+}
+class PersetujuanWali {
+  -status: StatusPersetujuan
+  -izinBerbagiTbm: bool
+  -metode: String?
+  -waktuPersetujuan: DateTime?
+  -waktuIzinTbmDicabut: DateTime?
+  --
+  +setujui(metode, waktu)
+  +cabut(waktu)
+  +aturIzinTbm(aktif, waktu)
+  +menjadikanBinaan(): bool
+  +izinTbmBerlakuPada(waktu): bool
+}
+enum StatusBelajar {
+  BELUM_ASESMEN_AWAL
+  BERLATIH
+  SIAP_ASESMEN_ULANG
+  REMEDIAL_BAB
+  LULUS_FASE
+}
+enum StatusKeanggotaan {
+  AKTIF
+  LULUS
+  PINDAH
+}
+enum StatusPersetujuan {
+  MENUNGGU
+  DISETUJUI
+  DICABUT
+}
+Akun <|-- GuruKelas
+Akun <|-- Wali
+Akun <|-- RelawanTbm
+Akun <|-- KepalaSekolah
+Akun <|-- PerangkatKelas
+GuruKelas "1" -- "1..*" Rombel : mengampu
+Rombel "1" o-- "0..*" Siswa : ≤ 28 AKTIF
+Rombel "1" -- "0..*" PerangkatKelas : terikat
+Wali "0..1" -- "1..*" Siswa : wali dari
+Siswa "1" *-- "1" PersetujuanWali
+Siswa "1" *-- "0..1" PinProfil
+Siswa --> StatusBelajar
+Siswa --> StatusKeanggotaan
+PersetujuanWali --> StatusPersetujuan
+@enduml

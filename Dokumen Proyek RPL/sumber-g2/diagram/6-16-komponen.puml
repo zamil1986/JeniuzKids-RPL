@@ -1,0 +1,49 @@
+@startuml 6-16-komponen
+skinparam dpi 150
+skinparam defaultFontName Helvetica
+skinparam shadowing false
+skinparam componentStyle uml2
+skinparam component {
+ BackgroundColor #FFFFFF
+ BorderColor #333333
+}
+skinparam interface {
+ BackgroundColor #DEEAF6
+}
+left to right direction
+component "packages/domain\n<size:9>paket Dart murni</size>\n<size:9>26 kelas domain (CLS-01..28 kecuali 15–16)</size>" as domain
+interface IAturanDomain
+domain -- IAturanDomain
+component "packages/tampilan\n<size:9>paket Dart (design system)</size>" as tampilan
+interface ITema
+tampilan -- ITema
+component "jeniuzkids_client\n<size:9>klien RPC hasil generate</size>" as client
+interface IKlienRpc
+client -- IKlienRpc
+component "jeniuzkids_server\n<size:9>Serverpod (modular monolith)</size>" as server
+interface IEndpointRpc
+server -- IEndpointRpc
+component "apps/mobile (JeniuzKids)\n<size:9>Flutter Android + drift</size>\n<size:9>ProfilAnak, AntreanTertunda</size>" as mobile
+component "apps/web (JeniuzKids Sekolah)\n<size:9>Flutter web</size>" as web
+component "PostgreSQL 16\n<size:9>basis data</size>" as db
+interface ISql
+db -- ISql
+component "Penyimpanan berkas\n<size:9>volume server (antarmuka storage)</size>" as berkas
+interface IPenyimpananBerkas
+berkas -- IPenyimpananBerkas
+client ..> IEndpointRpc : <<use>>
+server ..> IAturanDomain : <<use>>
+server ..> ISql : <<use>>
+server ..> IPenyimpananBerkas : <<use>>
+mobile ..> IKlienRpc : <<use>>
+mobile ..> IAturanDomain : <<use>>
+mobile ..> ITema : <<use>>
+web ..> IKlienRpc : <<use>>
+web ..> IAturanDomain : <<use>>
+web ..> ITema : <<use>>
+note bottom of server
+  Kelompok endpoint (IEndpointRpc):
+  akun, rombelPdp, materiPaket,
+  sinkronisasi, asesmen, pelaporan
+end note
+@enduml

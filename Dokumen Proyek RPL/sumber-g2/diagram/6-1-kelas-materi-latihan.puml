@@ -1,0 +1,104 @@
+@startuml 6-1-kelas-materi-latihan
+skinparam dpi 150
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  ArrowColor #333333
+}
+skinparam stereotypeCBackgroundColor #DEEAF6
+hide empty members
+hide <<rujukan>> members
+hide <<rujukan>> circle
+left to right direction
+class Level {
+  -idLevel: String
+  -jenjangBskap: String
+  -urutan: int
+  -syaratProgres: double = 85
+  -syaratNilai: double = 80
+  --
+  +berikutnya(): Level?
+  +adalahTertinggi(): bool
+}
+class Bab {
+  -idBab: UuidValue
+  -kompetensi: Kompetensi
+  -nomorUrut: int
+  -judul: String
+  -ambangLulus: double = 80
+  -ukuranPaketKb: int
+  --
+  +terbukaUntuk(s): bool
+}
+class Soal {
+  -peruntukan: Peruntukan
+  -jenisKompetensi: String
+  -pertanyaan: String
+  -opsi: List<String>
+  -kunciJawaban: String
+  -urlAudio: String?
+  --
+  +periksa(jawaban): bool
+  +tanpaKunci(): Soal
+}
+class PaketOffline {
+  -level: Level
+  -ukuranKb: int
+  --
+  +babDisarankan(sb): Bab?
+}
+class ProfilAnak <<apps/mobile>> {
+  -idSiswa: UuidValue
+  -namaPanggilan: String
+  -salahBeruntun: int
+  -terkunciSampai: DateTime?
+  --
+  +bukaDengan(pin, waktu): bool
+  +progresPerkiraan(a): double
+}
+class AntreanTertunda <<apps/mobile>> {
+  +simpan(p)
+  +tertunda(): List<PercobaanLatihan>
+  +tandaiDiterima(ids)
+  +hapusMilik(idSiswa)
+}
+class PercobaanLatihan {
+  -idPercobaanLokal: UuidValue
+  -idPerangkat: String
+  -skor: double
+  -waktuKerjaAsli: DateTime
+  -waktuSinkronServer: DateTime?
+  --
+  {static} +dariJawaban(soal, jawaban, waktu): PercobaanLatihan
+  +tuntasUntuk(b): bool
+  +dikerjakanSesudah(waktu): bool
+}
+class StatusBabSiswa {
+  -skorBab: double?
+  -skorAsesmenTerakhir: double?
+  -isTuntas: bool
+  -sumberTuntas: SumberTuntas?
+  -wajibUlangRemedial: bool
+  -waktuRemedialDitetapkan: DateTime?
+  --
+  +terapkanPercobaan(p, b)
+  +terapkanSkorAsesmen(skor)
+  +tandaiRemedial(waktu)
+}
+class Siswa <<rujukan>>
+class PinProfil <<rujukan>>
+Siswa "0..*" -- "0..1" Level : levelAktif
+Level "1" *-- "1..*" Bab
+Bab "1" *-- "1..*" Soal
+Siswa "1" *-- "0..*" StatusBabSiswa
+StatusBabSiswa "0..*" -- "1" Bab
+Siswa "1" -- "0..*" PercobaanLatihan
+PercobaanLatihan "0..*" -- "1" Bab
+PaketOffline "1" o-- "1..*" Bab
+ProfilAnak "1" *-- "1" PinProfil : salinan
+AntreanTertunda "1" o-- "0..*" PercobaanLatihan : TERTUNDA
+@enduml

@@ -1,0 +1,3 @@
+# Satu level untuk Literasi dan Numerasi sekaligus
+
+Praktik TaRL umumnya menempatkan anak di level yang berbeda untuk membaca dan berhitung. Bisa saja seorang anak lancar membaca tetapi masih lemah berhitung. Meski begitu, kami mempertahankan model G1, yaitu satu level aktif per siswa yang mencakup bab Literasi dan Numerasi. Alasannya, memisahkan level akan menggandakan progres, asesmen, status, dan UI, sedangkan scope saat ini adalah prototipe demo G2. Batasan ini disebut terang-terangan di PRD agar tidak dianggap kelalaian. Jika kelak level dipisah, `level_aktif` dan progres harus dijadikan per kompetensi.

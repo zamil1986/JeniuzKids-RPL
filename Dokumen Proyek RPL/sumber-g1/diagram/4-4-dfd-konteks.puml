@@ -1,0 +1,41 @@
+@startuml
+' DFD Konteks — dibangkitkan oleh gen-dfd.mjs dari isi/dfd.mjs (notasi Gane–Sarson)
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 11
+skinparam rectangle {
+  BorderColor #333333
+}
+skinparam rectangle<<proses>> {
+  RoundCorner 28
+  BackgroundColor #FFFFFF
+}
+skinparam rectangle<<entitas>> {
+  BackgroundColor #EDEDED
+  FontStyle bold
+}
+skinparam rectangle<<store>> {
+  BackgroundColor #F7F7F7
+  RoundCorner 0
+}
+hide stereotype
+left to right direction
+rectangle "Guru Kelas" <<entitas>> as GURU
+rectangle "Kepala Sekolah" <<entitas>> as KEPSEK
+rectangle "0\nSistem CeRiMut" <<proses>> as SISTEM
+rectangle "Siswa" <<entitas>> as SISWA
+rectangle "Wali" <<entitas>> as WALI
+rectangle "Relawan TBM" <<entitas>> as TBM
+GURU --> SISTEM : data rombel, siswa & status keanggotaan\nberkas form persetujuan fisik\nobservasi lisan, jawaban diagnostik & level disahkan\nbab & soal\npermintaan token asesmen ulang\nobservasi lisan L1, catatan & pengesahan
+WALI --> SISTEM : persetujuan wali & izin TBM\nPIN profil anak
+SISTEM --> TBM : daftar siswa binaan (atribut minimal)
+SISTEM --> GURU : skor awal & rekomendasi level\ntoken sesi asesmen\ntinjauan skor per bab & nilai total\ndasbor rombel & lencana status
+TBM --> SISTEM : PIN profil siswa binaan
+SISWA --> SISTEM : jawaban latihan\ntoken & jawaban asesmen ulang
+SISTEM --> SISWA : soal, audio & skor latihan\nsoal asesmen ulang
+SISTEM --> WALI : rapor anak
+KEPSEK --> SISTEM : perintah anonimisasi
+SISTEM --> KEPSEK : dasbor agregat & metrik dampak
+@enduml

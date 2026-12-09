@@ -1,0 +1,16 @@
+@startsalt
+' Gambar 5.4 Wireframe Dasbor Guru Kelas — REQ-F01, REQ-F02, REQ-F05, REQ-D01, REQ-D05, REQ-D07
+{+
+  { Kelas III-A | 26 / 28 siswa aktif | [Daftarkan Siswa] | [Kelola Bab & Soal] | [Perangkat Kelas] }
+  ==
+  { [Semua] | [Belum Asesmen Awal] | [Level 1] | [Level 2] | [Level 3] }
+  ==
+  {#
+    Siswa | Level | Progres | Status | Terakhir sinkron | Aksi
+    Andi | - | - | Belum Asesmen Awal | - | [Uji Asesmen Awal]
+    Budi | 1 | 90% | Siap Asesmen Ulang | HP wali, 08.10 | [Buat Token]
+    Citra | 1 | 80% | Remedial Bab 4 · Perlu Pendampingan Khusus | HP TBM, kemarin | .
+    Siti | 2 | 40% | Berlatih | HP wali, 2 hari lalu | .
+  }
+}
+@endsalt

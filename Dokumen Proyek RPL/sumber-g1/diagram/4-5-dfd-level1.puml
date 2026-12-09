@@ -1,0 +1,91 @@
+@startuml
+' DFD Level 1 — dibangkitkan oleh gen-dfd.mjs dari isi/dfd.mjs (notasi Gane–Sarson)
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 11
+skinparam rectangle {
+  BorderColor #333333
+}
+skinparam rectangle<<proses>> {
+  RoundCorner 28
+  BackgroundColor #FFFFFF
+}
+skinparam rectangle<<entitas>> {
+  BackgroundColor #EDEDED
+  FontStyle bold
+}
+skinparam rectangle<<store>> {
+  BackgroundColor #F7F7F7
+  RoundCorner 0
+}
+hide stereotype
+skinparam nodesep 25
+skinparam ranksep 45
+rectangle "Guru Kelas" <<entitas>> as GURU
+rectangle "Siswa" <<entitas>> as SISWA
+rectangle "Wali" <<entitas>> as WALI
+rectangle "Relawan TBM" <<entitas>> as TBM
+rectangle "Kepala Sekolah" <<entitas>> as KEPSEK
+rectangle "P-1\nKelola Rombel, Siswa & Persetujuan" <<proses>> as P_1
+rectangle "P-2\nAsesmen Awal & Penetapan Level" <<proses>> as P_2
+rectangle "P-3\nKelola Bab, Soal & Paket Offline" <<proses>> as P_3
+rectangle "P-4\nLatihan Offline & Sinkronisasi" <<proses>> as P_4
+rectangle "P-5\nAsesmen Ulang & Pengesahan" <<proses>> as P_5
+rectangle "P-6\nPelaporan & Anonimisasi" <<proses>> as P_6
+rectangle "D1 | Pengguna" <<store>> as D1
+rectangle "D2 | Rombel" <<store>> as D2
+rectangle "D3 | Siswa" <<store>> as D3
+rectangle "D4 | Persetujuan Wali" <<store>> as D4
+rectangle "D5 | Level, Bab & Soal" <<store>> as D5
+rectangle "D6 | Riwayat Latihan" <<store>> as D6
+rectangle "D7 | Status Bab Siswa" <<store>> as D7
+rectangle "D8 | Sesi Asesmen Ulang" <<store>> as D8
+rectangle "D9 | Riwayat Asesmen" <<store>> as D9
+GURU --> P_1 : A01\nA02
+WALI --> P_1 : A03
+P_1 --> TBM : A04
+GURU --> P_2 : A05
+P_2 --> GURU : A06
+GURU --> P_3 : A07
+WALI --> P_4 : A08
+TBM --> P_4 : A09
+SISWA --> P_4 : A10
+P_4 --> SISWA : A11
+GURU --> P_5 : A12\nA17
+P_5 --> GURU : A13\nA16
+SISWA --> P_5 : A14
+P_5 --> SISWA : A15
+P_6 --> GURU : A18
+P_6 --> WALI : A19
+KEPSEK --> P_6 : A20
+P_6 --> KEPSEK : A21
+P_3 --> P_4 : paket offline level aktif
+D1 --> P_1
+P_1 --> D2
+P_1 <--> D3
+P_1 <--> D4
+D7 --> P_1
+P_2 <--> D3
+D5 --> P_2
+P_2 --> D9
+P_3 <--> D5
+P_4 <--> D3
+D4 --> P_4
+P_4 --> D6
+P_4 <--> D7
+P_5 <--> D3
+P_5 <--> D8
+D5 --> P_5
+P_5 --> D9
+P_5 --> D7
+D2 --> P_6
+P_6 <--> D3
+D6 --> P_6
+D9 --> P_6
+P_6 --> D4
+legend bottom
+A01–A21 = aliran ke/dari entitas luar (Tabel F.1). Panah ke/dari D1–D9 = baca/tulis rekaman utuh (Tabel F.2).
+endlegend
+@enduml

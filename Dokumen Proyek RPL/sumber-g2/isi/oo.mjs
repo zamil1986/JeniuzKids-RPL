@@ -1,0 +1,181 @@
+// Kamus model OO G2: satu sumber untuk class diagram, component diagram, deployment, dan pemeriksa konsistensi.
+// Nama kelas, operasi, dan status di sini adalah nama yang WAJIB dipakai di semua diagram lain (periksa.mjs).
+
+// Komponen (view pengembangan). `antarmuka` = antarmuka yang disediakan.
+export const komponen = [
+  { id: 'domain', nama: 'packages/domain', jenis: 'paket Dart murni', antarmuka: ['IAturanDomain'], butuh: [] },
+  { id: 'tampilan', nama: 'packages/tampilan', jenis: 'paket Dart (design system)', antarmuka: ['ITema'], butuh: [] },
+  { id: 'client', nama: 'jeniuzkids_client', jenis: 'klien RPC hasil generate', antarmuka: ['IKlienRpc'], butuh: ['IEndpointRpc'] },
+  { id: 'server', nama: 'jeniuzkids_server', jenis: 'Serverpod (modular monolith)', antarmuka: ['IEndpointRpc'], butuh: ['IAturanDomain', 'ISql', 'IPenyimpananBerkas'] },
+  { id: 'mobile', nama: 'apps/mobile (JeniuzKids)', jenis: 'Flutter Android + drift', antarmuka: [], butuh: ['IKlienRpc', 'IAturanDomain', 'ITema'] },
+  { id: 'web', nama: 'apps/web (JeniuzKids Sekolah)', jenis: 'Flutter web', antarmuka: [], butuh: ['IKlienRpc', 'IAturanDomain', 'ITema'] },
+  { id: 'db', nama: 'PostgreSQL 16', jenis: 'basis data', antarmuka: ['ISql'], butuh: [] },
+  { id: 'berkas', nama: 'Penyimpanan berkas', jenis: 'volume server (antarmuka storage)', antarmuka: ['IPenyimpananBerkas'], butuh: [] },
+];
+
+// Endpoint Serverpod (PRD §8) = antarmuka IEndpointRpc. Dipakai sebagai lifeline «endpoint» di sequence.
+export const endpoint = {
+  AkunEndpoint: ['login'],
+  RombelPdpEndpoint: ['buatRombel', 'daftarkanSiswa', 'ubahStatusKeanggotaan', 'buatPerangkatKelas', 'simpanPersetujuanWali', 'unggahFormFisik', 'siswaBinaanTbm', 'anonimkanSiswa'],
+  MateriPaketEndpoint: ['simpanBab', 'simpanSoal', 'profilAnakPerangkat', 'paketOffline'],
+  SinkronisasiEndpoint: ['kirimLatihanBatch'],
+  AsesmenEndpoint: ['sahkanAsesmenAwal', 'buatToken', 'masukSesi', 'kirimJawaban', 'tinjauanSesi', 'sahkanAsesmenUlang'],
+  PelaporanEndpoint: ['raporSiswa', 'dasborSekolah'],
+};
+
+// Lifeline «layar» (antarmuka pengguna) dan «klien» di sequence; bukan kelas domain.
+export const layar = {
+  LayarDasborGuru: 'web', LayarPanelAsesmen: 'web', LayarKelolaBab: 'web', LayarDasborKepsek: 'web',
+  LayarGantiProfil: 'mobile', LayarLatihanAnak: 'mobile', LayarDasborPendamping: 'mobile', LayarPerangkatKelas: 'mobile',
+  PengirimSinkron: 'mobile',
+};
+
+// Enum yang menjadi wujud state di class diagram (pasangan State ↔ Class).
+export const enumerasi = {
+  StatusBelajar: ['BELUM_ASESMEN_AWAL', 'BERLATIH', 'SIAP_ASESMEN_ULANG', 'REMEDIAL_BAB', 'LULUS_FASE'],
+  StatusSesi: ['MENUNGGU', 'DIKERJAKAN', 'DIKIRIM', 'DISAHKAN', 'KEDALUWARSA'],
+  StatusPersetujuan: ['MENUNGGU', 'DISETUJUI', 'DICABUT'],
+  StatusKeanggotaan: ['AKTIF', 'LULUS', 'PINDAH'],
+  KeputusanAsesmen: ['PENETAPAN_LEVEL_AWAL', 'NAIK_LEVEL', 'LULUS_FASE', 'TETAP_PADA_LEVEL_REMEDIAL'],
+  KeputusanItem: ['DITERIMA', 'DUPLIKAT', 'DITOLAK'],
+};
+
+// Kelas domain. gambar: diagram tempat kelas digambar lengkap (a, b, c). tabel: entitas ERD G1 asalnya ('—' = tanpa tabel).
+export const kelas = [
+  // ---------- (a) Akun, rombel, siswa
+  { id: 'CLS-01', nama: 'Akun', abstrak: true, gambar: 'a', komponen: 'domain', tabel: 'E-01',
+    tanggungJawab: 'Menjawab apakah pemegang akun boleh melihat data seorang siswa (polimorfik per peran).',
+    atribut: ['-idPengguna: UuidValue', '-username: String', '-statusAktif: bool'],
+    operasi: ['+bolehMelihat(s: Siswa): bool {abstract}'] },
+  { id: 'CLS-02', nama: 'GuruKelas', induk: 'Akun', gambar: 'a', komponen: 'domain', tabel: 'E-01',
+    tanggungJawab: 'Satu-satunya pemegang pengesahan atas siswa di rombel yang diampunya.',
+    atribut: [], operasi: ['+mengampu(r: Rombel): bool', '+bolehMengesahkan(s: Siswa): bool'] },
+  { id: 'CLS-03', nama: 'Wali', induk: 'Akun', gambar: 'a', komponen: 'domain', tabel: 'E-01',
+    tanggungJawab: 'Pendamping yang hanya boleh menangani anaknya sendiri.',
+    atribut: [], operasi: ['+waliDari(s: Siswa): bool'] },
+  { id: 'CLS-04', nama: 'RelawanTbm', induk: 'Akun', gambar: 'a', komponen: 'domain', tabel: 'E-01',
+    tanggungJawab: 'Pendamping yang hanya boleh menangani siswa binaan, dengan batas waktu pencabutan izin.',
+    atribut: [], operasi: ['+membina(s: Siswa, p: PersetujuanWali): bool'] },
+  { id: 'CLS-05', nama: 'KepalaSekolah', induk: 'Akun', gambar: 'a', komponen: 'domain', tabel: 'E-01',
+    tanggungJawab: 'Melihat agregat dan memutuskan anonimisasi.',
+    atribut: [], operasi: ['+bolehMenganonimkan(s: Siswa): bool'] },
+  { id: 'CLS-06', nama: 'PerangkatKelas', induk: 'Akun', gambar: 'a', komponen: 'domain', tabel: 'E-01',
+    tanggungJawab: 'Gawai sekolah yang terikat ke satu rombel dan hanya boleh menukar token.',
+    atribut: ['-idRombel: UuidValue'], operasi: ['+terikatKe(r: Rombel): bool'] },
+  { id: 'CLS-07', nama: 'Rombel', gambar: 'a', komponen: 'domain', tabel: 'E-02',
+    tanggungJawab: 'Menjaga kuota 28 siswa aktif saat pendaftaran.',
+    atribut: ['-idRombel: UuidValue', '-namaRombel: String', '-tingkatKelas: int', '-tahunAjaran: String', '-kuotaMaksimal: int = 28'],
+    operasi: ['+jumlahSiswaAktif(): int', '+bisaMenerima(): bool', '+daftarkan(data: DataSiswaBaru): Siswa'] },
+  { id: 'CLS-08', nama: 'Siswa', gambar: 'a', komponen: 'domain', tabel: 'E-04',
+    tanggungJawab: 'Memegang status belajar dan menjaga agar perubahannya hanya lewat transisi yang sah.',
+    atribut: ['-idSiswa: UuidValue', '-nisnLokal: String', '-namaLengkap: String', '-namaPanggilan: String', '-tanggalLahir: DateTime?',
+      '-levelAktif: Level?', '-statusBelajar: StatusBelajar', '-persentaseProgres: double', '-gagalBeruntun: int',
+      '-perluPendampinganKhusus: bool', '-statusKeanggotaan: StatusKeanggotaan', '-dianonimkanPada: DateTime?'],
+    operasi: ['+bisaBerlatih(): bool', '+tetapkanLevelAwal(l: Level)', '+hitungUlangStatus(sb: List<StatusBabSiswa>, jumlahBab: int)',
+      '+terapkanHasilAsesmenUlang(k: KeputusanAsesmen, levelBaru: Level?)', '+ubahKeanggotaan(st: StatusKeanggotaan)', '+anonimkan(pseudonim: String, waktu: DateTime)'] },
+  { id: 'CLS-09', nama: 'PinProfil', gambar: 'a', komponen: 'domain', tabel: '— (kolom E-04)',
+    tanggungJawab: 'Memisahkan profil anak di HP Bersama; diverifikasi offline.',
+    atribut: ['-hash: String', '-salt: String'], operasi: ['+cocok(pin: String): bool', '+{static} buat(pin: String, salt: String): PinProfil'] },
+  { id: 'CLS-10', nama: 'PersetujuanWali', gambar: 'a', komponen: 'domain', tabel: 'E-05',
+    tanggungJawab: 'Menentukan apakah siswa menjadi Siswa Binaan dan sejak kapan izin TBM tidak berlaku.',
+    atribut: ['-status: StatusPersetujuan', '-izinBerbagiTbm: bool', '-metode: String?', '-waktuPersetujuan: DateTime?', '-waktuIzinTbmDicabut: DateTime?'],
+    operasi: ['+setujui(metode: String, waktu: DateTime)', '+cabut(waktu: DateTime)', '+aturIzinTbm(aktif: bool, waktu: DateTime)', '+menjadikanBinaan(): bool', '+izinTbmBerlakuPada(waktu: DateTime): bool'] },
+
+  // ---------- (b) Materi, latihan, asesmen
+  { id: 'CLS-11', nama: 'Level', gambar: 'b', komponen: 'domain', tabel: 'E-03',
+    tanggungJawab: 'Mengetahui level berikutnya dan ambang progres/nilai yang berlaku.',
+    atribut: ['-idLevel: String', '-jenjangBskap: String', '-urutan: int', '-syaratProgres: double = 85', '-syaratNilai: double = 80'],
+    operasi: ['+berikutnya(): Level?', '+adalahTertinggi(): bool'] },
+  { id: 'CLS-12', nama: 'Bab', gambar: 'b', komponen: 'domain', tabel: 'E-06',
+    tanggungJawab: 'Menolak akses dari siswa yang level aktifnya lebih rendah.',
+    atribut: ['-idBab: UuidValue', '-kompetensi: Kompetensi', '-nomorUrut: int', '-judul: String', '-ambangLulus: double = 80', '-ukuranPaketKb: int'],
+    operasi: ['+terbukaUntuk(s: Siswa): bool'] },
+  { id: 'CLS-13', nama: 'Soal', gambar: 'b', komponen: 'domain', tabel: 'E-07',
+    tanggungJawab: 'Memeriksa jawaban tanpa membocorkan kunci ke Perangkat Kelas.',
+    atribut: ['-peruntukan: Peruntukan', '-jenisKompetensi: String', '-pertanyaan: String', '-opsi: List<String>', '-kunciJawaban: String', '-urlAudio: String?'],
+    operasi: ['+periksa(jawaban: String): bool', '+tanpaKunci(): Soal'] },
+  { id: 'CLS-14', nama: 'PaketOffline', gambar: 'b', komponen: 'domain', tabel: '—',
+    tanggungJawab: 'Bundel bab satu level di HP; menyarankan bab berikutnya.',
+    atribut: ['-level: Level', '-ukuranKb: int'], operasi: ['+babDisarankan(sb: List<StatusBabSiswa>): Bab?'] },
+  { id: 'CLS-15', nama: 'ProfilAnak', gambar: 'b', komponen: 'mobile', tabel: '— (drift)',
+    tanggungJawab: 'Proyeksi siswa di HP Bersama; membuka profil dengan PIN dan menghitung progres perkiraan.',
+    atribut: ['-idSiswa: UuidValue', '-namaPanggilan: String', '-salahBeruntun: int', '-terkunciSampai: DateTime?'],
+    operasi: ['+bukaDengan(pin: String, waktu: DateTime): bool', '+progresPerkiraan(a: AntreanTertunda): double'] },
+  { id: 'CLS-16', nama: 'AntreanTertunda', gambar: 'b', komponen: 'mobile', tabel: '— (drift)',
+    tanggungJawab: 'Menyimpan percobaan di HP sampai server mengirim ack.',
+    atribut: [], operasi: ['+simpan(p: PercobaanLatihan)', '+tertunda(): List<PercobaanLatihan>', '+tandaiDiterima(ids: List<UuidValue>)', '+hapusMilik(idSiswa: UuidValue)'] },
+  { id: 'CLS-17', nama: 'PercobaanLatihan', gambar: 'b', komponen: 'domain', tabel: 'E-08',
+    tanggungJawab: 'Fakta satu percobaan yang tidak pernah diubah; tahu apakah ia tuntas dan kapan dikerjakan.',
+    atribut: ['-idPercobaanLokal: UuidValue', '-idPerangkat: String', '-skor: double', '-waktuKerjaAsli: DateTime', '-waktuSinkronServer: DateTime?'],
+    operasi: ['+{static} dariJawaban(soal: List<Soal>, jawaban: List<String>, waktu: DateTime): PercobaanLatihan', '+tuntasUntuk(b: Bab): bool', '+dikerjakanSesudah(waktu: DateTime): bool'] },
+  { id: 'CLS-18', nama: 'StatusBabSiswa', gambar: 'b', komponen: 'domain', tabel: 'E-09',
+    tanggungJawab: 'Menjaga Skor Bab tertinggi, ketuntasan, dan penanda Remedial Bab.',
+    atribut: ['-skorBab: double?', '-skorAsesmenTerakhir: double?', '-isTuntas: bool', '-sumberTuntas: SumberTuntas?', '-wajibUlangRemedial: bool', '-waktuRemedialDitetapkan: DateTime?'],
+    operasi: ['+terapkanPercobaan(p: PercobaanLatihan, b: Bab)', '+terapkanSkorAsesmen(skor: double)', '+tandaiRemedial(waktu: DateTime)'] },
+  { id: 'CLS-19', nama: 'SesiAsesmenUlang', gambar: 'd', komponen: 'domain', tabel: 'E-10',
+    tanggungJawab: 'Menjaga token sekali pakai 60 menit dan urutan status sesi.',
+    atribut: ['-idSesi: UuidValue', '-token: String', '-kedaluwarsaPada: DateTime', '-statusSesi: StatusSesi', '-waktuMulai: DateTime?', '-waktuDikirim: DateTime?'],
+    operasi: ['+bisaDimasukiOleh(pk: PerangkatKelas, waktu: DateTime): bool', '+mulai(pk: PerangkatKelas, waktu: DateTime)', '+kirimJawaban(j: List<String>, waktu: DateTime)', '+tandaiKedaluwarsa(waktu: DateTime)', '+tandaiDisahkan()'] },
+  { id: 'CLS-20', nama: 'RiwayatAsesmen', gambar: 'd', komponen: 'domain', tabel: 'E-11',
+    tanggungJawab: 'Catatan pengesahan yang tidak berubah: siapa, kapan, nilai, dan keputusan.',
+    atribut: ['-jenis: String', '-nilaiTotal: double', '-keputusan: KeputusanAsesmen', '-rincianSkorPerBab: Map?', '-catatanPedagogis: String?', '-waktuMulai: DateTime', '-waktuPengesahan: DateTime'],
+    operasi: ['+{static} asesmenAwal(...): RiwayatAsesmen', '+{static} asesmenUlang(...): RiwayatAsesmen'] },
+  { id: 'CLS-21', nama: 'ObservasiLisan', gambar: 'd', komponen: 'domain', tabel: '— (JSONB E-11)',
+    tanggungJawab: 'Tiga indikator membaca lisan dan rata-ratanya.',
+    atribut: ['-ketepatanBunyi: double', '-kelancaranDekode: double', '-pemahamanMakna: double'], operasi: ['+rataRata(): double'] },
+
+  // ---------- (c) Kebijakan: aturan bisnis tanpa tabel (fungsi murni, waktu dioper sebagai argumen)
+  { id: 'CLS-22', nama: 'KebijakanProgres', gambar: 'c', komponen: 'domain', tabel: '—', kebijakan: true,
+    tanggungJawab: 'Menghitung Progres Level dan status belajar dari status bab (PRD §5.4–5.5).',
+    atribut: [], operasi: ['+progresLevel(sb: List<StatusBabSiswa>, jumlahBab: int): double', '+statusBelajar(sb: List<StatusBabSiswa>, jumlahBab: int): StatusBelajar', '+bulatkan(nilai: double): double'] },
+  { id: 'CLS-23', nama: 'PenilaiAsesmenAwal', gambar: 'c', komponen: 'domain', tabel: '—', kebijakan: true,
+    tanggungJawab: 'Skor awal 40/60, rekomendasi level, dan syarat catatan bila guru memilih lain.',
+    atribut: [], operasi: ['+skorAwal(o: ObservasiLisan, skorDiagnostik: double): double', '+rekomendasiLevel(skorAwal: double): Level', '+periksaPilihan(pilihan: Level, rekomendasi: Level, catatan: String?): bool'] },
+  { id: 'CLS-24', nama: 'PenilaiAsesmenUlang', gambar: 'c', komponen: 'domain', tabel: '—', kebijakan: true,
+    tanggungJawab: 'Skor per bab, Nilai Total (rumus Level 1 berbeda), keputusan, dan daftar Remedial Bab.',
+    atribut: [], operasi: ['+skorPerBab(soal: List<Soal>, jawaban: List<String>): Map<Bab, double>', '+nilaiTotal(l: Level, skor: Map<Bab, double>, o: ObservasiLisan?): double', '+putuskan(nilaiTotal: double, l: Level): KeputusanAsesmen', '+babRemedial(skor: Map<Bab, double>): List<Bab>'] },
+  { id: 'CLS-25', nama: 'PenerbitToken', gambar: 'c', komponen: 'domain', tabel: '—', kebijakan: true,
+    tanggungJawab: 'Membuat token 4 digit yang unik di antara token aktif rombel, berlaku 60 menit.',
+    atribut: [], operasi: ['+terbitkan(s: Siswa, tokenAktif: Set<String>, waktu: DateTime): SesiAsesmenUlang'] },
+  { id: 'CLS-26', nama: 'OtorisasiItemSinkron', gambar: 'c', komponen: 'domain', tabel: '—', kebijakan: true,
+    tanggungJawab: 'Memutuskan tiap item batch: diterima, duplikat (tetap di-ack), atau ditolak, tanpa menggagalkan batch.',
+    atribut: [], operasi: ['+periksa(pengirim: Akun, p: PercobaanLatihan, s: Siswa, pw: PersetujuanWali, sudahAda: bool): KeputusanItem'] },
+  { id: 'CLS-27', nama: 'ValidatorIstilahKlinis', gambar: 'c', komponen: 'domain', tabel: '—', kebijakan: true,
+    tanggungJawab: 'Menolak teks bebas guru yang memuat istilah diagnosis klinis.',
+    atribut: ['-daftarBlokir: List<String>'], operasi: ['+periksa(teks: String): List<String>'] },
+  { id: 'CLS-28', nama: 'ValidatorMateri', gambar: 'c', komponen: 'domain', tabel: '—', kebijakan: true,
+    tanggungJawab: 'Syarat bab: ≥ 40% soal Pemahaman Isi (Literasi), audio Level 1, paket ≤ 1.536 KB.',
+    atribut: [], operasi: ['+periksaBab(b: Bab, soal: List<Soal>, ukuranKb: int): List<String>'] },
+];
+
+export const relasi = [
+  // [dari, kardinalitasDari, jenis, kardinalitasKe, ke, label]   jenis: -- asosiasi, *-- komposisi, o-- agregasi, ..> dependensi
+  ['GuruKelas', '1', '--', '1..*', 'Rombel', 'mengampu'],
+  ['Rombel', '1', 'o--', '0..*', 'Siswa', '≤ 28 AKTIF'],
+  ['Rombel', '1', '--', '0..*', 'PerangkatKelas', 'terikat'],
+  ['Wali', '0..1', '--', '1..*', 'Siswa', 'wali dari'],
+  ['Siswa', '1', '*--', '1', 'PersetujuanWali', ''],
+  ['Siswa', '1', '*--', '0..1', 'PinProfil', ''],
+  ['Siswa', '0..*', '--', '0..1', 'Level', 'levelAktif'],
+  ['Level', '1', '*--', '1..*', 'Bab', ''],
+  ['Bab', '1', '*--', '1..*', 'Soal', ''],
+  ['Siswa', '1', '*--', '0..*', 'StatusBabSiswa', ''],
+  ['StatusBabSiswa', '0..*', '--', '1', 'Bab', ''],
+  ['Siswa', '1', '--', '0..*', 'PercobaanLatihan', ''],
+  ['PercobaanLatihan', '0..*', '--', '1', 'Bab', ''],
+  ['Siswa', '1', '--', '0..*', 'SesiAsesmenUlang', ''],
+  ['SesiAsesmenUlang', '1', '--', '0..1', 'RiwayatAsesmen', 'disahkan menjadi'],
+  ['Siswa', '1', '--', '1..*', 'RiwayatAsesmen', ''],
+  ['RiwayatAsesmen', '1', '*--', '0..1', 'ObservasiLisan', ''],
+  ['PaketOffline', '1', 'o--', '1..*', 'Bab', ''],
+  ['ProfilAnak', '1', '*--', '1', 'PinProfil', 'salinan'],
+  ['AntreanTertunda', '1', 'o--', '0..*', 'PercobaanLatihan', 'TERTUNDA'],
+];
+
+// Node deployment dan komponen yang di-deploy ke sana.
+export const node = [
+  { id: 'hp', nama: 'HP Bersama (Android 8+, RAM ≥ 2 GB)', artefak: ['jeniuzkids.apk', 'jeniuzkids_offline_db (SQLite)'], komponen: ['mobile', 'client', 'domain', 'tampilan'] },
+  { id: 'tablet', nama: 'Perangkat Kelas (gawai Android sekolah)', artefak: ['jeniuzkids.apk (akun PERANGKAT_KELAS)'], komponen: ['mobile', 'client', 'domain', 'tampilan'] },
+  { id: 'peramban', nama: 'Peramban guru/kepsek (HP atau laptop)', artefak: ['bundel JeniuzKids Sekolah (Flutter web)'], komponen: ['web', 'client', 'domain', 'tampilan'] },
+  { id: 'laptop', nama: 'Laptop kelompok «docker compose»', artefak: ['kontainer jeniuzkids_server', 'kontainer postgres:16', 'volume berkas_form'], komponen: ['server', 'domain', 'db', 'berkas'] },
+];

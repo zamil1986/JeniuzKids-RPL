@@ -1,0 +1,46 @@
+@startuml 6-7-seq-daftar-asesmen-awal
+!include gaya-seq.iuml
+actor "Guru Kelas" as G
+boundary "Layar\nDasborGuru" as ui1
+boundary "Layar\nPanelAsesmen" as ui2
+participant "RombelPdp\nEndpoint" as rp <<endpoint>>
+participant "Asesmen\nEndpoint" as ae <<endpoint>>
+participant "guru :\nGuruKelas" as g
+participant "r :\nRombel" as r
+participant ":PinProfil" as pin
+participant "s :\nSiswa" as s
+participant ":PenilaiAsesmenAwal" as pa
+participant ":ValidatorIstilahKlinis" as vk
+participant ":RiwayatAsesmen" as rw
+G -> ui1 : isi data siswa (tanpa email/no. HP)
+ui1 -> rp : daftarkanSiswa(idRombel, data)
+rp -> g : mengampu(r)
+rp -> r : bisaMenerima()
+alt kuota penuh: 28 siswa AKTIF
+  rp --> ui1 : GalatJeniuzKids 422
+else masih ada kuota
+  rp -> pin : buat(pin, salt)
+  rp -> r : daftarkan(data)
+  r --> rp : s [BELUM_ASESMEN_AWAL, persetujuan MENUNGGU]
+  rp --> ui1 : siswa terdaftar
+end
+== Asesmen Awal ==
+G -> ui2 : isi 3 indikator Observasi Lisan, jawaban diagnostik, level pilihan, catatan
+ui2 -> ae : sahkanAsesmenAwal(idSiswa, observasi, jawaban, level, catatan, waktuMulai)
+ae -> pa : skorAwal(o, skorDiagnostik)
+ae -> pa : rekomendasiLevel(skorAwal)
+ae -> vk : periksa(catatan)
+alt catatan memuat istilah klinis
+  ae --> ui2 : 422 ERR_CLINICAL_TERM_FORBIDDEN
+else
+  ae -> pa : periksaPilihan(pilihan, rekomendasi, catatan)
+  alt level ≠ rekomendasi tanpa catatan
+    ae --> ui2 : 422
+  else sah
+    ae -> s : tetapkanLevelAwal(l)
+    note right of s : BELUM_ASESMEN_AWAL → BERLATIH
+    ae -> rw : asesmenAwal(...)
+    ae --> ui2 : level aktif, status BERLATIH
+  end
+end
+@enduml

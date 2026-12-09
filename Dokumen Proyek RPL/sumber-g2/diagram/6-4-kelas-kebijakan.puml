@@ -1,0 +1,79 @@
+@startuml 6-4-kelas-kebijakan
+skinparam dpi 150
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  ArrowColor #333333
+}
+skinparam stereotypeCBackgroundColor #DEEAF6
+hide empty members
+hide <<rujukan>> members
+hide <<rujukan>> circle
+left to right direction
+class Siswa <<rujukan>>
+class KebijakanProgres <<kebijakan>> {
+  +progresLevel(sb, jumlahBab): double
+  +statusBelajar(sb, jumlahBab): StatusBelajar
+  +bulatkan(nilai): double
+}
+class PenilaiAsesmenAwal <<kebijakan>> {
+  +skorAwal(o, skorDiagnostik): double
+  +rekomendasiLevel(skorAwal): Level
+  +periksaPilihan(pilihan, rekomendasi, catatan): bool
+}
+class PenilaiAsesmenUlang <<kebijakan>> {
+  +skorPerBab(soal, jawaban): Map<Bab, double>
+  +nilaiTotal(l, skor, o): double
+  +putuskan(nilaiTotal, l): KeputusanAsesmen
+  +babRemedial(skor): List<Bab>
+}
+class PenerbitToken <<kebijakan>> {
+  +terbitkan(s, tokenAktif, waktu): SesiAsesmenUlang
+}
+class OtorisasiItemSinkron <<kebijakan>> {
+  +periksa(pengirim, p, s, pw, sudahAda): KeputusanItem
+}
+class ValidatorIstilahKlinis <<kebijakan>> {
+  -daftarBlokir: List<String>
+  --
+  +periksa(teks): List<String>
+}
+class ValidatorMateri <<kebijakan>> {
+  +periksaBab(b, soal, ukuranKb): List<String>
+}
+enum KeputusanItem {
+  DITERIMA
+  DUPLIKAT
+  DITOLAK
+}
+class StatusBabSiswa <<rujukan>>
+KebijakanProgres ..> StatusBabSiswa
+class ObservasiLisan <<rujukan>>
+PenilaiAsesmenAwal ..> ObservasiLisan
+class Level <<rujukan>>
+PenilaiAsesmenAwal ..> Level
+PenilaiAsesmenAwal ..> KebijakanProgres
+class Soal <<rujukan>>
+PenilaiAsesmenUlang ..> Soal
+PenilaiAsesmenUlang ..> ObservasiLisan
+class KeputusanAsesmen <<rujukan>>
+PenilaiAsesmenUlang ..> KeputusanAsesmen
+PenilaiAsesmenUlang ..> KebijakanProgres
+class SesiAsesmenUlang <<rujukan>>
+PenerbitToken ..> SesiAsesmenUlang
+class Akun <<rujukan>>
+OtorisasiItemSinkron ..> Akun
+class PercobaanLatihan <<rujukan>>
+OtorisasiItemSinkron ..> PercobaanLatihan
+class PersetujuanWali <<rujukan>>
+OtorisasiItemSinkron ..> PersetujuanWali
+OtorisasiItemSinkron ..> KeputusanItem
+class Bab <<rujukan>>
+ValidatorMateri ..> Bab
+ValidatorMateri ..> Soal
+Siswa ..> KebijakanProgres : hitungUlangStatus
+@enduml

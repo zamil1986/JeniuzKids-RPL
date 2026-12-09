@@ -1,0 +1,165 @@
+# JeniuzKids
+
+JeniuzKids (dulu CeRiMut) menjalankan siklus *Teaching at the Right Level* (TaRL) untuk Literasi Membaca dan Numerasi Dasar siswa SD di wilayah semi-rural. Siklusnya: asesmen awal, latihan offline di HP keluarga yang dipakai bersama, sampai kenaikan level atau remedial. Berkas ini hanya glosarium. Aturan dan angka ambang ada di `docs/prd.md`.
+
+## Produk
+
+**JeniuzKids**:
+Nama produk, sekaligus nama aplikasi HP yang dipakai pendamping, profil anak, dan perangkat kelas. Bisa dipakai tanpa internet.
+_Hindari_: CeRiMut (sebagai nama produk; CeRiMut adalah nama kelompok), aplikasi siswa
+
+**JeniuzKids Sekolah**:
+Website untuk guru kelas dan kepala sekolah: mengelola rombel, bab & soal, asesmen, dan melihat dasbor. Selalu online.
+_Hindari_: admin, panel admin, dashboard admin, web guru
+
+**Maskot**:
+Tokoh kapibara JeniuzKids yang muncul di logo dan ilustrasi layar (pose ide, bingung, fokus, gembira, pusing, membaca, kaget, lelah). Maskot berbeda dari avatar profil anak. Rujukan ada di `packages/tampilan/assets/maskot/`.
+_Hindari_: avatar (untuk maskot), karakter
+
+## Pengelompokan siswa
+
+**Rombel**:
+Rombongan belajar administratif sekolah (mis. Kelas III-A) pada satu tahun ajaran, dengan guru kelas sebagai pengampunya.
+_Hindari_: kelas (ambigu dengan tingkat kelas), grup
+
+**Tingkat Kelas**:
+Kelas administratif siswa (1–6). Tingkat kelas tidak menentukan materi latihan.
+_Hindari_: level, kelas
+
+**Level**:
+Tingkat kemampuan TaRL siswa (Level 1, 2, 3). Satu level berlaku untuk Literasi dan Numerasi sekaligus, dan tidak bergantung pada tingkat kelas.
+_Hindari_: kelas, tingkat, fase
+
+**Jenjang BSKAP**:
+Penjenjangan buku bacaan resmi (A, B1–B3, C) yang dipetakan satu-satu ke level: Level 1 = Jenjang A, Level 2 = Jenjang B1–B3, Level 3 = Jenjang C.
+
+**Kompetensi**:
+Salah satu dari dua ranah latihan, yaitu Literasi atau Numerasi. Setiap bab termasuk tepat satu kompetensi.
+
+## Materi dan latihan
+
+**Bab**:
+Satuan materi di dalam satu level: teks bacaan atau konteks hitung, beserta soalnya, yang dikemas agar bisa dikerjakan offline.
+_Hindari_: modul, unit, materi, sub-bab (kecuali saat mengutip G1)
+
+**Paket Offline**:
+Bundel seluruh bab dalam satu level yang diunduh ke HP saat ada sinyal. Paket dipakai bersama oleh semua profil anak di level yang sama pada HP itu.
+
+**Percobaan Latihan**:
+Satu kali seorang anak mengerjakan satu bab sampai selesai. Hasilnya berupa skor dan waktu pengerjaan menurut jam HP. Percobaan tidak pernah diubah atau dihapus.
+_Hindari_: attempt, tugas, LKS
+
+**Skor**:
+Persentase jawaban benar (0–100) dalam satu percobaan, satu bab, atau satu asesmen.
+_Hindari_: nilai (kecuali "Nilai Total" asesmen)
+
+**Skor Bab**:
+Skor tertinggi dari seluruh percobaan latihan siswa pada satu bab (*high-water mark*).
+_Hindari_: skor efektif, skor rata-rata
+
+**Bab Tuntas**:
+Bab yang skor bab-nya mencapai ambang lulus bab, atau yang skornya ≥80 di asesmen ulang, dan tidak sedang berstatus remedial.
+
+**Progres Level**:
+Persentase bab tuntas terhadap seluruh bab di level aktif siswa.
+_Hindari_: progres latihan, persentase progres (dalam percakapan)
+
+## Asesmen dan keputusan guru
+
+**Asesmen Awal**:
+Asesmen diagnostik pertama yang dipandu guru kelas untuk menetapkan level awal siswa. Selama asesmen awal belum disahkan, siswa belum bisa berlatih.
+_Hindari_: pre-test, tes awal, ujian awal
+
+**Asesmen Ulang**:
+Asesmen bertoken di gawai sekolah yang menguji seluruh bab di level aktif. Hasilnya menentukan siswa naik level atau menjalani remedial bab.
+_Hindari_: ujian, ujian kenaikan, post-test
+
+**Observasi Lisan**:
+Penilaian guru atas tiga indikator membaca lisan anak, dipakai pada asesmen awal dan asesmen ulang Level 1.
+
+**Nilai Total**:
+Skor gabungan satu asesmen yang menjadi dasar keputusan guru.
+
+**Pengesahan**:
+Tindakan guru kelas yang membuat hasil asesmen berlaku (menetapkan level, menaikkan level, atau menetapkan remedial). Hanya guru kelas yang bisa melakukan pengesahan.
+
+**Siap Asesmen Ulang**:
+Status siswa ketika progres level sudah mencapai syarat dan tidak ada bab yang sedang remedial.
+
+**Remedial Bab**:
+Penanda pada bab tertentu yang skornya di bawah 80 pada asesmen ulang yang gagal. Penanda baru hilang setelah anak menuntaskan latihan bab itu sesudah penanda dipasang.
+_Hindari_: mengulang level, tinggal kelas
+
+**Perlu Pendampingan Khusus**:
+Penanda non-klinis untuk siswa yang gagal asesmen ulang tiga kali berturut-turut.
+_Hindari_: istilah diagnosis medis apa pun (disleksia, diskalkulia, autisme, dll.)
+
+**Lulus Fase**:
+Status siswa yang sudah lulus asesmen ulang Level 3.
+
+**Token Sesi Asesmen**:
+Kode 4 digit yang dibuat guru untuk satu siswa dan satu asesmen ulang. Token berlaku 60 menit dan diketik di perangkat kelas.
+_Hindari_: token kelas, kode ujian
+
+## Perangkat dan pendampingan
+
+**HP Bersama**:
+Satu HP milik keluarga atau relawan yang dipakai bergantian oleh beberapa anak.
+
+**Profil Anak**:
+Representasi seorang siswa di HP bersama. Setiap profil memisahkan antrean latihan dan riwayatnya dari anak lain.
+
+**PIN Profil**:
+Kode 4 digit untuk berpindah ke profil anak di HP bersama. PIN ini pemisah antarprofil, bukan pengaman data.
+_Hindari_: kata sandi siswa, PIN login
+
+**Pendamping**:
+Orang dewasa (orang tua/wali atau relawan TBM) yang akunnya sedang aktif di HP bersama saat anak berlatih.
+
+**Perangkat Kelas**:
+Gawai milik sekolah yang terikat ke satu rombel dan hanya dipakai untuk mengerjakan asesmen ulang bertoken.
+_Hindari_: HP sekolah, kiosk
+
+**Antrean Tertunda**:
+Percobaan latihan yang sudah tersimpan di HP tetapi belum diterima server.
+_Hindari_: pending, data offline
+
+## Peran
+
+Hanya ada lima peran: Guru Kelas, Wali, Relawan TBM, Kepala Sekolah, dan Perangkat Kelas. Tidak ada peran admin. Pekerjaan "kontrol dan admin" adalah wewenang guru kelas dan kepala sekolah di JeniuzKids Sekolah.
+_Hindari_: admin, operator, superuser
+
+**Guru Kelas**:
+Guru yang mengampu satu rombel, mendaftarkan siswa, dan memegang satu-satunya wewenang pengesahan.
+
+**Siswa**:
+Anak SD usia 6–12 tahun. Siswa tidak punya akun sendiri dan hanya muncul sebagai profil anak di bawah pendamping atau di perangkat kelas.
+
+**Wali**:
+Orang tua atau wali siswa yang memegang persetujuan atas data anak. Setiap siswa punya tepat satu akun wali.
+_Hindari_: orang tua (sebagai nama peran sistem)
+
+**Relawan TBM**:
+Pendamping di Taman Bacaan Masyarakat desa yang hanya dapat melihat siswa binaan.
+
+**Siswa Binaan**:
+Siswa yang walinya sudah memberi persetujuan dan mengizinkan berbagi ke TBM.
+
+**Kepala Sekolah**:
+Pimpinan sekolah yang melihat data agregat dan menjalankan anonimisasi.
+
+## Privasi dan retensi
+
+**Persetujuan Wali**:
+Persetujuan wali atas pemrosesan data belajar anak, dengan status Menunggu, Disetujui, atau Dicabut.
+_Hindari_: consent (dalam teks UI)
+
+**Izin Berbagi TBM**:
+Izin terpisah dari wali agar relawan TBM boleh melihat level dan bab belum tuntas milik anak.
+
+**Status Keanggotaan**:
+Keadaan siswa terhadap sekolah: Aktif, Lulus, atau Pindah. Hanya siswa aktif yang dihitung dalam kuota rombel.
+
+**Anonimisasi**:
+Penggantian identitas pribadi siswa yang sudah lulus atau pindah dengan pseudonim. Riwayat skor dipertahankan untuk statistik sekolah. Anonimisasi tidak dapat dibatalkan.
+_Hindari_: hapus siswa, arsip (bila maksudnya anonimisasi)

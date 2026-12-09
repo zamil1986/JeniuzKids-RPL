@@ -1,0 +1,23 @@
+@startsalt
+' Gambar 5.3 Wireframe Dasbor Wali & Relawan TBM (register Pendamping) — REQ-F06, REQ-F09, REQ-F10, REQ-D06
+{+
+  { Dasbor Wali | Pak Slamet }
+  ==
+  { 2 latihan tersimpan di HP, belum terkirim | [Sinkronkan Sekarang] }
+  ==
+  { Anak: | ^Budi — Kelas I-A — Level 1^ }
+  Persetujuan
+  { [X] Saya setuju data belajar anak diproses sekolah }
+  { [X] Izinkan Relawan TBM melihat level & bab belum tuntas }
+  ==
+  { Paket offline Level 1 | 1,2 MB | Sudah diunduh }
+  {#
+    Bab | Kompetensi | Skor bab | Status | .
+    Bab 4 | Literasi | 55 | Wajib Ulang | [Dampingi Latihan]
+    Bab 9 | Numerasi | 90 | Tertunda | .
+    Bab 10 | Numerasi | - | Siap Dikerjakan | [Dampingi Latihan]
+  }
+  ==
+  { [Rapor] | (tanpa peringkat kelas) }
+}
+@endsalt

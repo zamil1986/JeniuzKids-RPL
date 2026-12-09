@@ -1,0 +1,70 @@
+@startuml 6-3-kelas-asesmen
+skinparam dpi 150
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  ArrowColor #333333
+}
+skinparam stereotypeCBackgroundColor #DEEAF6
+hide empty members
+hide <<rujukan>> members
+hide <<rujukan>> circle
+left to right direction
+class SesiAsesmenUlang {
+  -idSesi: UuidValue
+  -token: String
+  -kedaluwarsaPada: DateTime
+  -statusSesi: StatusSesi
+  -waktuMulai: DateTime?
+  -waktuDikirim: DateTime?
+  --
+  +bisaDimasukiOleh(pk, waktu): bool
+  +mulai(pk, waktu)
+  +kirimJawaban(j, waktu)
+  +tandaiKedaluwarsa(waktu)
+  +tandaiDisahkan()
+}
+class RiwayatAsesmen {
+  -jenis: String
+  -nilaiTotal: double
+  -keputusan: KeputusanAsesmen
+  -rincianSkorPerBab: Map?
+  -catatanPedagogis: String?
+  -waktuMulai: DateTime
+  -waktuPengesahan: DateTime
+  --
+  {static} +asesmenAwal(...): RiwayatAsesmen
+  {static} +asesmenUlang(...): RiwayatAsesmen
+}
+class ObservasiLisan {
+  -ketepatanBunyi: double
+  -kelancaranDekode: double
+  -pemahamanMakna: double
+  --
+  +rataRata(): double
+}
+class Siswa <<rujukan>>
+enum StatusSesi {
+  MENUNGGU
+  DIKERJAKAN
+  DIKIRIM
+  DISAHKAN
+  KEDALUWARSA
+}
+enum KeputusanAsesmen {
+  PENETAPAN_LEVEL_AWAL
+  NAIK_LEVEL
+  LULUS_FASE
+  TETAP_PADA_LEVEL_REMEDIAL
+}
+Siswa "1" -- "0..*" SesiAsesmenUlang
+SesiAsesmenUlang "1" -- "0..1" RiwayatAsesmen : disahkan menjadi
+Siswa "1" -- "1..*" RiwayatAsesmen
+RiwayatAsesmen "1" *-- "0..1" ObservasiLisan
+SesiAsesmenUlang --> StatusSesi
+RiwayatAsesmen --> KeputusanAsesmen
+@enduml

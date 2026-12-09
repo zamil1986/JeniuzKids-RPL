@@ -1,0 +1,158 @@
+@startuml
+' Gambar 4.7 ERD CeRiMut (11 entitas, notasi crow's foot) — sumber skema: docs/prd.md §7
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam linetype ortho
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  HeaderBackgroundColor #DEEAF6
+}
+hide circle
+hide methods
+
+entity "E-01 pengguna" as pengguna {
+  * id_pengguna : UUID <<PK>>
+  --
+  nama_lengkap
+  no_hp_atau_username <<UK>>
+  password_hash
+  peran
+  id_rombel_perangkat <<FK>>
+  status_aktif
+}
+entity "E-02 rombel" as rombel {
+  * id_rombel : UUID <<PK>>
+  --
+  nama_rombel
+  tingkat_kelas (1–6)
+  tahun_ajaran
+  kuota_maksimal (<= 28)
+  id_guru_wali <<FK>>
+}
+entity "E-03 level_pembelajaran" as level {
+  * id_level <<PK>>
+  --
+  kode_jenjang_bskap
+  nama_level_lapangan
+  urutan_level
+  syarat_progres_latihan (85)
+  syarat_nilai_asesmen (80)
+}
+entity "E-04 siswa" as siswa {
+  * id_siswa : UUID <<PK>>
+  --
+  nisn_lokal <<UK>>
+  nama_lengkap, nama_panggilan
+  tanggal_lahir
+  pin_hash, pin_salt
+  id_rombel <<FK>>
+  id_wali <<FK>>
+  id_level_aktif <<FK>>
+  status_belajar
+  persentase_progres
+  jumlah_gagal_asesmen_beruntun
+  perlu_pendampingan_khusus
+  status_keanggotaan
+  dianonimkan_pada
+}
+entity "E-05 persetujuan_wali" as persetujuan {
+  * id_persetujuan : UUID <<PK>>
+  --
+  id_siswa <<FK,UK>>
+  status_persetujuan
+  izin_berbagi_tbm
+  metode_persetujuan
+  path_bukti_form
+  waktu_persetujuan
+  waktu_izin_tbm_dicabut
+}
+entity "E-06 materi_bab" as bab {
+  * id_bab : UUID <<PK>>
+  --
+  id_level <<FK>>
+  kategori_kompetensi
+  nomor_urut_bab
+  judul_bab, teks_bacaan
+  ambang_lulus_bab (80)
+  ukuran_paket_kb (<= 1536)
+}
+entity "E-07 soal" as soal {
+  * id_soal : UUID <<PK>>
+  --
+  id_bab <<FK>> (NULL = diagnostik)
+  peruntukan_soal
+  jenis_kompetensi_soal
+  pertanyaan_teks
+  teks_audio_prompt
+  opsi_a, opsi_b, opsi_c
+  kunci_jawaban
+}
+entity "E-08 riwayat_latihan" as latihan {
+  * id_riwayat_latihan : UUID <<PK>>
+  --
+  id_percobaan_lokal <<UK>>
+  id_siswa <<FK>>
+  id_bab <<FK>>
+  id_pendamping <<FK>>
+  id_perangkat
+  skor_latihan, is_tuntas
+  waktu_kerja_asli
+  waktu_sinkron_server
+}
+entity "E-09 status_bab_siswa" as statusbab {
+  * id_siswa <<PK,FK>>
+  * id_bab <<PK,FK>>
+  --
+  skor_bab
+  skor_asesmen_terakhir
+  is_tuntas, sumber_tuntas
+  wajib_ulang_remedial
+  waktu_remedial_ditetapkan
+}
+entity "E-10 sesi_asesmen_ulang" as sesi {
+  * id_sesi : UUID <<PK>>
+  --
+  id_siswa <<FK>>
+  id_rombel <<FK>>
+  id_level_diuji <<FK>>
+  id_guru_pembuat <<FK>>
+  token (4 digit)
+  kedaluwarsa_pada
+  status_sesi
+  id_perangkat_pengguna <<FK>>
+  jawaban (JSONB)
+}
+entity "E-11 riwayat_asesmen" as asesmen {
+  * id_asesmen : UUID <<PK>>
+  --
+  id_siswa <<FK>>
+  jenis_asesmen
+  id_sesi <<FK>>
+  id_level_diuji, id_level_rekomendasi,\nid_level_hasil <<FK>>
+  id_guru_penguji <<FK>>
+  skor_observasi_lisan, skor_diagnostik
+  rincian_skor_per_bab
+  nilai_total, keputusan_asesmen
+  catatan_pedagogis_guru
+  waktu_mulai, waktu_pengesahan
+}
+
+pengguna ||--o{ rombel : mengampu
+rombel ||--o{ siswa : memuat
+pengguna |o--o{ siswa : "wali dari"
+level |o--o{ siswa : "level aktif"
+siswa ||--|| persetujuan : memiliki
+level ||--o{ bab : berisi
+bab |o--o{ soal : memuat
+siswa ||--o{ latihan : mengerjakan
+bab ||--o{ latihan : "dilatih di"
+siswa ||--o{ statusbab : "punya status"
+bab ||--o{ statusbab : "berstatus per siswa"
+siswa ||--o{ sesi : "diuji di"
+rombel ||--o{ sesi : "terikat"
+siswa ||--o{ asesmen : "punya hasil"
+sesi |o--o| asesmen : menghasilkan
+pengguna ||--o{ asesmen : "menguji"
+@enduml

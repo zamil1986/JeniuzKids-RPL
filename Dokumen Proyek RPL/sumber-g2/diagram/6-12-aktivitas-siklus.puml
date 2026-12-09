@@ -1,0 +1,63 @@
+@startuml 6-12-aktivitas-siklus
+skinparam dpi 150
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam swimlane {
+  TitleFontStyle bold
+}
+|Pendamping|
+start
+:Unduh Paket Offline\nsaat ada sinyal;
+repeat
+  :Buka Ganti Profil Anak;
+  |Siswa|
+  :Ketik PIN Profil,\nkerjakan bab (10 soal,\ntanpa internet);
+  :Percobaan masuk\nAntrean Tertunda;
+  |Pendamping|
+  :Sinkronkan saat ada sinyal;
+  |Server JeniuzKids|
+  :Periksa tiap item\n(otorisasi, duplikat);
+  :Perbarui Skor Bab,\nhitung ulang Progres Level\ndan status belajar;
+repeat while (Siap Asesmen\nUlang?) is (belum)
+-> ya;
+|Guru Kelas|
+:Lihat lencana Siap\nAsesmen Ulang dan waktu\nsinkron terakhir per HP;
+:Buat Token Sesi Asesmen\n(60 menit);
+|Siswa|
+:Ketik token di Perangkat Kelas;
+|Server JeniuzKids|
+if (Token sah dan\nperangkat rombelnya?) then (tidak)
+  |Siswa|
+  :Token ditolak; 5 kali\nsalah → numpad\nterkunci 60 detik;
+  end
+else (ya)
+  |Server JeniuzKids|
+  :Kirim soal semua bab\ntanpa kunci jawaban;
+endif
+|Siswa|
+:Kerjakan soal, kirim jawaban;
+|Guru Kelas|
+:Tinjau skor per bab;\nisi Observasi Lisan (L1)\ndan catatan; sahkan;
+|Server JeniuzKids|
+:Hitung Nilai Total dan keputusan;
+if (Nilai Total ≥ 80,00?) then (ya)
+  :Naik level\n(Level 3 → Lulus Fase),\nprogres 0;
+  |Pendamping|
+  :Unduh paket level baru;
+else (tidak)
+  |Server JeniuzKids|
+  :Pasang Remedial Bab\npada bab < 80,\ngagal beruntun + 1;
+  if (gagal beruntun ≥ 3?) then (ya)
+    :Tandai Perlu\nPendampingan Khusus;
+  else (tidak)
+  endif
+  |Pendamping|
+  :Dampingi latihan ulang\nbab remedial (kembali\nke siklus latihan);
+endif
+stop
+@enduml

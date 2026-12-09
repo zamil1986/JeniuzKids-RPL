@@ -1,0 +1,51 @@
+@startuml
+' DFD Level 2 P-5 — dibangkitkan oleh gen-dfd.mjs dari isi/dfd.mjs (notasi Gane–Sarson)
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 11
+skinparam rectangle {
+  BorderColor #333333
+}
+skinparam rectangle<<proses>> {
+  RoundCorner 28
+  BackgroundColor #FFFFFF
+}
+skinparam rectangle<<entitas>> {
+  BackgroundColor #EDEDED
+  FontStyle bold
+}
+skinparam rectangle<<store>> {
+  BackgroundColor #F7F7F7
+  RoundCorner 0
+}
+hide stereotype
+skinparam nodesep 30
+skinparam ranksep 50
+rectangle "Guru Kelas" <<entitas>> as GURU
+rectangle "Siswa" <<entitas>> as SISWA
+rectangle "P-5.1\nTerbitkan Token Sesi" <<proses>> as P_5_1
+rectangle "P-5.2\nSajikan Soal & Terima Jawaban" <<proses>> as P_5_2
+rectangle "P-5.3\nHitung Nilai & Sahkan Hasil" <<proses>> as P_5_3
+rectangle "D3 | Siswa" <<store>> as D3
+rectangle "D5 | Level, Bab & Soal" <<store>> as D5
+rectangle "D7 | Status Bab Siswa" <<store>> as D7
+rectangle "D8 | Sesi Asesmen Ulang" <<store>> as D8
+rectangle "D9 | Riwayat Asesmen" <<store>> as D9
+GURU --> P_5_1 : A12 permintaan token asesmen ulang
+P_5_1 --> GURU : A13 token sesi asesmen
+SISWA --> P_5_2 : A14 token & jawaban asesmen ulang
+P_5_2 --> SISWA : A15 soal asesmen ulang
+P_5_3 --> GURU : A16 tinjauan skor per bab & nilai total
+GURU --> P_5_3 : A17 observasi lisan L1, catatan & pengesahan
+D3 --> P_5_1
+P_5_1 --> D8
+P_5_2 <--> D8
+D5 --> P_5_2
+D8 --> P_5_3
+D5 --> P_5_3
+P_5_3 <--> D3
+P_5_3 --> D9
+P_5_3 --> D7
+@enduml

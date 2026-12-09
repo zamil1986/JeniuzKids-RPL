@@ -1,0 +1,27 @@
+name: jeniuzkids_tampilan
+description: Token, tema, huruf, ikon, dan avatar design system JeniuzKids untuk JeniuzKids dan JeniuzKids Sekolah.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.9.0
+  flutter: ">=3.35.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_svg: ^2.0.10
+  phosphor_flutter: ^2.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  assets:
+    - assets/avatar/
+  fonts:
+    - family: Nunito
+      fonts:
+        - asset: assets/huruf/Nunito-VariableFont_wght.ttf

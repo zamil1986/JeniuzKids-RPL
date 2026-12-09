@@ -1,0 +1,19 @@
+@startuml 6-13-state-status-belajar
+!include gaya-state.iuml
+[*] --> BELUM_ASESMEN_AWAL : daftarkan(data)\n[jumlahSiswaAktif() < 28]
+BELUM_ASESMEN_AWAL --> BERLATIH : tetapkanLevelAwal(l)\n[disahkan GuruKelas]
+BERLATIH --> SIAP_ASESMEN_ULANG : hitungUlangStatus(sb, jumlahBab)\n[progres ≥ 85,00 ∧ tanpa Remedial Bab]
+SIAP_ASESMEN_ULANG --> BERLATIH : terapkanHasilAsesmenUlang(k, levelBaru)\n[k = NAIK_LEVEL] / progres 0, gagal beruntun 0
+SIAP_ASESMEN_ULANG --> LULUS_FASE : terapkanHasilAsesmenUlang(k, levelBaru)\n[k = LULUS_FASE, Level 3]
+SIAP_ASESMEN_ULANG --> REMEDIAL_BAB : terapkanHasilAsesmenUlang(k, levelBaru)\n[k = TETAP_PADA_LEVEL_REMEDIAL] / gagal beruntun + 1
+REMEDIAL_BAB --> BERLATIH : hitungUlangStatus(sb, jumlahBab)\n[remedial habis ∧ progres < 85,00]
+REMEDIAL_BAB --> SIAP_ASESMEN_ULANG : hitungUlangStatus(sb, jumlahBab)\n[remedial habis ∧ progres ≥ 85,00]
+LULUS_FASE --> [*]
+note right of BERLATIH
+  Status belajar beku bila
+  ubahKeanggotaan(LULUS | PINDAH):
+  bisaBerlatih() = false.
+  gagalBeruntun dan perluPendampinganKhusus
+  adalah atribut Siswa, bukan state.
+end note
+@enduml

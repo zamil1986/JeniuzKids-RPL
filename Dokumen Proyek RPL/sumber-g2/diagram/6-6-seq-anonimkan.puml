@@ -1,0 +1,25 @@
+@startuml 6-6-seq-anonimkan
+!include gaya-seq.iuml
+actor "Guru Kelas" as G
+actor "Kepala\nSekolah" as K
+boundary "Layar\nDasborKepsek" as ui
+participant "RombelPdp\nEndpoint" as rp <<endpoint>>
+participant "ks :\nKepalaSekolah" as ks
+participant "s :\nSiswa" as s
+G -> rp : ubahStatusKeanggotaan(idSiswa, LULUS)
+rp -> s : ubahKeanggotaan(st)
+K -> ui : Anonimkan + ketik nama
+ui -> rp : anonimkanSiswa(idSiswa,\nkonfirmasiNama)
+rp -> ks : bolehMenganonimkan(s)
+alt bukan kepala sekolah
+  rp --> ui : 403
+else siswa masih AKTIF
+  rp --> ui : 422
+else nama tidak cocok
+  rp --> ui : 422
+else
+  rp -> s : anonimkan(pseudonim, waktu)
+  rp -> rp : hapus persetujuan wali\n+ berkas form fisik
+  rp --> ui : "Siswa-7F3A"
+end
+@enduml

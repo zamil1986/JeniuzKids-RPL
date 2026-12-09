@@ -1,0 +1,39 @@
+@startuml
+' Gambar 4.2 Flow Map As-Is (proses berjalan manual, dari Aspek C P05)
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #333333
+skinparam SwimlaneBorderColor #555555
+
+|Guru Kelas|
+start
+:Panggil siswa satu per satu,\nuji baca & hitung dengan kertas;
+:Catat skor di buku nilai,\nkelompokkan level secara manual;
+:Bagikan LKS kertas per kelompok;
+|Siswa|
+:Kerjakan LKS di kelas,\nkumpulkan ke meja guru;
+|Guru Kelas|
+:Koreksi & salin nilai\nke buku nilai;
+:Kirim foto tugas rumah\nke grup WhatsApp kelas;
+|Wali|
+:Unduh foto tugas saat ada sinyal\n(HP dibawa bekerja);
+|Siswa|
+:Berlatih di rumah malam hari\natau di taman baca;
+|Relawan TBM|
+:Dampingi latihan tanpa tahu\nlevel & bab sasaran guru;
+:Catat di buku tulis TBM\n(tidak sampai ke guru);
+|Wali|
+:Kirim foto hasil latihan\nlewat WhatsApp;
+|Guru Kelas|
+:Buka pesan satu per satu,\nsalin ke buku/Excel (lembur);
+:Hitung manual siapa yang\nsudah tuntas 85% latihan;
+:Uji ulang dengan lembar soal;
+if (Nilai >= 80?) then (ya)
+  :Catat naik level di buku nilai;
+else (tidak)
+  :Minta ulang latihan\n(bab tidak tercatat jelas);
+endif
+stop
+@enduml

@@ -1,0 +1,59 @@
+@startuml 6-11-seq-sahkan-asesmen-ulang
+!include gaya-seq.iuml
+actor "Guru Kelas" as G
+boundary "Layar\nPanelAsesmen" as ui
+participant "Asesmen\nEndpoint" as ae <<endpoint>>
+participant "guru :\nGuruKelas" as g
+participant ":ValidatorIstilahKlinis" as vk
+participant ":PenilaiAsesmenUlang" as pu
+participant ":KebijakanProgres" as kp
+participant "o :\nObservasiLisan" as o
+participant "l :\nLevel" as l
+participant "s :\nSiswa" as s
+participant "sb :\nStatusBabSiswa" as sb
+participant ":RiwayatAsesmen" as rw
+participant "sesi :\nSesiAsesmenUlang" as se
+G -> ui : isi Observasi Lisan (Level 1) dan catatan pedagogis
+ui -> vk : periksa(catatan)
+note right of ui : validator langsung di peramban\n(tombol sahkan diblokir)
+ui -> ae : sahkanAsesmenUlang(idSesi, observasi, catatan)
+ae -> g : bolehMengesahkan(s)
+ae -> vk : periksa(catatan)
+alt bukan guru rombel
+  ae --> ui : 403 ERR_UNAUTHORIZED_ROLE
+else sesi bukan DIKIRIM atau siswa bukan SIAP_ASESMEN_ULANG
+  ae --> ui : 422 ERR_PREREQUISITE_NOT_MET
+else catatan memuat istilah klinis
+  ae --> ui : 422 ERR_CLINICAL_TERM_FORBIDDEN
+else Level 1 tanpa observasi
+  ae --> ui : 422 ERR_OBSERVASI_WAJIB
+else sah
+  ae -> pu : skorPerBab(soal, jawaban)
+  ae -> pu : nilaiTotal(l, skor, o)
+  opt Level 1
+    pu -> o : rataRata()
+  end
+  pu -> kp : bulatkan(nilai)
+  ae -> pu : putuskan(nilaiTotal, l)
+  alt Nilai Total ≥ 80,00
+    ae -> l : adalahTertinggi()
+    ae -> l : berikutnya()
+    ae -> s : terapkanHasilAsesmenUlang(k, levelBaru)
+    note right of s : NAIK_LEVEL → BERLATIH di level baru, progres 0,\ngagal beruntun 0, Perlu Pendampingan Khusus mati;\nLevel 3 → LULUS_FASE
+  else Nilai Total < 80,00
+    ae -> pu : babRemedial(skor)
+    loop tiap bab di level aktif
+      alt skor bab < 80
+        ae -> sb : tandaiRemedial(waktu)
+      else skor bab ≥ 80
+        ae -> sb : terapkanSkorAsesmen(skor)
+      end
+    end
+    ae -> s : terapkanHasilAsesmenUlang(k, levelBaru)
+    note right of s : TETAP_PADA_LEVEL_REMEDIAL → REMEDIAL_BAB,\ngagal beruntun + 1; bila ≥ 3 →\nPerlu Pendampingan Khusus (non-klinis)
+  end
+  ae -> rw : asesmenUlang(...)
+  ae -> se : tandaiDisahkan()
+  ae --> ui : nilai total, keputusan, daftar bab remedial
+end
+@enduml

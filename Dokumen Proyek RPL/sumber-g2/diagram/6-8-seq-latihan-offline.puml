@@ -1,0 +1,54 @@
+@startuml 6-8-seq-latihan-offline
+!include gaya-seq.iuml
+actor "Pendamping\n(Wali/Relawan TBM)" as P
+actor "Siswa" as A
+boundary "Layar\nGantiProfil" as ug
+boundary "Layar\nLatihanAnak" as ul
+participant "MateriPaket\nEndpoint" as mp <<endpoint>>
+participant "pendamping :\nWali | RelawanTbm" as ak
+participant "s :\nSiswa" as s
+participant "b :\nBab" as b
+participant "pa :\nProfilAnak" as pa
+participant ":PinProfil" as pin
+participant "paket :\nPaketOffline" as pk
+participant ":PercobaanLatihan" as pl
+participant ":Soal" as so
+participant "antrean :\nAntreanTertunda" as an
+opt ada sinyal (sekali per level)
+  P -> ul : unduh Paket Offline
+  ul -> mp : paketOffline(idLevel, idSiswa)
+  mp -> ak : bolehMelihat(s)
+  mp -> s : bisaBerlatih()
+  mp -> b : terbukaUntuk(s)
+  alt bukan anaknya / bukan siswa binaan
+    mp --> ul : 403 ERR_TIDAK_BERHAK
+  else belum asesmen awal
+    mp --> ul : 422 ERR_PREREQUISITE_NOT_MET
+  else level di atas level aktif
+    mp --> ul : 403
+  else
+    mp --> ul : paket (bab, soal, audio) disimpan di drift
+  end
+end
+== tanpa internet ==
+A -> ug : pilih avatar, ketik PIN
+ug -> pa : bukaDengan(pin, waktu)
+pa -> pin : cocok(pin)
+alt masih dalam jeda 30 detik setelah 5 kali salah
+  pa --> ug : false, tampilkan sisa jeda
+else PIN salah
+  pa --> ug : false, salahBeruntun + 1
+else PIN cocok
+  ug -> ul : buka latihan profil ini
+  ul -> pk : babDisarankan(sb)
+  loop 10 soal
+    A -> ul : dengarkan audio, pilih A/B/C
+  end
+  ul -> pl : dariJawaban(soal, jawaban, waktu)
+  pl -> so : periksa(jawaban)
+  ul -> an : simpan(p)
+  note right of an : UUID v4 + waktuKerjaAsli,\nstatus TERTUNDA
+  ul -> pa : progresPerkiraan(antrean)
+  ul --> A : bintang, skor, "8 dari 10 bab tuntas"
+end
+@enduml

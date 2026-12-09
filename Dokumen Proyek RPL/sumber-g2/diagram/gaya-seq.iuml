@@ -1,0 +1,21 @@
+skinparam dpi 150
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 150
+skinparam participant {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam boundary {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam sequenceGroupBodyBackGroundColor #FFFFFF
+skinparam note {
+  BackgroundColor #F5F5F5
+  BorderColor #999999
+}
+hide footbox

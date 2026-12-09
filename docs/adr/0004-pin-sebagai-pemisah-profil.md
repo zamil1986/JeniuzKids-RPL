@@ -1,0 +1,3 @@
+# PIN 4 digit adalah pemisah profil, bukan batas keamanan
+
+PIN harus bisa diverifikasi offline, sehingga hash-nya tersimpan di HP. Dengan hanya 10.000 kombinasi, hash apa pun tetap bisa ditebak oleh orang yang memegang HP itu. Karena itu kami menyatakan secara jujur bahwa PIN berfungsi mencegah anak tertukar profil dengan saudaranya, bukan melindungi data dari pencuri HP. PIN di-hash dengan PBKDF2-SHA256 lewat WebCrypto (cepat dan native, sehingga target ≤3 detik di HP RAM 2 GB tercapai) memakai salt per siswa, dengan jeda 30 detik setelah 5 kali salah. Ini menyimpang dari G1 yang memakai bcrypt cost 12. Kata sandi akun dewasa tetap memakai bcrypt cost 12 di server.

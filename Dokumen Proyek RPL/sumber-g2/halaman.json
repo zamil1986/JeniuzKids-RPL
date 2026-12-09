@@ -1,0 +1,20 @@
+{
+ "BAB 0": "1",
+ "0.1 Identitas dan Ruang Lingkup": "1",
+ "0.2 Riwayat Versi": "1",
+ "0.3 Pembagian Kerja G2": "1",
+ "0.4 Tindak Lanjut Review G1": "1",
+ "BAB VI": "2",
+ "6.1 Peta Model menurut 4+1 View": "2",
+ "6.2 Perbandingan Pendekatan dan Identifikasi Objek": "2",
+ "6.3 View Logis: Class Diagram": "3",
+ "6.4 View Proses: Sequence, Activity, dan State Machine": "6",
+ "6.5 View Pengembangan dan View Fisik": "14",
+ "6.6 View Skenario": "15",
+ "6.7 Validasi Konsistensi": "16",
+ "6.8 Perubahan dari G1 dan Keselarasan dengan Aplikasi": "17",
+ "BAB IX": "18",
+ "BAB X": "19",
+ "LAMPIRAN A — BERKAS SUMBER DIAGRAM": "20",
+ "LAMPIRAN B — IDENTIFIKASI OBJEK DAN KAMUS KELAS": "21"
+}

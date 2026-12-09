@@ -1,0 +1,3 @@
+# `status_bab_siswa` terpisah; `riwayat_latihan` benar-benar append-only (deviasi G1)
+
+G1 menyimpan penanda remedial dengan meng-UPDATE baris `riwayat_latihan`, padahal tabel itu disebut append-only. Ada efek sampingnya: jika bab yang gagal di asesmen ulang belum pernah dilatih, UPDATE tidak mengenai satu baris pun dan penanda remedial hilang. Kami menambah tabel `status_bab_siswa` (satu baris per siswa per bab) yang menyimpan skor bab, ketuntasan, sumber ketuntasan (latihan/asesmen), dan penanda remedial beserta waktu pemasangannya. Setelah itu `riwayat_latihan` hanya menerima INSERT. Kolom server `status_sinkron` juga dihapus karena setiap baris di server pasti sudah tersinkron. Skema G1 berubah dari 9 menjadi 11 tabel, termasuk `sesi_asesmen_ulang` dari ADR-0005.

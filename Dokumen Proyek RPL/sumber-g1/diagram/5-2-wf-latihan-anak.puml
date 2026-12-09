@@ -1,0 +1,22 @@
+@startsalt
+' Gambar 5.2 Wireframe Layar Latihan Anak (register Anak, target sentuh >= 64 dp) — REQ-F04, REQ-N01, REQ-N03, REQ-N04
+{+
+  {  "Halo, Budi!" | [Ganti Teman] | Offline }
+  { Level 1 · Jenjang A }
+  ==
+  { 8 dari 10 bab tuntas — 1 bab lagi menuju Siap Asesmen Ulang }
+  { [=========================   ] 80% }
+  ==
+  Peta Bab
+  {#
+    Bab 1 | Tuntas
+    Bab 4 | Wajib Ulang
+    Bab 9 | Siap Dikerjakan [Mulai]
+  }
+  ==
+  Soal 3 dari 10
+  { [ Dengarkan (audio) ] }
+  { "Ani membeli 3 telur, lalu 2 lagi..." }
+  { [ A. 4 ] | [ B. 5 ] | [ C. 6 ] }
+}
+@endsalt

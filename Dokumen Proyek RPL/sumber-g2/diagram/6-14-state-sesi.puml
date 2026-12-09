@@ -1,0 +1,11 @@
+@startuml 6-14-state-sesi
+!include gaya-state.iuml
+[*] --> MENUNGGU : terbitkan(s,\ntokenAktif, waktu)\n[siswa SIAP_\nASESMEN_ULANG]
+MENUNGGU --> DIKERJAKAN : mulai(pk, waktu)\n[bisaDimasukiOleh(\npk, waktu)]
+MENUNGGU --> KEDALUWARSA : tandaiKedaluwarsa(\nwaktu)\n[waktu ≥\nkedaluwarsaPada]
+DIKERJAKAN --> DIKIRIM : kirimJawaban(j, waktu)\n[waktu <\nkedaluwarsaPada]
+DIKERJAKAN --> KEDALUWARSA : tandaiKedaluwarsa(\nwaktu)\n[waktu ≥\nkedaluwarsaPada] (usulan G2)
+DIKIRIM --> DISAHKAN : tandaiDisahkan()\n[guru.bolehMengesahkan(s)]
+DISAHKAN --> [*]
+KEDALUWARSA --> [*]
+@enduml

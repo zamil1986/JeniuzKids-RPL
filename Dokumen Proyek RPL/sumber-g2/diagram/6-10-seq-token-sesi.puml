@@ -1,0 +1,51 @@
+@startuml 6-10-seq-token-sesi
+!include gaya-seq.iuml
+actor "Guru Kelas" as G
+actor "Siswa" as A
+boundary "Layar\nPanelAsesmen" as ui
+boundary "Layar\nPerangkatKelas" as up
+participant "Asesmen\nEndpoint" as ae <<endpoint>>
+participant "guru :\nGuruKelas" as g
+participant ":PenerbitToken" as pt
+participant "sesi :\nSesiAsesmenUlang" as se
+participant "pk :\nPerangkatKelas" as pk
+participant ":Soal" as so
+G -> ui : Buat Token (siswa berlencana Siap Asesmen Ulang)
+ui -> ae : buatToken(idSiswa)
+ae -> g : bolehMengesahkan(s)
+alt bukan guru rombel siswa / akun wali, TBM
+  ae --> ui : 403 ERR_UNAUTHORIZED_ROLE
+else siswa tidak SIAP_ASESMEN_ULANG
+  ae --> ui : 422
+else
+  ae -> pt : terbitkan(s, tokenAktif, waktu)
+  pt --> ae : sesi [MENUNGGU, kedaluwarsaPada = waktu + 60 menit]
+  ae --> ui : token 4 digit + hitung mundur
+end
+== di Perangkat Kelas (wajib online) ==
+A -> up : ketik token
+up -> ae : masukSesi(token)
+ae -> se : bisaDimasukiOleh(pk, waktu)
+se -> pk : terikatKe(r)
+alt token tak dikenal, sudah terpakai, atau lewat kedaluwarsaPada
+  opt lewat kedaluwarsaPada
+    ae -> se : tandaiKedaluwarsa(waktu)
+  end
+  ae --> up : 422
+  opt 5 kali salah berturut-turut
+    up -> up : kunci numpad 60 detik
+  end
+else perangkat dari rombel lain
+  ae --> up : 403
+else sah
+  ae -> se : mulai(pk, waktu)
+  note right of se : MENUNGGU → DIKERJAKAN
+  ae -> so : tanpaKunci()
+  ae --> up : idSesi, namaPanggilan, soal[] tanpa kunci jawaban
+  A -> up : jawab soal semua bab di level aktif
+  up -> ae : kirimJawaban(idSesi, jawaban)
+  ae -> se : kirimJawaban(j, waktu)
+  note right of se : DIKERJAKAN → DIKIRIM
+  up --> A : "Jawaban terkirim, kembalikan ke Bu Guru"
+end
+@enduml

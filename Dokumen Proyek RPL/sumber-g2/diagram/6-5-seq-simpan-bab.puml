@@ -1,0 +1,18 @@
+@startuml 6-5-seq-simpan-bab
+!include gaya-seq.iuml
+actor "Guru Kelas" as G
+boundary "Layar\nKelolaBab" as ui
+participant "MateriPaket\nEndpoint" as mp <<endpoint>>
+participant ":ValidatorMateri" as vm
+G -> ui : simpan bab + soal\n(+ audio Level 1)
+ui -> mp : simpanBab(bab, soal)
+mp -> mp : hitung ukuran paket:\nJSON + WebP + audio
+mp -> vm : periksaBab(b, soal, ukuranKb)
+alt ada pelanggaran
+  vm --> mp : daftar galat
+  mp --> ui : 422 + daftar galat\n(< 40% PEMAHAMAN_ISI,\naudio L1 hilang, > 1.536 KB)
+else lolos
+  mp -> mp : INSERT materi_bab + soal\n(ukuranPaketKb)
+  mp --> ui : bab tersimpan
+end
+@enduml

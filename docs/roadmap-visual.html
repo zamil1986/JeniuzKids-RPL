@@ -1,0 +1,728 @@
+<title>Roadmap JeniuzKids</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: satu kolom lebar 1080px; linimasa Gantt 7 minggu sebagai pusat, lalu detail fase, keputusan, garis potong, risiko, keterlacakan. Palet dari packages/tampilan (ADR-0009). */
+:root {
+  --kertas: #F4F9FB;
+  --permukaan: #FFFFFF;
+  --redup: #E6F1F6;
+  --garis: #CFE0E8;
+  --garis-kuat: #5F7884;
+  --tinta: #14303C;
+  --tinta-lembut: #3F5966;
+  --aksi: #1F6B88;
+  --aksi-lembut: #DCEDF5;
+  --tuntas: #3E6B2A;
+  --tuntas-lembut: #E4F1DA;
+  --siap: #2D4F8F;
+  --siap-lembut: #E3E9F6;
+  --amber: #F2B33D;
+  --amber-lembut: #FDF0D2;
+  --amber-teks: #7A4B00;
+  --ungu: #6B4E8F;
+  --ungu-lembut: #EEE7F5;
+  --galat: #B3243A;
+  --galat-lembut: #FBE4E7;
+  --libur: rgba(95,120,132,0.10);
+  --huruf: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --kertas: #0D1C23; --permukaan: #13262E; --redup: #1A313B; --garis: #27414C; --garis-kuat: #7F98A3;
+    --tinta: #E4EFF3; --tinta-lembut: #A9BEC7; --aksi: #6FB8D4; --aksi-lembut: #173847;
+    --tuntas: #8FC872; --tuntas-lembut: #1C3318; --siap: #93ABE3; --siap-lembut: #1C2945;
+    --amber: #F2B33D; --amber-lembut: #3A2C0D; --amber-teks: #F5C66B;
+    --ungu: #BDA2DD; --ungu-lembut: #2A2238; --galat: #F2899A; --galat-lembut: #3B1820;
+    --libur: rgba(169,190,199,0.08);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --kertas: #0D1C23; --permukaan: #13262E; --redup: #1A313B; --garis: #27414C; --garis-kuat: #7F98A3;
+  --tinta: #E4EFF3; --tinta-lembut: #A9BEC7; --aksi: #6FB8D4; --aksi-lembut: #173847;
+  --tuntas: #8FC872; --tuntas-lembut: #1C3318; --siap: #93ABE3; --siap-lembut: #1C2945;
+  --amber: #F2B33D; --amber-lembut: #3A2C0D; --amber-teks: #F5C66B;
+  --ungu: #BDA2DD; --ungu-lembut: #2A2238; --galat: #F2899A; --galat-lembut: #3B1820;
+  --libur: rgba(169,190,199,0.08);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--kertas);
+  color: var(--tinta);
+  font-family: var(--huruf);
+  font-size: 16px;
+  line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 72px;
+}
+.wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 56px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; font-weight: 800; }
+h3 { font-size: 1.05rem; font-weight: 800; }
+p { margin: 0; }
+.mono { font-family: var(--mono); font-size: 0.82em; }
+.label {
+  font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--tinta-lembut);
+}
+section { display: grid; gap: 20px; }
+.sec-head { display: grid; gap: 6px; max-width: 68ch; }
+.sec-head p { color: var(--tinta-lembut); }
+
+/* Kepala */
+header { display: grid; gap: 18px; }
+.lede { font-size: 1.15rem; color: var(--tinta-lembut); max-width: 62ch; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+  background: var(--redup); color: var(--tinta);
+}
+.chip svg { width: 14px; height: 14px; flex: none; }
+
+/* Temuan brief */
+.temuan { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.kartu-temuan {
+  background: var(--amber-lembut); border: 1px solid color-mix(in srgb, var(--amber) 55%, transparent);
+  border-radius: 14px; padding: 18px; display: grid; gap: 8px; align-content: start;
+}
+.kartu-temuan .label { color: var(--amber-teks); display: flex; gap: 6px; align-items: center; }
+.kartu-temuan .label svg { width: 16px; height: 16px; }
+.kartu-temuan p { font-size: 0.95rem; }
+
+/* Gantt */
+.gantt-box { background: var(--permukaan); border: 1px solid var(--garis); border-radius: 16px; overflow-x: auto; }
+.gantt { min-width: 760px; padding: 18px 20px 40px; display: grid; gap: 4px; }
+.g-row { display: grid; grid-template-columns: 190px 1fr; align-items: center; min-height: 38px; }
+.g-row.head { min-height: 0; align-items: end; padding-bottom: 6px; }
+.g-name { font-weight: 700; font-size: 0.92rem; padding-right: 12px; line-height: 1.25; }
+.g-name small { display: block; font-weight: 600; color: var(--tinta-lembut); font-size: 0.76rem; }
+.g-track { position: relative; height: 100%; min-height: 38px; }
+.g-weeks { display: grid; grid-template-columns: repeat(7, 1fr); }
+.g-weeks div { font-size: 0.78rem; font-weight: 800; color: var(--tinta); padding-left: 6px; }
+.g-weeks div span { display: block; font-weight: 600; color: var(--tinta-lembut); font-size: 0.7rem; font-variant-numeric: tabular-nums; }
+.g-body { position: relative; display: grid; gap: 4px; }
+.g-grid { position: absolute; top: 0; bottom: 0; left: 190px; right: 0; display: grid; grid-template-columns: repeat(7, 1fr); pointer-events: none; }
+.g-grid div { border-left: 1px dashed var(--garis); }
+.g-grid div:last-child { border-right: 1px dashed var(--garis); }
+.g-libur { position: absolute; top: 0; bottom: 0; background: var(--libur); pointer-events: none; }
+.g-libur span { position: absolute; top: 10px; left: 8px; white-space: nowrap; font-size: 0.72rem; font-weight: 700; color: var(--tinta-lembut); }
+.g-line { position: absolute; top: 0; bottom: -8px; width: 0; border-left: 2px solid var(--tinta); pointer-events: none; }
+.g-line span {
+  position: absolute; bottom: -22px; left: -4px; transform: translateX(-100%); white-space: nowrap; font-size: 0.72rem; font-weight: 800; color: var(--tinta);
+}
+.g-line.beku { border-left: 2px dashed var(--amber); }
+.g-line.beku span { color: var(--amber-teks); }
+.bar {
+  position: absolute; top: 7px; bottom: 7px; border-radius: 7px;
+  display: flex; align-items: center; padding: 0 8px; font-size: 0.74rem; font-weight: 800;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.bar.kode { background: var(--aksi); color: var(--permukaan); }
+.bar.konten { background: var(--tuntas-lembut); color: var(--tuntas); border: 1.5px solid var(--tuntas); }
+.bar.dok { background: var(--siap-lembut); color: var(--siap); border: 1.5px solid var(--siap); }
+.bar.integrasi { background: var(--ungu-lembut); color: var(--ungu); border: 1.5px solid var(--ungu); }
+.ms {
+  position: absolute; top: 50%; width: 14px; height: 14px; transform: translate(-50%, -50%) rotate(45deg);
+  background: var(--tinta); border: 2px solid var(--permukaan);
+}
+.ms-label { position: absolute; top: 50%; transform: translate(10px, -50%); font-size: 0.72rem; font-weight: 800; white-space: nowrap; }
+.gate {
+  position: absolute; top: 5px; bottom: 5px; margin-left: 4px;
+  border-radius: 6px; padding: 0 8px; display: flex; align-items: center;
+  background: var(--tinta); color: var(--kertas); font-size: 0.74rem; font-weight: 900; white-space: nowrap;
+}
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.84rem; color: var(--tinta-lembut); font-weight: 600; }
+.legend i { display: inline-block; width: 22px; height: 12px; border-radius: 4px; vertical-align: -1px; margin-right: 6px; }
+.legend .kode { background: var(--aksi); }
+.legend .konten { background: var(--tuntas-lembut); border: 1.5px solid var(--tuntas); }
+.legend .dok { background: var(--siap-lembut); border: 1.5px solid var(--siap); }
+.legend .integrasi { background: var(--ungu-lembut); border: 1.5px solid var(--ungu); }
+.legend .ms-i { width: 11px; height: 11px; background: var(--tinta); transform: rotate(45deg); border-radius: 1px; }
+
+/* Dependensi */
+.flow-box { overflow-x: auto; background: var(--permukaan); border: 1px solid var(--garis); border-radius: 16px; }
+.flow-box svg { display: block; min-width: 760px; width: 100%; height: auto; }
+.flow-box text { font-family: var(--huruf); }
+
+/* Fase */
+.fase-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.fase {
+  background: var(--permukaan); border: 1px solid var(--garis); border-radius: 14px; padding: 18px;
+  display: grid; gap: 10px; align-content: start; min-width: 0;
+}
+.fase-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.fase-id { font-family: var(--mono); font-weight: 600; font-size: 0.8rem; color: var(--aksi); }
+.fase-id.konten { color: var(--tuntas); } .fase-id.integrasi { color: var(--ungu); } .fase-id.dok { color: var(--siap); }
+.minggu { font-size: 0.78rem; font-weight: 800; color: var(--tinta-lembut); font-variant-numeric: tabular-nums; }
+.fase ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 0.92rem; }
+.selesai {
+  font-size: 0.86rem; border-top: 1px solid var(--garis); padding-top: 10px; color: var(--tinta-lembut);
+}
+.selesai b { color: var(--tinta); }
+.butuh { display: flex; flex-wrap: wrap; gap: 6px; }
+.butuh .chip { font-size: 0.74rem; padding: 2px 8px; }
+
+/* Milestone */
+.ms-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; position: relative; }
+.ms-list li { display: grid; grid-template-columns: 110px 28px 1fr; gap: 12px; align-items: start; padding-bottom: 18px; position: relative; }
+.ms-list li::before {
+  content: ""; position: absolute; left: calc(110px + 12px + 13px); top: 18px; bottom: 0; width: 2px; background: var(--garis);
+}
+.ms-list li:last-child::before { display: none; }
+.ms-when { font-weight: 800; font-size: 0.88rem; text-align: right; padding-top: 2px; font-variant-numeric: tabular-nums; }
+.ms-dot { width: 14px; height: 14px; transform: rotate(45deg); background: var(--aksi); margin: 6px 0 0 7px; border-radius: 2px; position: relative; z-index: 1; }
+.ms-list li.gate-ms .ms-dot { background: var(--tinta); }
+.ms-list li.inti .ms-dot { background: var(--tuntas); width: 18px; height: 18px; margin: 4px 0 0 5px; }
+.ms-what { display: grid; gap: 2px; min-width: 0; }
+.ms-what b { font-weight: 800; }
+.ms-what span { color: var(--tinta-lembut); font-size: 0.92rem; }
+
+/* Orang */
+.orang { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.org { background: var(--permukaan); border: 1px solid var(--garis); border-radius: 14px; padding: 18px; display: grid; gap: 8px; align-content: start; }
+.org .ava {
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--aksi-lembut); color: var(--aksi); font-weight: 900;
+}
+.org .peran { font-size: 0.82rem; color: var(--tinta-lembut); font-weight: 600; }
+.org p { font-size: 0.9rem; }
+.org .pend { font-size: 0.84rem; color: var(--tinta-lembut); }
+
+/* Tabel */
+.tbl-box { overflow-x: auto; background: var(--permukaan); border: 1px solid var(--garis); border-radius: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--garis); vertical-align: top; }
+th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--tinta-lembut); font-weight: 800; background: var(--redup); }
+tr:last-child td { border-bottom: 0; }
+td.id { font-family: var(--mono); font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+.trace { min-width: 720px; }
+.prio { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; }
+.prio.must { background: var(--aksi); color: var(--permukaan); }
+.prio.should { background: var(--siap-lembut); color: var(--siap); }
+.prio.could { background: var(--redup); color: var(--tinta-lembut); }
+
+/* Garis potong */
+.potong { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.potong > div { background: var(--permukaan); border: 1px solid var(--garis); border-radius: 14px; padding: 18px; display: grid; gap: 12px; align-content: start; }
+.potong ol { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 0.92rem; }
+.potong ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 0.92rem; }
+.potong .judul { display: flex; align-items: center; gap: 8px; }
+.potong .judul svg { width: 20px; height: 20px; flex: none; }
+.dikorbankan .judul { color: var(--amber-teks); }
+.dijaga .judul { color: var(--tuntas); }
+
+footer { color: var(--tinta-lembut); font-size: 0.86rem; border-top: 1px solid var(--garis); padding-top: 18px; }
+
+a { color: var(--aksi); }
+:focus-visible { outline: 3px solid var(--aksi); outline-offset: 2px; }
+
+@media (max-width: 560px) {
+  body { padding-block: 24px 48px; }
+  .wrap { gap: 44px; }
+  .ms-list li { grid-template-columns: 78px 24px 1fr; gap: 8px; }
+  .ms-list li::before { left: calc(78px + 8px + 11px); }
+  .ms-dot { margin-left: 5px; }
+}
+</style>
+
+<div class="wrap">
+
+<header>
+  <h1>Roadmap JeniuzKids</h1>
+  <p class="lede">Urutan kerja seluruh sistem, dari repo yang baru berisi <span class="mono">packages/tampilan</span> sampai demo UAS: domain, server, JeniuzKids, JeniuzKids Sekolah, konten, dan dokumen G2–G3.</p>
+  <div class="meta">
+    <span class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>Per 21 Nov 2026</span>
+    <span class="chip">7 minggu kerja</span>
+    <span class="chip">Tenggat G3: 3 Jan 2027</span>
+    <span class="chip">Kelompok CeRiMut · UG1 UDINUS</span>
+  </div>
+</header>
+
+<section>
+  <div class="sec-head">
+    <div class="label">Perlu diputuskan dulu</div>
+    <h2>Brief mata kuliah berbeda dari PRD di tiga hal</h2>
+  </div>
+  <div class="temuan">
+    <div class="kartu-temuan">
+      <div class="label"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8l2.5 1.5"/></svg>K-1 · Kapan aplikasi dinilai</div>
+      <h3>Saat UAS, bukan saat G2</h3>
+      <p>G2 (akhir P13) hanya dokumen model OO. Tenggat APP tidak tertulis di brief; roadmap mengasumsikan bersamaan dengan G3. Cek Kulino.</p>
+    </div>
+    <div class="kartu-temuan">
+      <div class="label"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6a9 9 0 0 1 12 0M4.3 8.6a5.5 5.5 0 0 1 7.4 0M6.6 11.2a2 2 0 0 1 2.8 0"/><path d="M2 2l12 12"/></svg>K-1 · Hosting</div>
+      <h3>Demo lokal, tanpa internet</h3>
+      <p>Usulan: <span class="mono">docker compose</span> di laptop, HP lewat hotspot. ADR-0008 menyebut tautan HTTPS, jadi perlu ADR baru. APK harus boleh HTTP ke alamat LAN.</p>
+    </div>
+    <div class="kartu-temuan">
+      <div class="label"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 2.5h7l3 3v8H3z"/><path d="M5.5 8h5M5.5 10.5h3.5"/></svg>K-2 · Jejak perubahan</div>
+      <h3>Siapa dan kapan, untuk status penting</h3>
+      <p>Belum tercatat: pelaku anonimisasi, serta siapa dan kapan status keanggotaan diubah (Lulus/Pindah). Perlu tabel log baru atau kolom di <span class="mono">siswa</span>.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <div class="label">Linimasa</div>
+    <h2>Tujuh minggu menuju UAS</h2>
+    <p>Kode inti (biru) berjalan berurutan mengikuti dependensi. Konten dan dokumen gate berjalan paralel. Fitur dibekukan di akhir M5 sebelum libur.</p>
+  </div>
+  <div class="gantt-box" role="img" aria-label="Diagram Gantt fase F0 sampai F7 dan dokumen G2, G3 selama minggu M1 sampai M7">
+    <div class="gantt">
+      <div class="g-row head">
+        <div></div>
+        <div class="g-weeks">
+          <div>M1<span>23–29 Nov</span></div>
+          <div>M2<span>30 Nov–6 Des</span></div>
+          <div>M3<span>7–13 Des</span></div>
+          <div>M4<span>14–20 Des</span></div>
+          <div>M5<span>21–27 Des</span></div>
+          <div>M6<span>28 Des–3 Jan</span></div>
+          <div>M7<span>4–10 Jan</span></div>
+        </div>
+      </div>
+      <div class="g-body" id="gantt-body"></div>
+    </div>
+  </div>
+  <div class="legend">
+    <span><i class="kode"></i>Kode</span>
+    <span><i class="konten"></i>Konten seed</span>
+    <span><i class="dok"></i>Dokumen gate</span>
+    <span><i class="integrasi"></i>Integrasi &amp; gladi</span>
+    <span><i class="ms-i"></i>Milestone</span>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <div class="label">Dependensi</div>
+    <h2>Tidak ada layar sebelum fungsi domainnya lulus test</h2>
+    <p>Server, JeniuzKids, dan JeniuzKids Sekolah memanggil fungsi yang sama dari <span class="mono">packages/domain</span>.</p>
+  </div>
+  <div class="flow-box">
+    <svg viewBox="0 0 1000 300" role="img" aria-label="Alur dependensi: F0 ke F1 ke F2 ke F3, lalu F3 dan F1 ke F4 dan F5, F6 ke F2 dan F4, semua ke F7">
+      <defs>
+        <marker id="panah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="var(--garis-kuat)"/>
+        </marker>
+      </defs>
+      <g fill="none" stroke="var(--garis-kuat)" stroke-width="1.6" marker-end="url(#panah)">
+        <path d="M132 95H168"/>
+        <path d="M312 95H348"/>
+        <path d="M492 95H528"/>
+        <path d="M672 80C700 80 700 50 728 50"/>
+        <path d="M672 110C700 110 700 140 728 140"/>
+        <path d="M240 120C240 200 600 210 728 150" stroke-dasharray="5 4"/>
+        <path d="M240 70C240 20 600 15 728 40" stroke-dasharray="5 4"/>
+        <path d="M312 255H600C640 255 640 165 728 158" />
+        <path d="M312 255C420 255 420 120 420 122"/>
+        <path d="M872 50C910 50 910 110 912 196"/>
+        <path d="M872 140C900 140 905 170 910 196"/>
+      </g>
+      <g font-size="13" font-weight="800">
+        <rect x="20" y="70" width="112" height="50" rx="10" fill="var(--aksi)"/>
+        <text x="76" y="91" text-anchor="middle" fill="var(--permukaan)">F0</text>
+        <text x="76" y="108" text-anchor="middle" fill="var(--permukaan)" font-weight="600" font-size="11.5">Fondasi repo</text>
+
+        <rect x="170" y="70" width="142" height="50" rx="10" fill="var(--aksi)"/>
+        <text x="241" y="91" text-anchor="middle" fill="var(--permukaan)">F1</text>
+        <text x="241" y="108" text-anchor="middle" fill="var(--permukaan)" font-weight="600" font-size="11.5">packages/domain</text>
+
+        <rect x="350" y="70" width="142" height="50" rx="10" fill="var(--aksi)"/>
+        <text x="421" y="91" text-anchor="middle" fill="var(--permukaan)">F2</text>
+        <text x="421" y="108" text-anchor="middle" fill="var(--permukaan)" font-weight="600" font-size="11.5">Server inti</text>
+
+        <rect x="530" y="70" width="142" height="50" rx="10" fill="var(--aksi)"/>
+        <text x="601" y="91" text-anchor="middle" fill="var(--permukaan)">F3</text>
+        <text x="601" y="108" text-anchor="middle" fill="var(--permukaan)" font-weight="600" font-size="11.5">Endpoint</text>
+
+        <rect x="730" y="25" width="142" height="50" rx="10" fill="var(--aksi)"/>
+        <text x="801" y="46" text-anchor="middle" fill="var(--permukaan)">F4</text>
+        <text x="801" y="63" text-anchor="middle" fill="var(--permukaan)" font-weight="600" font-size="11.5">JeniuzKids</text>
+
+        <rect x="730" y="115" width="142" height="50" rx="10" fill="var(--aksi)"/>
+        <text x="801" y="136" text-anchor="middle" fill="var(--permukaan)">F5</text>
+        <text x="801" y="153" text-anchor="middle" fill="var(--permukaan)" font-weight="600" font-size="11.5">JeniuzKids Sekolah</text>
+
+        <rect x="170" y="230" width="142" height="50" rx="10" fill="var(--tuntas-lembut)" stroke="var(--tuntas)" stroke-width="1.5"/>
+        <text x="241" y="251" text-anchor="middle" fill="var(--tuntas)">F6</text>
+        <text x="241" y="268" text-anchor="middle" fill="var(--tuntas)" font-weight="600" font-size="11.5">Konten seed</text>
+
+        <rect x="852" y="198" width="128" height="50" rx="10" fill="var(--ungu-lembut)" stroke="var(--ungu)" stroke-width="1.5"/>
+        <text x="916" y="219" text-anchor="middle" fill="var(--ungu)">F7</text>
+        <text x="916" y="236" text-anchor="middle" fill="var(--ungu)" font-weight="600" font-size="11.5">Integrasi &amp; UAS</text>
+      </g>
+      <g font-size="11" font-weight="700" fill="var(--tinta-lembut)">
+        <text x="420" y="18">domain dipakai langsung di HP (offline) dan web</text>
+        <text x="350" y="160">seed konten</text>
+        <text x="520" y="248">paket offline + audio</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <div class="label">Fase</div>
+    <h2>Isi tiap fase dan kapan dianggap selesai</h2>
+  </div>
+  <div class="fase-grid">
+    <article class="fase">
+      <div class="fase-top"><span class="fase-id">F0</span><span class="minggu">M1 · 2–3 hari</span></div>
+      <h3>Fondasi repo</h3>
+      <ul>
+        <li>git + GitHub publik, PR wajib satu reviewer</li>
+        <li>Pub workspace untuk enam paket</li>
+        <li>Tambah TTF Nunito agar test <span class="mono">tampilan</span> jalan</li>
+        <li>CI: analyze + test</li>
+        <li><span class="mono">diagram/</span> di root, PDF gate di <span class="mono">docs/</span>, README, <span class="mono">.env.example</span></li>
+      </ul>
+      <p class="selesai"><b>Selesai bila</b> CI hijau dan tiap anggota punya commit pertama.</p>
+    </article>
+    <article class="fase">
+      <div class="fase-top"><span class="fase-id">F1</span><span class="minggu">M1–M2</span></div>
+      <h3>packages/domain</h3>
+      <ul>
+        <li>Pembulatan half-up, Skor Bab, Bab Tuntas</li>
+        <li>Progres Level + state machine status belajar</li>
+        <li>Rekomendasi level 40/60, Nilai Total, Remedial Bab</li>
+        <li>Hapus remedial berdasar <span class="mono">waktu_kerja_asli</span></li>
+        <li>Otorisasi item sinkron, validasi istilah klinis &amp; materi, hash PIN</li>
+      </ul>
+      <p class="selesai"><b>Selesai bila</b> AT-16 lulus dan semua contoh angka PRD §5 jadi test.</p>
+    </article>
+    <article class="fase">
+      <div class="fase-top"><span class="fase-id">F2</span><span class="minggu">M2</span></div>
+      <h3>Server inti</h3>
+      <ul>
+        <li>Serverpod + client, masuk docker compose</li>
+        <li>11 tabel <span class="mono">.spy.yaml</span>, CHECK di <span class="mono">migration.sql</span></li>
+        <li><span class="mono">GalatJeniuzKids</span> + kode <span class="mono">ERR_*</span></li>
+        <li>Auth bcrypt 12, 5 gagal/15 menit, <span class="mono">Scope</span> per peran</li>
+        <li>Seed SD Negeri Jlarem 1 yang bisa di-reset</li>
+      </ul>
+      <p class="selesai"><b>Selesai bila</b> lima akun demo bisa login dan constraint menolak data ilegal.</p>
+    </article>
+    <article class="fase">
+      <div class="fase-top"><span class="fase-id">F3</span><span class="minggu">M2–M4</span></div>
+      <h3>Endpoint per kelompok</h3>
+      <ul>
+        <li><span class="mono">rombelPdp</span> inti → AT-1</li>
+        <li><span class="mono">asesmen</span> awal → AT-2, 10</li>
+        <li><span class="mono">materiPaket</span> → AT-3</li>
+        <li><span class="mono">sinkronisasi</span> → AT-5, 6, 12, 13</li>
+        <li><span class="mono">asesmen</span> ulang → AT-7, 8, 11, 14</li>
+        <li>privasi, <span class="mono">pelaporan</span>, <span class="mono">demo</span> → AT-9, 15</li>
+      </ul>
+      <p class="selesai"><b>Selesai bila</b> acceptance test terkait lulus di CI.</p>
+    </article>
+    <article class="fase">
+      <div class="fase-top"><span class="fase-id">F4</span><span class="minggu">M3–M5</span></div>
+      <h3>JeniuzKids (Android)</h3>
+      <ul>
+        <li>drift: <span class="mono">profil_anak</span>, <span class="mono">paket_level</span>, <span class="mono">antrean_latihan</span></li>
+        <li>Layar 0 login + Ganti Profil Anak offline</li>
+        <li>Unduh Paket Offline, audio tanpa internet</li>
+        <li>Layar 1 Latihan Anak, Layar 2 Dasbor Wali &amp; TBM</li>
+        <li>Layar 6 Perangkat Kelas, Mode Demo</li>
+      </ul>
+      <p class="selesai"><b>Selesai bila</b> AT-4 lulus dan alur Budi jalan dalam Airplane Mode.</p>
+    </article>
+    <article class="fase">
+      <div class="fase-top"><span class="fase-id">F5</span><span class="minggu">M3–M5</span></div>
+      <h3>JeniuzKids Sekolah (web)</h3>
+      <ul>
+        <li>Layar 3 Dasbor Guru, kolom terakhir sinkron</li>
+        <li>Layar 4 Panel Asesmen, nyaman di HP guru</li>
+        <li>Kelola Bab &amp; Soal + unggah audio</li>
+        <li>Layar 5 Dasbor Kepala Sekolah, Anonimisasi</li>
+      </ul>
+      <p class="selesai"><b>Selesai bila</b> guru bisa mengesahkan asesmen awal dan ulang dari peramban HP.</p>
+    </article>
+    <article class="fase">
+      <div class="fase-top"><span class="fase-id konten">F6</span><span class="minggu">M1–M5 paralel</span></div>
+      <h3>Konten seed</h3>
+      <ul>
+        <li>3 level × 10 bab, 10 soal latihan + 3 soal asesmen ulang per bab</li>
+        <li>15 soal diagnostik asesmen awal</li>
+        <li>Audio Level 1 dari TTS saat seed, ≤ 50 KB</li>
+        <li>Semua <span class="mono">draf: true</span> sampai direview Nadine &amp; In Sola</li>
+      </ul>
+      <p class="selesai"><b>Selesai bila</b> konten lolos validasi domain (40% <span class="mono">PEMAHAMAN_ISI</span>, ≤ 1.536 KB).</p>
+    </article>
+    <article class="fase">
+      <div class="fase-top"><span class="fase-id integrasi">F7</span><span class="minggu">M5–M7</span></div>
+      <h3>Integrasi, gladi, penyerahan</h3>
+      <ul>
+        <li>Laptop + HP lewat hotspot tanpa internet</li>
+        <li>APK rilis di HP demo</li>
+        <li>Gladi alur Andi → Budi → token → naik level; Citra; Siti; anonimisasi</li>
+        <li>Video ≤ 3 menit, tautan di README</li>
+      </ul>
+      <p class="selesai"><b>Selesai bila</b> gladi offline lulus dan semua kasus uji "lulus" di G3 dicek ulang.</p>
+    </article>
+    <article class="fase">
+      <div class="fase-top"><span class="fase-id dok">G2 · G3</span><span class="minggu">M2–M6 paralel</span></div>
+      <h3>Jalur dokumen</h3>
+      <ul>
+        <li><b>G2:</b> class diagram, sequence sinkronisasi &amp; asesmen ulang, state machine, validasi konsistensi</li>
+        <li><b>G3:</b> ≥ 1 kasus uji per REQ Must, EP + BVA (kuota 28, ambang 80/85, token 60 menit), decision table remedial, uji NFR jaringan putus, ≥ 20% uji negatif</li>
+        <li>SQA dengan inspeksi formal ≥ 5 temuan, traceability final, deklarasi AI</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <div class="label">Milestone</div>
+    <h2>Tujuh titik periksa</h2>
+  </div>
+  <ol class="ms-list">
+    <li><div class="ms-when">Akhir M1</div><div class="ms-dot"></div><div class="ms-what"><b>MS-1 · Fondasi hijau</b><span>CI hijau, test <span class="mono">tampilan</span> lulus, domain butir 1–3 lulus test.</span></div></li>
+    <li><div class="ms-when">Akhir M2</div><div class="ms-dot"></div><div class="ms-what"><b>MS-2 · Server hidup</b><span>Login lima akun, seed, <span class="mono">kirimLatihanBatch</span> lulus AT-5 dan AT-6.</span></div></li>
+    <li class="inti"><div class="ms-when">Akhir M3</div><div class="ms-dot"></div><div class="ms-what"><b>MS-3 · Irisan vertikal Budi</b><span>Latihan Bab 9 offline di HP, sinkron, lalu dasbor guru di web menampilkan Siap Asesmen Ulang.</span></div></li>
+    <li class="gate-ms"><div class="ms-when">P13</div><div class="ms-dot"></div><div class="ms-what"><b>MS-4 · G2 dikumpulkan</b><span>Asesmen ulang bertoken jalan dari Perangkat Kelas sampai pengesahan.</span></div></li>
+    <li><div class="ms-when">Akhir M5</div><div class="ms-dot"></div><div class="ms-what"><b>MS-5 · Fitur dibekukan</b><span>Semua REQ Must berjalan. Sesudahnya hanya perbaikan cacat dan dokumen.</span></div></li>
+    <li class="gate-ms"><div class="ms-when">3 Jan 2027</div><div class="ms-dot"></div><div class="ms-what"><b>MS-6 · G3 + APP</b><span>Repo publik, README, video demo dikumpulkan (tenggat APP masih asumsi).</span></div></li>
+    <li class="gate-ms"><div class="ms-when">UAS</div><div class="ms-dot"></div><div class="ms-what"><b>MS-7 · Demo UAS</b><span>Gladi offline lulus; dosen memilih kasus uji G3 untuk dijalankan langsung.</span></div></li>
+  </ol>
+</section>
+
+<section>
+  <div class="sec-head">
+    <div class="label">Pembagian kerja · usulan</div>
+    <h2>Siapa memegang apa</h2>
+    <p>Diturunkan dari peran di PRD. ADR-0008 menyarankan domain dan sinkronisasi dipegang anggota yang paling siap. Tim yang memutuskan; tiap anggota wajib punya commit di kode.</p>
+  </div>
+  <div class="orang">
+    <div class="org"><div class="ava">MZ</div><h3>Muhammad Zamil</h3><div class="peran">Data &amp; sinkronisasi</div><p>F1 domain, F2 server inti, <span class="mono">sinkronisasi</span>, drift + antrean di F4.</p><p class="pend">Pendamping: G2 class &amp; sequence diagram</p></div>
+    <div class="org"><div class="ava">NA</div><h3>Naylla Aura Prastica</h3><div class="peran">Kebutuhan &amp; asesmen</div><p><span class="mono">asesmen</span> awal &amp; ulang, Layar 4, Layar 6.</p><p class="pend">Pendamping: G3 kasus uji, traceability</p></div>
+    <div class="org"><div class="ava">IS</div><h3>In Sola Scriptura</h3><div class="peran">Desain, NFR, numerasi</div><p><span class="mono">packages/tampilan</span>, Layar 0 dan 1, konten Numerasi.</p><p class="pend">Pendamping: uji NFR, G2 state machine</p></div>
+    <div class="org"><div class="ava">NB</div><h3>Nadine Berliana Haty Imany</h3><div class="peran">Koordinator, literasi</div><p>Layar 2, 3, 5, <span class="mono">rombelPdp</span>, <span class="mono">pelaporan</span>, konten Literasi.</p><p class="pend">Pendamping: SQA, inspeksi formal, video</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <div class="label">Gerbang keputusan</div>
+    <h2>Keputusan terbuka</h2>
+  </div>
+  <div class="tbl-box">
+    <table>
+      <thead><tr><th>ID</th><th>Keputusan</th><th>Batas</th><th>Pemilik (usulan)</th></tr></thead>
+      <tbody>
+        <tr><td class="id">K-1</td><td>ADR baru + PRD §1/§4/§13: demo di UAS, tanpa hosting publik, HP menjangkau server lewat LAN</td><td>M1</td><td>Zamil</td></tr>
+        <tr><td class="id">K-2</td><td>Jejak perubahan status keanggotaan dan pelaku anonimisasi: tabel log baru atau kolom di <span class="mono">siswa</span></td><td>Sebelum F2 selesai</td><td>Tim</td></tr>
+        <tr><td class="id">K-3</td><td>Konfirmasi asumsi PRD §13 #1–#5 ke dosen</td><td>Sebelum G2</td><td>Nadine</td></tr>
+        <tr><td class="id">K-4</td><td>Tanggal pasti P13 dan tenggat APP dari Kulino</td><td>M1</td><td>Nadine</td></tr>
+        <tr><td class="id">K-5</td><td>Alat TTS untuk audio Level 1</td><td>M1</td><td>In Sola</td></tr>
+        <tr><td class="id">K-6</td><td>Isi <span class="mono">Dokumen Proyek RPL/</span> yang boleh masuk repo publik</td><td>Sebelum push pertama</td><td>Zamil</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <div class="label">Garis potong</div>
+    <h2>Kalau waktu habis</h2>
+    <p>Brief hanya mewajibkan semua REQ Must berjalan. REQ yang tidak dibangun dicatat di traceability sebagai "belum" atau "di luar lingkup".</p>
+  </div>
+  <div class="potong">
+    <div class="dikorbankan">
+      <div class="judul"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="5" r="2.5"/><circle cx="5" cy="15" r="2.5"/><path d="M7 6.5L17 15M7 13.5L17 5"/></svg><h3>Dikorbankan, berurutan</h3></div>
+      <ol>
+        <li><b>REQ-F10</b> rapor &amp; dasbor kepsek jadi tabel; Metrik Dampak cukup MD-02 dan MD-04</li>
+        <li><b>REQ-N05</b> uji Android 8 RAM 2 GB tidak diukur</li>
+        <li><b>REQ-D07</b> validator istilah klinis di UI ditunda; server tetap menolak</li>
+        <li><b>REQ-D06</b> sebagian: unggah form fisik ditunda</li>
+        <li><b>REQ-N04</b> isolasi ≥ 10 profil tidak diuji beban</li>
+      </ol>
+    </div>
+    <div class="dijaga">
+      <div class="judul"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2l6.5 2.5v5c0 4-3 7-6.5 8.5C6.5 16.5 3.5 13.5 3.5 9.5v-5z"/><path d="M7 10l2.2 2.2L13.5 8"/></svg><h3>Tidak boleh dipotong</h3></div>
+      <ul>
+        <li>Semua Must: F01–F06, F08, N01–N03, D01–D03</li>
+        <li><b>REQ-F07</b> token, karena F08 butuh sesi asesmen ulang</li>
+        <li><b>REQ-F09</b> izin TBM, karena seed Siti dan otorisasi sinkron bergantung padanya</li>
+        <li><b>REQ-D04, D05</b> sudah terbangun lewat <span class="mono">Scope</span> guru dan CHECK kuota</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <div class="label">Risiko</div>
+    <h2>Yang paling mungkin menggagalkan jadwal</h2>
+  </div>
+  <div class="tbl-box">
+    <table>
+      <thead><tr><th>ID</th><th>Risiko</th><th>Mitigasi</th></tr></thead>
+      <tbody>
+        <tr><td class="id">RSK-01</td><td>Belajar Flutter, Riverpod, drift, dan Serverpod sekaligus</td><td>Irisan vertikal Budi di MS-3; domain murni bisa dikerjakan tanpa framework</td></tr>
+        <tr><td class="id">RSK-02</td><td>Bug sinkronisasi: duplikat, remedial hilang, profil dicabut</td><td>Domain dulu dengan test tabel; AT-5/6/12/13 di CI; inspeksi formal G3 di modul ini</td></tr>
+        <tr><td class="id">RSK-03</td><td>HP tidak menjangkau server di laptop saat UAS</td><td>Gladi di hotspot tanpa internet sejak M5; toggle Offline tetap bisa mendemokan latihan</td></tr>
+        <tr><td class="id">RSK-04</td><td>390+ soal dan audio tidak selesai</td><td>Level 1 lengkap dulu (Andi, Budi, Citra); Level 2–3 bertahap</td></tr>
+        <tr><td class="id">RSK-05</td><td>Libur Natal–Tahun Baru tepat sebelum tenggat G3</td><td>Bekukan fitur di akhir M5; M6 untuk dokumen</td></tr>
+        <tr><td class="id">RSK-06</td><td>Repo publik membocorkan data pribadi atau kredensial</td><td><span class="mono">.env.example</span>, seed fiktif, cek K-6 sebelum push</td></tr>
+        <tr><td class="id">RSK-07</td><td>Kasus uji G3 ditandai "lulus" padahal tidak</td><td>Petakan ke acceptance test otomatis; status hanya dari hasil run</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <div class="label">Keterlacakan</div>
+    <h2>Setiap REQ jatuh ke fase mana</h2>
+  </div>
+  <div class="tbl-box">
+    <table class="trace">
+      <thead><tr><th>REQ</th><th>Prio</th><th>Domain (F1)</th><th>Server (F3)</th><th>App (F4/F5)</th><th>AT</th></tr></thead>
+      <tbody id="trace-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  Disusun dari <span class="mono">docs/prd.md</span>, <span class="mono">docs/adr/</span>, dan brief <span class="mono">Dokumen-Proyek-RPL.pdf</span>. Versi teks lengkap: <span class="mono">docs/roadmap.md</span>. Tanggal P13 dan tenggat APP masih perkiraan.
+</footer>
+
+</div>
+
+<script>
+(function () {
+  // Posisi dalam satuan minggu: 0 = awal M1 (23 Nov), 7 = akhir M7.
+  var rows = [
+    { name: "F0 Fondasi repo", sub: "git, workspace, CI", bars: [[0, 0.45, "kode", "F0"]] },
+    { name: "F1 packages/domain", sub: "aturan bisnis murni", bars: [[0.3, 2, "kode", "F1 domain"]] },
+    { name: "F2 Server inti", sub: "model, auth, seed", bars: [[1, 2, "kode", "F2 server"]] },
+    { name: "F3 Endpoint", sub: "AT-1 sampai AT-15", bars: [[1.4, 4, "kode", "F3 endpoint"]] },
+    { name: "F4 JeniuzKids", sub: "Android, offline", bars: [[2, 5, "kode", "F4 Layar 0, 1, 2, 6"]] },
+    { name: "F5 JeniuzKids Sekolah", sub: "web guru & kepsek", bars: [[2, 5, "kode", "F5 Layar 3, 4, 5"]] },
+    { name: "F6 Konten seed", sub: "bab, soal, audio", bars: [[0, 5, "konten", "F6 konten + review"]] },
+    { name: "F7 Integrasi & gladi", sub: "APK, hotspot, video", bars: [[4, 7, "integrasi", "F7 gladi UAS"]] },
+    { name: "Dokumen G2", sub: "model OO", bars: [[1, 4, "dok", "G2"]], gate: [4, "G2"] },
+    { name: "Dokumen G3", sub: "uji & SQA", bars: [[3, 6, "dok", "G3 + traceability"]], gate: [6, "G3 + APP"] },
+    { name: "Milestone", sub: "MS-1 sampai MS-7", ms: [[1, "1"], [2, "2"], [3, "3"], [4, "4"], [5, "5"], [6, "6"], [6.6, "7"]] }
+  ];
+  var pct = function (w) { return (w / 7 * 100) + "%"; };
+  var body = document.getElementById("gantt-body");
+  if (body) {
+    var grid = document.createElement("div");
+    grid.className = "g-grid";
+    for (var i = 0; i < 7; i++) grid.appendChild(document.createElement("div"));
+    body.appendChild(grid);
+
+    var overlay = document.createElement("div");
+    overlay.style.cssText = "position:absolute;top:0;bottom:0;left:190px;right:0;pointer-events:none;";
+    // Libur 24 Des–1 Jan: M5 hari ke-4 sampai M6 hari ke-5.
+    var lib = document.createElement("div");
+    lib.className = "g-libur";
+    lib.style.left = pct(4 + 3 / 7);
+    lib.style.width = "calc(" + pct(9 / 7) + ")";
+    lib.innerHTML = "<span>Libur Natal &amp; Tahun Baru</span>";
+    overlay.appendChild(lib);
+    var beku = document.createElement("div");
+    beku.className = "g-line beku";
+    beku.style.left = pct(5);
+    beku.innerHTML = "<span>Fitur dibekukan</span>";
+    overlay.appendChild(beku);
+    body.appendChild(overlay);
+
+    rows.forEach(function (r) {
+      var row = document.createElement("div");
+      row.className = "g-row";
+      var nm = document.createElement("div");
+      nm.className = "g-name";
+      nm.innerHTML = r.name + "<small>" + r.sub + "</small>";
+      var tr = document.createElement("div");
+      tr.className = "g-track";
+      (r.bars || []).forEach(function (b) {
+        var el = document.createElement("div");
+        el.className = "bar " + b[2];
+        el.style.left = "calc(" + pct(b[0]) + " + 2px)";
+        el.style.width = "calc(" + pct(b[1] - b[0]) + " - 4px)";
+        el.textContent = b[3];
+        el.title = b[3];
+        tr.appendChild(el);
+      });
+      if (r.gate) {
+        var g = document.createElement("div");
+        g.className = "gate";
+        g.style.left = pct(r.gate[0]);
+        g.textContent = r.gate[1];
+        tr.appendChild(g);
+      }
+      (r.ms || []).forEach(function (m) {
+        var d = document.createElement("div");
+        d.className = "ms";
+        d.style.left = pct(m[0]);
+        d.title = "MS-" + m[1];
+        tr.appendChild(d);
+        var l = document.createElement("div");
+        l.className = "ms-label";
+        l.style.left = pct(m[0]);
+        l.textContent = m[1];
+        tr.appendChild(l);
+      });
+      row.appendChild(nm);
+      row.appendChild(tr);
+      body.appendChild(row);
+    });
+  }
+
+  var trace = [
+    ["REQ-F01", "must", "kuota", "rombelPdp", "Layar 3", "1"],
+    ["REQ-F02", "must", "rekomendasi, override", "asesmen awal", "Layar 4", "2"],
+    ["REQ-F03", "must", "validasi materi", "materiPaket", "Kelola Bab & Soal", "3"],
+    ["REQ-F04", "must", "skor percobaan", "paketOffline", "Layar 1", "4"],
+    ["REQ-F05", "must", "progres, status", "sinkronisasi", "Layar 1, 3", "6"],
+    ["REQ-F06", "must", "otorisasi item", "sinkronisasi", "Layar 2", "5, 12, 13"],
+    ["REQ-F07", "should", "—", "asesmen token", "Layar 4, 6", "14"],
+    ["REQ-F08", "must", "nilai total, remedial", "asesmen ulang", "Layar 4", "7, 8, 11"],
+    ["REQ-F09", "should", "otorisasi TBM", "rombelPdp privasi", "Layar 2", "9, 13"],
+    ["REQ-F10", "could", "—", "pelaporan", "Layar 2, 5", "9"],
+    ["REQ-N01", "must", "—", "—", "drift + audio", "4"],
+    ["REQ-N02", "must", "—", "auth, Scope", "semua", "9"],
+    ["REQ-N03", "must", "—", "—", "tampilan, Layar 1", "uji sistem G3"],
+    ["REQ-N04", "should", "hash PIN", "—", "Layar 0", "uji sistem G3"],
+    ["REQ-N05", "could", "batas paket", "materiPaket", "—", "3"],
+    ["REQ-D01", "must", "—", "model rombel/siswa", "Layar 3", "seed Siti"],
+    ["REQ-D02", "must", "status belajar", "constraint + guard", "Layar 4", "2"],
+    ["REQ-D03", "must", "—", "paketOffline 403", "Layar 1", "3"],
+    ["REQ-D04", "should", "—", "Scope guru", "Layar 4", "2, 7"],
+    ["REQ-D05", "should", "kuota", "CHECK + endpoint", "Layar 3", "1"],
+    ["REQ-D06", "should", "—", "anonimisasi, consent gate", "Layar 2, 5", "9, 15"],
+    ["REQ-D07", "could", "istilah klinis, gagal beruntun", "asesmen", "Layar 4", "10"]
+  ];
+  var tb = document.getElementById("trace-body");
+  if (tb) {
+    var label = { must: "Must", should: "Should", could: "Could" };
+    trace.forEach(function (t) {
+      var tr = document.createElement("tr");
+      var cells = [
+        '<td class="id">' + t[0] + "</td>",
+        '<td><span class="prio ' + t[1] + '">' + label[t[1]] + "</span></td>",
+        "<td>" + t[2] + "</td>",
+        '<td><span class="mono">' + t[3] + "</span></td>",
+        "<td>" + t[4].replace("&", "&amp;") + "</td>",
+        "<td>" + t[5] + "</td>"
+      ];
+      tr.innerHTML = cells.join("");
+      tb.appendChild(tr);
+    });
+  }
+})();
+</script>

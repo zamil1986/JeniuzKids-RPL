@@ -1,0 +1,46 @@
+@startuml
+' Gambar 4.3 Flow Map To-Be (alur setelah CeRiMut, mengikuti PRD v2)
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #333333
+skinparam SwimlaneBorderColor #555555
+
+|Guru Kelas|
+start
+:Daftarkan siswa (tanpa email,\nrombel <= 28 aktif);
+|Wali|
+:Beri persetujuan wali\n& izin TBM;
+|Guru Kelas|
+:Asesmen awal: observasi lisan\n+ soal diagnostik di HP guru;
+|Sistem CeRiMut|
+:Hitung skor awal &\nrekomendasikan level;
+|Guru Kelas|
+:Sahkan level (boleh beda\nrekomendasi + catatan);
+|Wali|
+:Unduh paket offline level aktif\nsaat ada sinyal;
+|Siswa|
+:Pilih profil (PIN) di HP Bersama,\nkerjakan bab offline (audio);
+|Sistem CeRiMut|
+:Simpan percobaan ke antrean HP;
+:Sinkron saat online: skor bab tertinggi,\nprogres level, status belajar;
+if (Progres >= 85% dan\ntanpa bab remedial?) then (ya)
+  :Tandai Siap Asesmen Ulang\ndi dasbor guru;
+  |Guru Kelas|
+  :Terbitkan token 4 digit;
+  |Siswa|
+  :Kerjakan asesmen ulang\ndi Perangkat Kelas;
+  |Guru Kelas|
+  :Tinjau skor per bab\n(+ observasi lisan Level 1), sahkan;
+  |Sistem CeRiMut|
+  if (Nilai Total >= 80?) then (ya)
+    :Naik level / Lulus Fase;
+  else (tidak)
+    :Remedial hanya bab < 80;
+  endif
+else (tidak)
+  :Tetap Berlatih;
+endif
+stop
+@enduml

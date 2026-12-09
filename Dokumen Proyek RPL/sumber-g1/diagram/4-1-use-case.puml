@@ -1,0 +1,55 @@
+@startuml
+' Gambar 4.1 Use Case Diagram CeRiMut (G1 v2)
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actorStyle awesome
+left to right direction
+
+actor "Guru Kelas" as Guru
+actor "Siswa\n(Profil Anak / Perangkat Kelas)" as Siswa
+actor "Wali" as Wali
+actor "Relawan TBM" as TBM
+actor "Kepala Sekolah" as Kepsek
+
+rectangle "Sistem CeRiMut" {
+  usecase "UC-01\nKelola Rombel &\nDaftarkan Siswa" as UC01
+  usecase "UC-02\nAsesmen Awal &\nSahkan Level" as UC02
+  usecase "UC-03\nKelola Bab & Soal" as UC03
+  usecase "UC-04\nKerjakan Latihan Offline" as UC04
+  usecase "UC-05\nSinkronkan Latihan" as UC05
+  usecase "UC-06\nKelola Persetujuan Wali\n& Izin TBM" as UC06
+  usecase "UC-07\nKerjakan Asesmen Ulang\nBertoken" as UC07
+  usecase "UC-08\nSahkan Hasil Asesmen Ulang" as UC08
+  usecase "UC-09\nLihat Rapor & Dasbor" as UC09
+  usecase "UC-10\nAnonimkan Siswa\nLulus/Pindah" as UC10
+}
+
+Guru --> UC01
+Guru --> UC02
+Guru --> UC03
+Guru --> UC06
+Guru --> UC07
+Guru --> UC08
+Guru --> UC09
+
+UC02 <-- Siswa
+UC04 <-- Siswa
+UC07 <-- Siswa
+
+UC04 <-- Wali
+UC05 <-- Wali
+UC06 <-- Wali
+UC09 <-- Wali
+
+UC04 <-- TBM
+UC05 <-- TBM
+UC09 <-- TBM
+
+UC09 <-- Kepsek
+UC10 <-- Kepsek
+@enduml

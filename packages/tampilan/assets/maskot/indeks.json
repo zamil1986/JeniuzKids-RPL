@@ -1,0 +1,20 @@
+{
+  "maskot": "kapibara",
+  "nama": null,
+  "sumber": "Google Drive tim, folder referensi design maskot (diunduh 2026-11-19)",
+  "catatan": "Rujukan visual saja. Butuh versi final PNG transparan resolusi tinggi atau SVG sebelum dipakai di aplikasi.",
+  "warnaLogo": { "biru": "#3CA8D2", "hijau": "#7EB454", "lolosKontrasTeks": false },
+  "berkas": [
+    { "id": "logo-teks", "berkas": "referensi/logo-teks.jpg", "jenis": "logo", "draf": true },
+    { "id": "logo-maskot", "berkas": "referensi/logo-maskot.jpg", "jenis": "logo", "draf": true },
+    { "id": "lembar-stiker", "berkas": "referensi/lembar-stiker.jpg", "jenis": "rujukan", "draf": true },
+    { "id": "ide", "berkas": "referensi/pose-ide.jpg", "jenis": "pose", "draf": true },
+    { "id": "bingung", "berkas": "referensi/pose-bingung.jpg", "jenis": "pose", "draf": true },
+    { "id": "fokus", "berkas": "referensi/pose-fokus.jpg", "jenis": "pose", "draf": true },
+    { "id": "gembira", "berkas": "referensi/pose-gembira.jpg", "jenis": "pose", "draf": true },
+    { "id": "pusing", "berkas": "referensi/pose-pusing.jpg", "jenis": "pose", "draf": true },
+    { "id": "membaca", "berkas": "referensi/pose-membaca.jpg", "jenis": "pose", "draf": true },
+    { "id": "kaget", "berkas": "referensi/pose-kaget.jpg", "jenis": "pose", "draf": true },
+    { "id": "lelah", "berkas": "referensi/pose-lelah.jpg", "jenis": "pose", "draf": true }
+  ]
+}

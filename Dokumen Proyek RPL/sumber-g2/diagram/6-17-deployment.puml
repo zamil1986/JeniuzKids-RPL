@@ -1,0 +1,66 @@
+@startuml 6-17-deployment
+skinparam dpi 150
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam node {
+ BackgroundColor #FFFFFF
+ BorderColor #333333
+}
+skinparam artifact {
+ BackgroundColor #DEEAF6
+}
+skinparam note {
+ BackgroundColor #F5F5F5
+ BorderColor #999999
+}
+top to bottom direction
+node "HP Bersama\n(Android 8+, RAM ≥ 2 GB)" as hp {
+  artifact "jeniuzkids.apk" as hp_a0
+  artifact "jeniuzkids_offline_db (SQLite)" as hp_a1
+  hp_a0 -[hidden]down- hp_a1
+}
+note bottom of hp
+  apps/mobile (JeniuzKids)
+  jeniuzkids_client
+  packages/domain
+  packages/tampilan
+end note
+node "Perangkat Kelas\n(gawai Android sekolah)" as tablet {
+  artifact "jeniuzkids.apk (akun PERANGKAT_KELAS)" as tablet_a0
+}
+note bottom of tablet
+  apps/mobile (JeniuzKids)
+  jeniuzkids_client
+  packages/domain
+  packages/tampilan
+end note
+node "Peramban guru/kepsek\n(HP atau laptop)" as peramban {
+  artifact "bundel JeniuzKids Sekolah (Flutter web)" as peramban_a0
+}
+note bottom of peramban
+  apps/web (JeniuzKids Sekolah)
+  jeniuzkids_client
+  packages/domain
+  packages/tampilan
+end note
+node "Laptop kelompok\n«docker compose»" as laptop {
+  artifact "kontainer jeniuzkids_server" as laptop_a0
+  artifact "kontainer postgres:16" as laptop_a1
+  artifact "volume berkas_form" as laptop_a2
+  laptop_a0 -[hidden]down- laptop_a1
+  laptop_a1 -[hidden]down- laptop_a2
+}
+note bottom of laptop
+  jeniuzkids_server
+  packages/domain
+  PostgreSQL 16
+  Penyimpanan berkas
+end note
+hp -[hidden]right- tablet
+tablet -[hidden]right- peramban
+hp --> laptop : HTTP(S) RPC :8080\nWi-Fi/hotspot lokal;\nboleh putus berhari-hari
+tablet --> laptop : HTTP(S) RPC :8080\nwajib online\nsaat asesmen ulang
+peramban --> laptop : HTTP(S) :8082 (bundel web)\n+ RPC :8080
+laptop_a0 ..> laptop_a1 : TCP 5432
+@enduml

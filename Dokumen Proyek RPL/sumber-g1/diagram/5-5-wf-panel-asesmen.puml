@@ -1,0 +1,25 @@
+@startsalt
+' Gambar 5.5 Wireframe Panel Asesmen Ulang (HP guru) — REQ-F07, REQ-F08, REQ-D04, REQ-D07
+{+
+  { Asesmen Ulang — Budi (Level 1) }
+  ==
+  { Token: | "4 8 2 7" | berlaku 58:12 }
+  { Status sesi: Menunggu > Dikerjakan > Dikirim }
+  ==
+  Observasi lisan (khusus Level 1)
+  { Ketepatan bunyi huruf/suku kata | "85" }
+  { Kelancaran dekode kata | "80" }
+  { Pemahaman makna lisan | "85" }
+  ==
+  {#
+    Bab | Skor asesmen | Hasil
+    Bab 1 | 90 | Tuntas
+    Bab 2 | 55 | Remedial Bab
+  }
+  { Nilai Total: 76,83 (< 80) }
+  { Catatan pedagogis: | "Bab 2 perlu latihan suku kata tertutup" }
+  { (istilah diagnosis klinis ditolak sistem) }
+  ==
+  { [Sahkan: Remedial Bab 2] }
+}
+@endsalt

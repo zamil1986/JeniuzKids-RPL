@@ -1,0 +1,708 @@
+<title>Alur Sistem JeniuzKids</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: satu kolom; arsitektur ringkas, lalu flowchart swimlane 5 lajur x 8 fase sebagai pusat, lalu rincian aturan per fase. Palet dari packages/tampilan (ADR-0009), sama dengan roadmap-visual.html. */
+:root {
+  --kertas: #F4F9FB;
+  --permukaan: #FFFFFF;
+  --redup: #E6F1F6;
+  --garis: #CFE0E8;
+  --garis-kuat: #5F7884;
+  --tinta: #14303C;
+  --tinta-lembut: #3F5966;
+  --aksi: #1F6B88;
+  --aksi-lembut: #DCEDF5;
+  --tuntas: #3E6B2A;
+  --tuntas-lembut: #E4F1DA;
+  --siap: #2D4F8F;
+  --siap-lembut: #E3E9F6;
+  --amber: #D9981F;
+  --amber-lembut: #FDF0D2;
+  --amber-teks: #7A4B00;
+  --ungu: #6B4E8F;
+  --ungu-lembut: #EEE7F5;
+  --galat: #B3243A;
+  --galat-lembut: #FBE4E7;
+  --lajur-a: rgba(95,120,132,0.035);
+  --lajur-b: rgba(95,120,132,0.085);
+  --huruf: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --kertas: #0D1C23; --permukaan: #13262E; --redup: #1A313B; --garis: #27414C; --garis-kuat: #7F98A3;
+    --tinta: #E4EFF3; --tinta-lembut: #A9BEC7; --aksi: #6FB8D4; --aksi-lembut: #173847;
+    --tuntas: #8FC872; --tuntas-lembut: #1C3318; --siap: #93ABE3; --siap-lembut: #1C2945;
+    --amber: #F2B33D; --amber-lembut: #3A2C0D; --amber-teks: #F5C66B;
+    --ungu: #BDA2DD; --ungu-lembut: #2A2238; --galat: #F2899A; --galat-lembut: #3B1820;
+    --lajur-a: rgba(169,190,199,0.03); --lajur-b: rgba(169,190,199,0.075);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --kertas: #0D1C23; --permukaan: #13262E; --redup: #1A313B; --garis: #27414C; --garis-kuat: #7F98A3;
+  --tinta: #E4EFF3; --tinta-lembut: #A9BEC7; --aksi: #6FB8D4; --aksi-lembut: #173847;
+  --tuntas: #8FC872; --tuntas-lembut: #1C3318; --siap: #93ABE3; --siap-lembut: #1C2945;
+  --amber: #F2B33D; --amber-lembut: #3A2C0D; --amber-teks: #F5C66B;
+  --ungu: #BDA2DD; --ungu-lembut: #2A2238; --galat: #F2899A; --galat-lembut: #3B1820;
+  --lajur-a: rgba(169,190,199,0.03); --lajur-b: rgba(169,190,199,0.075);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--kertas);
+  color: var(--tinta);
+  font-family: var(--huruf);
+  font-size: 16px;
+  line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 72px;
+}
+.wrap { max-width: 1360px; margin: 0 auto; display: grid; gap: 52px; }
+.teks { max-width: 1080px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; font-weight: 800; }
+h3 { font-size: 1.05rem; font-weight: 800; }
+p { margin: 0; }
+code, .mono { font-family: var(--mono); font-size: 0.82em; }
+code { background: var(--redup); padding: 0.05em 0.35em; border-radius: 4px; white-space: nowrap; }
+.label-atas { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--aksi); }
+.kepala-hal { display: grid; gap: 14px; }
+.lead { font-size: 1.12rem; color: var(--tinta-lembut); max-width: 68ch; }
+.siklus { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin-top: 6px; }
+.siklus span.langkah { background: var(--permukaan); border: 1px solid var(--garis); border-radius: 999px; padding: 4px 12px; font-weight: 700; font-size: 0.9rem; }
+.siklus span.panah { color: var(--garis-kuat); font-weight: 800; }
+section { display: grid; gap: 18px; }
+.sub { color: var(--tinta-lembut); max-width: 72ch; }
+
+/* figur */
+figure { margin: 0; display: grid; gap: 12px; }
+figcaption { color: var(--tinta-lembut); font-size: 0.92rem; max-width: 80ch; }
+.gulir { overflow-x: auto; border: 1px solid var(--garis); border-radius: 14px; background: var(--permukaan); padding: 10px; }
+.gulir svg { display: block; }
+.arsi { width: 100%; min-width: 760px; height: auto; }
+.alur { width: 1326px; max-width: none; height: auto; margin: 0 auto; }
+.petunjuk-hp { display: none; font-size: 0.88rem; color: var(--tinta-lembut); }
+@media (max-width: 760px) { .petunjuk-hp { display: block; } }
+
+/* legenda */
+.legenda { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 0.9rem; align-items: center; }
+.legenda .item { display: flex; align-items: center; gap: 8px; }
+.legenda svg { flex: none; }
+
+/* SVG: arsitektur & alur */
+svg text { font-family: var(--huruf); }
+.kotak { fill: var(--permukaan); stroke: var(--garis-kuat); stroke-width: 1.3; }
+.kotak-hp { stroke: var(--tuntas); }
+.kotak-web { stroke: var(--aksi); }
+.kotak-db { fill: var(--redup); }
+.chip-domain { fill: var(--siap-lembut); stroke: var(--siap); stroke-width: 1; }
+.t-judul { font-size: 14px; font-weight: 800; fill: var(--tinta); }
+.t-isi { font-size: 12px; font-weight: 600; fill: var(--tinta-lembut); }
+.t-mono { font-family: var(--mono) !important; font-size: 12px; fill: var(--tinta); }
+.t-chip { font-family: var(--mono) !important; font-size: 11px; fill: var(--siap); font-weight: 600; }
+.t-label { font-size: 11px; font-weight: 700; fill: var(--tinta-lembut); }
+
+.lajur-g, .lajur-s, .lajur-a { fill: var(--lajur-b); }
+.lajur-p, .lajur-w, .lajur-loop { fill: var(--lajur-a); }
+.kepala { stroke-width: 1.2; }
+.kepala-g { fill: var(--aksi-lembut); stroke: var(--aksi); }
+.kepala-p { fill: var(--ungu-lembut); stroke: var(--ungu); }
+.kepala-s { fill: var(--redup); stroke: var(--garis-kuat); }
+.kepala-w { fill: var(--tuntas-lembut); stroke: var(--tuntas); }
+.kepala-a { fill: var(--amber-lembut); stroke: var(--amber); }
+.kepala-judul { font-size: 14px; font-weight: 900; fill: var(--tinta); }
+.kepala-sub { font-size: 11px; font-weight: 600; fill: var(--tinta-lembut); }
+.pita-garis { stroke: var(--garis); stroke-width: 1; stroke-dasharray: 2 4; }
+.pita-chip { fill: var(--tinta); }
+.pita-judul { font-size: 12px; font-weight: 800; fill: var(--kertas); }
+
+.sisi { fill: none; stroke: var(--garis-kuat); stroke-width: 1.4; stroke-linejoin: round; }
+.sisi.putus { stroke-dasharray: 4 4; stroke-width: 1.2; }
+.sisi-halo { fill: none; stroke: var(--permukaan); stroke-width: 5; stroke-linejoin: round; }
+.ujung { fill: var(--garis-kuat); }
+.label-bg { fill: var(--permukaan); opacity: 0.94; }
+.label { font-size: 11px; font-weight: 700; fill: var(--tinta-lembut); }
+
+.lane-g { --lc: var(--aksi); }
+.lane-p { --lc: var(--ungu); }
+.lane-s { --lc: var(--garis-kuat); }
+.lane-w { --lc: var(--tuntas); }
+.lane-a { --lc: var(--amber); }
+.node rect, .node polygon { fill: var(--permukaan); stroke: var(--lc); stroke-width: 1.4; }
+.node text { font-size: 12px; font-weight: 700; fill: var(--tinta); }
+.node.dec polygon { stroke-width: 2; }
+.node.data rect { fill: var(--redup); }
+.tanda-data { stroke: var(--lc); stroke-width: 1.2; }
+.node.term rect { fill: var(--aksi-lembut); stroke: var(--aksi); stroke-width: 1.8; }
+.node.err rect { fill: var(--galat-lembut); stroke: var(--galat); }
+.node.err text { fill: var(--galat); }
+.node.warn rect { fill: var(--amber-lembut); stroke: var(--amber); }
+.node.warn text { fill: var(--amber-teks); }
+.node.note rect { fill: var(--permukaan); stroke: var(--garis-kuat); stroke-dasharray: 3 3; stroke-width: 1; }
+.node.note text { font-weight: 600; font-style: italic; fill: var(--tinta-lembut); }
+.node.danger rect { stroke: var(--galat); stroke-width: 1.8; }
+
+/* rincian fase */
+.fase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 14px; }
+.fase { background: var(--permukaan); border: 1px solid var(--garis); border-radius: 14px; padding: 18px 20px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.fase .no { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--aksi); }
+.fase ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; font-size: 0.94rem; }
+.fase li::marker { color: var(--garis-kuat); }
+.fase .ep { font-size: 0.84rem; color: var(--tinta-lembut); border-top: 1px dashed var(--garis); padding-top: 8px; }
+.ambang { display: inline-block; font-weight: 800; color: var(--siap); }
+footer { font-size: 0.88rem; color: var(--tinta-lembut); border-top: 1px solid var(--garis); padding-top: 18px; display: grid; gap: 6px; }
+</style>
+
+<div class="wrap">
+  <header class="kepala-hal teks">
+    <h1>Alur Sistem JeniuzKids</h1>
+    <p class="lead">Satu siklus Teaching at the Right Level, dari rombel dibuat sampai data siswa yang lulus dianonimkan. Flowchart di bawah mengikuti aturan di <code>docs/prd.md</code> dan ADR-0002 sampai ADR-0008.</p>
+    <div class="siklus" aria-label="Ringkasan siklus">
+      <span class="langkah">Asesmen Awal</span><span class="panah">→</span>
+      <span class="langkah">Level</span><span class="panah">→</span>
+      <span class="langkah">Latihan offline</span><span class="panah">→</span>
+      <span class="langkah">Sinkronisasi</span><span class="panah">→</span>
+      <span class="langkah">Progres Level ≥ 85%</span><span class="panah">→</span>
+      <span class="langkah">Asesmen Ulang</span><span class="panah">→</span>
+      <span class="langkah">Naik Level / Remedial Bab</span>
+    </div>
+  </header>
+
+  <section class="teks">
+    <h2>Bagian sistem yang saling bicara</h2>
+    <p class="sub">Dua aplikasi memanggil satu server Serverpod lewat klien hasil generate. Aturan bisnis ditulis sekali di <code>packages/domain</code> dan dipanggil di ketiga tempat, jadi angka perkiraan di HP dan angka resmi di server memakai rumus yang sama.</p>
+    <figure>
+      <div class="gulir">
+        <svg class="arsi" viewBox="0 0 1000 290" role="img" aria-label="Arsitektur: JeniuzKids Android dan JeniuzKids Sekolah web memanggil server Serverpod lewat RPC; server menyimpan ke PostgreSQL 16; packages/domain dipakai di ketiganya.">
+          <defs><marker id="ujung-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ujung" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+          <!-- JeniuzKids -->
+          <rect class="kotak kotak-hp" x="20" y="20" width="290" height="132" rx="12"/>
+          <text class="t-judul" x="38" y="46">JeniuzKids · Android</text>
+          <text class="t-isi" x="38" y="68">Satu APK: Pendamping, Profil Anak,</text>
+          <text class="t-isi" x="38" y="85">Perangkat Kelas (peran menentukan layar)</text>
+          <text class="t-isi" x="38" y="102">Offline berhari-hari: drift (SQLite)</text>
+          <rect class="chip-domain" x="38" y="116" width="128" height="22" rx="6"/>
+          <text class="t-chip" x="102" y="131" text-anchor="middle">packages/domain</text>
+          <!-- Sekolah -->
+          <rect class="kotak kotak-web" x="20" y="176" width="290" height="96" rx="12"/>
+          <text class="t-judul" x="38" y="202">JeniuzKids Sekolah · web</text>
+          <text class="t-isi" x="38" y="223">Guru Kelas, Kepala Sekolah · selalu online</text>
+          <rect class="chip-domain" x="38" y="236" width="128" height="22" rx="6"/>
+          <text class="t-chip" x="102" y="251" text-anchor="middle">packages/domain</text>
+          <!-- Server -->
+          <rect class="kotak" x="410" y="20" width="300" height="252" rx="12"/>
+          <text class="t-judul" x="428" y="46">jeniuzkids_server · Serverpod</text>
+          <text class="t-isi" x="428" y="68">Kelompok endpoint (RPC):</text>
+          <text class="t-mono" x="440" y="90">akun · login, JWT, peran</text>
+          <text class="t-mono" x="440" y="110">rombelPdp · rombel, siswa, consent</text>
+          <text class="t-mono" x="440" y="130">materiPaket · bab, soal, paket</text>
+          <text class="t-mono" x="440" y="150">sinkronisasi · batch latihan</text>
+          <text class="t-mono" x="440" y="170">asesmen · awal, token, ulang</text>
+          <text class="t-mono" x="440" y="190">pelaporan · rapor, dasbor</text>
+          <text class="t-isi" x="428" y="216">Galat: GalatJeniuzKids 403 / 422 / 429</text>
+          <rect class="chip-domain" x="428" y="236" width="128" height="22" rx="6"/>
+          <text class="t-chip" x="492" y="251" text-anchor="middle">packages/domain</text>
+          <!-- DB -->
+          <rect class="kotak kotak-db" x="790" y="96" width="190" height="96" rx="12"/>
+          <text class="t-judul" x="808" y="122">PostgreSQL 16</text>
+          <text class="t-isi" x="808" y="144">11 tabel; riwayat_latihan</text>
+          <text class="t-isi" x="808" y="161">hanya INSERT, status di</text>
+          <text class="t-isi" x="808" y="178">status_bab_siswa</text>
+          <!-- panah -->
+          <line class="sisi" x1="310" y1="86" x2="410" y2="86" marker-start="url(#ujung-a)" marker-end="url(#ujung-a)"/>
+          <text class="t-label" x="360" y="76" text-anchor="middle">RPC saat ada sinyal</text>
+          <text class="t-label" x="360" y="104" text-anchor="middle">batch + ack</text>
+          <line class="sisi" x1="310" y1="224" x2="410" y2="224" marker-start="url(#ujung-a)" marker-end="url(#ujung-a)"/>
+          <text class="t-label" x="360" y="214" text-anchor="middle">RPC, online</text>
+          <line class="sisi" x1="710" y1="144" x2="790" y2="144" marker-start="url(#ujung-a)" marker-end="url(#ujung-a)"/>
+          <text class="t-label" x="750" y="134" text-anchor="middle">SQL</text>
+        </svg>
+      </div>
+      <figcaption>HP pendamping tetap berfungsi tanpa internet dan mengirim antrean saat ada sinyal. JeniuzKids Sekolah dan Perangkat Kelas selalu membutuhkan koneksi. Semua nilai visual kedua aplikasi berasal dari <code>packages/tampilan</code>.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="teks" style="display:grid;gap:12px">
+      <h2>Flowchart end-to-end</h2>
+      <p class="sub">Lima lajur menunjukkan di mana setiap langkah terjadi. Baca dari atas ke bawah per fase. Garis yang naik di sisi kanan adalah putaran balik ke latihan atau ke unduh paket level baru.</p>
+      <div class="legenda" aria-label="Legenda simbol">
+        <span class="item"><svg width="44" height="20" viewBox="0 0 44 20"><rect x="1" y="2" width="42" height="16" rx="8" stroke-width="1.6" style="fill:var(--aksi-lembut);stroke:var(--aksi)"/></svg>Mulai / selesai</span>
+        <span class="item"><svg width="44" height="20" viewBox="0 0 44 20"><rect x="1" y="2" width="42" height="16" rx="4" stroke-width="1.4" style="fill:var(--permukaan);stroke:var(--garis-kuat)"/></svg>Proses</span>
+        <span class="item"><svg width="44" height="20" viewBox="0 0 44 20"><polygon points="1,10 8,2 36,2 43,10 36,18 8,18" stroke-width="1.8" style="fill:var(--permukaan);stroke:var(--garis-kuat)"/></svg>Keputusan (Ya / Tidak)</span>
+        <span class="item"><svg width="44" height="20" viewBox="0 0 44 20"><rect x="1" y="2" width="42" height="16" rx="4" stroke-width="1.4" style="fill:var(--redup);stroke:var(--garis-kuat)"/><line x1="6" y1="2" x2="6" y2="18" style="stroke:var(--garis-kuat)"/></svg>Data tersimpan</span>
+        <span class="item"><svg width="44" height="20" viewBox="0 0 44 20"><rect x="1" y="2" width="42" height="16" rx="4" stroke-width="1.4" style="fill:var(--galat-lembut);stroke:var(--galat)"/></svg>Galat sistem</span>
+        <span class="item"><svg width="44" height="20" viewBox="0 0 44 20"><rect x="1" y="2" width="42" height="16" rx="4" stroke-width="1.4" style="fill:var(--amber-lembut);stroke:var(--amber)"/></svg>Remedial, jeda, pendampingan</span>
+        <span class="item"><svg width="44" height="20" viewBox="0 0 44 20"><rect x="1" y="2" width="42" height="16" rx="4" stroke-dasharray="3 3" style="fill:var(--permukaan);stroke:var(--garis-kuat)"/></svg>Catatan aturan</span>
+      </div>
+      <p class="petunjuk-hp">Geser diagram ke samping untuk melihat semua lajur.</p>
+    </div>
+    <figure>
+      <div class="gulir">
+<svg class="alur" viewBox="0 0 1326 3956" width="1326" height="3956" role="img" aria-label="Flowchart swimlane JeniuzKids dari persiapan sekolah, Asesmen Awal, latihan offline, sinkronisasi, Asesmen Ulang bertoken, sampai naik level, Remedial Bab, Lulus Fase, dan Anonimisasi." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ujung" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ujung" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="lajur lajur-g" x="12" y="0" width="210" height="3956"/>
+<rect class="kepala kepala-g" x="16" y="6" width="202" height="52" rx="10"/>
+<text class="kepala-judul" x="117.0" y="29" text-anchor="middle">JeniuzKids Sekolah</text>
+<text class="kepala-sub" x="117.0" y="46" text-anchor="middle">Guru Kelas · Kepala Sekolah</text>
+<rect class="lajur lajur-p" x="222" y="0" width="210" height="3956"/>
+<rect class="kepala kepala-p" x="226" y="6" width="202" height="52" rx="10"/>
+<text class="kepala-judul" x="327.0" y="29" text-anchor="middle">Perangkat Kelas</text>
+<text class="kepala-sub" x="327.0" y="46" text-anchor="middle">gawai sekolah · online</text>
+<rect class="lajur lajur-s" x="432" y="0" width="420" height="3956"/>
+<rect class="kepala kepala-s" x="436" y="6" width="412" height="52" rx="10"/>
+<text class="kepala-judul" x="642.0" y="29" text-anchor="middle">Server</text>
+<text class="kepala-sub" x="642.0" y="46" text-anchor="middle">Serverpod · packages/domain · PostgreSQL</text>
+<rect class="lajur lajur-w" x="852" y="0" width="210" height="3956"/>
+<rect class="kepala kepala-w" x="856" y="6" width="202" height="52" rx="10"/>
+<text class="kepala-judul" x="957.0" y="29" text-anchor="middle">Pendamping</text>
+<text class="kepala-sub" x="957.0" y="46" text-anchor="middle">Wali / Relawan TBM · HP Bersama</text>
+<rect class="lajur lajur-a" x="1062" y="0" width="210" height="3956"/>
+<rect class="kepala kepala-a" x="1066" y="6" width="202" height="52" rx="10"/>
+<text class="kepala-judul" x="1167.0" y="29" text-anchor="middle">Anak</text>
+<text class="kepala-sub" x="1167.0" y="46" text-anchor="middle">Profil Anak · offline (drift)</text>
+<rect class="lajur lajur-loop" x="1272" y="0" width="54" height="3956"/>
+<line class="pita-garis" x1="12" y1="66" x2="1322" y2="66"/>
+<line class="pita-garis" x1="12" y1="580" x2="1322" y2="580"/>
+<line class="pita-garis" x1="12" y1="934" x2="1322" y2="934"/>
+<line class="pita-garis" x1="12" y1="1688" x2="1322" y2="1688"/>
+<line class="pita-garis" x1="12" y1="2282" x2="1322" y2="2282"/>
+<line class="pita-garis" x1="12" y1="3196" x2="1322" y2="3196"/>
+<line class="pita-garis" x1="12" y1="3550" x2="1322" y2="3550"/>
+<line class="pita-garis" x1="12" y1="3824" x2="1322" y2="3824"/>
+<polyline class="sisi-halo" points="117.0,158.0 117.0,187.5"/>
+<polyline class="sisi" points="117.0,158.0 117.0,187.5" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="209.0,220.0 457.0,220.0"/>
+<polyline class="sisi" points="209.0,220.0 457.0,220.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="617.0,220.0 655.0,220.0"/>
+<polyline class="sisi" points="617.0,220.0 655.0,220.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="537.0,246.0 537.0,267.5"/>
+<polyline class="sisi" points="537.0,246.0 537.0,267.5" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="117.0,252.5 117.0,355.0"/>
+<polyline class="sisi" points="117.0,252.5 117.0,355.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="209.0,380.0 457.0,380.0"/>
+<polyline class="sisi" points="209.0,380.0 457.0,380.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="617.0,380.0 655.0,380.0"/>
+<polyline class="sisi" points="617.0,380.0 655.0,380.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="537.0,406.0 537.0,435.0"/>
+<polyline class="sisi" points="537.0,406.0 537.0,435.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="117.0,405.0 117.0,515.0"/>
+<polyline class="sisi" points="117.0,405.0 117.0,515.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="209.0,540.0 235.0,540.0"/>
+<polyline class="sisi" points="209.0,540.0 235.0,540.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="865.0,540.0 629.0,540.0"/>
+<polyline class="sisi" points="865.0,540.0 629.0,540.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="117.0,565.0 117.0,621.5"/>
+<polyline class="sisi" points="117.0,565.0 117.0,621.5" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="209.0,654.0 445.0,654.0"/>
+<polyline class="sisi" points="209.0,654.0 445.0,654.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="537.0,686.5 537.0,694.0 117.0,694.0 117.0,708.0"/>
+<polyline class="sisi" points="537.0,686.5 537.0,694.0 117.0,694.0 117.0,708.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="117.0,760.0 117.0,789.0"/>
+<polyline class="sisi" points="117.0,760.0 117.0,789.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="197.0,734.0 537.0,734.0 537.0,788.0"/>
+<polyline class="sisi" points="197.0,734.0 537.0,734.0 537.0,788.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="209.0,814.0 457.0,814.0"/>
+<polyline class="sisi" points="209.0,814.0 457.0,814.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="617.0,814.0 655.0,814.0"/>
+<polyline class="sisi" points="617.0,814.0 655.0,814.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="537.0,840.0 537.0,869.0"/>
+<polyline class="sisi" points="537.0,840.0 537.0,869.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="629.0,894.0 957.0,894.0 957.0,983.0"/>
+<polyline class="sisi" points="629.0,894.0 957.0,894.0 957.0,983.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="865.0,1008.0 537.0,1008.0 537.0,1062.0"/>
+<polyline class="sisi" points="865.0,1008.0 537.0,1008.0 537.0,1062.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="617.0,1088.0 655.0,1088.0"/>
+<polyline class="sisi" points="617.0,1088.0 655.0,1088.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="537.0,1114.0 537.0,1143.0"/>
+<polyline class="sisi" points="537.0,1114.0 537.0,1143.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="629.0,1168.0 1167.0,1168.0 1167.0,1223.0"/>
+<polyline class="sisi" points="629.0,1168.0 1167.0,1168.0 1167.0,1223.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="1167.0,1273.0 1167.0,1303.0"/>
+<polyline class="sisi" points="1167.0,1273.0 1167.0,1303.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="1167.0,1353.0 1167.0,1382.0"/>
+<polyline class="sisi" points="1167.0,1353.0 1167.0,1382.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="1087.0,1408.0 1049.0,1408.0"/>
+<polyline class="sisi" points="1087.0,1408.0 1049.0,1408.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="1167.0,1434.0 1167.0,1455.5"/>
+<polyline class="sisi" points="1167.0,1434.0 1167.0,1455.5" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="1167.0,1520.5 1167.0,1535.5"/>
+<polyline class="sisi" points="1167.0,1520.5 1167.0,1535.5" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="1167.0,1600.5 1167.0,1608.0 957.0,1608.0 957.0,1622.0"/>
+<polyline class="sisi" points="1167.0,1600.5 1167.0,1608.0 957.0,1608.0 957.0,1622.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="1037.0,1648.0 1288.0,1648.0 1288.0,1488.0 1259.0,1488.0"/>
+<polyline class="sisi" points="1037.0,1648.0 1288.0,1648.0 1288.0,1488.0 1259.0,1488.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="957.0,1674.0 957.0,1729.5"/>
+<polyline class="sisi" points="957.0,1674.0 957.0,1729.5" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="865.0,1762.0 537.0,1762.0 537.0,1816.0"/>
+<polyline class="sisi" points="865.0,1762.0 537.0,1762.0 537.0,1816.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="617.0,1842.0 655.0,1842.0"/>
+<polyline class="sisi" points="617.0,1842.0 655.0,1842.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="537.0,1868.0 537.0,1896.0"/>
+<polyline class="sisi" points="537.0,1868.0 537.0,1896.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="617.0,1922.0 655.0,1922.0"/>
+<polyline class="sisi" points="617.0,1922.0 655.0,1922.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="537.0,1948.0 537.0,1977.0"/>
+<polyline class="sisi" points="537.0,1948.0 537.0,1977.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="537.0,2027.0 537.0,2057.0"/>
+<polyline class="sisi" points="537.0,2027.0 537.0,2057.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="655.0,2082.0 629.0,2082.0"/>
+<polyline class="sisi putus" points="655.0,2082.0 629.0,2082.0"/>
+<polyline class="sisi-halo" points="537.0,2107.0 537.0,2137.0"/>
+<polyline class="sisi" points="537.0,2107.0 537.0,2137.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="629.0,2162.0 957.0,2162.0 957.0,2209.5"/>
+<polyline class="sisi" points="629.0,2162.0 957.0,2162.0 957.0,2209.5" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="537.0,2187.0 537.0,2216.0"/>
+<polyline class="sisi" points="537.0,2187.0 537.0,2216.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="537.0,2268.0 537.0,2282.0 1288.0,2282.0 1288.0,1488.0 1259.0,1488.0"/>
+<polyline class="sisi" points="537.0,2268.0 537.0,2282.0 1288.0,2282.0 1288.0,1488.0 1259.0,1488.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="457.0,2242.0 117.0,2242.0 117.0,2331.0"/>
+<polyline class="sisi" points="457.0,2242.0 117.0,2242.0 117.0,2331.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="117.0,2381.0 117.0,2411.0"/>
+<polyline class="sisi" points="117.0,2381.0 117.0,2411.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="209.0,2436.0 445.0,2436.0"/>
+<polyline class="sisi" points="209.0,2436.0 445.0,2436.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="655.0,2436.0 629.0,2436.0"/>
+<polyline class="sisi putus" points="655.0,2436.0 629.0,2436.0"/>
+<polyline class="sisi-halo" points="117.0,2461.0 117.0,2491.0"/>
+<polyline class="sisi" points="117.0,2461.0 117.0,2491.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="209.0,2516.0 327.0,2516.0 327.0,2563.5"/>
+<polyline class="sisi" points="209.0,2516.0 327.0,2516.0 327.0,2563.5" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="419.0,2596.0 537.0,2596.0 537.0,2650.0"/>
+<polyline class="sisi" points="419.0,2596.0 537.0,2596.0 537.0,2650.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="617.0,2676.0 655.0,2676.0"/>
+<polyline class="sisi" points="617.0,2676.0 655.0,2676.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="457.0,2676.0 327.0,2676.0 327.0,2723.5"/>
+<polyline class="sisi" points="457.0,2676.0 327.0,2676.0 327.0,2723.5" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="327.0,2788.5 327.0,2811.0"/>
+<polyline class="sisi" points="327.0,2788.5 327.0,2811.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="419.0,2836.0 537.0,2836.0 537.0,2891.0"/>
+<polyline class="sisi" points="419.0,2836.0 537.0,2836.0 537.0,2891.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="445.0,2916.0 117.0,2916.0 117.0,2963.5"/>
+<polyline class="sisi" points="445.0,2916.0 117.0,2916.0 117.0,2963.5" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="209.0,2996.0 537.0,2996.0 537.0,3043.5"/>
+<polyline class="sisi" points="209.0,2996.0 537.0,2996.0 537.0,3043.5" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="537.0,3108.5 537.0,3130.0"/>
+<polyline class="sisi" points="537.0,3108.5 537.0,3130.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="537.0,3182.0 537.0,3244.0"/>
+<polyline class="sisi" points="537.0,3182.0 537.0,3244.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="617.0,3156.0 747.0,3156.0 747.0,3237.5"/>
+<polyline class="sisi" points="617.0,3156.0 747.0,3156.0 747.0,3237.5" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="457.0,3270.0 117.0,3270.0 117.0,3332.0"/>
+<polyline class="sisi" points="457.0,3270.0 117.0,3270.0 117.0,3332.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="537.0,3296.0 537.0,3317.5"/>
+<polyline class="sisi" points="537.0,3296.0 537.0,3317.5" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="537.0,3382.5 537.0,3390.0 1308.0,3390.0 1308.0,1008.0 1049.0,1008.0"/>
+<polyline class="sisi" points="537.0,3382.5 537.0,3390.0 1308.0,3390.0 1308.0,1008.0 1049.0,1008.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="747.0,3302.5 747.0,3325.0"/>
+<polyline class="sisi" points="747.0,3302.5 747.0,3325.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="747.0,3375.0 747.0,3404.0"/>
+<polyline class="sisi" points="747.0,3375.0 747.0,3404.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="827.0,3430.0 1288.0,3430.0 1288.0,1488.0 1259.0,1488.0"/>
+<polyline class="sisi" points="827.0,3430.0 1288.0,3430.0 1288.0,1488.0 1259.0,1488.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="747.0,3456.0 747.0,3477.5"/>
+<polyline class="sisi" points="747.0,3456.0 747.0,3477.5" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="839.0,3510.0 1288.0,3510.0 1288.0,1488.0 1259.0,1488.0"/>
+<polyline class="sisi" points="839.0,3510.0 1288.0,3510.0 1288.0,1488.0 1259.0,1488.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="117.0,3368.0 117.0,3591.5"/>
+<polyline class="sisi" points="117.0,3368.0 117.0,3591.5" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="117.0,3656.5 117.0,3671.5"/>
+<polyline class="sisi" points="117.0,3656.5 117.0,3671.5" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="209.0,3704.0 445.0,3704.0"/>
+<polyline class="sisi" points="209.0,3704.0 445.0,3704.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="537.0,3736.5 537.0,3766.0"/>
+<polyline class="sisi" points="537.0,3736.5 537.0,3766.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="445.0,3898.0 209.0,3898.0"/>
+<polyline class="sisi" points="445.0,3898.0 209.0,3898.0" marker-end="url(#ujung)"/>
+<polyline class="sisi-halo" points="629.0,3898.0 865.0,3898.0"/>
+<polyline class="sisi" points="629.0,3898.0 865.0,3898.0" marker-end="url(#ujung)"/>
+<rect class="label-bg" x="217.0" y="203.0" width="88.6" height="15" rx="4"/>
+<text class="label" x="261.3" y="214.5" text-anchor="middle">daftarkanSiswa</text>
+<rect class="label-bg" x="618.2" y="203.0" width="35.5" height="15" rx="4"/>
+<text class="label" x="636.0" y="214.5" text-anchor="middle">Tidak</text>
+<rect class="label-bg" x="545.0" y="252.0" width="17.8" height="15" rx="4"/>
+<text class="label" x="553.9" y="263.5" text-anchor="middle">Ya</text>
+<rect class="label-bg" x="217.0" y="363.0" width="100.4" height="15" rx="4"/>
+<text class="label" x="267.2" y="374.5" text-anchor="middle">simpanBab / Soal</text>
+<rect class="label-bg" x="618.2" y="363.0" width="35.5" height="15" rx="4"/>
+<text class="label" x="636.0" y="374.5" text-anchor="middle">Tidak</text>
+<rect class="label-bg" x="545.0" y="412.0" width="17.8" height="15" rx="4"/>
+<text class="label" x="553.9" y="423.5" text-anchor="middle">Ya</text>
+<rect class="label-bg" x="792.0" y="523.0" width="65.0" height="15" rx="4"/>
+<text class="label" x="824.5" y="534.5" text-anchor="middle">kapan saja</text>
+<rect class="label-bg" x="217.0" y="637.0" width="82.7" height="15" rx="4"/>
+<text class="label" x="258.4" y="648.5" text-anchor="middle">hasil asesmen</text>
+<rect class="label-bg" x="291.6" y="677.0" width="70.9" height="15" rx="4"/>
+<text class="label" x="327.0" y="688.5" text-anchor="middle">rekomendasi</text>
+<rect class="label-bg" x="125.0" y="766.0" width="35.5" height="15" rx="4"/>
+<text class="label" x="142.8" y="777.5" text-anchor="middle">Tidak</text>
+<rect class="label-bg" x="205.0" y="717.0" width="17.8" height="15" rx="4"/>
+<text class="label" x="213.9" y="728.5" text-anchor="middle">Ya</text>
+<rect class="label-bg" x="618.2" y="797.0" width="35.5" height="15" rx="4"/>
+<text class="label" x="636.0" y="808.5" text-anchor="middle">Tidak</text>
+<rect class="label-bg" x="545.0" y="846.0" width="17.8" height="15" rx="4"/>
+<text class="label" x="553.9" y="857.5" text-anchor="middle">Ya</text>
+<rect class="label-bg" x="637.0" y="877.0" width="124.0" height="15" rx="4"/>
+<text class="label" x="699.0" y="888.5" text-anchor="middle">siswa boleh berlatih</text>
+<rect class="label-bg" x="780.2" y="991.0" width="76.8" height="15" rx="4"/>
+<text class="label" x="818.6" y="1002.5" text-anchor="middle">paketOffline</text>
+<rect class="label-bg" x="618.2" y="1071.0" width="35.5" height="15" rx="4"/>
+<text class="label" x="636.0" y="1082.5" text-anchor="middle">Tidak</text>
+<rect class="label-bg" x="545.0" y="1120.0" width="17.8" height="15" rx="4"/>
+<text class="label" x="553.9" y="1131.5" text-anchor="middle">Ya</text>
+<rect class="label-bg" x="637.0" y="1151.0" width="141.7" height="15" rx="4"/>
+<text class="label" x="707.9" y="1162.5" text-anchor="middle">unduh selagi ada sinyal</text>
+<rect class="label-bg" x="1050.2" y="1391.0" width="35.5" height="15" rx="4"/>
+<text class="label" x="1068.0" y="1402.5" text-anchor="middle">Tidak</text>
+<rect class="label-bg" x="1175.0" y="1440.0" width="17.8" height="15" rx="4"/>
+<text class="label" x="1183.9" y="1451.5" text-anchor="middle">Ya</text>
+<rect class="label-bg" x="1045.0" y="1631.0" width="129.9" height="15" rx="4"/>
+<text class="label" x="1110.0" y="1642.5" text-anchor="middle">Tidak: tetap berlatih</text>
+<rect class="label-bg" x="965.0" y="1680.0" width="17.8" height="15" rx="4"/>
+<text class="label" x="973.9" y="1691.5" text-anchor="middle">Ya</text>
+<rect class="label-bg" x="750.7" y="1745.0" width="106.3" height="15" rx="4"/>
+<text class="label" x="803.9" y="1756.5" text-anchor="middle">kirimLatihanBatch</text>
+<rect class="label-bg" x="618.2" y="1825.0" width="35.5" height="15" rx="4"/>
+<text class="label" x="636.0" y="1836.5" text-anchor="middle">Tidak</text>
+<rect class="label-bg" x="545.0" y="1874.0" width="17.8" height="15" rx="4"/>
+<text class="label" x="553.9" y="1885.5" text-anchor="middle">Ya</text>
+<rect class="label-bg" x="625.0" y="1905.0" width="17.8" height="15" rx="4"/>
+<text class="label" x="633.9" y="1916.5" text-anchor="middle">Ya</text>
+<rect class="label-bg" x="545.0" y="1954.0" width="35.5" height="15" rx="4"/>
+<text class="label" x="562.8" y="1965.5" text-anchor="middle">Tidak</text>
+<rect class="label-bg" x="545.0" y="2113.0" width="88.6" height="15" rx="4"/>
+<text class="label" x="589.3" y="2124.5" text-anchor="middle">satu transaksi</text>
+<rect class="label-bg" x="637.0" y="2145.0" width="118.1" height="15" rx="4"/>
+<text class="label" x="696.0" y="2156.5" text-anchor="middle">respons + ringkasan</text>
+<rect class="label-bg" x="821.0" y="2265.0" width="183.0" height="15" rx="4"/>
+<text class="label" x="912.5" y="2276.5" text-anchor="middle">Tidak: Berlatih / Remedial Bab</text>
+<rect class="label-bg" x="313.2" y="2225.0" width="135.8" height="15" rx="4"/>
+<text class="label" x="381.1" y="2236.5" text-anchor="middle">Ya: Siap Asesmen Ulang</text>
+<rect class="label-bg" x="217.0" y="2419.0" width="59.1" height="15" rx="4"/>
+<text class="label" x="246.6" y="2430.5" text-anchor="middle">buatToken</text>
+<rect class="label-bg" x="217.0" y="2499.0" width="88.6" height="15" rx="4"/>
+<text class="label" x="261.3" y="2510.5" text-anchor="middle">lisan / kertas</text>
+<rect class="label-bg" x="427.0" y="2579.0" width="59.1" height="15" rx="4"/>
+<text class="label" x="456.6" y="2590.5" text-anchor="middle">masukSesi</text>
+<rect class="label-bg" x="618.2" y="2659.0" width="35.5" height="15" rx="4"/>
+<text class="label" x="636.0" y="2670.5" text-anchor="middle">Tidak</text>
+<rect class="label-bg" x="330.0" y="2659.0" width="124.0" height="15" rx="4"/>
+<text class="label" x="392.0" y="2670.5" text-anchor="middle">Ya: soal tanpa kunci</text>
+<rect class="label-bg" x="427.0" y="2819.0" width="76.8" height="15" rx="4"/>
+<text class="label" x="465.4" y="2830.5" text-anchor="middle">kirimJawaban</text>
+<rect class="label-bg" x="360.2" y="2899.0" width="76.8" height="15" rx="4"/>
+<text class="label" x="398.6" y="2910.5" text-anchor="middle">tinjauanSesi</text>
+<rect class="label-bg" x="217.0" y="2979.0" width="112.2" height="15" rx="4"/>
+<text class="label" x="273.1" y="2990.5" text-anchor="middle">sahkanAsesmenUlang</text>
+<rect class="label-bg" x="545.0" y="3188.0" width="17.8" height="15" rx="4"/>
+<text class="label" x="553.9" y="3199.5" text-anchor="middle">Ya</text>
+<rect class="label-bg" x="625.0" y="3139.0" width="35.5" height="15" rx="4"/>
+<text class="label" x="642.8" y="3150.5" text-anchor="middle">Tidak</text>
+<rect class="label-bg" x="431.2" y="3253.0" width="17.8" height="15" rx="4"/>
+<text class="label" x="440.1" y="3264.5" text-anchor="middle">Ya</text>
+<rect class="label-bg" x="545.0" y="3302.0" width="35.5" height="15" rx="4"/>
+<text class="label" x="562.8" y="3313.5" text-anchor="middle">Tidak</text>
+<rect class="label-bg" x="854.6" y="3373.0" width="135.8" height="15" rx="4"/>
+<text class="label" x="922.5" y="3384.5" text-anchor="middle">unduh paket level baru</text>
+<rect class="label-bg" x="835.0" y="3413.0" width="153.5" height="15" rx="4"/>
+<text class="label" x="911.8" y="3424.5" text-anchor="middle">Tidak: latih bab remedial</text>
+<rect class="label-bg" x="755.0" y="3462.0" width="17.8" height="15" rx="4"/>
+<text class="label" x="763.9" y="3473.5" text-anchor="middle">Ya</text>
+<rect class="label-bg" x="217.0" y="3687.0" width="88.6" height="15" rx="4"/>
+<text class="label" x="261.3" y="3698.5" text-anchor="middle">anonimkanSiswa</text>
+<rect class="label-bg" x="354.3" y="3881.0" width="82.7" height="15" rx="4"/>
+<text class="label" x="395.6" y="3892.5" text-anchor="middle">dasborSekolah</text>
+<rect class="label-bg" x="637.0" y="3881.0" width="65.0" height="15" rx="4"/>
+<text class="label" x="669.5" y="3892.5" text-anchor="middle">raporSiswa</text>
+<rect class="pita-chip" x="18" y="74" width="167" height="22" rx="11"/>
+<text class="pita-judul" x="29" y="89">1 · Persiapan sekolah</text>
+<rect class="pita-chip" x="18" y="588" width="132" height="22" rx="11"/>
+<text class="pita-judul" x="29" y="603">2 · Asesmen Awal</text>
+<rect class="pita-chip" x="18" y="942" width="250" height="22" rx="11"/>
+<text class="pita-judul" x="29" y="957">3 · Latihan offline di HP Bersama</text>
+<rect class="pita-chip" x="18" y="1696" width="132" height="22" rx="11"/>
+<text class="pita-judul" x="29" y="1711">4 · Sinkronisasi</text>
+<rect class="pita-chip" x="18" y="2290" width="201" height="22" rx="11"/>
+<text class="pita-judul" x="29" y="2305">5 · Asesmen Ulang bertoken</text>
+<rect class="pita-chip" x="18" y="3204" width="319" height="22" rx="11"/>
+<text class="pita-judul" x="29" y="3219">6 · Keputusan: naik level atau Remedial Bab</text>
+<rect class="pita-chip" x="18" y="3558" width="208" height="22" rx="11"/>
+<text class="pita-judul" x="29" y="3573">7 · Kelulusan &amp; Anonimisasi</text>
+<rect class="pita-chip" x="18" y="3832" width="305" height="22" rx="11"/>
+<text class="pita-judul" x="29" y="3847">8 · Pelaporan (berjalan sepanjang siklus)</text>
+<g class="node term lane-g"><rect x="25.0" y="122.0" width="184" height="36" rx="18.0"/><text x="117.0" y="144.2" text-anchor="middle"><tspan x="117.0" dy="0">Mulai: tahun ajaran baru</tspan></text></g>
+<g class="node proc lane-g"><rect x="25.0" y="187.5" width="184" height="65" rx="7"/><text x="117.0" y="209.2" text-anchor="middle"><tspan x="117.0" dy="0">Guru Kelas membuat</tspan><tspan x="117.0" dy="15">rombel &amp; mendaftarkan</tspan><tspan x="117.0" dy="15">siswa (tanpa email/HP)</tspan></text></g>
+<g class="node dec lane-s"><polygon points="457.0,220.0 471.0,194.0 603.0,194.0 617.0,220.0 603.0,246.0 471.0,246.0"/><text x="537.0" y="216.7" text-anchor="middle"><tspan x="537.0" dy="0">Siswa aktif di</tspan><tspan x="537.0" dy="15">rombel ≤ 28?</tspan></text></g>
+<g class="node err lane-s"><rect x="655.0" y="200.0" width="184" height="40" rx="7"/><text x="747.0" y="224.2" text-anchor="middle"><tspan x="747.0" dy="0">Ditolak (422)</tspan></text></g>
+<g class="node data lane-s"><rect x="445.0" y="267.5" width="184" height="65" rx="7"/><line class="tanda-data" x1="452.0" y1="267.5" x2="452.0" y2="332.5"/><text x="537.0" y="289.2" text-anchor="middle"><tspan x="537.0" dy="0">Siswa tersimpan:</tspan><tspan x="537.0" dy="15">Belum Asesmen Awal,</tspan><tspan x="537.0" dy="15">tanpa level</tspan></text></g>
+<g class="node proc lane-g"><rect x="25.0" y="355.0" width="184" height="50" rx="7"/><text x="117.0" y="376.7" text-anchor="middle"><tspan x="117.0" dy="0">Guru menyusun bab</tspan><tspan x="117.0" dy="15">&amp; soal per level</tspan></text></g>
+<g class="node dec lane-s"><polygon points="457.0,380.0 471.0,354.0 603.0,354.0 617.0,380.0 603.0,406.0 471.0,406.0"/><text x="537.0" y="376.7" text-anchor="middle"><tspan x="537.0" dy="0">Materi lolos</tspan><tspan x="537.0" dy="15">validasi?</tspan></text></g>
+<g class="node err lane-s"><rect x="655.0" y="360.0" width="184" height="40" rx="7"/><text x="747.0" y="384.2" text-anchor="middle"><tspan x="747.0" dy="0">Ditolak (422)</tspan></text></g>
+<g class="node data lane-s"><rect x="445.0" y="435.0" width="184" height="50" rx="7"/><line class="tanda-data" x1="452.0" y1="435.0" x2="452.0" y2="485.0"/><text x="537.0" y="456.7" text-anchor="middle"><tspan x="537.0" dy="0">Paket Offline per level</tspan><tspan x="537.0" dy="15">(bab, soal, audio)</tspan></text></g>
+<g class="node proc lane-g"><rect x="25.0" y="515.0" width="184" height="50" rx="7"/><text x="117.0" y="536.7" text-anchor="middle"><tspan x="117.0" dy="0">Guru membuat akun</tspan><tspan x="117.0" dy="15">Perangkat Kelas</tspan></text></g>
+<g class="node proc lane-p"><rect x="235.0" y="515.0" width="184" height="50" rx="7"/><text x="327.0" y="536.7" text-anchor="middle"><tspan x="327.0" dy="0">Gawai sekolah login,</tspan><tspan x="327.0" dy="15">terkunci di layar token</tspan></text></g>
+<g class="node data lane-s"><rect x="445.0" y="515.0" width="184" height="50" rx="7"/><line class="tanda-data" x1="452.0" y1="515.0" x2="452.0" y2="565.0"/><text x="537.0" y="536.7" text-anchor="middle"><tspan x="537.0" dy="0">Siswa Binaan bila</tspan><tspan x="537.0" dy="15">disetujui + izin TBM</tspan></text></g>
+<g class="node proc lane-w"><rect x="865.0" y="515.0" width="184" height="50" rx="7"/><text x="957.0" y="536.7" text-anchor="middle"><tspan x="957.0" dy="0">Wali memberi Persetujuan</tspan><tspan x="957.0" dy="15">&amp; Izin Berbagi TBM</tspan></text></g>
+<g class="node proc lane-g"><rect x="25.0" y="621.5" width="184" height="65" rx="7"/><text x="117.0" y="643.2" text-anchor="middle"><tspan x="117.0" dy="0">Guru: Observasi Lisan</tspan><tspan x="117.0" dy="15">(3 indikator) + soal</tspan><tspan x="117.0" dy="15">diagnostik</tspan></text></g>
+<g class="node proc lane-s"><rect x="445.0" y="621.5" width="184" height="65" rx="7"/><text x="537.0" y="643.2" text-anchor="middle"><tspan x="537.0" dy="0">Skor awal = 0,4 × obs.</tspan><tspan x="537.0" dy="15">+ 0,6 × diagnostik</tspan><tspan x="537.0" dy="15">→ rekomendasi level</tspan></text></g>
+<g class="node dec lane-g"><polygon points="37.0,734.0 51.0,708.0 183.0,708.0 197.0,734.0 183.0,760.0 51.0,760.0"/><text x="117.0" y="730.7" text-anchor="middle"><tspan x="117.0" dy="0">Level pilihan guru</tspan><tspan x="117.0" dy="15">= rekomendasi?</tspan></text></g>
+<g class="node proc lane-g"><rect x="25.0" y="789.0" width="184" height="50" rx="7"/><text x="117.0" y="810.7" text-anchor="middle"><tspan x="117.0" dy="0">Wajib menulis</tspan><tspan x="117.0" dy="15">catatan pedagogis</tspan></text></g>
+<g class="node dec lane-s"><polygon points="457.0,814.0 471.0,788.0 603.0,788.0 617.0,814.0 603.0,840.0 471.0,840.0"/><text x="537.0" y="810.7" text-anchor="middle"><tspan x="537.0" dy="0">Teks bebas istilah</tspan><tspan x="537.0" dy="15">klinis?</tspan></text></g>
+<g class="node err lane-s"><rect x="655.0" y="794.0" width="184" height="40" rx="7"/><text x="747.0" y="818.2" text-anchor="middle"><tspan x="747.0" dy="0">Ditolak (422)</tspan></text></g>
+<g class="node data lane-s"><rect x="445.0" y="869.0" width="184" height="50" rx="7"/><line class="tanda-data" x1="452.0" y1="869.0" x2="452.0" y2="919.0"/><text x="537.0" y="890.7" text-anchor="middle"><tspan x="537.0" dy="0">Pengesahan: level aktif</tspan><tspan x="537.0" dy="15">terisi, status Berlatih</tspan></text></g>
+<g class="node proc lane-w"><rect x="865.0" y="983.0" width="184" height="50" rx="7"/><text x="957.0" y="1004.7" text-anchor="middle"><tspan x="957.0" dy="0">Pendamping login online,</tspan><tspan x="957.0" dy="15">unduh profil &amp; paket</tspan></text></g>
+<g class="node dec lane-s"><polygon points="457.0,1088.0 471.0,1062.0 603.0,1062.0 617.0,1088.0 603.0,1114.0 471.0,1114.0"/><text x="537.0" y="1084.7" text-anchor="middle"><tspan x="537.0" dy="0">Boleh unduh</tspan><tspan x="537.0" dy="15">paket?</tspan></text></g>
+<g class="node err lane-s"><rect x="655.0" y="1055.5" width="184" height="65" rx="7"/><text x="747.0" y="1077.2" text-anchor="middle"><tspan x="747.0" dy="0">Ditolak: 422 belum</tspan><tspan x="747.0" dy="15">asesmen awal, 403 di</tspan><tspan x="747.0" dy="15">atas level aktif</tspan></text></g>
+<g class="node proc lane-s"><rect x="445.0" y="1143.0" width="184" height="50" rx="7"/><text x="537.0" y="1164.7" text-anchor="middle"><tspan x="537.0" dy="0">Kirim profil (hash PIN,</tspan><tspan x="537.0" dy="15">status bab) + paket</tspan></text></g>
+<g class="node data lane-a"><rect x="1075.0" y="1223.0" width="184" height="50" rx="7"/><line class="tanda-data" x1="1082.0" y1="1223.0" x2="1082.0" y2="1273.0"/><text x="1167.0" y="1244.7" text-anchor="middle"><tspan x="1167.0" dy="0">Tersimpan di HP (drift):</tspan><tspan x="1167.0" dy="15">profil anak &amp; paket</tspan></text></g>
+<g class="node proc lane-a"><rect x="1075.0" y="1303.0" width="184" height="50" rx="7"/><text x="1167.0" y="1324.7" text-anchor="middle"><tspan x="1167.0" dy="0">Offline: Ganti Profil</tspan><tspan x="1167.0" dy="15">Anak, ketik PIN</tspan></text></g>
+<g class="node dec lane-a"><polygon points="1087.0,1408.0 1101.0,1382.0 1233.0,1382.0 1247.0,1408.0 1233.0,1434.0 1101.0,1434.0"/><text x="1167.0" y="1404.7" text-anchor="middle"><tspan x="1167.0" dy="0">PIN Profil</tspan><tspan x="1167.0" dy="15">benar?</tspan></text></g>
+<g class="node warn lane-w"><rect x="865.0" y="1383.0" width="184" height="50" rx="7"/><text x="957.0" y="1404.7" text-anchor="middle"><tspan x="957.0" dy="0">5× salah:</tspan><tspan x="957.0" dy="15">jeda 30 detik</tspan></text></g>
+<g class="node proc lane-a"><rect x="1075.0" y="1455.5" width="184" height="65" rx="7"/><text x="1167.0" y="1477.2" text-anchor="middle"><tspan x="1167.0" dy="0">Anak mengerjakan bab</tspan><tspan x="1167.0" dy="15">pilihan: 10 soal A/B/C,</tspan><tspan x="1167.0" dy="15">audio dari paket</tspan></text></g>
+<g class="node data lane-a"><rect x="1075.0" y="1535.5" width="184" height="65" rx="7"/><line class="tanda-data" x1="1082.0" y1="1535.5" x2="1082.0" y2="1600.5"/><text x="1167.0" y="1557.2" text-anchor="middle"><tspan x="1167.0" dy="0">Skor masuk Antrean</tspan><tspan x="1167.0" dy="15">Tertunda (UUID v4,</tspan><tspan x="1167.0" dy="15">waktu kerja asli)</tspan></text></g>
+<g class="node dec lane-w"><polygon points="877.0,1648.0 891.0,1622.0 1023.0,1622.0 1037.0,1648.0 1023.0,1674.0 891.0,1674.0"/><text x="957.0" y="1644.7" text-anchor="middle"><tspan x="957.0" dy="0">Ada sinyal</tspan><tspan x="957.0" dy="15">internet?</tspan></text></g>
+<g class="node proc lane-w"><rect x="865.0" y="1729.5" width="184" height="65" rx="7"/><text x="957.0" y="1751.2" text-anchor="middle"><tspan x="957.0" dy="0">Kirim antrean per batch</tspan><tspan x="957.0" dy="15">(otomatis / Sinkronkan</tspan><tspan x="957.0" dy="15">Sekarang)</tspan></text></g>
+<g class="node dec lane-s"><polygon points="457.0,1842.0 471.0,1816.0 603.0,1816.0 617.0,1842.0 603.0,1868.0 471.0,1868.0"/><text x="537.0" y="1838.7" text-anchor="middle"><tspan x="537.0" dy="0">Item boleh dikirim</tspan><tspan x="537.0" dy="15">pendamping ini?</tspan></text></g>
+<g class="node err lane-s"><rect x="655.0" y="1817.0" width="184" height="50" rx="7"/><text x="747.0" y="1838.7" text-anchor="middle"><tspan x="747.0" dy="0">Item ditolak,</tspan><tspan x="747.0" dy="15">batch tetap jalan</tspan></text></g>
+<g class="node dec lane-s"><polygon points="457.0,1922.0 471.0,1896.0 603.0,1896.0 617.0,1922.0 603.0,1948.0 471.0,1948.0"/><text x="537.0" y="1918.7" text-anchor="middle"><tspan x="537.0" dy="0">UUID percobaan</tspan><tspan x="537.0" dy="15">sudah ada?</tspan></text></g>
+<g class="node proc lane-s"><rect x="655.0" y="1897.0" width="184" height="50" rx="7"/><text x="747.0" y="1918.7" text-anchor="middle"><tspan x="747.0" dy="0">Hanya di-ack</tspan><tspan x="747.0" dy="15">(tanpa duplikat)</tspan></text></g>
+<g class="node data lane-s"><rect x="445.0" y="1977.0" width="184" height="50" rx="7"/><line class="tanda-data" x1="452.0" y1="1977.0" x2="452.0" y2="2027.0"/><text x="537.0" y="1998.7" text-anchor="middle"><tspan x="537.0" dy="0">INSERT riwayat latihan</tspan><tspan x="537.0" dy="15">(hanya tambah)</tspan></text></g>
+<g class="node proc lane-s"><rect x="445.0" y="2057.0" width="184" height="50" rx="7"/><text x="537.0" y="2078.7" text-anchor="middle"><tspan x="537.0" dy="0">Hitung ulang status bab:</tspan><tspan x="537.0" dy="15">skor bab = skor tertinggi</tspan></text></g>
+<g class="node note lane-s"><rect x="655.0" y="2049.5" width="184" height="65" rx="7"/><text x="747.0" y="2071.2" text-anchor="middle"><tspan x="747.0" dy="0">Remedial hilang hanya</tspan><tspan x="747.0" dy="15">oleh latihan tuntas</tspan><tspan x="747.0" dy="15">sesudah penanda</tspan></text></g>
+<g class="node proc lane-s"><rect x="445.0" y="2137.0" width="184" height="50" rx="7"/><text x="537.0" y="2158.7" text-anchor="middle"><tspan x="537.0" dy="0">Hitung ulang progres</tspan><tspan x="537.0" dy="15">level &amp; status belajar</tspan></text></g>
+<g class="node dec lane-s"><polygon points="457.0,2242.0 471.0,2216.0 603.0,2216.0 617.0,2242.0 603.0,2268.0 471.0,2268.0"/><text x="537.0" y="2238.7" text-anchor="middle"><tspan x="537.0" dy="0">Progres ≥ 85% dan</tspan><tspan x="537.0" dy="15">tanpa remedial?</tspan></text></g>
+<g class="node proc lane-w"><rect x="865.0" y="2209.5" width="184" height="65" rx="7"/><text x="957.0" y="2231.2" text-anchor="middle"><tspan x="957.0" dy="0">HP terima ack: antrean</tspan><tspan x="957.0" dy="15">Diterima, profil yang</tspan><tspan x="957.0" dy="15">dicabut dihapus</tspan></text></g>
+<g class="node proc lane-g"><rect x="25.0" y="2331.0" width="184" height="50" rx="7"/><text x="117.0" y="2352.7" text-anchor="middle"><tspan x="117.0" dy="0">Dasbor guru: lencana</tspan><tspan x="117.0" dy="15">Siap Asesmen Ulang</tspan></text></g>
+<g class="node proc lane-g"><rect x="25.0" y="2411.0" width="184" height="50" rx="7"/><text x="117.0" y="2432.7" text-anchor="middle"><tspan x="117.0" dy="0">Guru membuat Token</tspan><tspan x="117.0" dy="15">Sesi Asesmen</tspan></text></g>
+<g class="node data lane-s"><rect x="445.0" y="2403.5" width="184" height="65" rx="7"/><line class="tanda-data" x1="452.0" y1="2403.5" x2="452.0" y2="2468.5"/><text x="537.0" y="2425.2" text-anchor="middle"><tspan x="537.0" dy="0">Sesi Menunggu: token</tspan><tspan x="537.0" dy="15">4 digit, 60 menit,</tspan><tspan x="537.0" dy="15">sekali pakai</tspan></text></g>
+<g class="node note lane-s"><rect x="655.0" y="2403.5" width="184" height="65" rx="7"/><text x="747.0" y="2425.2" text-anchor="middle"><tspan x="747.0" dy="0">Antrean tertunda di HP</tspan><tspan x="747.0" dy="15">lain tidak menahan</tspan><tspan x="747.0" dy="15">token</tspan></text></g>
+<g class="node proc lane-g"><rect x="25.0" y="2491.0" width="184" height="50" rx="7"/><text x="117.0" y="2512.7" text-anchor="middle"><tspan x="117.0" dy="0">Guru memberikan</tspan><tspan x="117.0" dy="15">token ke anak</tspan></text></g>
+<g class="node proc lane-p"><rect x="235.0" y="2563.5" width="184" height="65" rx="7"/><text x="327.0" y="2585.2" text-anchor="middle"><tspan x="327.0" dy="0">Anak mengetik token</tspan><tspan x="327.0" dy="15">(5× salah: kunci</tspan><tspan x="327.0" dy="15">60 detik)</tspan></text></g>
+<g class="node dec lane-s"><polygon points="457.0,2676.0 471.0,2650.0 603.0,2650.0 617.0,2676.0 603.0,2702.0 471.0,2702.0"/><text x="537.0" y="2672.7" text-anchor="middle"><tspan x="537.0" dy="0">Token aktif &amp;</tspan><tspan x="537.0" dy="15">rombel sama?</tspan></text></g>
+<g class="node err lane-s"><rect x="655.0" y="2643.5" width="184" height="65" rx="7"/><text x="747.0" y="2665.2" text-anchor="middle"><tspan x="747.0" dy="0">Ditolak: 422 lewat</tspan><tspan x="747.0" dy="15">waktu/terpakai, 403</tspan><tspan x="747.0" dy="15">rombel lain</tspan></text></g>
+<g class="node proc lane-p"><rect x="235.0" y="2723.5" width="184" height="65" rx="7"/><text x="327.0" y="2745.2" text-anchor="middle"><tspan x="327.0" dy="0">Nama panggilan + soal</tspan><tspan x="327.0" dy="15">semua bab level aktif</tspan><tspan x="327.0" dy="15">(2–3 per bab)</tspan></text></g>
+<g class="node proc lane-p"><rect x="235.0" y="2811.0" width="184" height="50" rx="7"/><text x="327.0" y="2832.7" text-anchor="middle"><tspan x="327.0" dy="0">Anak menjawab,</tspan><tspan x="327.0" dy="15">jawaban dikirim</tspan></text></g>
+<g class="node data lane-s"><rect x="445.0" y="2891.0" width="184" height="50" rx="7"/><line class="tanda-data" x1="452.0" y1="2891.0" x2="452.0" y2="2941.0"/><text x="537.0" y="2912.7" text-anchor="middle"><tspan x="537.0" dy="0">Sesi Dikirim:</tspan><tspan x="537.0" dy="15">skor per bab dihitung</tspan></text></g>
+<g class="node proc lane-g"><rect x="25.0" y="2963.5" width="184" height="65" rx="7"/><text x="117.0" y="2985.2" text-anchor="middle"><tspan x="117.0" dy="0">Guru meninjau skor bab,</tspan><tspan x="117.0" dy="15">Observasi Lisan (L1),</tspan><tspan x="117.0" dy="15">catatan, mengesahkan</tspan></text></g>
+<g class="node proc lane-s"><rect x="445.0" y="3043.5" width="184" height="65" rx="7"/><text x="537.0" y="3065.2" text-anchor="middle"><tspan x="537.0" dy="0">Nilai Total: rata-rata</tspan><tspan x="537.0" dy="15">skor bab (L1: 0,4 obs.</tspan><tspan x="537.0" dy="15">+ 0,6 rata-rata bab)</tspan></text></g>
+<g class="node dec lane-s"><polygon points="457.0,3156.0 471.0,3130.0 603.0,3130.0 617.0,3156.0 603.0,3182.0 471.0,3182.0"/><text x="537.0" y="3152.7" text-anchor="middle"><tspan x="537.0" dy="0">Nilai Total</tspan><tspan x="537.0" dy="15">≥ 80,00?</tspan></text></g>
+<g class="node dec lane-s"><polygon points="457.0,3270.0 471.0,3244.0 603.0,3244.0 617.0,3270.0 603.0,3296.0 471.0,3296.0"/><text x="537.0" y="3266.7" text-anchor="middle"><tspan x="537.0" dy="0">Level aktif</tspan><tspan x="537.0" dy="15">= Level 3?</tspan></text></g>
+<g class="node warn lane-s"><rect x="655.0" y="3237.5" width="184" height="65" rx="7"/><text x="747.0" y="3259.2" text-anchor="middle"><tspan x="747.0" dy="0">Bab &lt; 80: Remedial Bab</tspan><tspan x="747.0" dy="15">Bab ≥ 80: tuntas</tspan><tspan x="747.0" dy="15">(sumber asesmen)</tspan></text></g>
+<g class="node term lane-g"><rect x="25.0" y="3332.0" width="184" height="36" rx="18.0"/><text x="117.0" y="3354.2" text-anchor="middle"><tspan x="117.0" dy="0">Lulus Fase</tspan></text></g>
+<g class="node proc lane-s"><rect x="445.0" y="3317.5" width="184" height="65" rx="7"/><text x="537.0" y="3339.2" text-anchor="middle"><tspan x="537.0" dy="0">Naik satu level:</tspan><tspan x="537.0" dy="15">progres 0, gagal</tspan><tspan x="537.0" dy="15">beruntun 0</tspan></text></g>
+<g class="node warn lane-s"><rect x="655.0" y="3325.0" width="184" height="50" rx="7"/><text x="747.0" y="3346.7" text-anchor="middle"><tspan x="747.0" dy="0">Status Remedial Bab,</tspan><tspan x="747.0" dy="15">gagal beruntun + 1</tspan></text></g>
+<g class="node dec lane-s"><polygon points="667.0,3430.0 681.0,3404.0 813.0,3404.0 827.0,3430.0 813.0,3456.0 681.0,3456.0"/><text x="747.0" y="3426.7" text-anchor="middle"><tspan x="747.0" dy="0">Gagal beruntun</tspan><tspan x="747.0" dy="15">≥ 3?</tspan></text></g>
+<g class="node warn lane-s"><rect x="655.0" y="3477.5" width="184" height="65" rx="7"/><text x="747.0" y="3499.2" text-anchor="middle"><tspan x="747.0" dy="0">Perlu Pendampingan</tspan><tspan x="747.0" dy="15">Khusus Guru &amp;</tspan><tspan x="747.0" dy="15">Orang Tua</tspan></text></g>
+<g class="node proc lane-g"><rect x="25.0" y="3591.5" width="184" height="65" rx="7"/><text x="117.0" y="3613.2" text-anchor="middle"><tspan x="117.0" dy="0">Guru menandai siswa</tspan><tspan x="117.0" dy="15">Lulus / Pindah (keluar</tspan><tspan x="117.0" dy="15">dari kuota rombel)</tspan></text></g>
+<g class="node danger lane-g"><rect x="25.0" y="3671.5" width="184" height="65" rx="7"/><text x="117.0" y="3693.2" text-anchor="middle"><tspan x="117.0" dy="0">Kepala Sekolah</tspan><tspan x="117.0" dy="15">menjalankan Anonimisasi</tspan><tspan x="117.0" dy="15">(ketik nama siswa)</tspan></text></g>
+<g class="node data lane-s"><rect x="445.0" y="3671.5" width="184" height="65" rx="7"/><line class="tanda-data" x1="452.0" y1="3671.5" x2="452.0" y2="3736.5"/><text x="537.0" y="3693.2" text-anchor="middle"><tspan x="537.0" dy="0">Identitas jadi pseudonim,</tspan><tspan x="537.0" dy="15">PIN &amp; persetujuan</tspan><tspan x="537.0" dy="15">dihapus; skor tetap</tspan></text></g>
+<g class="node term lane-s"><rect x="445.0" y="3766.0" width="184" height="36" rx="18.0"/><text x="537.0" y="3788.2" text-anchor="middle"><tspan x="537.0" dy="0">Selesai</tspan></text></g>
+<g class="node proc lane-g"><rect x="25.0" y="3865.5" width="184" height="65" rx="7"/><text x="117.0" y="3887.2" text-anchor="middle"><tspan x="117.0" dy="0">Dasbor guru &amp; kepala</tspan><tspan x="117.0" dy="15">sekolah + Metrik</tspan><tspan x="117.0" dy="15">Dampak MD-01..05</tspan></text></g>
+<g class="node proc lane-s"><rect x="445.0" y="3865.5" width="184" height="65" rx="7"/><text x="537.0" y="3887.2" text-anchor="middle"><tspan x="537.0" dy="0">Rapor &amp; dasbor</tspan><tspan x="537.0" dy="15">agregat, tanpa</tspan><tspan x="537.0" dy="15">peringkat</tspan></text></g>
+<g class="node proc lane-w"><rect x="865.0" y="3865.5" width="184" height="65" rx="7"/><text x="957.0" y="3887.2" text-anchor="middle"><tspan x="957.0" dy="0">Rapor anak (Wali);</tspan><tspan x="957.0" dy="15">bab belum tuntas</tspan><tspan x="957.0" dy="15">(Relawan TBM)</tspan></text></g>
+</svg>
+      </div>
+      <figcaption>Antrean tertunda di HP lain tidak pernah menahan token Asesmen Ulang (ADR-0003). Persetujuan Wali tidak menahan asesmen atau latihan; ia hanya membuka akses Relawan TBM. Mode Demo (<code>DEMO_MODE=true</code>) tidak digambar karena tidak mengubah alur.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2 class="teks">Aturan di setiap fase</h2>
+    <div class="fase-grid">
+      <article class="fase">
+        <div class="no">Fase 1</div><h3>Persiapan sekolah</h3>
+        <ul>
+          <li>Rombel memuat paling banyak <span class="ambang">28</span> siswa berstatus keanggotaan Aktif. Siswa ke-29 ditolak 422.</li>
+          <li>Data siswa tanpa email atau no. HP. Status awal Belum Asesmen Awal, Persetujuan Wali Menunggu.</li>
+          <li>Validasi materi: bab Literasi minimal 40% soal Pemahaman Isi, soal Level 1 wajib file audio (≤ 50 KB), paket per bab ≤ 1.536 KB dihitung server.</li>
+          <li>Akun Perangkat Kelas dibuat guru, terikat satu rombel, dan hanya bisa membuka layar token.</li>
+          <li>Siswa Binaan = persetujuan Disetujui dan Izin Berbagi TBM aktif.</li>
+        </ul>
+        <div class="ep"><code>rombelPdp.daftarkanSiswa</code> <code>materiPaket.simpanBab</code> <code>rombelPdp.buatPerangkatKelas</code> <code>rombelPdp.simpanPersetujuanWali</code></div>
+      </article>
+      <article class="fase">
+        <div class="no">Fase 2</div><h3>Asesmen Awal</h3>
+        <ul>
+          <li>Skor awal = 0,4 × rata-rata 3 indikator Observasi Lisan + 0,6 × skor diagnostik.</li>
+          <li>Rekomendasi: &lt; <span class="ambang">55</span> Level 1; 55–79,99 Level 2; ≥ <span class="ambang">80</span> Level 3.</li>
+          <li>Guru boleh memilih level lain, asal menulis catatan pedagogis. Istilah klinis di teks bebas ditolak 422.</li>
+          <li>Pengesahan mengisi level aktif dan status menjadi Berlatih. Sebelum itu siswa tidak bisa mengunduh paket.</li>
+          <li>Contoh: observasi 70/60/65 dan diagnostik 50 → 56 → Level 2.</li>
+        </ul>
+        <div class="ep"><code>asesmen.sahkanAsesmenAwal</code></div>
+      </article>
+      <article class="fase">
+        <div class="no">Fase 3</div><h3>Latihan offline di HP Bersama</h3>
+        <ul>
+          <li>Selagi online, pendamping mengunduh profil anak yang berhak (hash dan salt PIN, status bab) dan Paket Offline level aktif. Paket dipakai bersama oleh semua profil di level yang sama.</li>
+          <li>PIN Profil diverifikasi offline (PBKDF2). PIN memisahkan profil, bukan pengaman data. Setelah 5 kali salah ada jeda 30 detik.</li>
+          <li>Setiap bab berisi 10 soal A/B/C, bebas urutan, boleh diulang tanpa batas. Bab di atas level aktif ditolak 403.</li>
+          <li>Setiap Percobaan Latihan masuk Antrean Tertunda dengan UUID v4 dan waktu kerja menurut jam HP. Progres di HP hanya perkiraan.</li>
+        </ul>
+        <div class="ep"><code>materiPaket.profilAnakPerangkat</code> <code>materiPaket.paketOffline</code></div>
+      </article>
+      <article class="fase">
+        <div class="no">Fase 4</div><h3>Sinkronisasi</h3>
+        <ul>
+          <li>Otorisasi per item: Wali hanya untuk anaknya; Relawan TBM untuk Siswa Binaan, atau percobaan yang dikerjakan sebelum izin dicabut. Item tak berhak ditolak tanpa menggagalkan batch.</li>
+          <li>UUID yang sudah ada tidak disisipkan ulang, tetapi tetap di-ack.</li>
+          <li>Skor Bab = skor tertinggi. Bab Tuntas bila Skor Bab ≥ <span class="ambang">80</span> (ambang bab) atau skor asesmen ulang terakhir ≥ 80, dan tidak sedang remedial.</li>
+          <li>Status, dihitung dalam transaksi yang sama: ada bab remedial → Remedial Bab; Progres Level ≥ <span class="ambang">85</span> → Siap Asesmen Ulang; selain itu Berlatih.</li>
+          <li>Respons berisi <code>ack_ids</code>, ringkasan siswa, dan <code>profil_dicabut</code>; HP menghapus profil yang dicabut.</li>
+        </ul>
+        <div class="ep"><code>sinkronisasi.kirimLatihanBatch</code></div>
+      </article>
+      <article class="fase">
+        <div class="no">Fase 5</div><h3>Asesmen Ulang bertoken</h3>
+        <ul>
+          <li>Token 4 digit hanya untuk siswa Siap Asesmen Ulang, unik di rombel, berlaku 60 menit, sekali pakai.</li>
+          <li>Perangkat Kelas menukar token dengan soal semua bab di level aktif (2–3 soal per bab), tanpa kunci jawaban. Ia tidak bisa membaca daftar siswa atau skor.</li>
+          <li>Status sesi: Menunggu → Dikerjakan → Dikirim → Disahkan.</li>
+          <li>Nilai Total Level 2/3 = rata-rata skor per bab. Level 1 = 0,4 × rata-rata Observasi Lisan + 0,6 × rata-rata skor bab; observasi wajib diisi.</li>
+        </ul>
+        <div class="ep"><code>asesmen.buatToken</code> <code>asesmen.masukSesi</code> <code>asesmen.kirimJawaban</code> <code>asesmen.tinjauanSesi</code> <code>asesmen.sahkanAsesmenUlang</code></div>
+      </article>
+      <article class="fase">
+        <div class="no">Fase 6</div><h3>Naik level atau Remedial Bab</h3>
+        <ul>
+          <li>Nilai Total ≥ <span class="ambang">80,00</span>: naik satu level, progres 0, gagal beruntun 0, penanda pendampingan dimatikan. Lulus di Level 3 berarti Lulus Fase.</li>
+          <li>Gagal: bab dengan skor &lt; 80 diberi penanda Remedial Bab, bab ≥ 80 menjadi tuntas (sumber asesmen), gagal beruntun bertambah satu.</li>
+          <li>Gagal 3 kali berturut-turut: Perlu Pendampingan Khusus Guru &amp; Orang Tua, tanpa label klinis.</li>
+          <li>Penanda remedial hanya hilang oleh latihan tuntas yang waktu kerjanya sesudah penanda dipasang.</li>
+          <li>Contoh Level 2: Bab 1 = 90, Bab 2 = 55 → 72,50 → hanya Bab 2 remedial.</li>
+        </ul>
+        <div class="ep"><code>asesmen.sahkanAsesmenUlang</code></div>
+      </article>
+      <article class="fase">
+        <div class="no">Fase 7</div><h3>Kelulusan &amp; Anonimisasi</h3>
+        <ul>
+          <li>Guru menandai siswa Lulus atau Pindah. Siswa keluar dari kuota rombel dan tidak bisa berlatih lagi.</li>
+          <li>Kepala Sekolah menjalankan Anonimisasi: nama dan NISN jadi pseudonim, tanggal lahir dikosongkan, PIN, persetujuan, dan form fisik dihapus. Riwayat skor tetap untuk statistik.</li>
+          <li>Tidak dapat dibatalkan, jadi butuh konfirmasi dengan mengetik nama siswa. Siswa Aktif ditolak 422.</li>
+        </ul>
+        <div class="ep"><code>rombelPdp.ubahStatusKeanggotaan</code> <code>rombelPdp.anonimkanSiswa</code></div>
+      </article>
+      <article class="fase">
+        <div class="no">Fase 8</div><h3>Pelaporan</h3>
+        <ul>
+          <li>Rapor anak untuk Wali (anak lain ditolak 403). Relawan TBM hanya menerima level, status, progres, dan bab belum tuntas milik Siswa Binaan.</li>
+          <li>Dasbor guru menampilkan lencana per siswa dan waktu sinkron terakhir per perangkat pendamping.</li>
+          <li>Dasbor Kepala Sekolah: kepatuhan kuota, persetujuan wali, kenaikan level, sebaran level, dan Metrik Dampak MD-01 sampai MD-05. Tidak ada peringkat dalam bentuk apa pun.</li>
+        </ul>
+        <div class="ep"><code>pelaporan.raporSiswa</code> <code>pelaporan.dasborSekolah</code></div>
+      </article>
+    </div>
+  </section>
+
+  <footer class="teks">
+    <p>Sumber: <code>docs/prd.md</code> §4–§9, ADR-0002 (status bab terpisah), ADR-0003 (aturan sinkronisasi), ADR-0004 (PIN), ADR-0005 (Perangkat Kelas), ADR-0008 (Flutter + Serverpod).</p>
+    <p>Bila PRD berubah, perbarui diagram ini dalam perubahan yang sama.</p>
+  </footer>
+</div>

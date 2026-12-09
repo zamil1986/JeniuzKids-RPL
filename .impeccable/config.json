@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "docs/roadmap-visual.html"
+        ],
+        "createdAt": "2026-11-21T07:43:22.263Z",
+        "reason": "Claude triage: analyzer pairs dark-theme tokens with light-theme surfaces or default black; every text/background pair in this page comes from one theme's token set (light values verified in packages/tampilan kontras_test)"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "docs/alur-sistem.html"
+        ],
+        "createdAt": "2026-11-21T09:16:53.671Z",
+        "reason": "Claude: detector pairs dark-theme tokens with light surfaces and reads CSS-filled SVG text as #000; palette is ADR-0009 tokens with per-theme values"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "docs/alur-sistem.html"
+        ],
+        "createdAt": "2026-11-21T09:17:04.004Z",
+        "reason": "Claude: 11px is SVG diagram annotation (lane subtitles, arrow labels) at full drawn size, not body text"
+      }
+    ]
+  }
+}
