@@ -28,3 +28,7 @@ Output:
 - [ ] Gagal ke-3 berturut → pendampingan hidup, dan teksnya "Perlu Pendampingan Khusus Guru & Orang Tua".
 - [ ] 9/10 (Bab 10 tidak pernah dilatih), gagal, skor Bab 10 = 85 → Bab 10 tuntas dengan sumber ASESMEN.
 - [ ] Level 1 tanpa observasi → `ERR_OBSERVASI_WAJIB`.
+
+## Comments
+
+- (dari review tiket 15) `asesmenUlangGagal` di `packages/domain` selalu memberi `REMEDIAL_BAB`, sesuai diagram PRD §5.5. Di Level 1, siswa bisa gagal karena Observasi Lisan walaupun semua bab ≥ 80. Akibatnya tidak ada bab remedial, tetapi status tetap `REMEDIAL_BAB` sampai status bab berubah. Putuskan di tiket ini: panggil `hitungUlangStatusBelajar` sesudah remedial diterapkan, atau catat sebagai asumsi di PRD §13.
