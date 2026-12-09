@@ -5,75 +5,75 @@ soal:
   - jenis: DEKODE_KATA
     pertanyaan: "Huruf apa yang ada di awal kata 'ayam'?"
     teks_audio_prompt: "Dengarkan. Ayam. Huruf apa yang ada di awal kata ayam?"
-    opsi: {a: "a", b: "i", c: "o"}
-    kunci: A
+    opsi: {a: "o", b: "a", c: "i"}
+    kunci: B
   - jenis: DEKODE_KATA
     pertanyaan: "Pilih tulisan 'buku'."
     teks_audio_prompt: "Dengarkan. Buku. Pilih tulisan buku."
-    opsi: {a: "baku", b: "buku", c: "kuku"}
+    opsi: {a: "kuku", b: "buku", c: "baku"}
     kunci: B
   - jenis: DEKODE_KATA
     pertanyaan: "Pilih tulisan 'sepatu'."
     teks_audio_prompt: "Dengarkan. Sepatu. Pilih tulisan sepatu."
-    opsi: {a: "sepeda", b: "sapu", c: "sepatu"}
-    kunci: C
+    opsi: {a: "sepatu", b: "sapu", c: "sepeda"}
+    kunci: A
   - jenis: DEKODE_KATA
     pertanyaan: "Pilih kalimat 'Adik minum susu'."
     teks_audio_prompt: "Dengarkan. Adik minum susu. Pilih kalimat itu."
-    opsi: {a: "Adik minum susu", b: "Adik makan sayur", c: "Ibu minum teh"}
-    kunci: A
+    opsi: {a: "Ibu minum teh", b: "Adik minum susu", c: "Adik makan sayur"}
+    kunci: B
   - jenis: PEMAHAMAN_ISI
     pertanyaan: "Baca: 'Kucing tidur di kursi.' Di mana kucing tidur?"
     teks_audio_prompt: "Kucing tidur di kursi. Di mana kucing tidur?"
-    opsi: {a: "di meja", b: "di kursi", c: "di lantai"}
-    kunci: B
+    opsi: {a: "di kursi", b: "di lantai", c: "di meja"}
+    kunci: A
   - jenis: PEMAHAMAN_ISI
     pertanyaan: "Baca: 'Dayu menanam jagung di ladang. Setiap pagi Dayu menyiram jagung itu.' Apa yang Dayu siram setiap pagi?"
     teks_audio_prompt: "Bacalah kalimat di layar. Apa yang Dayu siram setiap pagi?"
-    opsi: {a: "bunga", b: "padi", c: "jagung"}
-    kunci: C
+    opsi: {a: "bunga", b: "jagung", c: "padi"}
+    kunci: B
   - jenis: PEMAHAMAN_ISI
     pertanyaan: "Baca: 'Hujan turun deras sejak sore. Rudi tidak jadi bermain layang-layang.' Mengapa Rudi tidak bermain layang-layang?"
     teks_audio_prompt: "Bacalah kalimat di layar. Mengapa Rudi tidak bermain layang-layang?"
-    opsi: {a: "karena hujan", b: "karena lapar", c: "karena layang-layangnya hilang"}
-    kunci: A
+    opsi: {a: "karena layang-layangnya hilang", b: "karena lapar", c: "karena hujan"}
+    kunci: C
   - jenis: PEMAHAMAN_ISI
     pertanyaan: "Baca: 'Lala menabung sedikit demi sedikit. Setelah satu bulan, uangnya cukup untuk membeli buku cerita.' Apa pesan cerita ini?"
     teks_audio_prompt: "Bacalah kalimat di layar. Apa pesan cerita ini?"
-    opsi: {a: "Buku cerita itu mahal.", b: "Menabung membuat keinginan tercapai.", c: "Lala tidak suka membaca."}
-    kunci: B
+    opsi: {a: "Lala tidak suka membaca.", b: "Buku cerita itu mahal.", c: "Menabung membuat keinginan tercapai."}
+    kunci: C
   - jenis: HITUNG_DASAR
     pertanyaan: "Bilangan apa sesudah 4?"
     teks_audio_prompt: "Bilangan apa sesudah empat?"
-    opsi: {a: "3", b: "6", c: "5"}
-    kunci: C
+    opsi: {a: "5", b: "3", c: "6"}
+    kunci: A
   - jenis: HITUNG_DASAR
     pertanyaan: "3 + 4 = ..."
     teks_audio_prompt: "Tiga tambah empat sama dengan berapa?"
-    opsi: {a: "7", b: "6", c: "8"}
-    kunci: A
+    opsi: {a: "8", b: "7", c: "6"}
+    kunci: B
   - jenis: HITUNG_DASAR
     pertanyaan: "9 - 5 = ..."
     teks_audio_prompt: "Sembilan kurang lima sama dengan berapa?"
-    opsi: {a: "5", b: "4", c: "14"}
-    kunci: B
+    opsi: {a: "14", b: "5", c: "4"}
+    kunci: C
   - jenis: HITUNG_DASAR
     pertanyaan: "23 + 15 = ..."
     teks_audio_prompt: "Dua puluh tiga tambah lima belas sama dengan berapa?"
-    opsi: {a: "28", b: "37", c: "38"}
+    opsi: {a: "37", b: "28", c: "38"}
     kunci: C
   - jenis: HITUNG_DASAR
     pertanyaan: "4 × 3 = ..."
     teks_audio_prompt: "Empat kali tiga sama dengan berapa?"
-    opsi: {a: "12", b: "7", c: "43"}
-    kunci: A
+    opsi: {a: "43", b: "12", c: "7"}
+    kunci: B
   - jenis: CERITA_KONTEKSTUAL
     pertanyaan: "Tono punya 15 kelereng. Dia kalah bermain dan kehilangan 6 kelereng. Berapa kelereng Tono sekarang?"
     teks_audio_prompt: "Tono punya lima belas kelereng. Dia kehilangan enam kelereng. Berapa kelereng Tono sekarang?"
-    opsi: {a: "21", b: "9", c: "11"}
-    kunci: B
+    opsi: {a: "11", b: "21", c: "9"}
+    kunci: C
   - jenis: CERITA_KONTEKSTUAL
     pertanyaan: "Satu ikat sawi berisi 5 batang. Bu Inah membeli 4 ikat. Berapa batang sawi semuanya?"
     teks_audio_prompt: "Satu ikat sawi berisi lima batang. Bu Inah membeli empat ikat. Berapa batang sawi semuanya?"
-    opsi: {a: "9", b: "54", c: "20"}
-    kunci: C
+    opsi: {a: "20", b: "9", c: "54"}
+    kunci: A

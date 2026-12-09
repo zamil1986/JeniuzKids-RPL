@@ -138,6 +138,11 @@ StatusBab terapkanPercobaanLatihan(
   );
 }
 
+/// Apakah satu percobaan latihan tuntas: skornya ≥ ambang lulus bab
+/// setelah dibulatkan 2 desimal (`riwayat_latihan.is_tuntas`, PRD §5.4).
+bool percobaanTuntas({required double skor, required double ambangLulusBab}) =>
+    _capai(skor, ambangLulusBab);
+
 /// Skor asesmen ulang per bab yang membuat bab tuntas (PRD §5.4, §5.7).
 const double ambangTuntasAsesmen = 80;
 

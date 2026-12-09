@@ -32,25 +32,48 @@ Future<Pengguna> buatAkun(
 }) async {
   isiAtauLempar(periksaKataSandi(kataSandi));
   final hash = await hashKataSandi(kataSandi);
-  return session.db.transaction((transaksi) async {
-    final authUser = await AuthServices.instance.authUsers.create(
+  return session.db.transaction(
+    (transaksi) => simpanAkun(
       session,
-      scopes: {scopePeran(peran)},
-      transaction: transaksi,
-    );
-    return Pengguna.db.insertRow(
-      session,
-      Pengguna(
-        id: authUser.id,
-        namaLengkap: namaLengkap,
-        noHpAtauUsername: normalkanUsername(username),
-        passwordHash: hash,
-        peran: peran.kode,
-        idRombelPerangkat: idRombelPerangkat,
-      ),
-      transaction: transaksi,
-    );
-  });
+      transaksi,
+      namaLengkap: namaLengkap,
+      username: username,
+      hashKataSandi: hash,
+      peran: peran,
+      idRombelPerangkat: idRombelPerangkat,
+    ),
+  );
+}
+
+/// Menyimpan AuthUser dan baris `pengguna` dengan id yang sama di dalam
+/// [transaksi]. Kata sandi sudah diperiksa dan di-hash pemanggil, agar bcrypt
+/// tidak berjalan selama transaksi terbuka (dipakai juga oleh seed).
+Future<Pengguna> simpanAkun(
+  Session session,
+  Transaction transaksi, {
+  required String namaLengkap,
+  required String username,
+  required String hashKataSandi,
+  required Peran peran,
+  UuidValue? idRombelPerangkat,
+}) async {
+  final authUser = await AuthServices.instance.authUsers.create(
+    session,
+    scopes: {scopePeran(peran)},
+    transaction: transaksi,
+  );
+  return Pengguna.db.insertRow(
+    session,
+    Pengguna(
+      id: authUser.id,
+      namaLengkap: namaLengkap,
+      noHpAtauUsername: normalkanUsername(username),
+      passwordHash: hashKataSandi,
+      peran: peran.kode,
+      idRombelPerangkat: idRombelPerangkat,
+    ),
+    transaction: transaksi,
+  );
 }
 
 /// Login: dibatasi `PembatasPercobaan.loginServer` per username (429), lalu

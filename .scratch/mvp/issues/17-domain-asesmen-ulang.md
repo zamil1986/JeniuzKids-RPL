@@ -32,3 +32,4 @@ Output:
 ## Comments
 
 - (dari review tiket 15) `asesmenUlangGagal` di `packages/domain` selalu memberi `REMEDIAL_BAB`, sesuai diagram PRD §5.5. Di Level 1, siswa bisa gagal karena Observasi Lisan walaupun semua bab ≥ 80. Akibatnya tidak ada bab remedial, tetapi status tetap `REMEDIAL_BAB` sampai status bab berubah. Putuskan di tiket ini: panggil `hitungUlangStatusBelajar` sesudah remedial diterapkan, atau catat sebagai asumsi di PRD §13.
+- (dari tiket 24) Seed butuh status Citra sesudah asesmen ulang gagal, jadi `terapkanSkorAsesmenUlangGagal` (per bab: < 80 remedial, ≥ 80 tuntas sumber ASESMEN) dan `perluPendampinganKhusus` sudah ada di `packages/domain/lib/src/asesmen_ulang.dart`. Pakai keduanya di fungsi evaluasi asesmen ulang tiket ini.

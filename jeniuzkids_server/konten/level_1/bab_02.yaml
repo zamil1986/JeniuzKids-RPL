@@ -13,38 +13,38 @@ soal_latihan:
   - jenis: DEKODE_KATA
     pertanyaan: "Suku kata apa yang ada di awal kata 'bola'?"
     teks_audio_prompt: "Dengarkan. Bola. Suku kata apa yang ada di awal kata bola?"
-    opsi: {a: "bo", b: "ba", c: "bu"}
-    kunci: A
+    opsi: {a: "bu", b: "ba", c: "bo"}
+    kunci: C
   - jenis: DEKODE_KATA
     pertanyaan: "Pilih tulisan 'buku'."
     teks_audio_prompt: "Dengarkan. Buku. Pilih tulisan buku."
-    opsi: {a: "baku", b: "buku", c: "bubu"}
-    kunci: B
+    opsi: {a: "baku", b: "bubu", c: "buku"}
+    kunci: C
   - jenis: DEKODE_KATA
     pertanyaan: "Pilih tulisan 'mama'."
     teks_audio_prompt: "Dengarkan. Mama. Pilih tulisan mama."
-    opsi: {a: "mimi", b: "mumu", c: "mama"}
+    opsi: {a: "mumu", b: "mimi", c: "mama"}
     kunci: C
   - jenis: DEKODE_KATA
     pertanyaan: "Gabungkan suku kata 'bi' dan 'bi'. Jadi kata apa?"
     teks_audio_prompt: "Dengarkan. Bi, bi. Jadi kata apa?"
-    opsi: {a: "bibi", b: "babi", c: "bubu"}
-    kunci: A
+    opsi: {a: "babi", b: "bibi", c: "bubu"}
+    kunci: B
   - jenis: DEKODE_KATA
     pertanyaan: "Pilih tulisan 'batu'."
     teks_audio_prompt: "Dengarkan. Batu. Pilih tulisan batu."
-    opsi: {a: "bata", b: "batu", c: "buta"}
-    kunci: B
+    opsi: {a: "buta", b: "bata", c: "batu"}
+    kunci: C
   - jenis: PEMAHAMAN_ISI
     pertanyaan: "Bola itu milik siapa?"
     teks_audio_prompt: "Bola itu milik siapa?"
-    opsi: {a: "Tono", b: "Ibu", c: "Bapak"}
-    kunci: A
+    opsi: {a: "Ibu", b: "Bapak", c: "Tono"}
+    kunci: C
   - jenis: PEMAHAMAN_ISI
     pertanyaan: "Di mana Tono main bola?"
     teks_audio_prompt: "Di mana Tono main bola?"
-    opsi: {a: "di kamar", b: "di sawah", c: "di halaman"}
-    kunci: C
+    opsi: {a: "di halaman", b: "di sawah", c: "di kamar"}
+    kunci: A
   - jenis: PEMAHAMAN_ISI
     pertanyaan: "Apa warna bola itu?"
     teks_audio_prompt: "Apa warna bola itu?"
@@ -53,26 +53,26 @@ soal_latihan:
   - jenis: PEMAHAMAN_ISI
     pertanyaan: "Apa yang dimainkan Tono?"
     teks_audio_prompt: "Apa yang dimainkan Tono?"
-    opsi: {a: "bola", b: "layang-layang", c: "kelereng"}
-    kunci: A
+    opsi: {a: "kelereng", b: "bola", c: "layang-layang"}
+    kunci: B
   - jenis: PEMAHAMAN_ISI
     pertanyaan: "Bacaan ini bercerita tentang apa?"
     teks_audio_prompt: "Bacaan ini bercerita tentang apa?"
-    opsi: {a: "buku Tono", b: "kucing Tono", c: "bola Tono"}
-    kunci: C
+    opsi: {a: "bola Tono", b: "kucing Tono", c: "buku Tono"}
+    kunci: A
 soal_asesmen_ulang:
   - jenis: DEKODE_KATA
     pertanyaan: "Pilih tulisan 'mimi'."
     teks_audio_prompt: "Dengarkan. Mimi. Pilih tulisan mimi."
-    opsi: {a: "mama", b: "mimi", c: "mumu"}
+    opsi: {a: "mumu", b: "mimi", c: "mama"}
     kunci: B
   - jenis: DEKODE_KATA
     pertanyaan: "Suku kata apa yang ada di awal kata 'buku'?"
     teks_audio_prompt: "Dengarkan. Buku. Suku kata apa yang ada di awal kata buku?"
-    opsi: {a: "bu", b: "ba", c: "bi"}
-    kunci: A
+    opsi: {a: "ba", b: "bu", c: "bi"}
+    kunci: B
   - jenis: PEMAHAMAN_ISI
     pertanyaan: "Siapa yang main bola di halaman?"
     teks_audio_prompt: "Siapa yang main bola di halaman?"
-    opsi: {a: "Ibu", b: "Kakak", c: "Tono"}
-    kunci: C
+    opsi: {a: "Tono", b: "Ibu", c: "Kakak"}
+    kunci: A

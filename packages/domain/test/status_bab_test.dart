@@ -2,6 +2,14 @@ import 'package:jeniuzkids_domain/jeniuzkids_domain.dart';
 import 'package:test/test.dart';
 
 void main() {
+  group('percobaanTuntas (PRD §5.4)', () {
+    test('skor ≥ ambang (setelah pembulatan) → tuntas', () {
+      expect(percobaanTuntas(skor: 80, ambangLulusBab: 80), isTrue);
+      expect(percobaanTuntas(skor: 79.995, ambangLulusBab: 80), isTrue);
+      expect(percobaanTuntas(skor: 79.99, ambangLulusBab: 80), isFalse);
+    });
+  });
+
   group('skorPercobaan (PRD §5.3)', () {
     const contoh = <(int, int, double)>[
       (8, 10, 80.00),

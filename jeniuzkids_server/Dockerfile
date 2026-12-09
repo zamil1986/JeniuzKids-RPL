@@ -42,6 +42,8 @@ COPY --from=build /app/jeniuzkids_server/build/bundle/ ./
 COPY --from=build /app/jeniuzkids_server/config/ config/
 COPY --from=build /app/jeniuzkids_server/web/ web/
 COPY --from=build /app/jeniuzkids_server/migrations/ migrations/
+# Konten seed, dibaca saat seed dipulihkan (demo.resetDataDemo).
+COPY --from=build /app/jeniuzkids_server/konten/ konten/
 COPY --from=build /app/jeniuzkids_server/lib/src/generated/protocol.yaml lib/src/generated/protocol.yaml
 
 EXPOSE 8080

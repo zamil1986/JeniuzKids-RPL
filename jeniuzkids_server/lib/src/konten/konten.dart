@@ -242,15 +242,19 @@ int ukuranPaketBabKb(String folder, BabKonten bab) {
         }),
       )
       .length;
-  int ukuran(String? path) {
-    if (path == null) return 0;
-    final f = File(p.join(folder, path));
-    return f.existsSync() ? f.lengthSync() : 0;
-  }
+  int ukuran(String? path) => _ukuranBerkas(folder, path) ?? 0;
 
   final total =
       json + soal.fold(0, (n, s) => n + ukuran(s.audio) + ukuran(s.ilustrasi));
   return (total + 1023) ~/ 1024;
+}
+
+/// Ukuran berkas media dalam byte; `null` bila [path] kosong atau berkasnya
+/// tidak ada.
+int? _ukuranBerkas(String folder, String? path) {
+  if (path == null) return null;
+  final f = File(p.join(folder, path));
+  return f.existsSync() ? f.lengthSync() : null;
 }
 
 /// Memeriksa berkas audio dan ilustrasi soal dengan `periksaMediaSoal`.
@@ -267,8 +271,8 @@ final class _PemeriksaMedia {
       final lokasi = '$nama[${i + 1}]';
       int? ukuran(String? path, String kunci) {
         if (path == null) return null;
-        final f = File(p.join(folder, path));
-        if (f.existsSync()) return f.lengthSync();
+        final hasil = _ukuranBerkas(folder, path);
+        if (hasil != null) return hasil;
         masalah.add('$berkas: $lokasi.$kunci: berkas $path tidak ada');
         return null;
       }

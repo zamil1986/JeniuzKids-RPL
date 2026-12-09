@@ -3,6 +3,7 @@
 /// yang dipanggil oleh server, JeniuzKids, dan JeniuzKids Sekolah.
 library;
 
+export 'src/asesmen_ulang.dart';
 export 'src/hasil_domain.dart';
 export 'src/kode_galat.dart';
 export 'src/pembatas_percobaan.dart';

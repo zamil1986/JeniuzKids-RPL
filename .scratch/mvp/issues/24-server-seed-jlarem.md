@@ -23,6 +23,6 @@ Rujukan: PRD §10; roadmap F2 (≥ 20 baris entitas utama)
 - Seed dipanggil dari satu fungsi yang nanti dipakai juga oleh `demo.resetDataDemo` (tiket 45).
 
 ## Kriteria penerimaan
-- [ ] Kelima akun demo bisa login.
-- [ ] Dijalankan dua kali berturut-turut, hasilnya sama.
-- [ ] Budi: progres 80,00 dan `BERLATIH`. Citra: `REMEDIAL_BAB` dengan pendampingan aktif. Siti bukan Siswa Binaan.
+- [x] Kelima akun demo bisa login.
+- [x] Dijalankan dua kali berturut-turut, hasilnya sama.
+- [x] Budi: progres 80,00 dan `BERLATIH`. Citra: `REMEDIAL_BAB` dengan pendampingan aktif. Siti bukan Siswa Binaan.

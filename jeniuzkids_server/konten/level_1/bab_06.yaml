@@ -11,64 +11,64 @@ soal_latihan:
   - jenis: HITUNG_DASAR
     pertanyaan: "Bilangan apa sesudah 3?"
     teks_audio_prompt: "Satu, dua, tiga. Bilangan apa sesudah tiga?"
-    opsi: {a: "4", b: "2", c: "5"}
-    kunci: A
+    opsi: {a: "5", b: "4", c: "2"}
+    kunci: B
   - jenis: HITUNG_DASAR
     pertanyaan: "Bilangan apa sebelum 7?"
     teks_audio_prompt: "Bilangan apa sebelum tujuh?"
-    opsi: {a: "8", b: "6", c: "5"}
+    opsi: {a: "5", b: "6", c: "8"}
     kunci: B
   - jenis: HITUNG_DASAR
     pertanyaan: "Pilih angka 'sembilan'."
     teks_audio_prompt: "Dengarkan. Sembilan. Pilih angka sembilan."
-    opsi: {a: "6", b: "7", c: "9"}
-    kunci: C
+    opsi: {a: "9", b: "6", c: "7"}
+    kunci: A
   - jenis: HITUNG_DASAR
     pertanyaan: "Hitung bintang ini: ★ ★ ★ ★ ★. Ada berapa?"
     teks_audio_prompt: "Hitung bintang di layar. Ada berapa bintang?"
-    opsi: {a: "5", b: "4", c: "6"}
+    opsi: {a: "5", b: "6", c: "4"}
     kunci: A
   - jenis: HITUNG_DASAR
     pertanyaan: "Bilangan apa di antara 5 dan 7?"
     teks_audio_prompt: "Bilangan apa di antara lima dan tujuh?"
-    opsi: {a: "4", b: "8", c: "6"}
+    opsi: {a: "8", b: "4", c: "6"}
     kunci: C
   - jenis: HITUNG_DASAR
     pertanyaan: "Lanjutkan: 1, 2, 3, ..."
     teks_audio_prompt: "Satu, dua, tiga. Bilangan berikutnya apa?"
-    opsi: {a: "5", b: "4", c: "1"}
+    opsi: {a: "1", b: "4", c: "5"}
     kunci: B
   - jenis: HITUNG_DASAR
     pertanyaan: "Pilih angka 'sepuluh'."
     teks_audio_prompt: "Dengarkan. Sepuluh. Pilih angka sepuluh."
-    opsi: {a: "10", b: "01", c: "100"}
+    opsi: {a: "10", b: "100", c: "01"}
     kunci: A
   - jenis: CERITA_KONTEKSTUAL
-    pertanyaan: "Di kebun ada pohon pisang: 🌴 🌴 🌴. Ada berapa pohon?"
-    teks_audio_prompt: "Di kebun ada pohon pisang. Hitung pohon di layar. Ada berapa pohon?"
-    opsi: {a: "2", b: "3", c: "4"}
-    kunci: B
+    pertanyaan: "Di kebun ada pohon: 🌳 🌳 🌳. Ada berapa pohon?"
+    teks_audio_prompt: "Di kebun ada pohon. Hitung pohon di layar. Ada berapa pohon?"
+    opsi: {a: "3", b: "4", c: "2"}
+    kunci: A
   - jenis: CERITA_KONTEKSTUAL
     pertanyaan: "Ibu punya telur: 🥚 🥚 🥚 🥚 🥚 🥚 🥚 🥚. Ada berapa telur?"
     teks_audio_prompt: "Ibu punya telur. Hitung telur di layar. Ada berapa telur?"
-    opsi: {a: "7", b: "9", c: "8"}
-    kunci: C
-  - jenis: CERITA_KONTEKSTUAL
-    pertanyaan: "Tono punya 2 tangan. Satu tangan punya 5 jari. Ada berapa jari di satu tangan?"
-    teks_audio_prompt: "Satu tangan punya berapa jari?"
-    opsi: {a: "5", b: "2", c: "10"}
+    opsi: {a: "8", b: "9", c: "7"}
     kunci: A
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Lala punya kelereng: 🔵 🔵 🔵 🔵 🔵 🔵. Ada berapa kelereng?"
+    teks_audio_prompt: "Lala punya kelereng. Hitung kelereng di layar. Ada berapa kelereng?"
+    opsi: {a: "5", b: "7", c: "6"}
+    kunci: C
 soal_asesmen_ulang:
   - jenis: HITUNG_DASAR
     pertanyaan: "Bilangan apa sesudah 8?"
     teks_audio_prompt: "Bilangan apa sesudah delapan?"
-    opsi: {a: "7", b: "9", c: "10"}
-    kunci: B
+    opsi: {a: "9", b: "7", c: "10"}
+    kunci: A
   - jenis: HITUNG_DASAR
     pertanyaan: "Pilih angka 'enam'."
     teks_audio_prompt: "Dengarkan. Enam. Pilih angka enam."
-    opsi: {a: "9", b: "8", c: "6"}
-    kunci: C
+    opsi: {a: "8", b: "6", c: "9"}
+    kunci: B
   - jenis: CERITA_KONTEKSTUAL
     pertanyaan: "Di kandang ada ayam: 🐔 🐔 🐔 🐔. Ada berapa ayam?"
     teks_audio_prompt: "Di kandang ada ayam. Hitung ayam di layar. Ada berapa ayam?"

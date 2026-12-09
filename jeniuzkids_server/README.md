@@ -19,6 +19,16 @@ docker compose up -d --wait postgres
 (cd jeniuzkids_server && dart run bin/main.dart --apply-migrations)
 ```
 
+## Seed demo
+
+`bin/seed.dart` **mengosongkan seluruh data dan akun**, lalu mengisi ulang seed SD Negeri Jlarem 1 (PRD §10) dari `lib/src/seed/seed_jlarem.dart` dan konten di `konten/` (format: `konten/README.md`). Skema harus sudah dimigrasi.
+
+```sh
+. ./jeniuzkids_server/env-lokal.sh
+(cd jeniuzkids_server && dart run bin/seed.dart)
+(cd jeniuzkids_server && dart run tool/periksa_konten.dart)   # validasi konten saja
+```
+
 ## Test
 
 Test server berjalan terhadap PostgreSQL sungguhan dari `docker compose`. `withServerpod` membuat basis data sementara per grup test, jadi data pengembangan tidak tersentuh.

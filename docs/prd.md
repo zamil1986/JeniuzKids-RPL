@@ -571,7 +571,7 @@ Konten bab dan soal adalah **DRAF buatan AI**. Setiap item ditandai `draf: true`
 | :--- | :--- | :--- |
 | Ibu Siti Aminah, S.Pd. | Guru Kelas | `guru_jlarem1` / `Guru123!` |
 | Pak Slamet Raharjo | Wali (Budi & Siti) | `wali_slamet` / `Wali123!` |
-| Kak Dimas Pratama | Relawan TBM | `relawan_tbm` / `Tbm123!` |
+| Kak Dimas Pratama | Relawan TBM | `relawan_tbm` / `Tbm1234!` |
 | Bapak H. Bambang Sutrisno, M.Pd. | Kepala Sekolah | `kepsek_jlarem1` / `Kepsek123!` |
 | Tablet Kelas III-A | Perangkat Kelas | `perangkat_3a` / `Kelas3A!` |
 
@@ -581,7 +581,9 @@ Konten bab dan soal adalah **DRAF buatan AI**. Setiap item ditandai `draf: true`
   - **Andi** (PIN 1111, I-A): `BELUM_ASESMEN_AWAL`.
   - **Budi** (PIN 1234, I-A, anak Pak Slamet): Level 1, 8/10 bab tuntas (80%). Di HP demo ada 1 percobaan Bab 9 skor 90 yang masih tertunda. Setelah sinkron → 90% → `SIAP_ASESMEN_ULANG`. Persetujuan disetujui, izin TBM aktif.
   - **Siti** (PIN 5678, III-A, anak Pak Slamet): Level 2 (bukti rombel ≠ level), dipakai untuk demo ganti profil. Persetujuan disetujui, izin TBM **mati**, sehingga tidak muncul di akun Kak Dimas.
-  - **Citra** (PIN 9999, III-A): Level 1, `REMEDIAL_BAB` pada Bab 4. 8 bab lain tuntas (progres 80%). Gagal beruntun 3 → Perlu Pendampingan Khusus. Siswa binaan TBM.
+  - **Citra** (PIN 9999, III-A): Level 1, `REMEDIAL_BAB` pada Bab 4 dan Bab 10 (skor asesmen ulang ketiga < 80). 8 bab lain tuntas (progres 80%). Gagal beruntun 3 → Perlu Pendampingan Khusus. Siswa binaan TBM. *(Satu bab remedial saja tidak mungkin berprogres 80%: setelah asesmen ulang gagal, setiap bab tuntas atau remedial, §5.7.)*
+  - **Siswa lain** (fiktif): tanpa akun wali, persetujuan `MENUNGGU`, berstatus `BELUM_ASESMEN_AWAL` atau `BERLATIH` dengan progres 0. Siswa contoh `LULUS` (Rina) berstatus `LULUS_FASE` di Level 3.
+- Seed belum memuat `riwayat_asesmen` maupun `sesi_asesmen_ulang`; gagal beruntun Citra hanya tercatat di kolom siswa.
 
 ## 11. Acceptance Test (`jeniuzkids_server/test/acceptance/*_test.dart`)
 
