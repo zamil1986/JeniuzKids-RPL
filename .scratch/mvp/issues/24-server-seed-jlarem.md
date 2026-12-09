@@ -1,6 +1,6 @@
 # 24 — Seed SD Negeri Jlarem 1 yang bisa dipulihkan
 
-Status: ready-for-agent
+Status: done (521cfac)
 Blocked by: 23, 25, 15, 20
 Fase: F2 Server inti · Spec: ../spec.md
 Pemilik (usulan): Muhammad Zamil
