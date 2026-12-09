@@ -186,6 +186,8 @@ Jika asesmen ulang gagal:
 
 ### 5.11 Status Keanggotaan & Anonimisasi (REQ-D06)
 - Guru menandai siswa `LULUS` atau `PINDAH`. Siswa itu keluar dari kuota rombel dan tidak bisa berlatih lagi.
+- Guru boleh mengembalikan siswa ke `AKTIF` selama siswa itu belum dianonimkan. Pengembalian tunduk pada kuota 28 yang sama dengan pendaftaran (→ 422).
+- Setiap perubahan status keanggotaan dan setiap anonimisasi dicatat sebagai **Jejak Perubahan** (`jejak_perubahan`: siapa, kapan, jenis) dalam transaksi yang sama. Alasan perubahan tidak dicatat. Jejak hanya untuk audit; sinkronisasi tetap menilai status keanggotaan saat sinkron ([ADR-0011](adr/0011-jejak-perubahan-tabel-ke-12.md)).
 - Kepala Sekolah menjalankan **Anonimisasi** untuk siswa lulus/pindah:
   - Nama lengkap dan nama panggilan diganti pseudonim (mis. `Siswa-7F3A`).
   - Tanggal lahir dikosongkan, NISN diganti pseudonim, PIN dihapus.
@@ -244,7 +246,7 @@ MoSCoW: 13 Must, 6 Should, 3 Could (Must 59,09%). Ringkasan G1 v1 menulis 12/7/3
 | REQ-D06 | Should | Minimalisasi data, consent gate TBM, status keanggotaan & anonimisasi (UU PDP Ps. 25 & 43). |
 | REQ-D07 | Could | Gagal ≥ 3 kali berturut-turut → penanda non-klinis; blokir istilah klinis. |
 
-## 7. Skema Data (PostgreSQL 16 — 11 tabel)
+## 7. Skema Data (PostgreSQL 16 — 12 tabel)
 
 Perubahan dari G1 ditandai `-- [DEV]`.
 
@@ -429,6 +431,16 @@ CREATE TABLE riwayat_asesmen (
     CONSTRAINT chk_override_bercatatan CHECK (
         jenis_asesmen <> 'ASESMEN_AWAL' OR id_level_hasil = id_level_rekomendasi OR catatan_pedagogis_guru IS NOT NULL)
 );
+
+CREATE TABLE jejak_perubahan (                                                    -- [DEV] tabel baru (ADR-0011), hanya INSERT
+    id_jejak UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    id_siswa UUID NOT NULL REFERENCES siswa(id_siswa) ON DELETE CASCADE,
+    jenis_perubahan VARCHAR(12) NOT NULL
+        CHECK (jenis_perubahan IN ('AKTIF','LULUS','PINDAH','ANONIMISASI')),
+    id_pengguna_pelaku UUID NOT NULL REFERENCES pengguna(id_pengguna) ON DELETE RESTRICT,
+    waktu TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+-- Peran pelaku (ANONIMISASI → KEPALA_SEKOLAH, jenis lain → GURU_KELAS) divalidasi di packages/domain, bukan CHECK SQL.
 ```
 
 ## 8. Kontrak API (endpoint Serverpod, ringkas)
@@ -442,12 +454,12 @@ Contoh di §8.1–§8.2 memakai nama field PRD (snake_case). Di model Serverpod 
 | Endpoint.method | Dipakai di | Peran | Inti |
 | :--- | :--- | :--- | :--- |
 | `akun.login(username, kataSandi)` | kedua app | semua akun | IdP custom → token JWT + peran; 5 gagal/15 menit → 429 (§5.14) |
-| `rombelPdp.buatRombel`, `rombelPdp.daftarkanSiswa`, `rombelPdp.ubahStatusKeanggotaan` | Sekolah | guru | Kuota 28 → 422 |
+| `rombelPdp.buatRombel`, `rombelPdp.daftarkanSiswa`, `rombelPdp.ubahStatusKeanggotaan` | Sekolah | guru | Kuota 28 → 422 (termasuk kembali ke `AKTIF`); status keanggotaan → 422 bila sudah dianonimkan; catat Jejak Perubahan |
 | `rombelPdp.buatPerangkatKelas(idRombel)` | Sekolah | guru | Buat akun perangkat kelas |
 | `rombelPdp.simpanPersetujuanWali(idSiswa, status, izinBerbagiTbm)` | JeniuzKids | wali | Persetujuan & izin TBM |
 | `rombelPdp.unggahFormFisik(idSiswa)` | Sekolah | guru | Unggahan file Serverpod, JPG/PNG/PDF ≤ 2 MB |
 | `rombelPdp.siswaBinaanTbm()` | JeniuzKids | TBM | Atribut minimal (§5.9) |
-| `rombelPdp.anonimkanSiswa(idSiswa, konfirmasiNama)` | Sekolah | kepsek | Tidak bisa dibatalkan |
+| `rombelPdp.anonimkanSiswa(idSiswa, konfirmasiNama)` | Sekolah | kepsek | Tidak bisa dibatalkan; catat Jejak Perubahan `ANONIMISASI` |
 | `materiPaket.simpanBab`, `materiPaket.simpanSoal` | Sekolah | guru | Validasi §5.13; ukuran paket dihitung server |
 | `materiPaket.profilAnakPerangkat()` | JeniuzKids | wali, TBM | Profil yang berhak di HP ini (termasuk `pin_hash`, `pin_salt`, status bab) |
 | `materiPaket.paketOffline(idLevel, idSiswa)` | JeniuzKids | wali, TBM | Paket + file audio; 422 bila belum asesmen awal; 403 bila level di atas level aktif |
@@ -544,7 +556,7 @@ Semua warna, ukuran, ikon, dan avatar berasal dari design system JeniuzKids (`pa
 - **Layar 5: Dasbor Kepala Sekolah** (JeniuzKids Sekolah).
   - Kepatuhan kuota, persentase persetujuan wali, kenaikan level bulanan, dan sebaran level per rombel.
   - Panel Metrik Dampak (MD-01..05).
-  - Panel siswa lulus/pindah dengan tombol Anonimkan (konfirmasi ketik nama).
+  - Panel siswa lulus/pindah dengan tombol Anonimkan (konfirmasi ketik nama). Setiap siswa menampilkan satu baris dari Jejak Perubahan terakhir, mis. "Ditandai Pindah oleh Ibu Siti Aminah, 3 Des 2026".
 - **Layar 6: Perangkat Kelas** (JeniuzKids, akun `PERANGKAT_KELAS` hanya bisa membuka layar ini).
   - Numpad token → "Halo, Budi! Siap mulai?" → soal satu per satu dengan audio → "Jawaban terkirim, kembalikan ke Bu Guru".
   - Tidak ada daftar siswa atau skor.
@@ -561,7 +573,7 @@ Konten bab dan soal adalah **DRAF buatan AI**. Setiap item ditandai `draf: true`
 | Bapak H. Bambang Sutrisno, M.Pd. | Kepala Sekolah | `kepsek_jlarem1` / `Kepsek123!` |
 | Tablet Kelas III-A | Perangkat Kelas | `perangkat_3a` / `Kelas3A!` |
 
-- **Rombel:** Kelas I-A (27 siswa aktif), Kelas III-A (26 siswa aktif, lintas Level 1–3). Masing-masing dengan 1 siswa contoh berstatus `LULUS` di Kelas III-A untuk demo anonimisasi.
+- **Rombel:** Kelas I-A (27 siswa aktif), Kelas III-A (26 siswa aktif, lintas Level 1–3). Masing-masing dengan 1 siswa contoh berstatus `LULUS` di Kelas III-A untuk demo anonimisasi. Siswa contoh itu punya satu Jejak Perubahan `LULUS` oleh Ibu Siti Aminah.
 - **Level:** 3 level × 10 bab (5 Literasi + 5 Numerasi). Setiap bab punya 10 soal latihan + 3 soal asesmen ulang. Ditambah 15 soal diagnostik asesmen awal.
 - **Siswa demo:**
   - **Andi** (PIN 1111, I-A): `BELUM_ASESMEN_AWAL`.
@@ -571,7 +583,7 @@ Konten bab dan soal adalah **DRAF buatan AI**. Setiap item ditandai `draf: true`
 
 ## 11. Acceptance Test (`jeniuzkids_server/test/acceptance/*_test.dart`)
 
-1. **REQ-F01/D-05:** daftar siswa tanpa email → `BELUM_ASESMEN_AWAL`; siswa aktif ke-29 → 422; siswa `LULUS` tidak dihitung kuota.
+1. **REQ-F01/D-05:** daftar siswa tanpa email → `BELUM_ASESMEN_AWAL`; siswa aktif ke-29 → 422; siswa `LULUS` tidak dihitung kuota; mengembalikan siswa `PINDAH` ke `AKTIF` saat rombel berisi 28 siswa aktif → 422. Setiap perubahan status keanggotaan menambah satu Jejak Perubahan berisi guru dan waktunya.
 2. **REQ-F02/D-02:** unduh paket saat `BELUM_ASESMEN_AWAL` → 422. Observasi 70/60/65 + diagnostik 50 → rekomendasi Level 2. Pengesahan → `BERLATIH`. Memilih Level 1 tanpa catatan → 422.
 3. **REQ-F03/D-03:** bab literasi dengan < 40% `PEMAHAMAN_ISI` ditolak; soal L1 tanpa audio ditolak; paket > 1.536 KB ditolak; wali meminta paket di atas level aktif → 403.
 4. **REQ-F04/N-01:** latihan offline menghasilkan UUID v4 + `waktu_kerja_asli` di antrean tertunda (test domain + test drift).
@@ -585,7 +597,7 @@ Konten bab dan soal adalah **DRAF buatan AI**. Setiap item ditandai `draf: true`
 12. **Remedial vs latihan lama (D28):** percobaan Bab 4 skor 90 dengan `waktu_kerja_asli` sebelum remedial → riwayat tersimpan, remedial tetap. Percobaan sesudahnya → remedial hilang, status dihitung ulang.
 13. **Revokasi TBM offline (D14):** izin dicabut pukul 10.00. Batch TBM dengan percobaan 09.30 dan 10.30 → 09.30 diterima, 10.30 ditolak, `profil_dicabut` berisi siswa itu.
 14. **Token (REQ-F07):** token kedaluwarsa/terpakai → 422; token dari perangkat rombel lain → 403; respons `masuk` tidak memuat kunci jawaban.
-15. **Anonimisasi (D15):** siswa `AKTIF` → 422. Siswa `LULUS` → identitas jadi pseudonim, PIN & persetujuan terhapus, riwayat skor tetap terhitung di agregat.
+15. **Anonimisasi (D15):** siswa `AKTIF` → 422. Siswa `LULUS` → identitas jadi pseudonim, PIN & persetujuan terhapus, riwayat skor tetap terhitung di agregat. Satu Jejak Perubahan `ANONIMISASI` berisi kepala sekolah dan waktunya tercatat; siswa itu tidak bisa lagi diubah status keanggotaannya (422).
 16. **Domain murni (ADR-0001, ADR-0008):** fungsi progres, status, dan nilai total di `packages/domain` lulus test tabel (termasuk pembulatan 79,995 → 80,00 = lulus).
 
 ## 12. Deviasi dari G1
@@ -625,11 +637,12 @@ Konten bab dan soal adalah **DRAF buatan AI**. Setiap item ditandai `draf: true`
 | 31 | G1 v2: API REST Fastify (`/api/v1/...`), validasi skema JSON di Fastify | Endpoint Serverpod (RPC) dengan kode galat `ERR_*` yang sama; validasi di model Serverpod + `packages/domain` | ADR-0008 |
 | 32 | G1 v2: audio soal dibacakan Web Speech TTS | File audio dibuat lebih dulu dan masuk paket bab | ADR-0008 |
 | 33 | Palet hangat (krem/terakota) tidak serasi dengan logo dan maskot JeniuzKids | Palet sejuk turunan logo: aksi biru, Bab Tuntas hijau, Bab Siap nila; aturan semantik ADR-0007 tetap | ADR-0009 |
+| 34 | Tidak ada catatan siapa/kapan untuk status keanggotaan dan anonimisasi | Tabel ke-12 `jejak_perubahan` (hanya INSERT); siswa boleh kembali ke `AKTIF` sebelum dianonimkan | K-2, ADR-0011 |
 
 ## 13. Asumsi yang perlu dikonfirmasi dosen
 1. **Dasar hukum consent:** pemrosesan data belajar oleh sekolah untuk tugas pembelajaran tidak menunggu persetujuan wali. Persetujuan (UU PDP Ps. 25) hanya menjadi gerbang untuk berbagi ke pihak di luar sekolah (Relawan TBM).
 2. Pseudonimisasi plus penghapusan identitas dianggap memenuhi kewajiban UU PDP Ps. 43 untuk siswa lulus/pindah, sambil mempertahankan statistik.
 3. Satu level gabungan Literasi+Numerasi diterima sebagai penyederhanaan prototipe.
-4. Deviasi skema G1 (9 → 11 tabel) dapat diterima selama tercatat di §12.
+4. Deviasi skema G1 (9 → 12 tabel) dapat diterima selama tercatat di §12.
 5. Batas 28 siswa aktif per rombel diberlakukan kaku, walaupun Permendikbudristek 47/2023 Ps. 8 ayat (4) membolehkan pengecualian di wilayah dengan akses atau jumlah pendidik terbatas. Bila dosen menganggap pengecualian ini penting untuk konteks 3T, `kuota_maksimal` perlu dibuat bisa diatur di atas 28.
 6. **Hosting demo belum diputuskan.** Untuk sementara server dan JeniuzKids Sekolah berjalan dengan `docker compose` lokal. Sebelum G2 perlu dipilih satu instance HTTPS (§4).

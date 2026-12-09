@@ -9,7 +9,7 @@ Rujukan: PRD §10; roadmap F2 (≥ 20 baris entitas utama)
 ## Yang dibangun
 - Perintah seed idempoten yang mengosongkan data lalu mengisi ulang:
   - 5 akun demo dengan sandi PRD §10;
-  - rombel Kelas I-A (27 siswa aktif) dan Kelas III-A (26 siswa aktif, ditambah 1 siswa `LULUS`);
+  - rombel Kelas I-A (27 siswa aktif) dan Kelas III-A (26 siswa aktif, ditambah 1 siswa `LULUS` dengan satu `jejak_perubahan` `LULUS` oleh Ibu Siti Aminah);
   - persetujuan wali;
   - akun Perangkat Kelas III-A;
   - konten dari tiket 25 (Level 1) dan 27 (Level 2/3, bila sudah ada).

@@ -158,7 +158,11 @@ _Hindari_: consent (dalam teks UI)
 Izin terpisah dari wali agar relawan TBM boleh melihat level dan bab belum tuntas milik anak.
 
 **Status Keanggotaan**:
-Keadaan siswa terhadap sekolah: Aktif, Lulus, atau Pindah. Hanya siswa aktif yang dihitung dalam kuota rombel.
+Keadaan siswa terhadap sekolah: Aktif, Lulus, atau Pindah. Hanya siswa aktif yang dihitung dalam kuota rombel. Guru boleh mengembalikan siswa ke Aktif selama siswa itu belum dianonimkan.
+
+**Jejak Perubahan**:
+Catatan siapa dan kapan sebuah status penting diubah, yaitu perubahan status keanggotaan dan anonimisasi.
+_Hindari_: log, audit trail
 
 **Anonimisasi**:
 Penggantian identitas pribadi siswa yang sudah lulus atau pindah dengan pseudonim. Riwayat skor dipertahankan untuk statistik sekolah. Anonimisasi tidak dapat dibatalkan.
