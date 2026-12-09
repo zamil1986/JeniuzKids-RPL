@@ -1,0 +1,15 @@
+class: MateriBab
+table: materi_bab
+fields:
+  id: UuidValue?, defaultPersist=random
+  idLevel: String, column=id_level
+  kategoriKompetensi: String, column=kategori_kompetensi
+  nomorUrutBab: int, column=nomor_urut_bab
+  judulBab: String, column=judul_bab
+  teksBacaan: String?, column=teks_bacaan
+  ambangLulusBab: double, default=80.0, column=ambang_lulus_bab
+  ukuranPaketKb: int, column=ukuran_paket_kb
+indexes:
+  uq_bab_level_kompetensi_urut:
+    fields: idLevel, kategoriKompetensi, nomorUrutBab
+    unique: true

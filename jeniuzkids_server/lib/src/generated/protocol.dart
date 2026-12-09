@@ -13,6 +13,34 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:serverpod/protocol.dart' as _isp;
 import 'package:serverpod/serverpod.dart' as _is;
+import 'galat_jeniuzkids.dart' as _il5xf3vz;
+import 'jawaban_sesi.dart' as _ik4bshbc;
+import 'jejak_perubahan.dart' as _i25hr5gz;
+import 'level_pembelajaran.dart' as _iyivjlai;
+import 'materi_bab.dart' as _i3hf9ts8;
+import 'pengguna.dart' as _ih72qjt8;
+import 'persetujuan_wali.dart' as _iyznchs6;
+import 'riwayat_asesmen.dart' as _ih6po2fq;
+import 'riwayat_latihan.dart' as _iiobrg3q;
+import 'rombel.dart' as _iqc9upb4;
+import 'sesi_asesmen_ulang.dart' as _isu1c9hn;
+import 'siswa.dart' as _ijkgezli;
+import 'soal.dart' as _icz042aj;
+import 'status_bab_siswa.dart' as _icdt435a;
+export 'galat_jeniuzkids.dart';
+export 'jawaban_sesi.dart';
+export 'jejak_perubahan.dart';
+export 'level_pembelajaran.dart';
+export 'materi_bab.dart';
+export 'pengguna.dart';
+export 'persetujuan_wali.dart';
+export 'riwayat_asesmen.dart';
+export 'riwayat_latihan.dart';
+export 'rombel.dart';
+export 'sesi_asesmen_ulang.dart';
+export 'siswa.dart';
+export 'soal.dart';
+export 'status_bab_siswa.dart';
 
 class Protocol extends _is.DatabaseSerializationManager
     implements _is.DatabaseProtocolDeserializationProvider {
@@ -26,9 +54,57 @@ class Protocol extends _is.DatabaseSerializationManager
   _is.ProtocolDeserialization get deserializationMetadata =>
       _is.ProtocolDeserialization.cached(
         this,
-        types: const [],
+        types: const [
+          _is.getType<_il5xf3vz.GalatJeniuzKids>,
+          _is.getType<_ik4bshbc.JawabanSesi>,
+          _is.getType<_i25hr5gz.JejakPerubahan>,
+          _is.getType<_iyivjlai.LevelPembelajaran>,
+          _is.getType<_i3hf9ts8.MateriBab>,
+          _is.getType<_ih72qjt8.Pengguna>,
+          _is.getType<_iyznchs6.PersetujuanWali>,
+          _is.getType<_ih6po2fq.RiwayatAsesmen>,
+          _is.getType<_iiobrg3q.RiwayatLatihan>,
+          _is.getType<_iqc9upb4.Rombel>,
+          _is.getType<_isu1c9hn.SesiAsesmenUlang>,
+          _is.getType<_ijkgezli.Siswa>,
+          _is.getType<_icz042aj.Soal>,
+          _is.getType<_icdt435a.StatusBabSiswa>,
+          _is.getType<_il5xf3vz.GalatJeniuzKids?>,
+          _is.getType<_ik4bshbc.JawabanSesi?>,
+          _is.getType<_i25hr5gz.JejakPerubahan?>,
+          _is.getType<_iyivjlai.LevelPembelajaran?>,
+          _is.getType<_i3hf9ts8.MateriBab?>,
+          _is.getType<_ih72qjt8.Pengguna?>,
+          _is.getType<_iyznchs6.PersetujuanWali?>,
+          _is.getType<_ih6po2fq.RiwayatAsesmen?>,
+          _is.getType<_iiobrg3q.RiwayatLatihan?>,
+          _is.getType<_iqc9upb4.Rombel?>,
+          _is.getType<_isu1c9hn.SesiAsesmenUlang?>,
+          _is.getType<_ijkgezli.Siswa?>,
+          _is.getType<_icz042aj.Soal?>,
+          _is.getType<_icdt435a.StatusBabSiswa?>,
+          _is.getType<Map<String, double>>,
+          _is.getType<Map<String, double>?>,
+          _is.getType<List<_ik4bshbc.JawabanSesi>>,
+          _is.getType<List<_ik4bshbc.JawabanSesi>?>,
+        ],
         modules: const [_isp.Protocol.new],
-        classNames: const [],
+        classNames: const [
+          'GalatJeniuzKids',
+          'JawabanSesi',
+          'JejakPerubahan',
+          'LevelPembelajaran',
+          'MateriBab',
+          'Pengguna',
+          'PersetujuanWali',
+          'RiwayatAsesmen',
+          'RiwayatLatihan',
+          'Rombel',
+          'SesiAsesmenUlang',
+          'Siswa',
+          'Soal',
+          'StatusBabSiswa',
+        ],
       );
 
   static List<_isp.TableDefinition> get targetTableDefinitions => [
@@ -36,7 +112,1213 @@ class Protocol extends _is.DatabaseSerializationManager
     ..._isp.Protocol.targetTableDefinitions,
   ];
 
-  static List<_isp.TableDefinition> get _ownTableDefinitions => [];
+  static List<_isp.TableDefinition> get _ownTableDefinitions => [
+    _isp.TableDefinition(
+      name: 'jejak_perubahan',
+      dartName: 'JejakPerubahan',
+      schema: 'public',
+      module: 'jeniuzkids',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue?',
+          columnDefault: 'random',
+        ),
+        _isp.ColumnDefinition(
+          name: 'id_siswa',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue',
+        ),
+        _isp.ColumnDefinition(
+          name: 'jenis_perubahan',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'id_pengguna_pelaku',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue',
+        ),
+        _isp.ColumnDefinition(
+          name: 'waktu',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+          columnDefault: 'now',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'jejak_perubahan_fk_0',
+          columns: ['id_siswa'],
+          referenceTable: 'siswa',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'jejak_perubahan_fk_1',
+          columns: ['id_pengguna_pelaku'],
+          referenceTable: 'pengguna',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.restrict,
+          matchType: null,
+        ),
+      ],
+      indexes: [],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'level_pembelajaran',
+      dartName: 'LevelPembelajaran',
+      schema: 'public',
+      module: 'jeniuzkids',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue?',
+          columnDefault: 'random',
+        ),
+        _isp.ColumnDefinition(
+          name: 'id_level',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'kode_jenjang_bskap',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'nama_level_lapangan',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'urutan_level',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'syarat_progres_latihan',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+          columnDefault: '85.0',
+        ),
+        _isp.ColumnDefinition(
+          name: 'syarat_nilai_asesmen',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+          columnDefault: '80.0',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'uq_level_id_level',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'id_level',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+        _isp.IndexDefinition(
+          indexName: 'uq_level_urutan',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'urutan_level',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'materi_bab',
+      dartName: 'MateriBab',
+      schema: 'public',
+      module: 'jeniuzkids',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue?',
+          columnDefault: 'random',
+        ),
+        _isp.ColumnDefinition(
+          name: 'id_level',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'kategori_kompetensi',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'nomor_urut_bab',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'judul_bab',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'teks_bacaan',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'ambang_lulus_bab',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+          columnDefault: '80.0',
+        ),
+        _isp.ColumnDefinition(
+          name: 'ukuran_paket_kb',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'uq_bab_level_kompetensi_urut',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'id_level',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'kategori_kompetensi',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'nomor_urut_bab',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'pengguna',
+      dartName: 'Pengguna',
+      schema: 'public',
+      module: 'jeniuzkids',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue?',
+          columnDefault: 'random',
+        ),
+        _isp.ColumnDefinition(
+          name: 'nama_lengkap',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'no_hp_atau_username',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'password_hash',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'peran',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'id_rombel_perangkat',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: true,
+          dartType: 'UuidValue?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'status_aktif',
+          columnType: _isp.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+          columnDefault: 'true',
+        ),
+        _isp.ColumnDefinition(
+          name: 'created_at',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+          columnDefault: 'now',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'pengguna_fk_0',
+          columns: ['id_rombel_perangkat'],
+          referenceTable: 'rombel',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.noAction,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'uq_pengguna_username',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'no_hp_atau_username',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'persetujuan_wali',
+      dartName: 'PersetujuanWali',
+      schema: 'public',
+      module: 'jeniuzkids',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue?',
+          columnDefault: 'random',
+        ),
+        _isp.ColumnDefinition(
+          name: 'id_siswa',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue',
+        ),
+        _isp.ColumnDefinition(
+          name: 'status_persetujuan',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+          columnDefault: '\'MENUNGGU\'',
+        ),
+        _isp.ColumnDefinition(
+          name: 'izin_berbagi_tbm',
+          columnType: _isp.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+          columnDefault: 'false',
+        ),
+        _isp.ColumnDefinition(
+          name: 'metode_persetujuan',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'path_bukti_form',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'waktu_persetujuan',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'waktu_izin_tbm_dicabut',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'persetujuan_wali_fk_0',
+          columns: ['id_siswa'],
+          referenceTable: 'siswa',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'uq_persetujuan_siswa',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'id_siswa',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'riwayat_asesmen',
+      dartName: 'RiwayatAsesmen',
+      schema: 'public',
+      module: 'jeniuzkids',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue?',
+          columnDefault: 'random',
+        ),
+        _isp.ColumnDefinition(
+          name: 'id_siswa',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue',
+        ),
+        _isp.ColumnDefinition(
+          name: 'jenis_asesmen',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'id_sesi',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: true,
+          dartType: 'UuidValue?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'id_level_diuji',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'id_level_rekomendasi',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'id_level_hasil',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'id_guru_penguji',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue',
+        ),
+        _isp.ColumnDefinition(
+          name: 'skor_observasi_lisan',
+          columnType: _isp.ColumnType.json,
+          isNullable: true,
+          dartType: 'Map<String,double>?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'skor_diagnostik',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: true,
+          dartType: 'double?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'rincian_skor_per_bab',
+          columnType: _isp.ColumnType.json,
+          isNullable: true,
+          dartType: 'Map<String,double>?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'nilai_total',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _isp.ColumnDefinition(
+          name: 'keputusan_asesmen',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'catatan_pedagogis_guru',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'waktu_mulai',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _isp.ColumnDefinition(
+          name: 'waktu_pengesahan',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+          columnDefault: 'now',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'riwayat_asesmen_fk_0',
+          columns: ['id_siswa'],
+          referenceTable: 'siswa',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'riwayat_asesmen_fk_1',
+          columns: ['id_sesi'],
+          referenceTable: 'sesi_asesmen_ulang',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.noAction,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'riwayat_asesmen_fk_2',
+          columns: ['id_guru_penguji'],
+          referenceTable: 'pengguna',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.restrict,
+          matchType: null,
+        ),
+      ],
+      indexes: [],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'riwayat_latihan',
+      dartName: 'RiwayatLatihan',
+      schema: 'public',
+      module: 'jeniuzkids',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue?',
+          columnDefault: 'random',
+        ),
+        _isp.ColumnDefinition(
+          name: 'id_percobaan_lokal',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue',
+        ),
+        _isp.ColumnDefinition(
+          name: 'id_siswa',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue',
+        ),
+        _isp.ColumnDefinition(
+          name: 'id_bab',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue',
+        ),
+        _isp.ColumnDefinition(
+          name: 'id_pendamping',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: true,
+          dartType: 'UuidValue?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'id_perangkat',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'skor_latihan',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _isp.ColumnDefinition(
+          name: 'is_tuntas',
+          columnType: _isp.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+        ),
+        _isp.ColumnDefinition(
+          name: 'waktu_kerja_asli',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _isp.ColumnDefinition(
+          name: 'waktu_sinkron_server',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+          columnDefault: 'now',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'riwayat_latihan_fk_0',
+          columns: ['id_siswa'],
+          referenceTable: 'siswa',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'riwayat_latihan_fk_1',
+          columns: ['id_bab'],
+          referenceTable: 'materi_bab',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.restrict,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'riwayat_latihan_fk_2',
+          columns: ['id_pendamping'],
+          referenceTable: 'pengguna',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.setNull,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'uq_riwayat_percobaan_lokal',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'id_percobaan_lokal',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'rombel',
+      dartName: 'Rombel',
+      schema: 'public',
+      module: 'jeniuzkids',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue?',
+          columnDefault: 'random',
+        ),
+        _isp.ColumnDefinition(
+          name: 'nama_rombel',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'tingkat_kelas',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'tahun_ajaran',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'kuota_maksimal',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+          columnDefault: '28',
+        ),
+        _isp.ColumnDefinition(
+          name: 'id_guru_wali',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'rombel_fk_0',
+          columns: ['id_guru_wali'],
+          referenceTable: 'pengguna',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.restrict,
+          matchType: null,
+        ),
+      ],
+      indexes: [],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'sesi_asesmen_ulang',
+      dartName: 'SesiAsesmenUlang',
+      schema: 'public',
+      module: 'jeniuzkids',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue?',
+          columnDefault: 'random',
+        ),
+        _isp.ColumnDefinition(
+          name: 'id_siswa',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue',
+        ),
+        _isp.ColumnDefinition(
+          name: 'id_rombel',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue',
+        ),
+        _isp.ColumnDefinition(
+          name: 'id_level_diuji',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'id_guru_pembuat',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue',
+        ),
+        _isp.ColumnDefinition(
+          name: 'token',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'kedaluwarsa_pada',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _isp.ColumnDefinition(
+          name: 'status_sesi',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+          columnDefault: '\'MENUNGGU\'',
+        ),
+        _isp.ColumnDefinition(
+          name: 'id_perangkat_pengguna',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: true,
+          dartType: 'UuidValue?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'jawaban',
+          columnType: _isp.ColumnType.json,
+          isNullable: true,
+          dartType: 'List<protocol:JawabanSesi>?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'waktu_mulai',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'waktu_dikirim',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'sesi_asesmen_ulang_fk_0',
+          columns: ['id_siswa'],
+          referenceTable: 'siswa',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'sesi_asesmen_ulang_fk_1',
+          columns: ['id_rombel'],
+          referenceTable: 'rombel',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.noAction,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'sesi_asesmen_ulang_fk_2',
+          columns: ['id_guru_pembuat'],
+          referenceTable: 'pengguna',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.noAction,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'sesi_asesmen_ulang_fk_3',
+          columns: ['id_perangkat_pengguna'],
+          referenceTable: 'pengguna',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.noAction,
+          matchType: null,
+        ),
+      ],
+      indexes: [],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'siswa',
+      dartName: 'Siswa',
+      schema: 'public',
+      module: 'jeniuzkids',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue?',
+          columnDefault: 'random',
+        ),
+        _isp.ColumnDefinition(
+          name: 'nisn_lokal',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'nama_lengkap',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'nama_panggilan',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'tanggal_lahir',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'pin_hash',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'pin_salt',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'id_rombel',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue',
+        ),
+        _isp.ColumnDefinition(
+          name: 'id_wali',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: true,
+          dartType: 'UuidValue?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'id_level_aktif',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'status_belajar',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+          columnDefault: '\'BELUM_ASESMEN_AWAL\'',
+        ),
+        _isp.ColumnDefinition(
+          name: 'persentase_progres',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+          columnDefault: '0.0',
+        ),
+        _isp.ColumnDefinition(
+          name: 'jumlah_gagal_asesmen_beruntun',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+          columnDefault: '0',
+        ),
+        _isp.ColumnDefinition(
+          name: 'perlu_pendampingan_khusus',
+          columnType: _isp.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+          columnDefault: 'false',
+        ),
+        _isp.ColumnDefinition(
+          name: 'status_keanggotaan',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+          columnDefault: '\'AKTIF\'',
+        ),
+        _isp.ColumnDefinition(
+          name: 'dianonimkan_pada',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'siswa_fk_0',
+          columns: ['id_rombel'],
+          referenceTable: 'rombel',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.restrict,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'siswa_fk_1',
+          columns: ['id_wali'],
+          referenceTable: 'pengguna',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.restrict,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'uq_siswa_nisn_lokal',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'nisn_lokal',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'soal',
+      dartName: 'Soal',
+      schema: 'public',
+      module: 'jeniuzkids',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue?',
+          columnDefault: 'random',
+        ),
+        _isp.ColumnDefinition(
+          name: 'id_bab',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: true,
+          dartType: 'UuidValue?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'peruntukan_soal',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'jenis_kompetensi_soal',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'pertanyaan_teks',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'teks_audio_prompt',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'url_audio_prompt',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'url_ilustrasi',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'opsi_a',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'opsi_b',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'opsi_c',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'kunci_jawaban',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'soal_fk_0',
+          columns: ['id_bab'],
+          referenceTable: 'materi_bab',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+      ],
+      indexes: [],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'status_bab_siswa',
+      dartName: 'StatusBabSiswa',
+      schema: 'public',
+      module: 'jeniuzkids',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue?',
+          columnDefault: 'random',
+        ),
+        _isp.ColumnDefinition(
+          name: 'id_siswa',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue',
+        ),
+        _isp.ColumnDefinition(
+          name: 'id_bab',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue',
+        ),
+        _isp.ColumnDefinition(
+          name: 'skor_bab',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: true,
+          dartType: 'double?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'skor_asesmen_terakhir',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: true,
+          dartType: 'double?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'is_tuntas',
+          columnType: _isp.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+          columnDefault: 'false',
+        ),
+        _isp.ColumnDefinition(
+          name: 'sumber_tuntas',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'wajib_ulang_remedial',
+          columnType: _isp.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+          columnDefault: 'false',
+        ),
+        _isp.ColumnDefinition(
+          name: 'waktu_remedial_ditetapkan',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'diperbarui_pada',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+          columnDefault: 'now',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'status_bab_siswa_fk_0',
+          columns: ['id_siswa'],
+          referenceTable: 'siswa',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'status_bab_siswa_fk_1',
+          columns: ['id_bab'],
+          referenceTable: 'materi_bab',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.restrict,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'uq_status_bab_siswa',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'id_siswa',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'id_bab',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+  ];
 
   static String? getClassNameFromObjectJson(dynamic data) =>
       _is.ProtocolDeserialization.readClassName(data);
@@ -62,6 +1344,127 @@ class Protocol extends _is.DatabaseSerializationManager
       }
     }
 
+    if (t == _il5xf3vz.GalatJeniuzKids) {
+      return _il5xf3vz.GalatJeniuzKids.fromJson(data) as T;
+    }
+    if (t == _ik4bshbc.JawabanSesi) {
+      return _ik4bshbc.JawabanSesi.fromJson(data) as T;
+    }
+    if (t == _i25hr5gz.JejakPerubahan) {
+      return _i25hr5gz.JejakPerubahan.fromJson(data) as T;
+    }
+    if (t == _iyivjlai.LevelPembelajaran) {
+      return _iyivjlai.LevelPembelajaran.fromJson(data) as T;
+    }
+    if (t == _i3hf9ts8.MateriBab) {
+      return _i3hf9ts8.MateriBab.fromJson(data) as T;
+    }
+    if (t == _ih72qjt8.Pengguna) {
+      return _ih72qjt8.Pengguna.fromJson(data) as T;
+    }
+    if (t == _iyznchs6.PersetujuanWali) {
+      return _iyznchs6.PersetujuanWali.fromJson(data) as T;
+    }
+    if (t == _ih6po2fq.RiwayatAsesmen) {
+      return _ih6po2fq.RiwayatAsesmen.fromJson(data) as T;
+    }
+    if (t == _iiobrg3q.RiwayatLatihan) {
+      return _iiobrg3q.RiwayatLatihan.fromJson(data) as T;
+    }
+    if (t == _iqc9upb4.Rombel) {
+      return _iqc9upb4.Rombel.fromJson(data) as T;
+    }
+    if (t == _isu1c9hn.SesiAsesmenUlang) {
+      return _isu1c9hn.SesiAsesmenUlang.fromJson(data) as T;
+    }
+    if (t == _ijkgezli.Siswa) {
+      return _ijkgezli.Siswa.fromJson(data) as T;
+    }
+    if (t == _icz042aj.Soal) {
+      return _icz042aj.Soal.fromJson(data) as T;
+    }
+    if (t == _icdt435a.StatusBabSiswa) {
+      return _icdt435a.StatusBabSiswa.fromJson(data) as T;
+    }
+    if (t == _is.getType<_il5xf3vz.GalatJeniuzKids?>()) {
+      return (data != null ? _il5xf3vz.GalatJeniuzKids.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_ik4bshbc.JawabanSesi?>()) {
+      return (data != null ? _ik4bshbc.JawabanSesi.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_i25hr5gz.JejakPerubahan?>()) {
+      return (data != null ? _i25hr5gz.JejakPerubahan.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_iyivjlai.LevelPembelajaran?>()) {
+      return (data != null ? _iyivjlai.LevelPembelajaran.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_i3hf9ts8.MateriBab?>()) {
+      return (data != null ? _i3hf9ts8.MateriBab.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_ih72qjt8.Pengguna?>()) {
+      return (data != null ? _ih72qjt8.Pengguna.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_iyznchs6.PersetujuanWali?>()) {
+      return (data != null ? _iyznchs6.PersetujuanWali.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_ih6po2fq.RiwayatAsesmen?>()) {
+      return (data != null ? _ih6po2fq.RiwayatAsesmen.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_iiobrg3q.RiwayatLatihan?>()) {
+      return (data != null ? _iiobrg3q.RiwayatLatihan.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_iqc9upb4.Rombel?>()) {
+      return (data != null ? _iqc9upb4.Rombel.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_isu1c9hn.SesiAsesmenUlang?>()) {
+      return (data != null ? _isu1c9hn.SesiAsesmenUlang.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_ijkgezli.Siswa?>()) {
+      return (data != null ? _ijkgezli.Siswa.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_icz042aj.Soal?>()) {
+      return (data != null ? _icz042aj.Soal.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_icdt435a.StatusBabSiswa?>()) {
+      return (data != null ? _icdt435a.StatusBabSiswa.fromJson(data) : null)
+          as T;
+    }
+    if (t == Map<String, double>) {
+      return (data as Map).map(
+            (k, v) => MapEntry(deserialize<String>(k), deserialize<double>(v)),
+          )
+          as T;
+    }
+    if (t == _is.getType<Map<String, double>?>()) {
+      return (data != null
+              ? (data as Map).map(
+                  (k, v) =>
+                      MapEntry(deserialize<String>(k), deserialize<double>(v)),
+                )
+              : null)
+          as T;
+    }
+    if (t == List<_ik4bshbc.JawabanSesi>) {
+      return (data as List)
+              .map((e) => deserialize<_ik4bshbc.JawabanSesi>(e))
+              .toList()
+          as T;
+    }
+    if (t == _is.getType<List<_ik4bshbc.JawabanSesi>?>()) {
+      return (data != null
+              ? (data as List)
+                    .map((e) => deserialize<_ik4bshbc.JawabanSesi>(e))
+                    .toList()
+              : null)
+          as T;
+    }
     final modules = deserializationMetadata.modulesForDeserialization(
       t,
       className: rawDataClassName,
@@ -77,6 +1480,20 @@ class Protocol extends _is.DatabaseSerializationManager
 
   static String? getClassNameForType(Type type) {
     return switch (type) {
+      _il5xf3vz.GalatJeniuzKids => 'GalatJeniuzKids',
+      _ik4bshbc.JawabanSesi => 'JawabanSesi',
+      _i25hr5gz.JejakPerubahan => 'JejakPerubahan',
+      _iyivjlai.LevelPembelajaran => 'LevelPembelajaran',
+      _i3hf9ts8.MateriBab => 'MateriBab',
+      _ih72qjt8.Pengguna => 'Pengguna',
+      _iyznchs6.PersetujuanWali => 'PersetujuanWali',
+      _ih6po2fq.RiwayatAsesmen => 'RiwayatAsesmen',
+      _iiobrg3q.RiwayatLatihan => 'RiwayatLatihan',
+      _iqc9upb4.Rombel => 'Rombel',
+      _isu1c9hn.SesiAsesmenUlang => 'SesiAsesmenUlang',
+      _ijkgezli.Siswa => 'Siswa',
+      _icz042aj.Soal => 'Soal',
+      _icdt435a.StatusBabSiswa => 'StatusBabSiswa',
       _ => null,
     };
   }
@@ -90,6 +1507,36 @@ class Protocol extends _is.DatabaseSerializationManager
       return (data['__className__'] as String).replaceFirst('jeniuzkids.', '');
     }
 
+    switch (data) {
+      case _il5xf3vz.GalatJeniuzKids():
+        return 'GalatJeniuzKids';
+      case _ik4bshbc.JawabanSesi():
+        return 'JawabanSesi';
+      case _i25hr5gz.JejakPerubahan():
+        return 'JejakPerubahan';
+      case _iyivjlai.LevelPembelajaran():
+        return 'LevelPembelajaran';
+      case _i3hf9ts8.MateriBab():
+        return 'MateriBab';
+      case _ih72qjt8.Pengguna():
+        return 'Pengguna';
+      case _iyznchs6.PersetujuanWali():
+        return 'PersetujuanWali';
+      case _ih6po2fq.RiwayatAsesmen():
+        return 'RiwayatAsesmen';
+      case _iiobrg3q.RiwayatLatihan():
+        return 'RiwayatLatihan';
+      case _iqc9upb4.Rombel():
+        return 'Rombel';
+      case _isu1c9hn.SesiAsesmenUlang():
+        return 'SesiAsesmenUlang';
+      case _ijkgezli.Siswa():
+        return 'Siswa';
+      case _icz042aj.Soal():
+        return 'Soal';
+      case _icdt435a.StatusBabSiswa():
+        return 'StatusBabSiswa';
+    }
     className = _isp.Protocol().getClassNameForObject(data);
     if (className != null) {
       return className.contains('.') ? className : 'serverpod.$className';
@@ -102,6 +1549,48 @@ class Protocol extends _is.DatabaseSerializationManager
     var dataClassName = data['className'];
     if (dataClassName is! String) {
       return super.deserializeByClassName(data);
+    }
+    if (dataClassName == 'GalatJeniuzKids') {
+      return deserialize<_il5xf3vz.GalatJeniuzKids>(data['data']);
+    }
+    if (dataClassName == 'JawabanSesi') {
+      return deserialize<_ik4bshbc.JawabanSesi>(data['data']);
+    }
+    if (dataClassName == 'JejakPerubahan') {
+      return deserialize<_i25hr5gz.JejakPerubahan>(data['data']);
+    }
+    if (dataClassName == 'LevelPembelajaran') {
+      return deserialize<_iyivjlai.LevelPembelajaran>(data['data']);
+    }
+    if (dataClassName == 'MateriBab') {
+      return deserialize<_i3hf9ts8.MateriBab>(data['data']);
+    }
+    if (dataClassName == 'Pengguna') {
+      return deserialize<_ih72qjt8.Pengguna>(data['data']);
+    }
+    if (dataClassName == 'PersetujuanWali') {
+      return deserialize<_iyznchs6.PersetujuanWali>(data['data']);
+    }
+    if (dataClassName == 'RiwayatAsesmen') {
+      return deserialize<_ih6po2fq.RiwayatAsesmen>(data['data']);
+    }
+    if (dataClassName == 'RiwayatLatihan') {
+      return deserialize<_iiobrg3q.RiwayatLatihan>(data['data']);
+    }
+    if (dataClassName == 'Rombel') {
+      return deserialize<_iqc9upb4.Rombel>(data['data']);
+    }
+    if (dataClassName == 'SesiAsesmenUlang') {
+      return deserialize<_isu1c9hn.SesiAsesmenUlang>(data['data']);
+    }
+    if (dataClassName == 'Siswa') {
+      return deserialize<_ijkgezli.Siswa>(data['data']);
+    }
+    if (dataClassName == 'Soal') {
+      return deserialize<_icz042aj.Soal>(data['data']);
+    }
+    if (dataClassName == 'StatusBabSiswa') {
+      return deserialize<_icdt435a.StatusBabSiswa>(data['data']);
     }
     if (dataClassName.startsWith('serverpod.')) {
       return _isp.Protocol().deserializeByClassName({
@@ -119,6 +1608,32 @@ class Protocol extends _is.DatabaseSerializationManager
       if (table != null) {
         return table;
       }
+    }
+    switch (t) {
+      case _i25hr5gz.JejakPerubahan:
+        return _i25hr5gz.JejakPerubahan.t;
+      case _iyivjlai.LevelPembelajaran:
+        return _iyivjlai.LevelPembelajaran.t;
+      case _i3hf9ts8.MateriBab:
+        return _i3hf9ts8.MateriBab.t;
+      case _ih72qjt8.Pengguna:
+        return _ih72qjt8.Pengguna.t;
+      case _iyznchs6.PersetujuanWali:
+        return _iyznchs6.PersetujuanWali.t;
+      case _ih6po2fq.RiwayatAsesmen:
+        return _ih6po2fq.RiwayatAsesmen.t;
+      case _iiobrg3q.RiwayatLatihan:
+        return _iiobrg3q.RiwayatLatihan.t;
+      case _iqc9upb4.Rombel:
+        return _iqc9upb4.Rombel.t;
+      case _isu1c9hn.SesiAsesmenUlang:
+        return _isu1c9hn.SesiAsesmenUlang.t;
+      case _ijkgezli.Siswa:
+        return _ijkgezli.Siswa.t;
+      case _icz042aj.Soal:
+        return _icz042aj.Soal.t;
+      case _icdt435a.StatusBabSiswa:
+        return _icdt435a.StatusBabSiswa.t;
     }
     return null;
   }

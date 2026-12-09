@@ -35,4 +35,11 @@ Pasang CLI sekali (`dart pub global activate serverpod_cli 4.2.0`), lalu dari fo
 ```sh
 serverpod generate          # memperbarui jeniuzkids_client dan test_tools
 serverpod create-migration  # setelah model bertabel berubah
+dart run tool/sql_tangan.dart  # WAJIB setelah create-migration
 ```
+
+Model ada di `lib/src/models/*.spy.yaml`. CHECK, constraint lintas kolom, partial unique index `uq_token_aktif`, dan tiga baris `level_pembelajaran` tidak bisa ditulis di model. Semuanya ada di `migrations/sql_tangan.sql` (ADR-0013). Basis data kosong dibangun dari `definition.sql` migrasi terbaru, dan `create-migration` menulis ulang berkas itu tanpa SQL tangan, jadi `tool/sql_tangan.dart` harus menyisipkannya lagi. `test/unit/sql_tangan_test.dart` gagal bila langkah ini terlewat. Bila SQL tangan berubah, tulis deltanya di `migration.sql` migrasi baru, lalu perbarui `sql_tangan.sql`.
+
+Saat server menyala, Serverpod mencatat `WARNING: The database does not match the target database: - Missing Index "uq_token_aktif"`. Index itu ada di basis data. Serverpod hanya tidak mengenalnya karena tidak ada di model. Peringatan ini memang diharapkan.
+
+Galat bisnis dilempar lewat `galatDari(KodeGalat)` atau `isiAtauLempar(hasilDomain)` di `lib/src/galat.dart`, yang menghasilkan `GalatJeniuzKids { kode, kategori, pesan }` (PRD §8).

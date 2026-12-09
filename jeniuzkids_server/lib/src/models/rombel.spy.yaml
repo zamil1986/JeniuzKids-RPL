@@ -1,0 +1,9 @@
+class: Rombel
+table: rombel
+fields:
+  id: UuidValue?, defaultPersist=random
+  namaRombel: String, column=nama_rombel
+  tingkatKelas: int, column=tingkat_kelas
+  tahunAjaran: String, column=tahun_ajaran
+  kuotaMaksimal: int, default=28, column=kuota_maksimal
+  idGuruWali: UuidValue, relation(parent=pengguna, onDelete=Restrict), column=id_guru_wali

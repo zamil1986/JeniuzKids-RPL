@@ -1,0 +1,10 @@
+# Hanya INSERT (ADR-0011). Kode aplikasi tidak pernah meng-UPDATE atau
+# men-DELETE baris tabel ini.
+class: JejakPerubahan
+table: jejak_perubahan
+fields:
+  id: UuidValue?, defaultPersist=random
+  idSiswa: UuidValue, relation(parent=siswa, onDelete=Cascade), column=id_siswa
+  jenisPerubahan: String, column=jenis_perubahan
+  idPenggunaPelaku: UuidValue, relation(parent=pengguna, onDelete=Restrict), column=id_pengguna_pelaku
+  waktu: DateTime, default=now

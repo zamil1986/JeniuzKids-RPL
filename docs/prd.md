@@ -251,7 +251,7 @@ MoSCoW: 13 Must, 6 Should, 3 Could (Must 59,09%). Ringkasan G1 v1 menulis 12/7/3
 
 Perubahan dari G1 ditandai `-- [DEV]`.
 
-DDL di bawah adalah **skema target**. Tabel dibangun dari model Serverpod (`.spy.yaml`, id `UuidValue`), sedangkan CHECK, constraint lintas kolom, dan partial unique index yang tidak dihasilkan Serverpod ditambahkan dengan SQL tangan di `migration.sql`. Aturan yang sama juga divalidasi di `packages/domain` sebelum data disimpan ([ADR-0008](adr/0008-flutter-serverpod-semua-dart.md)). Tabel akun milik modul auth Serverpod boleh ada di samping tabel-tabel ini, tetapi peran dan data akun tetap mengikuti tabel `pengguna`.
+DDL di bawah adalah **skema target**. Tabel dibangun dari model Serverpod (`.spy.yaml`, id `UuidValue`), sedangkan CHECK, constraint lintas kolom, dan partial unique index yang tidak dihasilkan Serverpod ditambahkan dengan SQL tangan (satu sumber: `jeniuzkids_server/migrations/sql_tangan.sql`, disalin ke `migration.sql` dan `definition.sql` migrasi). Aturan yang sama juga divalidasi di `packages/domain` sebelum data disimpan ([ADR-0008](adr/0008-flutter-serverpod-semua-dart.md)). Tabel akun milik modul auth Serverpod boleh ada di samping tabel-tabel ini, tetapi peran dan data akun tetap mengikuti tabel `pengguna`. Penyesuaian untuk Serverpod (PK selalu kolom `id` UUID, kode level dijaga CHECK alih-alih FK, tipe kolom Serverpod) dicatat di [ADR-0013](adr/0013-skema-serverpod-id-uuid-dan-kode-level.md).
 
 ```sql
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
@@ -427,10 +427,11 @@ CREATE TABLE riwayat_asesmen (
     waktu_mulai TIMESTAMPTZ NOT NULL,                                             -- [DEV] MD-01
     waktu_pengesahan TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     CONSTRAINT chk_jenis CHECK (
-        (jenis_asesmen = 'ASESMEN_AWAL'  AND id_sesi IS NULL AND id_level_diuji IS NULL AND id_level_rekomendasi IS NOT NULL) OR
+        (jenis_asesmen = 'ASESMEN_AWAL'  AND id_sesi IS NULL AND id_level_diuji IS NULL AND id_level_rekomendasi IS NOT NULL
+            AND id_level_hasil IS NOT NULL) OR
         (jenis_asesmen = 'ASESMEN_ULANG' AND id_sesi IS NOT NULL AND id_level_diuji IS NOT NULL AND rincian_skor_per_bab IS NOT NULL)),
     CONSTRAINT chk_override_bercatatan CHECK (
-        jenis_asesmen <> 'ASESMEN_AWAL' OR id_level_hasil = id_level_rekomendasi OR catatan_pedagogis_guru IS NOT NULL)
+        jenis_asesmen <> 'ASESMEN_AWAL' OR id_level_hasil IS NOT DISTINCT FROM id_level_rekomendasi OR catatan_pedagogis_guru IS NOT NULL)
 );
 
 CREATE TABLE jejak_perubahan (                                                    -- [DEV] tabel baru (ADR-0011), hanya INSERT

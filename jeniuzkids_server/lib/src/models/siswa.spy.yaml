@@ -1,0 +1,24 @@
+# Profil anak (PRD §7). Siswa tidak punya akun.
+class: Siswa
+table: siswa
+fields:
+  id: UuidValue?, defaultPersist=random
+  nisnLokal: String, column=nisn_lokal
+  namaLengkap: String, column=nama_lengkap
+  namaPanggilan: String, column=nama_panggilan
+  tanggalLahir: DateTime?, column=tanggal_lahir
+  pinHash: String?, column=pin_hash
+  pinSalt: String?, column=pin_salt
+  idRombel: UuidValue, relation(parent=rombel, onDelete=Restrict), column=id_rombel
+  idWali: UuidValue?, relation(parent=pengguna, onDelete=Restrict), column=id_wali
+  idLevelAktif: String?, column=id_level_aktif
+  statusBelajar: String, default='BELUM_ASESMEN_AWAL', column=status_belajar
+  persentaseProgres: double, default=0.0, column=persentase_progres
+  jumlahGagalAsesmenBeruntun: int, default=0, column=jumlah_gagal_asesmen_beruntun
+  perluPendampinganKhusus: bool, default=false, column=perlu_pendampingan_khusus
+  statusKeanggotaan: String, default='AKTIF', column=status_keanggotaan
+  dianonimkanPada: DateTime?, column=dianonimkan_pada
+indexes:
+  uq_siswa_nisn_lokal:
+    fields: nisnLokal
+    unique: true

@@ -1,0 +1,6 @@
+# Satu jawaban di sesi asesmen ulang (disimpan sebagai JSON di
+# sesi_asesmen_ulang.jawaban). `jawaban` berisi 'A', 'B', atau 'C'.
+class: JawabanSesi
+fields:
+  idSoal: UuidValue
+  jawaban: String

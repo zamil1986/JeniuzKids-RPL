@@ -1,0 +1,19 @@
+# Data tetap tiga baris, diisi di migrations/sql_tangan.sql. Tabel lain menyimpan kode
+# level (`Level.kode`, mis. 'LEVEL_1') dengan CHECK, bukan FK (ADR-0013).
+class: LevelPembelajaran
+table: level_pembelajaran
+fields:
+  id: UuidValue?, defaultPersist=random
+  idLevel: String, column=id_level
+  kodeJenjangBskap: String, column=kode_jenjang_bskap
+  namaLevelLapangan: String, column=nama_level_lapangan
+  urutanLevel: int, column=urutan_level
+  syaratProgresLatihan: double, default=85.0, column=syarat_progres_latihan
+  syaratNilaiAsesmen: double, default=80.0, column=syarat_nilai_asesmen
+indexes:
+  uq_level_id_level:
+    fields: idLevel
+    unique: true
+  uq_level_urutan:
+    fields: urutanLevel
+    unique: true

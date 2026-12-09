@@ -1,0 +1,19 @@
+# Satu baris per siswa per bab (ADR-0002). PRD memakai PK gabungan
+# (id_siswa, id_bab); di Serverpod jadi id UUID + unique index (ADR-0013).
+class: StatusBabSiswa
+table: status_bab_siswa
+fields:
+  id: UuidValue?, defaultPersist=random
+  idSiswa: UuidValue, relation(parent=siswa, onDelete=Cascade), column=id_siswa
+  idBab: UuidValue, relation(parent=materi_bab, onDelete=Restrict), column=id_bab
+  skorBab: double?, column=skor_bab
+  skorAsesmenTerakhir: double?, column=skor_asesmen_terakhir
+  isTuntas: bool, default=false, column=is_tuntas
+  sumberTuntas: String?, column=sumber_tuntas
+  wajibUlangRemedial: bool, default=false, column=wajib_ulang_remedial
+  waktuRemedialDitetapkan: DateTime?, column=waktu_remedial_ditetapkan
+  diperbaruiPada: DateTime, default=now, column=diperbarui_pada
+indexes:
+  uq_status_bab_siswa:
+    fields: idSiswa, idBab
+    unique: true

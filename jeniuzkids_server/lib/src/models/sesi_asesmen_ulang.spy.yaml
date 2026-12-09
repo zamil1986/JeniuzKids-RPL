@@ -1,0 +1,18 @@
+# Sesi token asesmen ulang (ADR-0005). Partial unique index uq_token_aktif
+# ditulis tangan di migrations/sql_tangan.sql karena Serverpod belum mendukung WHERE.
+class: SesiAsesmenUlang
+table: sesi_asesmen_ulang
+fields:
+  id: UuidValue?, defaultPersist=random
+  idSiswa: UuidValue, relation(parent=siswa, onDelete=Cascade), column=id_siswa
+  idRombel: UuidValue, relation(parent=rombel, onDelete=NoAction), column=id_rombel
+  idLevelDiuji: String, column=id_level_diuji
+  idGuruPembuat: UuidValue, relation(parent=pengguna, onDelete=NoAction), column=id_guru_pembuat
+  token: String
+  kedaluwarsaPada: DateTime, column=kedaluwarsa_pada
+  statusSesi: String, default='MENUNGGU', column=status_sesi
+  idPerangkatPengguna: UuidValue?, relation(parent=pengguna, onDelete=NoAction), column=id_perangkat_pengguna
+  # [{idSoal, jawaban}]
+  jawaban: List<JawabanSesi>?
+  waktuMulai: DateTime?, column=waktu_mulai
+  waktuDikirim: DateTime?, column=waktu_dikirim
