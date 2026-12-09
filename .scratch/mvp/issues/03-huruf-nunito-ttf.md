@@ -1,6 +1,6 @@
 # 03 — Nunito TTF agar `flutter test` di `packages/tampilan` hijau
 
-Status: ready-for-agent
+Status: done (f91b9e6)
 Blocked by: 02
 Fase: F0 Fondasi repo · Spec: ../spec.md
 Pemilik (usulan): In Sola Scriptura
