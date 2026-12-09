@@ -2,7 +2,7 @@
 
 Paket Dart murni untuk aturan bisnis JeniuzKids: progres, status bab, status belajar, nilai total, rekomendasi level, dan validasi istilah klinis. Server (`jeniuzkids_server`), JeniuzKids (`apps/mobile`), dan JeniuzKids Sekolah (`apps/web`) memanggil fungsi yang sama dari sini. Keputusannya tercatat di [ADR-0008](../../docs/adr/0008-flutter-serverpod-semua-dart.md), dan aturannya bersumber dari [PRD](../../docs/prd.md).
 
-Saat ini paket masih kerangka. Aturan dan test tabelnya ditulis di F1.
+Isi saat ini: tipe dasar (`Level`, `Kompetensi`, `StatusBelajar`, `SumberTuntas`, `StatusKeanggotaan`, `StatusPersetujuan`, `Peran`), kode galat `KodeGalat`, dan `bulatkanDuaDesimal`. Aturan lainnya ditulis di F1 (tiket 14–20).
 
 ## Larangan
 
