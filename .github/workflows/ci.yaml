@@ -38,6 +38,13 @@ jobs:
       - name: Versi Flutter
         run: flutter --version
 
+      # Test jeniuzkids_server berjalan terhadap PostgreSQL sungguhan.
+      - name: Siapkan .env
+        run: cp .env.example .env
+
+      - name: Jalankan postgres untuk test server
+        run: docker compose up -d --wait --wait-timeout 120 postgres
+
       - name: ./periksa
         run: ./periksa
 

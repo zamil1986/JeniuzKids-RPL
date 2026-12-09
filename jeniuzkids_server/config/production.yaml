@@ -1,0 +1,26 @@
+# Konfigurasi mode production: layanan `server` di compose.yaml.
+#
+# Tidak ada hosting publik di v1 (ADR-0012). Server berjalan di laptop lewat
+# `docker compose` dan dijangkau HP di jaringan lokal lewat HTTP polos.
+# Seluruh nilai `database` diisi compose.yaml dari .env lewat
+# SERVERPOD_DATABASE_* dan SERVERPOD_PASSWORD_database.
+
+apiServer:
+  port: 8080
+  publicHost: localhost
+  publicPort: 8080
+  publicScheme: http
+
+database:
+  host: postgres
+  port: 5432
+  name: jeniuzkids
+  user: jeniuzkids
+  requireSsl: false
+
+maxRequestSize: 524288
+
+sessionLogs:
+  persistentEnabled: true
+  consoleEnabled: true
+  consoleLogFormat: json

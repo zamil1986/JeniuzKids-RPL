@@ -1,0 +1,28 @@
+# Konfigurasi mode test (`dart test`, lewat ./periksa).
+#
+# Test memakai PostgreSQL 16 dari `docker compose`. `withServerpod` membuat
+# basis data sementara per grup test lalu menghapusnya, sehingga data
+# pengembangan tidak tersentuh. Port 0 membuat server test memilih port bebas.
+# Nilai `database` ditimpa dari .env lewat env-lokal.sh.
+
+apiServer:
+  port: 0
+  publicHost: localhost
+  publicPort: 0
+  publicScheme: http
+
+insightsServer:
+  port: 0
+  publicHost: localhost
+  publicPort: 0
+  publicScheme: http
+
+database:
+  host: localhost
+  port: 8090
+  name: jeniuzkids
+  user: jeniuzkids
+
+sessionLogs:
+  persistentEnabled: true
+  consoleEnabled: false

@@ -1,0 +1,32 @@
+# Konfigurasi mode development: server dijalankan langsung di host
+# (`. ./env-lokal.sh && dart run bin/main.dart --apply-migrations`).
+#
+# Basis data adalah PostgreSQL 16 dari `docker compose` (bukan PostgreSQL
+# tertanam Serverpod). Nilai `database` di bawah hanya cadangan yang sama dengan
+# .env.example; env-lokal.sh menimpanya dari .env lewat SERVERPOD_DATABASE_*,
+# dan kata sandinya lewat SERVERPOD_PASSWORD_database.
+
+apiServer:
+  port: 8080
+  publicHost: localhost
+  publicPort: 8080
+  publicScheme: http
+
+insightsServer:
+  port: 8081
+  publicHost: localhost
+  publicPort: 8081
+  publicScheme: http
+
+database:
+  host: localhost
+  port: 8090
+  name: jeniuzkids
+  user: jeniuzkids
+
+maxRequestSize: 524288
+
+sessionLogs:
+  persistentEnabled: true
+  consoleEnabled: true
+  consoleLogFormat: text

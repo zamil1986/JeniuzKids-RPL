@@ -1,8 +1,10 @@
 # Lingkungan pengembangan lokal JeniuzKids.
-# Untuk sekarang hanya PostgreSQL 16. Layanan Serverpod dan JeniuzKids Sekolah
-# ditambahkan oleh F2/F5 (lihat docs/roadmap.md).
+# PostgreSQL 16 dan server Serverpod. JeniuzKids Sekolah ditambahkan oleh F5
+# (lihat docs/roadmap.md). Port dibuka di 0.0.0.0 agar HP di jaringan lokal
+# bisa menjangkau server (ADR-0012).
 #
-# Jalankan: cp .env.example .env && docker compose up -d
+# Jalankan: cp .env.example .env && docker compose up -d --build --wait
+# Kesehatan server: curl http://localhost:8080/readyz
 
 name: jeniuzkids
 
@@ -24,6 +26,31 @@ services:
       timeout: 5s
       retries: 10
       start_period: 10s
+
+  server:
+    build:
+      context: .
+      dockerfile: jeniuzkids_server/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SERVERPOD_DATABASE_HOST: postgres
+      SERVERPOD_DATABASE_PORT: "5432"
+      SERVERPOD_DATABASE_NAME: ${POSTGRES_DB:?isi POSTGRES_DB di .env (salin dari .env.example)}
+      SERVERPOD_DATABASE_USER: ${POSTGRES_USER:?isi POSTGRES_USER di .env (salin dari .env.example)}
+      SERVERPOD_PASSWORD_database: ${POSTGRES_PASSWORD:?isi POSTGRES_PASSWORD di .env (salin dari .env.example)}
+      DEMO_MODE: ${DEMO_MODE:-false}
+    ports:
+      - "${SERVER_PORT:-8080}:8080"
+    healthcheck:
+      # /readyz menjawab 200 bila server siap dan basis datanya sehat.
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:8080/readyz"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
 
 volumes:
   postgres_data:
