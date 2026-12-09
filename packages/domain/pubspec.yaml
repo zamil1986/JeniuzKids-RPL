@@ -1,0 +1,13 @@
+name: jeniuzkids_domain
+description: Aturan bisnis JeniuzKids sebagai fungsi murni Dart, dipakai bersama oleh server, JeniuzKids, dan JeniuzKids Sekolah.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.9.0
+
+resolution: workspace
+
+dev_dependencies:
+  lints: ^5.1.1
+  test: ^1.31.1

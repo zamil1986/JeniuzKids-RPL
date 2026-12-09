@@ -1,0 +1,10 @@
+name: jeniuzkids_workspace
+description: Pub workspace JeniuzKids. Anggota lain (server, client, apps/mobile, apps/web) didaftarkan oleh F2, F4, dan F5 saat paketnya dibuat (lihat docs/roadmap.md).
+publish_to: none
+
+environment:
+  sdk: ^3.9.0
+
+workspace:
+  - packages/domain
+  - packages/tampilan
