@@ -351,7 +351,7 @@ CREATE TABLE soal (
         CHECK (jenis_kompetensi_soal IN ('DEKODE_KATA','PEMAHAMAN_ISI','HITUNG_DASAR','CERITA_KONTEKSTUAL')),
     pertanyaan_teks TEXT NOT NULL,
     teks_audio_prompt TEXT NULL,                                                  -- [DEV] sumber pembuatan file audio
-    url_audio_prompt VARCHAR(255) NULL,                                           -- file Opus/MP3 <= 50 KB; wajib untuk Level 1
+    url_audio_prompt VARCHAR(255) NULL,                                           -- file Opus/MP3 <= 50 KB; wajib untuk Level 1. [DEV] kunci storage private, bukan URL publik
     url_ilustrasi VARCHAR(255) NULL,
     opsi_a VARCHAR(150) NOT NULL,
     opsi_b VARCHAR(150) NOT NULL,
@@ -643,6 +643,7 @@ Konten bab dan soal adalah **DRAF buatan AI**. Setiap item ditandai `draf: true`
 | 33 | Palet hangat (krem/terakota) tidak serasi dengan logo dan maskot JeniuzKids | Palet sejuk turunan logo: aksi biru, Bab Tuntas hijau, Bab Siap nila; aturan semantik ADR-0007 tetap | ADR-0009 |
 | 34 | Tidak ada catatan siapa/kapan untuk status keanggotaan dan anonimisasi | Tabel ke-12 `jejak_perubahan` (hanya INSERT); siswa boleh kembali ke `AKTIF` sebelum dianonimkan | K-2, ADR-0011 |
 | 35 | PRD awal: demo G2 lewat satu instance HTTPS | Demo UAS di laptop kelompok dengan `docker compose`, jaringan lokal tanpa internet, HTTP polos dari APK | ADR-0012 |
+| 36 | `url_audio_prompt` dianggap URL berkas audio | Kunci storage `private` server (`konten/audio/tts/<hash>.mp3`); audio sampai ke HP lewat Paket Offline, bukan URL publik | Tiket 26 |
 
 ## 13. Asumsi yang perlu dikonfirmasi dosen
 1. **Dasar hukum consent:** pemrosesan data belajar oleh sekolah untuk tugas pembelajaran tidak menunggu persetujuan wali. Persetujuan (UU PDP Ps. 25) hanya menjadi gerbang untuk berbagi ke pihak di luar sekolah (Relawan TBM).

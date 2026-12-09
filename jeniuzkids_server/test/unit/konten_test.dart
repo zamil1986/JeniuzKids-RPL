@@ -15,6 +15,9 @@ String _soal(String jenis, {String pertanyaan = 'Pilih jawaban yang benar.'}) =>
     kunci: B
 ''';
 
+String _soalDengan(String jenis, String? pertanyaan) =>
+    pertanyaan == null ? _soal(jenis) : _soal(jenis, pertanyaan: pertanyaan);
+
 String _bab({
   String level = 'LEVEL_1',
   String kompetensi = 'LITERASI',
@@ -23,6 +26,7 @@ String _bab({
   List<String>? jenisLatihan,
   int jumlahAsesmen = 3,
   String judul = 'Bab contoh',
+  String? pertanyaan,
 }) {
   final latihan =
       jenisLatihan ??
@@ -45,9 +49,9 @@ ambang_lulus: 80
 teks_bacaan: |
   Tono pergi ke sawah.
 soal_latihan:
-${latihan.map(_soal).join()}
+${latihan.map((j) => _soalDengan(j, pertanyaan)).join()}
 soal_asesmen_ulang:
-${List.filled(jumlahAsesmen, jenisAsesmen).map(_soal).join()}
+${List.filled(jumlahAsesmen, jenisAsesmen).map((j) => _soalDengan(j, pertanyaan)).join()}
 ''';
 }
 
@@ -73,7 +77,21 @@ Directory _folderSah() {
     );
   }
   _tulis(dir, 'asesmen_awal.yaml', _diagnostik());
+  _buatAudioTts(dir);
   return dir;
+}
+
+/// Meniru `tool/buat_audio.dart`: satu berkas audio TTS (isi palsu 1 KB)
+/// per teks yang direncanakan, beserta manifest-nya.
+void _buatAudioTts(Directory dir) {
+  final rencana = rencanaAudioTts(
+    bacaKonten(dir.path, wajibAudio: false).konten,
+  );
+  Directory(p.join(dir.path, folderAudioTts)).createSync(recursive: true);
+  for (final path in rencana.keys) {
+    File(p.join(dir.path, path)).writeAsBytesSync(List.filled(1024, 0));
+  }
+  _tulis(dir, manifestAudioTts, teksManifestAudioTts(rencana));
 }
 
 void _tulis(Directory dir, String relatif, String isi) =>
@@ -248,12 +266,139 @@ void main() {
         ]);
       });
 
-      test('soal Level 1 tanpa audio ditolak bila audio diwajibkan', () {
-        final masalah = bacaKonten(_folderSah().path, wajibAudio: true).masalah;
+      test('soal Level 1 tanpa audio ditolak', () {
+        final dir = _folderSah();
+        Directory(p.join(dir.path, 'audio')).deleteSync(recursive: true);
+        final masalah = bacaKonten(dir.path).masalah;
 
         expect(masalah, isNotEmpty);
         expect(masalah, everyElement(contains('ERR_AUDIO_WAJIB')));
       });
+
+      test('tanpa wajibAudio, soal tanpa audio tetap sah', () {
+        final dir = _folderSah();
+        Directory(p.join(dir.path, 'audio')).deleteSync(recursive: true);
+
+        expect(bacaKonten(dir.path, wajibAudio: false).masalah, isEmpty);
+      });
+    });
+
+    group('audio TTS', () {
+      test('nama berkas adalah 16 heksa pertama SHA-256 teks', () {
+        // SHA-256("abc") = ba7816bf8f01cfea414140de5dae2223...
+        expect(pathAudioTts('abc'), 'audio/tts/ba7816bf8f01cfea.mp3');
+      });
+
+      test('audio TTS dipakai otomatis untuk teks_audio_prompt-nya', () {
+        final hasil = bacaKonten(_folderSah().path);
+
+        expect(hasil.masalah, isEmpty);
+        expect(
+          hasil.konten.bab.first.soalLatihan.first.audio,
+          pathAudioTts('Dengarkan. Pilih jawaban yang benar.'),
+        );
+      });
+
+      test('teks_audio_prompt yang diubah tanpa audio baru ditolak', () {
+        final dir = _folderSah();
+        _tulis(
+          dir,
+          'level_1/bab_01.yaml',
+          _bab().replaceFirst('Dengarkan. Pilih', 'Dengarkan baik-baik. Pilih'),
+        );
+
+        expect(bacaKonten(dir.path).masalah, [
+          'level_1/bab_01.yaml: soal_latihan[1]: ERR_AUDIO_WAJIB',
+        ]);
+      });
+
+      test('audio TTS yang tidak tercatat di manifest ditolak', () {
+        final dir = _folderSah();
+        _tulis(dir, manifestAudioTts, teksManifestAudioTts(const {}));
+
+        expect(
+          bacaKonten(dir.path).masalah,
+          everyElement(contains('tidak tercatat di $manifestAudioTts')),
+        );
+      });
+
+      test('manifest audio TTS tanpa draf: true ditolak', () {
+        final dir = _folderSah();
+        final manifest = File(p.join(dir.path, manifestAudioTts));
+        manifest.writeAsStringSync(
+          manifest.readAsStringSync().replaceFirst('draf: true', 'draf: false'),
+        );
+
+        expect(bacaKonten(dir.path).masalah, [
+          '$manifestAudioTts: draf wajib true',
+        ]);
+      });
+    });
+  });
+
+  group('rencanaAudioTts', () {
+    test('satu berkas per teks soal Level 1 dan diagnostik', () {
+      final dir = _folderSah();
+      _tulis(
+        dir,
+        'level_1/bab_02.yaml',
+        _bab(nomor: 2, pertanyaan: 'Mana yang benar?'),
+      );
+      _tulis(
+        dir,
+        'asesmen_awal.yaml',
+        _diagnostik().replaceAll('Pilih jawaban', 'Pilih satu jawaban'),
+      );
+
+      final rencana = rencanaAudioTts(
+        bacaKonten(dir.path, wajibAudio: false).konten,
+      );
+
+      expect(rencana, {
+        pathAudioTts('Dengarkan. Pilih jawaban yang benar.'):
+            'Dengarkan. Pilih jawaban yang benar.',
+        pathAudioTts('Dengarkan. Mana yang benar?'):
+            'Dengarkan. Mana yang benar?',
+        pathAudioTts('Dengarkan. Pilih satu jawaban yang benar.'):
+            'Dengarkan. Pilih satu jawaban yang benar.',
+      });
+    });
+
+    test('soal dengan audio rekaman sendiri tidak masuk rencana', () {
+      final dir = _folderSah();
+      File(p.join(dir.path, 'audio/rekaman.mp3')).writeAsBytesSync([0]);
+      _tulis(
+        dir,
+        'level_1/bab_02.yaml',
+        _bab(nomor: 2, pertanyaan: 'Mana yang benar?').replaceAll(
+          'kunci: B',
+          'kunci: B\n    audio: audio/rekaman.mp3',
+        ),
+      );
+
+      final rencana = rencanaAudioTts(
+        bacaKonten(dir.path, wajibAudio: false).konten,
+      );
+
+      expect(rencana.values, isNot(contains('Dengarkan. Mana yang benar?')));
+    });
+  });
+
+  group('ukuran paket bab', () {
+    test('bab dengan paket > 1.536 KB ditolak', () {
+      final dir = _folderSah();
+      _tulis(
+        dir,
+        'level_1/bab_01.yaml',
+        _bab().replaceFirst(
+          'Tono pergi ke sawah.',
+          'Tono pergi ke sawah. ' * (1600 * 1024 ~/ 21),
+        ),
+      );
+
+      expect(bacaKonten(dir.path).masalah, [
+        'level_1/bab_01.yaml: ERR_PAKET_TERLALU_BESAR',
+      ]);
     });
   });
 
@@ -265,9 +410,9 @@ void main() {
       expect(ukuranPaketBabKb(dir.path, bab), greaterThanOrEqualTo(1));
     });
 
-    test('audio 10 KB menambah ukuran paket tepat 10 KB', () {
+    test('audio 10 KB pengganti audio TTS 1 KB menambah paket 9 KB', () {
       final dir = _folderSah();
-      final tanpaAudio = ukuranPaketBabKb(
+      final denganTts = ukuranPaketBabKb(
         dir.path,
         bacaKonten(dir.path).konten.bab.first,
       );
@@ -282,7 +427,7 @@ void main() {
       );
       final bab = bacaKonten(dir.path).konten.bab.first;
 
-      expect(ukuranPaketBabKb(dir.path, bab), tanpaAudio + 10);
+      expect(ukuranPaketBabKb(dir.path, bab), denganTts + 9);
     });
   });
 

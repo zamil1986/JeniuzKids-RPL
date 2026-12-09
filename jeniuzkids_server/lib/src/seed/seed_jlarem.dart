@@ -6,10 +6,13 @@
 /// (DRAF buatan AI, `draf: true`).
 library;
 
+import 'dart:io';
 import 'dart:isolate';
 import 'dart:math';
+import 'dart:typed_data';
 
 import 'package:jeniuzkids_domain/jeniuzkids_domain.dart';
+import 'package:path/path.dart' as p;
 import 'package:serverpod/serverpod.dart';
 
 import '../akun/akun.dart';
@@ -46,6 +49,7 @@ Future<void> pulihkanSeedJlarem(
   ]);
   final siswa = _daftarSiswa();
   final pin = await _hashSemuaPin([for (final s in siswa) s.pin]);
+  await _simpanAudio(session, folderKonten, konten.konten);
 
   await session.db.transaction((t) async {
     await _kosongkan(session, t);
@@ -54,6 +58,35 @@ Future<void> pulihkanSeedJlarem(
     await seed.isiKonten(folderKonten, konten.konten);
     await seed.isiSiswa(siswa, pin);
   });
+}
+
+/// Storage tempat berkas audio soal disimpan. Tidak publik: berkas sampai ke
+/// HP lewat Paket Offline (`materiPaket.paketOffline`).
+const storageAudio = 'private';
+
+/// Kunci storage berkas audio konten; inilah isi `soal.url_audio_prompt`.
+String kunciAudio(String pathKonten) => 'konten/$pathKonten';
+
+/// Menyimpan setiap berkas audio konten ke [storageAudio]. Berjalan sebelum
+/// transaksi seed karena storage memakai koneksinya sendiri. Kunci memuat
+/// hash teks, jadi menimpa berkas lama aman dan seed tetap idempoten.
+Future<void> _simpanAudio(
+  Session session,
+  String folder,
+  KontenSeed konten,
+) async {
+  final path = {for (final s in konten.semuaSoal) ?s.audio};
+  for (final a in path) {
+    final isi = File(p.join(folder, a)).readAsBytesSync();
+    await session.storage.storeFile(
+      storageId: storageAudio,
+      path: kunciAudio(a),
+      byteData: ByteData.sublistView(isi),
+      options: const StoreFileOptions(
+        metadata: FileMetadata(contentType: 'audio/mpeg'),
+      ),
+    );
+  }
 }
 
 Future<String> _hashAkun(String sandi) {
@@ -435,13 +468,14 @@ final class _Seed {
     ], transaction: t);
   }
 
-  /// `url_audio_prompt` diisi setelah berkas audio dibuat (tiket 26).
+  /// `url_audio_prompt` berisi kunci [storageAudio], bukan URL publik.
   Soal _soal(SoalKonten s, String peruntukan, UuidValue? idBab) => Soal(
     idBab: idBab,
     peruntukanSoal: peruntukan,
     jenisKompetensiSoal: s.jenis.kode,
     pertanyaanTeks: s.pertanyaan,
     teksAudioPrompt: s.teksAudioPrompt,
+    urlAudioPrompt: s.audio == null ? null : kunciAudio(s.audio!),
     opsiA: s.opsiA,
     opsiB: s.opsiB,
     opsiC: s.opsiC,

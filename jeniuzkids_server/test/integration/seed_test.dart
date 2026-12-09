@@ -250,6 +250,32 @@ void main() {
       );
     });
 
+    test(
+      'soal Level 1 dan diagnostik punya audio di storage private',
+      () async {
+        final babLevel1 = await MateriBab.db.find(
+          session,
+          where: (t) => t.idLevel.equals('LEVEL_1'),
+        );
+        final soal = await Soal.db.find(
+          session,
+          where: (t) =>
+              t.idBab.inSet({for (final b in babLevel1) b.id!}) |
+              t.peruntukanSoal.equals('ASESMEN_AWAL'),
+        );
+        expect(soal, hasLength(145));
+        for (final s in soal) {
+          final url = s.urlAudioPrompt;
+          expect(url, matches(RegExp(r'^konten/audio/tts/[0-9a-f]{16}\.mp3$')));
+          final isi = await session.storage.retrieveFile(
+            storageId: storageAudio,
+            path: url!,
+          );
+          expect(isi.lengthInBytes, inInclusiveRange(1, 50 * 1024));
+        }
+      },
+    );
+
     test('dijalankan dua kali berturut-turut, hasilnya sama', () async {
       final pertama = await ringkasanSeed(session);
       await pulihkanSeedJlarem(session, sekarang: sekarang);

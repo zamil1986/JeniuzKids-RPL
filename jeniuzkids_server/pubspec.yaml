@@ -10,6 +10,7 @@ resolution: workspace
 
 dependencies:
   bcrypt: ^1.2.2
+  crypto: ^3.0.6
   jeniuzkids_domain: any
   path: ^1.9.0
   serverpod: 4.2.0

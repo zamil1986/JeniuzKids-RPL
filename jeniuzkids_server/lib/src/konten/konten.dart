@@ -6,6 +6,7 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:crypto/crypto.dart';
 import 'package:jeniuzkids_domain/jeniuzkids_domain.dart';
 import 'package:path/path.dart' as p;
 import 'package:yaml/yaml.dart';
@@ -64,6 +65,9 @@ final class BabKonten {
   final double ambangLulus;
   final List<SoalKonten> soalLatihan;
   final List<SoalKonten> soalAsesmenUlang;
+
+  /// Soal latihan lalu soal asesmen ulang.
+  List<SoalKonten> get semuaSoal => [...soalLatihan, ...soalAsesmenUlang];
 }
 
 final class KontenSeed {
@@ -74,6 +78,12 @@ final class KontenSeed {
 
   /// Soal diagnostik asesmen awal (tidak terikat bab).
   final List<SoalKonten> diagnostik;
+
+  /// Semua soal bab di semua level, ditambah soal diagnostik.
+  Iterable<SoalKonten> get semuaSoal => [
+    for (final b in bab) ...b.semuaSoal,
+    ...diagnostik,
+  ];
 }
 
 final class HasilBacaKonten {
@@ -95,10 +105,14 @@ const jumlahSoalDiagnostik = 15;
 /// Membaca dan memvalidasi seluruh konten di [folder]: `level_N/*.yaml`
 /// untuk bab Level N dan `asesmen_awal.yaml` untuk soal diagnostik.
 ///
-/// [wajibAudio] menyalakan kewajiban audio soal Level 1 dan soal diagnostik
-/// (PRD §5.13). Selama berkas audio belum dibuat (tiket 26), hanya ukuran
-/// audio yang sudah ada yang diperiksa.
-HasilBacaKonten bacaKonten(String folder, {bool wajibAudio = false}) {
+/// Soal tanpa field `audio` memakai audio TTS di [pathAudioTts] bila
+/// berkasnya ada; audio TTS itu wajib tercatat di [manifestAudioTts] yang
+/// bertanda `draf: true`.
+///
+/// [wajibAudio] mewajibkan audio untuk soal Level 1 dan soal diagnostik
+/// (PRD §5.13). Hanya `tool/buat_audio.dart` yang mematikannya, karena
+/// alat itulah yang membuat audio yang belum ada.
+HasilBacaKonten bacaKonten(String folder, {bool wajibAudio = true}) {
   final masalah = <String>[];
   final bab = <BabKonten>[];
   final folderLevel =
@@ -117,6 +131,15 @@ HasilBacaKonten bacaKonten(String folder, {bool wajibAudio = false}) {
       final media = _PemeriksaMedia(folder, b.berkas, b.level, wajibAudio);
       media.periksa('soal_latihan', b.soalLatihan, masalah);
       media.periksa('soal_asesmen_ulang', b.soalAsesmenUlang, masalah);
+      final ukuran = _ukuranPaketBab(folder, b);
+      final paket = periksaUkuranPaket(
+        ukuranJsonByte: ukuran.json,
+        ukuranGambarByte: ukuran.gambar,
+        ukuranAudioByte: ukuran.audio,
+      );
+      if (paket case Gagal(:final kode)) {
+        masalah.add('${b.berkas}: ${kode.kode}');
+      }
     }
     bab.addAll(babLevel);
   }
@@ -132,7 +155,7 @@ HasilBacaKonten bacaKonten(String folder, {bool wajibAudio = false}) {
   if (!fDiagnostik.existsSync()) {
     masalah.add('$namaDiagnostik: berkas tidak ada');
   } else {
-    final pembaca = _Pembaca(namaDiagnostik, masalah);
+    final pembaca = _Pembaca(folder, namaDiagnostik, masalah);
     diagnostik = pembaca.diagnostik(fDiagnostik.readAsStringSync());
     // Soal diagnostik dikerjakan siswa yang belum punya level, jadi
     // diperlakukan seperti soal Level 1 (wajib audio).
@@ -149,10 +172,97 @@ HasilBacaKonten bacaKonten(String folder, {bool wajibAudio = false}) {
       );
     }
   }
-  return HasilBacaKonten(
-    KontenSeed(bab: bab, diagnostik: diagnostik),
-    masalah,
-  );
+  final konten = KontenSeed(bab: bab, diagnostik: diagnostik);
+  _periksaManifestAudioTts(folder, konten, masalah);
+  return HasilBacaKonten(konten, masalah);
+}
+
+/// Folder audio TTS buatan `tool/buat_audio.dart`, relatif terhadap folder
+/// konten.
+const folderAudioTts = 'audio/tts';
+
+/// Manifest audio TTS: sumber model dan `draf: true` (CLAUDE.md), serta teks
+/// setiap berkas.
+const manifestAudioTts = '$folderAudioTts/manifest.yaml';
+
+/// Path audio TTS untuk [teks]: 16 heksa pertama SHA-256 teks. Mengubah
+/// `teks_audio_prompt` otomatis menuntut audio baru.
+String pathAudioTts(String teks) =>
+    '$folderAudioTts/${sha256.convert(utf8.encode(teks)).toString().substring(0, 16)}.mp3';
+
+bool _adalahAudioTts(String? path) =>
+    path != null && path.startsWith('$folderAudioTts/');
+
+/// Audio TTS yang dibutuhkan konten: path → teks, untuk setiap
+/// `teks_audio_prompt` soal Level 1 dan soal diagnostik yang tidak memakai
+/// audio rekaman sendiri. Teks yang sama memakai satu berkas.
+Map<String, String> rencanaAudioTts(KontenSeed konten) {
+  final soal = [
+    for (final b in konten.bab)
+      if (b.level == Level.level1) ...b.semuaSoal,
+    ...konten.diagnostik,
+  ];
+  return {
+    for (final s in soal)
+      if (s.audio == null || _adalahAudioTts(s.audio))
+        pathAudioTts(s.teksAudioPrompt): s.teksAudioPrompt,
+  };
+}
+
+/// Isi [manifestAudioTts] untuk [rencana] (hasil [rencanaAudioTts]).
+String teksManifestAudioTts(Map<String, String> rencana) {
+  final berkas = rencana.keys.toList()..sort();
+  return [
+    '# Dibuat oleh tool/buat_audio.dart; jangan disunting tangan.',
+    '# Lisensi dan atribusi: ../LISENSI.md',
+    'draf: true',
+    'model: facebook/mms-tts-ind',
+    'lisensi: CC-BY-NC-4.0',
+    'format: MP3 mono 32 kbps 22,05 kHz',
+    if (berkas.isEmpty) 'berkas: {}' else 'berkas:',
+    for (final path in berkas)
+      '  ${p.basename(path)}: ${jsonEncode(rencana[path])}',
+    '',
+  ].join('\n');
+}
+
+/// Setiap audio TTS yang dipakai soal wajib tercatat di manifest yang
+/// bertanda `draf: true`.
+void _periksaManifestAudioTts(
+  String folder,
+  KontenSeed konten,
+  List<String> masalah,
+) {
+  final dipakai = {
+    for (final s in konten.semuaSoal)
+      if (_adalahAudioTts(s.audio)) s.audio!,
+  };
+  if (dipakai.isEmpty) return;
+  final f = File(p.join(folder, manifestAudioTts));
+  if (!f.existsSync()) {
+    masalah.add('$manifestAudioTts: berkas tidak ada');
+    return;
+  }
+  final Object? akar;
+  try {
+    akar = loadYaml(f.readAsStringSync());
+  } on YamlException catch (e) {
+    masalah.add('$manifestAudioTts: YAML tidak sah: ${e.message}');
+    return;
+  }
+  if (akar is! YamlMap) {
+    masalah.add('$manifestAudioTts: isi berkas harus berupa map');
+    return;
+  }
+  if (akar['draf'] != true) masalah.add('$manifestAudioTts: draf wajib true');
+  final tercatat = akar['berkas'] is YamlMap
+      ? (akar['berkas'] as YamlMap).keys.toSet()
+      : const <Object?>{};
+  for (final path in dipakai.toList()..sort()) {
+    if (!tercatat.contains(p.basename(path))) {
+      masalah.add('$path: tidak tercatat di $manifestAudioTts');
+    }
+  }
 }
 
 /// Bab di satu folder level; `null` bila ada berkas yang tidak sah, agar
@@ -177,7 +287,7 @@ List<BabKonten>? _bacaLevel(String folder, Directory d, List<String> masalah) {
   var lengkap = true;
   for (final f in berkas) {
     final relatif = p.relative(f.path, from: folder);
-    final b = _Pembaca(relatif, masalah).bab(f.readAsStringSync());
+    final b = _Pembaca(folder, relatif, masalah).bab(f.readAsStringSync());
     if (b == null) {
       lengkap = false;
     } else if (b.level != level) {
@@ -220,7 +330,19 @@ void _periksaSusunanLevel(
 /// ilustrasi yang ada (PRD §5.13). Format paket sebenarnya ditetapkan saat
 /// pengemasan; angka ini mengisi `materi_bab.ukuran_paket_kb` saat seed.
 int ukuranPaketBabKb(String folder, BabKonten bab) {
-  final soal = [...bab.soalLatihan, ...bab.soalAsesmenUlang];
+  final ukuran = _ukuranPaketBab(folder, bab);
+  final total =
+      ukuran.json +
+      [...ukuran.audio, ...ukuran.gambar].fold(0, (n, byte) => n + byte);
+  return (total + 1023) ~/ 1024;
+}
+
+/// Ukuran byte bagian-bagian Paket Offline satu bab.
+({int json, List<int> audio, List<int> gambar}) _ukuranPaketBab(
+  String folder,
+  BabKonten bab,
+) {
+  final soal = bab.semuaSoal;
   final json = utf8
       .encode(
         jsonEncode({
@@ -242,11 +364,11 @@ int ukuranPaketBabKb(String folder, BabKonten bab) {
         }),
       )
       .length;
-  int ukuran(String? path) => _ukuranBerkas(folder, path) ?? 0;
-
-  final total =
-      json + soal.fold(0, (n, s) => n + ukuran(s.audio) + ukuran(s.ilustrasi));
-  return (total + 1023) ~/ 1024;
+  return (
+    json: json,
+    audio: [for (final s in soal) ?_ukuranBerkas(folder, s.audio)],
+    gambar: [for (final s in soal) ?_ukuranBerkas(folder, s.ilustrasi)],
+  );
 }
 
 /// Ukuran berkas media dalam byte; `null` bila [path] kosong atau berkasnya
@@ -296,8 +418,9 @@ final class _PemeriksaMedia {
 
 /// Membaca satu berkas YAML dan mencatat masalahnya dengan nama berkas.
 final class _Pembaca {
-  _Pembaca(this.berkas, this._masalah);
+  _Pembaca(this.folder, this.berkas, this._masalah);
 
+  final String folder;
   final String berkas;
   final List<String> _masalah;
   var _adaMasalah = false;
@@ -399,7 +522,8 @@ final class _Pembaca {
     if (a != null && b != null && c != null && {a, b, c}.length < 3) {
       _catat('${_di('opsi', lokasi)} harus berbeda satu sama lain');
     }
-    final audio = _opsional<String>(node, 'audio', lokasi);
+    final audio =
+        _opsional<String>(node, 'audio', lokasi) ?? _audioTtsAda(audioPrompt);
     final ilustrasi = _opsional<String>(node, 'ilustrasi', lokasi);
     if (_masalah.length != sebelum) return null;
     return SoalKonten(
@@ -413,6 +537,13 @@ final class _Pembaca {
       audio: audio,
       ilustrasi: ilustrasi,
     );
+  }
+
+  /// Path audio TTS untuk [teks] bila berkasnya sudah dibuat.
+  String? _audioTtsAda(String? teks) {
+    if (teks == null) return null;
+    final path = pathAudioTts(teks);
+    return File(p.join(folder, path)).existsSync() ? path : null;
   }
 
   String _di(String kunci, String? lokasi) =>
