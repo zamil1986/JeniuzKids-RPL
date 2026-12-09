@@ -13,7 +13,9 @@ import { alasanArsitektur, peran, kolomAkses, isiAkses, keamanan, endpoint } fro
 const KELUARAN = '../RPL20251_UG1_Cerimut_G1_v2.docx';
 const halaman = existsSync('halaman.json') ? JSON.parse(readFileSync('halaman.json', 'utf8')) : {};
 const daftarIsi = [];
-const png = (n) => `diagram/png/${n}.png`;
+// Diagram tinggal di folder `diagram/g1` di root repo.
+const DIAGRAM = '../../diagram/g1';
+const png = (n) => `${DIAGRAM}/png/${n}.png`;
 
 // Pendaftar entri daftar isi
 const bab = (r, j) => { daftarIsi.push({ level: 1, teks: `BAB ${r} ${j.toUpperCase()}`, cari: `BAB ${r}` }); return judulBab(r, j); };
@@ -250,7 +252,7 @@ function lampiran() {
   const ujung = (x) => (x === 'SISTEM' ? 'Sistem' : namaEnt[x]);
   const prd = readFileSync('../../docs/prd.md', 'utf8');
   const ddl = prd.split('```sql')[1].split('```')[0].trim().split('\n');
-  writeFileSync('diagram/schema_cerimut.sql', ddl.join('\n') + '\n');
+  writeFileSync(`${DIAGRAM}/schema_cerimut.sql`, ddl.join('\n') + '\n');
   const kodeBaris = (b) => new Paragraph({ spacing: { before: 0, after: 0, line: 220 }, children: [new TextRun({ text: b || ' ', font: 'Courier New', size: 14 })] });
   return [
     tanpaNomor('Lampiran A — Kamus Data'),

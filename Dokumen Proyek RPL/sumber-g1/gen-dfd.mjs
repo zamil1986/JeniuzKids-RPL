@@ -2,6 +2,9 @@
 import { writeFileSync } from 'node:fs';
 import { entitasLuar, proses, store, aliranLuar, aliranDalam, aliranAntarProses, subProsesP5, aliranDalamP5 } from './isi/dfd.mjs';
 
+// Diagram tinggal di folder `diagram/g1` di root repo.
+const DIAGRAM = '../../diagram/g1';
+
 const kepala = (judul) => `@startuml
 ' ${judul} — dibangkitkan oleh gen-dfd.mjs dari isi/dfd.mjs (notasi Gane–Sarson)
 skinparam defaultFontName "Times New Roman"
@@ -49,7 +52,7 @@ function panah(daftar) {
 {
   const sistem = 'rectangle "0\\nSistem CeRiMut" <<proses>> as SISTEM';
   const daftar = aliranLuar.map((a) => ({ dari: a.dari, ke: a.ke, nama: a.nama }));
-  writeFileSync('diagram/4-4-dfd-konteks.puml', `${kepala('DFD Konteks')}left to right direction
+  writeFileSync(`${DIAGRAM}/4-4-dfd-konteks.puml`, `${kepala('DFD Konteks')}left to right direction
 ${entitasLuar.filter(e=>['GURU','KEPSEK'].includes(e.id)).map(ent).join('\n')}
 ${sistem}
 ${entitasLuar.filter(e=>!['GURU','KEPSEK'].includes(e.id)).map(ent).join('\n')}
@@ -80,7 +83,7 @@ function panahStore(daftar) {
     nama: a.id,
   }));
   const antar = aliranAntarProses.map((a) => ({ dari: a.dari, ke: a.ke, nama: a.nama }));
-  writeFileSync('diagram/4-5-dfd-level1.puml', `${kepala('DFD Level 1')}skinparam nodesep 25
+  writeFileSync(`${DIAGRAM}/4-5-dfd-level1.puml`, `${kepala('DFD Level 1')}skinparam nodesep 25
 skinparam ranksep 45
 ${entitasLuar.map(ent).join('\n')}
 ${proses.map(proc).join('\n')}
@@ -102,7 +105,7 @@ endlegend
     nama: `${a.id} ${a.nama}`,
   }));
   const dipakai = new Set(aliranDalamP5.map((a) => a.store));
-  writeFileSync('diagram/4-6-dfd-level2-p5.puml', `${kepala('DFD Level 2 P-5')}skinparam nodesep 30
+  writeFileSync(`${DIAGRAM}/4-6-dfd-level2-p5.puml`, `${kepala('DFD Level 2 P-5')}skinparam nodesep 30
 skinparam ranksep 50
 ${entitasLuar.filter(e=>['GURU','SISWA'].includes(e.id)).map(ent).join('\n')}
 ${subProsesP5.map(proc).join('\n')}

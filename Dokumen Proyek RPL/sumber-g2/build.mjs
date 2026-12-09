@@ -11,12 +11,14 @@ import { temuan, perubahan, traceKelas, statusAplikasi } from './isi/bab6.mjs';
 const KELUARAN = '../RPL20251_UG1_Cerimut_G2_v1.docx';
 const halaman = existsSync('halaman.json') ? JSON.parse(readFileSync('halaman.json', 'utf8')) : {};
 const daftarIsi = [];
-const png = (n) => `diagram/png/${n}.png`;
+// Diagram tinggal di folder `diagram/g2` di root repo.
+const DIAGRAM = '../../diagram/g2';
+const png = (n) => `${DIAGRAM}/png/${n}.png`;
 
 // Diagram lebar diputar 90° agar teksnya terbaca di A4 (dipecah/diputar, bukan dikecilkan).
-mkdirSync('diagram/png-putar', { recursive: true });
+mkdirSync(`${DIAGRAM}/png-putar`, { recursive: true });
 function putar(n) {
-  const keluar = `diagram/png-putar/${n}.png`;
+  const keluar = `${DIAGRAM}/png-putar/${n}.png`;
   execFileSync('sips', ['-r', '270', png(n), '--out', keluar], { stdio: 'ignore' });
   return keluar;
 }

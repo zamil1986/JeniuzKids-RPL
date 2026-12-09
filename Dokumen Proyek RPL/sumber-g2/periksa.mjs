@@ -13,8 +13,10 @@ function opKelas(nama) {
   const ops = k.operasi.map(namaOp);
   return k.induk ? [...ops, ...opKelas(k.induk)] : ops;
 }
-const berkas = readdirSync('diagram').filter((f) => f.endsWith('.puml'));
-const baca = (f) => readFileSync(`diagram/${f}`, 'utf8');
+// Diagram tinggal di folder `diagram/g2` di root repo.
+const DIAGRAM = '../../diagram/g2';
+const berkas = readdirSync(DIAGRAM).filter((f) => f.endsWith('.puml'));
+const baca = (f) => readFileSync(`${DIAGRAM}/${f}`, 'utf8');
 
 // ---------- Class ↔ Sequence
 const muncul = new Set();

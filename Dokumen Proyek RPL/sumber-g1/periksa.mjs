@@ -6,6 +6,8 @@ import { useCase, aktorUseCase, entitas, pspec } from './isi/model.mjs';
 import { entitasLuar, proses, store, aliranLuar, aliranDalam, aliranDalamP5 } from './isi/dfd.mjs';
 import { alasanArsitektur, peran, isiAkses, keamanan, endpoint } from './isi/desain.mjs';
 
+// Diagram tinggal di folder `diagram/g1` di root repo.
+const DIAGRAM = '../../diagram/g1';
 const uji = [];
 const t = (nama, fn) => uji.push([nama, fn]);
 const sumber = readFileSync('sumber.md', 'utf8');
@@ -108,8 +110,8 @@ t('4 keputusan keamanan Bab 07; 3 endpoint dengan ≥ 2 galat', () => {
 });
 t('berkas sumber & PNG diagram ada (≥ 3 wireframe, tanpa login)', () => {
   const g = ['4-1-use-case', '4-2-flowmap-asis', '4-3-flowmap-tobe', '4-4-dfd-konteks', '4-5-dfd-level1', '4-6-dfd-level2-p5', '4-7-erd', '5-1-arsitektur', '5-2-wf-latihan-anak', '5-3-wf-dasbor-wali-tbm', '5-4-wf-dasbor-guru', '5-5-wf-panel-asesmen'];
-  for (const n of g) { assert.ok(existsSync(`diagram/${n}.puml`), n); assert.ok(existsSync(`diagram/png/${n}.png`), n); }
-  for (const n of g.filter((x) => x.includes('-wf-'))) assert.ok(!/login/i.test(readFileSync(`diagram/${n}.puml`, 'utf8')), n);
+  for (const n of g) { assert.ok(existsSync(`${DIAGRAM}/${n}.puml`), n); assert.ok(existsSync(`${DIAGRAM}/png/${n}.png`), n); }
+  for (const n of g.filter((x) => x.includes('-wf-'))) assert.ok(!/login/i.test(readFileSync(`${DIAGRAM}/${n}.puml`, 'utf8')), n);
 });
 
 // ---- Teks terlarang (sisa v1)

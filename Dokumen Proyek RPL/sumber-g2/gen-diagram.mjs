@@ -3,6 +3,9 @@
 import { writeFileSync } from 'node:fs';
 import { kelas, relasi, enumerasi, komponen, node } from './isi/oo.mjs';
 
+// Diagram tinggal di folder `diagram/g2` di root repo.
+const DIAGRAM = '../../diagram/g2';
+
 const KEPALA = `skinparam dpi 150
 skinparam defaultFontName Helvetica
 skinparam defaultFontSize 13
@@ -61,7 +64,7 @@ for (const g of ['a', 'b', 'd', 'c']) {
   }
   if (g === 'a') baris.push('Siswa --> StatusBelajar', 'Siswa --> StatusKeanggotaan', 'PersetujuanWali --> StatusPersetujuan');
   if (g === 'd') baris.push('SesiAsesmenUlang --> StatusSesi', 'RiwayatAsesmen --> KeputusanAsesmen');
-  writeFileSync(`diagram/${judul[g]}.puml`, `@startuml ${judul[g]}\n${KEPALA}${arah[g]}\n${baris.join('\n')}\n@enduml\n`);
+  writeFileSync(`${DIAGRAM}/${judul[g]}.puml`, `@startuml ${judul[g]}\n${KEPALA}${arah[g]}\n${baris.join('\n')}\n@enduml\n`);
 }
 
 // ---------- Component diagram
@@ -74,7 +77,7 @@ for (const k of komponen) {
   for (const a of k.antarmuka) kompBaris.push(`interface ${a}`, `${k.id} -- ${a}`);
 }
 for (const k of komponen) for (const b of k.butuh) kompBaris.push(`${k.id} ..> ${b} : <<use>>`);
-writeFileSync('diagram/6-16-komponen.puml', `@startuml 6-16-komponen\nskinparam dpi 150\nskinparam defaultFontName Helvetica\nskinparam shadowing false\nskinparam componentStyle uml2\nskinparam component {\n BackgroundColor #FFFFFF\n BorderColor #333333\n}\nskinparam interface {\n BackgroundColor #DEEAF6\n}\nleft to right direction\n${kompBaris.join('\n')}\nnote bottom of server\n  Kelompok endpoint (IEndpointRpc):\n  akun, rombelPdp, materiPaket,\n  sinkronisasi, asesmen, pelaporan\nend note\n@enduml\n`);
+writeFileSync(`${DIAGRAM}/6-16-komponen.puml`, `@startuml 6-16-komponen\nskinparam dpi 150\nskinparam defaultFontName Helvetica\nskinparam shadowing false\nskinparam componentStyle uml2\nskinparam component {\n BackgroundColor #FFFFFF\n BorderColor #333333\n}\nskinparam interface {\n BackgroundColor #DEEAF6\n}\nleft to right direction\n${kompBaris.join('\n')}\nnote bottom of server\n  Kelompok endpoint (IEndpointRpc):\n  akun, rombelPdp, materiPaket,\n  sinkronisasi, asesmen, pelaporan\nend note\n@enduml\n`);
 
 // ---------- Deployment diagram
 const pendek = { hp: 'HP Bersama\\n(Android 8+, RAM ≥ 2 GB)', tablet: 'Perangkat Kelas\\n(gawai Android sekolah)', peramban: 'Peramban guru/kepsek\\n(HP atau laptop)', laptop: 'Laptop kelompok\\n«docker compose»' };
@@ -93,5 +96,5 @@ depBaris.push(
   'peramban --> laptop : HTTP(S) :8082 (bundel web)\\n+ RPC :8080',
   'laptop_a0 ..> laptop_a1 : TCP 5432',
 );
-writeFileSync('diagram/6-17-deployment.puml', `@startuml 6-17-deployment\nskinparam dpi 150\nskinparam defaultFontName Helvetica\nskinparam defaultFontSize 13\nskinparam shadowing false\nskinparam node {\n BackgroundColor #FFFFFF\n BorderColor #333333\n}\nskinparam artifact {\n BackgroundColor #DEEAF6\n}\nskinparam note {\n BackgroundColor #F5F5F5\n BorderColor #999999\n}\ntop to bottom direction\n${depBaris.join('\n')}\n@enduml\n`);
+writeFileSync(`${DIAGRAM}/6-17-deployment.puml`, `@startuml 6-17-deployment\nskinparam dpi 150\nskinparam defaultFontName Helvetica\nskinparam defaultFontSize 13\nskinparam shadowing false\nskinparam node {\n BackgroundColor #FFFFFF\n BorderColor #333333\n}\nskinparam artifact {\n BackgroundColor #DEEAF6\n}\nskinparam note {\n BackgroundColor #F5F5F5\n BorderColor #999999\n}\ntop to bottom direction\n${depBaris.join('\n')}\n@enduml\n`);
 console.log('Diagram struktural dibangkitkan.');
