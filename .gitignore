@@ -1,0 +1,20 @@
+# Artefak Dart/Flutter
+.dart_tool/
+build/
+.flutter-plugins*
+pubspec_overrides.yaml
+
+# Node dan rahasia lokal
+node_modules/
+.env
+
+# Berkas lokal alat bantu
+.claude/settings.local.json
+.impeccable/hook.cache.json
+
+# Catatan individu per NIM, materi dosen, arsip, dan .docx: tidak boleh
+# masuk repo publik (K-6, lihat .scratch/fondasi-repo/spec.md)
+/Dokumen Proyek RPL/**/*_catatan.*
+/Dokumen Proyek RPL/Instructions/
+/Dokumen Proyek RPL/**/*.zip
+/Dokumen Proyek RPL/**/*.docx
