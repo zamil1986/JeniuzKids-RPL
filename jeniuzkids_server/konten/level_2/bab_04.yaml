@@ -1,0 +1,80 @@
+draf: true
+level: LEVEL_2
+kompetensi: LITERASI
+nomor_urut: 4
+judul: "Bermain Layang-layang"
+ambang_lulus: 80
+teks_bacaan: |
+  Hari Minggu, Joko dan Tono bermain layang-layang.
+  Mereka bermain di lapangan dekat balai desa.
+  Layang-layang Joko berwarna merah.
+  Layang-layang Tono berwarna biru.
+  Angin bertiup, layang-layang terbang tinggi.
+  Mereka pulang saat azan magrib terdengar.
+soal_latihan:
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'layang-layang'."
+    teks_audio_prompt: "Dengarkan. Layang-layang. Pilih tulisan layang-layang."
+    opsi: {a: "layang-layang", b: "lalang-lalang", c: "layar-layar"}
+    kunci: A
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'lapangan'."
+    teks_audio_prompt: "Dengarkan. Lapangan. Pilih tulisan lapangan."
+    opsi: {a: "lapisan", b: "lapangan", c: "ladang"}
+    kunci: B
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'balai desa'."
+    teks_audio_prompt: "Dengarkan. Balai desa. Pilih tulisan balai desa."
+    opsi: {a: "balap desa", b: "pantai desa", c: "balai desa"}
+    kunci: C
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'terbang'."
+    teks_audio_prompt: "Dengarkan. Terbang. Pilih tulisan terbang."
+    opsi: {a: "terang", b: "terbang", c: "tertawa"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Kapan Joko dan Tono bermain?"
+    teks_audio_prompt: "Menurut bacaan, kapan Joko dan Tono bermain?"
+    opsi: {a: "hari Senin", b: "hari Sabtu", c: "hari Minggu"}
+    kunci: C
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Di mana mereka bermain?"
+    teks_audio_prompt: "Menurut bacaan, di mana mereka bermain?"
+    opsi: {a: "di sawah", b: "di lapangan dekat balai desa", c: "di halaman sekolah"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apa warna layang-layang Joko?"
+    teks_audio_prompt: "Menurut bacaan, apa warna layang-layang Joko?"
+    opsi: {a: "merah", b: "biru", c: "kuning"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apa warna layang-layang Tono?"
+    teks_audio_prompt: "Menurut bacaan, apa warna layang-layang Tono?"
+    opsi: {a: "hijau", b: "merah", c: "biru"}
+    kunci: C
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Mengapa layang-layang bisa terbang tinggi?"
+    teks_audio_prompt: "Mengapa layang-layang bisa terbang tinggi?"
+    opsi: {a: "karena angin bertiup", b: "karena hujan turun", c: "karena dilempar"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Kapan mereka pulang?"
+    teks_audio_prompt: "Menurut bacaan, kapan mereka pulang?"
+    opsi: {a: "saat azan subuh", b: "saat azan magrib", c: "saat siang hari"}
+    kunci: B
+soal_asesmen_ulang:
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'warna'."
+    teks_audio_prompt: "Dengarkan. Warna. Pilih tulisan warna."
+    opsi: {a: "warung", b: "warna", c: "wangi"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Siapa yang bermain bersama Joko?"
+    teks_audio_prompt: "Menurut bacaan, siapa yang bermain bersama Joko?"
+    opsi: {a: "Tono", b: "Dewi", c: "Pak Darto"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Layang-layang siapa yang berwarna biru?"
+    teks_audio_prompt: "Menurut bacaan, layang-layang siapa yang berwarna biru?"
+    opsi: {a: "Joko", b: "Dewi", c: "Tono"}
+    kunci: C

@@ -1,0 +1,77 @@
+draf: true
+level: LEVEL_3
+kompetensi: NUMERASI
+nomor_urut: 9
+judul: "Panjang dan Berat"
+ambang_lulus: 80
+teks_bacaan: |
+  Panjang diukur dengan penggaris atau meteran.
+  Satuannya sentimeter (cm) dan meter (m). 1 meter = 100 cm.
+  Berat diukur dengan timbangan. Satuannya kilogram (kg).
+soal_latihan:
+  - jenis: HITUNG_DASAR
+    pertanyaan: "1 meter sama dengan ..."
+    teks_audio_prompt: "Satu meter sama dengan berapa sentimeter?"
+    opsi: {a: "10 cm", b: "100 cm", c: "1.000 cm"}
+    kunci: B
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Alat untuk mengukur panjang meja adalah ..."
+    teks_audio_prompt: "Alat untuk mengukur panjang meja adalah apa?"
+    opsi: {a: "penggaris atau meteran", b: "timbangan", c: "jam"}
+    kunci: A
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Alat untuk mengukur berat beras adalah ..."
+    teks_audio_prompt: "Alat untuk mengukur berat beras adalah apa?"
+    opsi: {a: "penggaris", b: "gelas", c: "timbangan"}
+    kunci: C
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Satuan berat yang dipakai di pasar adalah ..."
+    teks_audio_prompt: "Satuan berat yang dipakai di pasar adalah apa?"
+    opsi: {a: "meter", b: "kilogram", c: "jam"}
+    kunci: B
+  - jenis: HITUNG_DASAR
+    pertanyaan: "20 cm + 15 cm = ..."
+    teks_audio_prompt: "Dua puluh sentimeter tambah lima belas sentimeter sama dengan berapa?"
+    opsi: {a: "35 cm", b: "25 cm", c: "5 cm"}
+    kunci: A
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Mana yang paling panjang?"
+    teks_audio_prompt: "Mana yang paling panjang?"
+    opsi: {a: "50 cm", b: "90 cm", c: "1 meter"}
+    kunci: C
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Pita Dewi panjangnya 30 cm. Pita itu dipotong 10 cm. Berapa panjang sisa pita?"
+    teks_audio_prompt: "Pita Dewi panjangnya tiga puluh sentimeter. Pita itu dipotong sepuluh sentimeter. Berapa panjang sisa pita?"
+    opsi: {a: "40 cm", b: "20 cm", c: "3 cm"}
+    kunci: B
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Ibu membeli 2 kg beras dan 3 kg gula. Berapa kg semuanya?"
+    teks_audio_prompt: "Ibu membeli dua kilogram beras dan tiga kilogram gula. Berapa kilogram semuanya?"
+    opsi: {a: "5 kg", b: "6 kg", c: "1 kg"}
+    kunci: A
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Berat karung jagung 25 kg. Berat karung padi 40 kg. Berapa selisih beratnya?"
+    teks_audio_prompt: "Berat karung jagung dua puluh lima kilogram. Berat karung padi empat puluh kilogram. Berapa selisih beratnya?"
+    opsi: {a: "65 kg", b: "25 kg", c: "15 kg"}
+    kunci: C
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Pak Wiryo memasang pagar 3 meter setiap hari. Berapa meter pagar yang terpasang dalam 4 hari?"
+    teks_audio_prompt: "Pak Wiryo memasang pagar tiga meter setiap hari. Berapa meter pagar yang terpasang dalam empat hari?"
+    opsi: {a: "7 meter", b: "12 meter", c: "1 meter"}
+    kunci: B
+soal_asesmen_ulang:
+  - jenis: HITUNG_DASAR
+    pertanyaan: "200 cm sama dengan ..."
+    teks_audio_prompt: "Dua ratus sentimeter sama dengan berapa meter?"
+    opsi: {a: "2 meter", b: "20 meter", c: "200 meter"}
+    kunci: A
+  - jenis: HITUNG_DASAR
+    pertanyaan: "45 cm − 20 cm = ..."
+    teks_audio_prompt: "Empat puluh lima sentimeter kurang dua puluh sentimeter sama dengan berapa?"
+    opsi: {a: "65 cm", b: "25 cm", c: "20 cm"}
+    kunci: B
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Bayu membawa 5 kg singkong. Joko membawa 7 kg singkong. Berapa kg semuanya?"
+    teks_audio_prompt: "Bayu membawa lima kilogram singkong. Joko membawa tujuh kilogram singkong. Berapa kilogram semuanya?"
+    opsi: {a: "2 kg", b: "35 kg", c: "12 kg"}
+    kunci: C

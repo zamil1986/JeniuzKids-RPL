@@ -1,0 +1,80 @@
+draf: true
+level: LEVEL_2
+kompetensi: LITERASI
+nomor_urut: 3
+judul: "Hujan Turun di Desa"
+ambang_lulus: 80
+teks_bacaan: |
+  Sore itu langit menjadi gelap.
+  Angin bertiup kencang.
+  Tidak lama, hujan turun dengan deras.
+  Ibu cepat mengangkat jemuran.
+  Dewi membantu menutup jendela.
+  Setelah hujan reda, ada pelangi di langit.
+soal_latihan:
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'jemuran'."
+    teks_audio_prompt: "Dengarkan. Jemuran. Pilih tulisan jemuran."
+    opsi: {a: "jemuran", b: "jamuan", c: "jeruk"}
+    kunci: A
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'pelangi'."
+    teks_audio_prompt: "Dengarkan. Pelangi. Pilih tulisan pelangi."
+    opsi: {a: "pelana", b: "pelangi", c: "peluang"}
+    kunci: B
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'deras'."
+    teks_audio_prompt: "Dengarkan. Deras. Pilih tulisan deras."
+    opsi: {a: "darat", b: "keras", c: "deras"}
+    kunci: C
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'jendela'."
+    teks_audio_prompt: "Dengarkan. Jendela. Pilih tulisan jendela."
+    opsi: {a: "jendela", b: "jenderal", c: "kendala"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Kapan hujan turun?"
+    teks_audio_prompt: "Menurut bacaan, kapan hujan turun?"
+    opsi: {a: "pagi hari", b: "sore hari", c: "malam hari"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apa yang terjadi sebelum hujan turun?"
+    teks_audio_prompt: "Menurut bacaan, apa yang terjadi sebelum hujan turun?"
+    opsi: {a: "matahari bersinar terang", b: "langit gelap dan angin kencang", c: "ada pelangi"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apa yang dilakukan Ibu?"
+    teks_audio_prompt: "Menurut bacaan, apa yang dilakukan Ibu?"
+    opsi: {a: "memasak nasi", b: "menyapu halaman", c: "mengangkat jemuran"}
+    kunci: C
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Siapa yang membantu menutup jendela?"
+    teks_audio_prompt: "Menurut bacaan, siapa yang membantu menutup jendela?"
+    opsi: {a: "Dewi", b: "Ibu", c: "Ayah"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apa yang muncul setelah hujan reda?"
+    teks_audio_prompt: "Menurut bacaan, apa yang muncul setelah hujan reda?"
+    opsi: {a: "bintang", b: "pelangi", c: "bulan"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Mengapa Ibu cepat mengangkat jemuran?"
+    teks_audio_prompt: "Mengapa Ibu cepat mengangkat jemuran?"
+    opsi: {a: "agar jemuran tidak basah", b: "agar jemuran cepat kering", c: "karena mau dicuci lagi"}
+    kunci: A
+soal_asesmen_ulang:
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'angin'."
+    teks_audio_prompt: "Dengarkan. Angin. Pilih tulisan angin."
+    opsi: {a: "anting", b: "angin", c: "angsa"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Bagaimana hujan turun?"
+    teks_audio_prompt: "Menurut bacaan, bagaimana hujan turun?"
+    opsi: {a: "deras", b: "pelan sekali", c: "gerimis kecil"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Di mana pelangi muncul?"
+    teks_audio_prompt: "Menurut bacaan, di mana pelangi muncul?"
+    opsi: {a: "di sawah", b: "di sungai", c: "di langit"}
+    kunci: C

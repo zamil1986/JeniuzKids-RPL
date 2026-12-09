@@ -453,5 +453,27 @@ void main() {
       );
       expect(hasil.konten.diagnostik, hasLength(15));
     });
+
+    for (final level in Level.values) {
+      test('memuat ${level.kode} lengkap dengan 3 soal asesmen ulang', () {
+        final hasil = bacaKonten('konten');
+
+        expect(hasil.masalah, isEmpty);
+        final bab = hasil.konten.bab.where((b) => b.level == level).toList();
+        expect([for (final b in bab) b.nomorUrut], [
+          for (var n = 1; n <= 10; n++) n,
+        ]);
+        expect(
+          bab
+              .where((b) => b.kompetensi == Kompetensi.literasi)
+              .map((b) => b.nomorUrut),
+          [1, 2, 3, 4, 5],
+        );
+        for (final b in bab) {
+          expect(b.soalLatihan, hasLength(10), reason: b.berkas);
+          expect(b.soalAsesmenUlang, hasLength(3), reason: b.berkas);
+        }
+      });
+    }
   });
 }

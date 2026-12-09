@@ -1,0 +1,77 @@
+draf: true
+level: LEVEL_2
+kompetensi: NUMERASI
+nomor_urut: 10
+judul: "Uang dan Belanja"
+ambang_lulus: 80
+teks_bacaan: |
+  Uang kita adalah rupiah.
+  Ada uang logam Rp500 dan Rp1.000.
+  Ada uang kertas Rp2.000, Rp5.000, dan Rp10.000.
+soal_latihan:
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Rp1.000 + Rp1.000 = ..."
+    teks_audio_prompt: "Seribu rupiah tambah seribu rupiah sama dengan berapa?"
+    opsi: {a: "Rp2.000", b: "Rp11.000", c: "Rp1.100"}
+    kunci: A
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Rp5.000 + Rp2.000 = ..."
+    teks_audio_prompt: "Lima ribu rupiah tambah dua ribu rupiah sama dengan berapa?"
+    opsi: {a: "Rp3.000", b: "Rp7.000", c: "Rp52.000"}
+    kunci: B
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Rp1.000 sama dengan berapa keping Rp500?"
+    teks_audio_prompt: "Seribu rupiah sama dengan berapa keping lima ratus rupiah?"
+    opsi: {a: "5 keping", b: "1 keping", c: "2 keping"}
+    kunci: C
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Mana uang yang paling besar?"
+    teks_audio_prompt: "Mana uang yang paling besar?"
+    opsi: {a: "Rp5.000", b: "Rp10.000", c: "Rp2.000"}
+    kunci: B
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Rp10.000 − Rp5.000 = ..."
+    teks_audio_prompt: "Sepuluh ribu rupiah kurang lima ribu rupiah sama dengan berapa?"
+    opsi: {a: "Rp5.000", b: "Rp15.000", c: "Rp1.000"}
+    kunci: A
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Wati membeli tempe Rp3.000 dan tahu Rp2.000. Berapa yang harus dibayar?"
+    teks_audio_prompt: "Wati membeli tempe tiga ribu rupiah dan tahu dua ribu rupiah. Berapa yang harus dibayar?"
+    opsi: {a: "Rp1.000", b: "Rp6.000", c: "Rp5.000"}
+    kunci: C
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Harga es teh Rp2.000. Dewi membayar dengan Rp5.000. Berapa uang kembaliannya?"
+    teks_audio_prompt: "Harga es teh dua ribu rupiah. Dewi membayar dengan lima ribu rupiah. Berapa uang kembaliannya?"
+    opsi: {a: "Rp3.000", b: "Rp7.000", c: "Rp2.000"}
+    kunci: A
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Tono punya Rp10.000. Dia membeli buku Rp4.000. Berapa sisa uang Tono?"
+    teks_audio_prompt: "Tono punya sepuluh ribu rupiah. Dia membeli buku empat ribu rupiah. Berapa sisa uang Tono?"
+    opsi: {a: "Rp14.000", b: "Rp6.000", c: "Rp5.000"}
+    kunci: B
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Joko menabung Rp1.000 setiap hari. Berapa tabungannya setelah 5 hari?"
+    teks_audio_prompt: "Joko menabung seribu rupiah setiap hari. Berapa tabungannya setelah lima hari?"
+    opsi: {a: "Rp6.000", b: "Rp1.005", c: "Rp5.000"}
+    kunci: C
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Sari punya 3 lembar uang Rp2.000. Berapa uang Sari?"
+    teks_audio_prompt: "Sari punya tiga lembar uang dua ribu rupiah. Berapa uang Sari?"
+    opsi: {a: "Rp6.000", b: "Rp5.000", c: "Rp2.003"}
+    kunci: A
+soal_asesmen_ulang:
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Rp2.000 + Rp2.000 + Rp1.000 = ..."
+    teks_audio_prompt: "Dua ribu rupiah tambah dua ribu rupiah tambah seribu rupiah sama dengan berapa?"
+    opsi: {a: "Rp4.000", b: "Rp5.000", c: "Rp6.000"}
+    kunci: B
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Ibu membeli gula Rp8.000 dan membayar dengan Rp10.000. Berapa kembaliannya?"
+    teks_audio_prompt: "Ibu membeli gula delapan ribu rupiah dan membayar dengan sepuluh ribu rupiah. Berapa kembaliannya?"
+    opsi: {a: "Rp2.000", b: "Rp18.000", c: "Rp3.000"}
+    kunci: A
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Harga satu kerupuk Rp500. Berapa harga 2 kerupuk?"
+    teks_audio_prompt: "Harga satu kerupuk lima ratus rupiah. Berapa harga dua kerupuk?"
+    opsi: {a: "Rp500", b: "Rp1.500", c: "Rp1.000"}
+    kunci: C

@@ -1,0 +1,80 @@
+draf: true
+level: LEVEL_3
+kompetensi: LITERASI
+nomor_urut: 2
+judul: "Musim Tanam Padi"
+ambang_lulus: 80
+teks_bacaan: |
+  Musim hujan sudah tiba. Pak Wiryo mulai menyiapkan sawahnya.
+  Mula-mula, sawah dibajak supaya tanahnya gembur.
+  Lalu, sawah diairi sampai tanahnya becek.
+  Sesudah itu, bibit padi ditanam berjajar rapi.
+  Tiga bulan kemudian, padi menguning dan siap dipanen.
+  Hasil panen dijemur, lalu digiling menjadi beras.
+soal_latihan:
+  - jenis: DEKODE_KATA
+    pertanyaan: "Kata 'gembur' artinya ..."
+    teks_audio_prompt: "Kata gembur artinya apa?"
+    opsi: {a: "keras dan kering", b: "lunak dan mudah digali", c: "basah dan licin"}
+    kunci: B
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'dipanen'."
+    teks_audio_prompt: "Dengarkan. Dipanen. Pilih tulisan dipanen."
+    opsi: {a: "dipanen", b: "dipanjat", c: "dipanggil"}
+    kunci: A
+  - jenis: DEKODE_KATA
+    pertanyaan: "Kata dasar dari 'menyiapkan' adalah ..."
+    teks_audio_prompt: "Kata dasar dari menyiapkan adalah apa?"
+    opsi: {a: "nyiap", b: "siapkan", c: "siap"}
+    kunci: C
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Kapan Pak Wiryo mulai menyiapkan sawah?"
+    teks_audio_prompt: "Menurut bacaan, kapan Pak Wiryo mulai menyiapkan sawah?"
+    opsi: {a: "saat musim kemarau", b: "saat musim hujan tiba", c: "saat padi menguning"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apa yang dilakukan pertama kali?"
+    teks_audio_prompt: "Menurut bacaan, apa yang dilakukan pertama kali?"
+    opsi: {a: "sawah dibajak", b: "bibit padi ditanam", c: "padi dijemur"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Mengapa sawah dibajak?"
+    teks_audio_prompt: "Menurut bacaan, mengapa sawah dibajak?"
+    opsi: {a: "supaya tanahnya gembur", b: "supaya ada ikan", c: "supaya tanahnya kering"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apa yang dilakukan sesudah sawah diairi?"
+    teks_audio_prompt: "Menurut bacaan, apa yang dilakukan sesudah sawah diairi?"
+    opsi: {a: "padi digiling", b: "sawah dibajak", c: "bibit padi ditanam"}
+    kunci: C
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Berapa lama sampai padi siap dipanen?"
+    teks_audio_prompt: "Menurut bacaan, berapa lama sampai padi siap dipanen?"
+    opsi: {a: "satu minggu", b: "tiga bulan", c: "satu tahun"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Padi yang sudah dijemur lalu digiling menjadi ..."
+    teks_audio_prompt: "Padi yang sudah dijemur lalu digiling menjadi apa?"
+    opsi: {a: "beras", b: "tepung", c: "jerami"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Bacaan ini menceritakan tentang ..."
+    teks_audio_prompt: "Bacaan ini menceritakan tentang apa?"
+    opsi: {a: "cara menangkap ikan", b: "langkah menanam padi sampai menjadi beras", c: "cara membuat kue"}
+    kunci: B
+soal_asesmen_ulang:
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'berjajar'."
+    teks_audio_prompt: "Dengarkan. Berjajar. Pilih tulisan berjajar."
+    opsi: {a: "berjajar", b: "berjalan", c: "belajar"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apa yang dilakukan setelah sawah dibajak?"
+    teks_audio_prompt: "Menurut bacaan, apa yang dilakukan setelah sawah dibajak?"
+    opsi: {a: "padi dipanen", b: "sawah diairi", c: "beras dimasak"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Hasil panen dijemur dulu sebelum ..."
+    teks_audio_prompt: "Menurut bacaan, hasil panen dijemur dulu sebelum apa?"
+    opsi: {a: "ditanam", b: "dibajak", c: "digiling"}
+    kunci: C

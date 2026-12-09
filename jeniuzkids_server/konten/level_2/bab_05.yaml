@@ -1,0 +1,80 @@
+draf: true
+level: LEVEL_2
+kompetensi: LITERASI
+nomor_urut: 5
+judul: "Si Belang, Kucing Sari"
+ambang_lulus: 80
+teks_bacaan: |
+  Sari punya seekor kucing.
+  Namanya Si Belang.
+  Bulunya putih dan hitam.
+  Si Belang suka tidur di dekat tungku.
+  Kalau lapar, Si Belang mengeong keras.
+  Sari memberinya nasi dan ikan asin.
+soal_latihan:
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'kucing'."
+    teks_audio_prompt: "Dengarkan. Kucing. Pilih tulisan kucing."
+    opsi: {a: "kursi", b: "kucing", c: "kuning"}
+    kunci: B
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'tungku'."
+    teks_audio_prompt: "Dengarkan. Tungku. Pilih tulisan tungku."
+    opsi: {a: "tungku", b: "tunggu", c: "tunas"}
+    kunci: A
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'mengeong'."
+    teks_audio_prompt: "Dengarkan. Mengeong. Pilih tulisan mengeong."
+    opsi: {a: "menangis", b: "mengantuk", c: "mengeong"}
+    kunci: C
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'ikan asin'."
+    teks_audio_prompt: "Dengarkan. Ikan asin. Pilih tulisan ikan asin."
+    opsi: {a: "ikan asin", b: "ikan asam", c: "intan asin"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Siapa nama kucing Sari?"
+    teks_audio_prompt: "Menurut bacaan, siapa nama kucing Sari?"
+    opsi: {a: "Si Manis", b: "Si Belang", c: "Si Putih"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apa warna bulu Si Belang?"
+    teks_audio_prompt: "Menurut bacaan, apa warna bulu Si Belang?"
+    opsi: {a: "putih dan hitam", b: "cokelat", c: "kuning dan putih"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Di mana Si Belang suka tidur?"
+    teks_audio_prompt: "Menurut bacaan, di mana Si Belang suka tidur?"
+    opsi: {a: "di atas meja", b: "di bawah kasur", c: "di dekat tungku"}
+    kunci: C
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apa yang dilakukan Si Belang kalau lapar?"
+    teks_audio_prompt: "Menurut bacaan, apa yang dilakukan Si Belang kalau lapar?"
+    opsi: {a: "mengeong keras", b: "tidur", c: "berlari ke kebun"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apa yang Sari berikan kepada Si Belang?"
+    teks_audio_prompt: "Menurut bacaan, apa yang Sari berikan kepada Si Belang?"
+    opsi: {a: "susu dan roti", b: "nasi dan ikan asin", c: "jagung"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Berapa ekor kucing yang Sari punya?"
+    teks_audio_prompt: "Menurut bacaan, berapa ekor kucing yang Sari punya?"
+    opsi: {a: "dua", b: "satu", c: "tiga"}
+    kunci: B
+soal_asesmen_ulang:
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'bulu'."
+    teks_audio_prompt: "Dengarkan. Bulu. Pilih tulisan bulu."
+    opsi: {a: "buku", b: "bulu", c: "batu"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Siapa pemilik Si Belang?"
+    teks_audio_prompt: "Menurut bacaan, siapa pemilik Si Belang?"
+    opsi: {a: "Sari", b: "Dewi", c: "Joko"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Bagaimana suara Si Belang kalau lapar?"
+    teks_audio_prompt: "Menurut bacaan, bagaimana suara Si Belang kalau lapar?"
+    opsi: {a: "diam saja", b: "menggonggong", c: "mengeong keras"}
+    kunci: C

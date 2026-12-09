@@ -1,0 +1,77 @@
+draf: true
+level: LEVEL_3
+kompetensi: NUMERASI
+nomor_urut: 7
+judul: "Pembagian"
+ambang_lulus: 80
+teks_bacaan: |
+  Pembagian adalah membagi sama banyak.
+  12 : 3 artinya 12 dibagi menjadi 3 kelompok sama banyak.
+  Setiap kelompok mendapat 4.
+soal_latihan:
+  - jenis: HITUNG_DASAR
+    pertanyaan: "10 : 2 = ..."
+    teks_audio_prompt: "Sepuluh dibagi dua sama dengan berapa?"
+    opsi: {a: "5", b: "8", c: "12"}
+    kunci: A
+  - jenis: HITUNG_DASAR
+    pertanyaan: "12 : 4 = ..."
+    teks_audio_prompt: "Dua belas dibagi empat sama dengan berapa?"
+    opsi: {a: "4", b: "3", c: "8"}
+    kunci: B
+  - jenis: HITUNG_DASAR
+    pertanyaan: "15 : 3 = ..."
+    teks_audio_prompt: "Lima belas dibagi tiga sama dengan berapa?"
+    opsi: {a: "3", b: "12", c: "5"}
+    kunci: C
+  - jenis: HITUNG_DASAR
+    pertanyaan: "20 : 5 = ..."
+    teks_audio_prompt: "Dua puluh dibagi lima sama dengan berapa?"
+    opsi: {a: "4", b: "5", c: "15"}
+    kunci: A
+  - jenis: HITUNG_DASAR
+    pertanyaan: "18 : 2 = ..."
+    teks_audio_prompt: "Delapan belas dibagi dua sama dengan berapa?"
+    opsi: {a: "8", b: "9", c: "16"}
+    kunci: B
+  - jenis: HITUNG_DASAR
+    pertanyaan: "6 × 4 = 24. Maka 24 : 4 = ..."
+    teks_audio_prompt: "Enam kali empat sama dengan dua puluh empat. Maka dua puluh empat dibagi empat sama dengan berapa?"
+    opsi: {a: "4", b: "20", c: "6"}
+    kunci: C
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Ada 12 jambu dibagi sama banyak untuk 3 anak. Berapa jambu untuk setiap anak?"
+    teks_audio_prompt: "Ada dua belas jambu dibagi sama banyak untuk tiga anak. Berapa jambu untuk setiap anak?"
+    opsi: {a: "4", b: "9", c: "15"}
+    kunci: A
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "16 kelereng dibagi sama banyak kepada 4 anak. Berapa kelereng setiap anak?"
+    teks_audio_prompt: "Enam belas kelereng dibagi sama banyak kepada empat anak. Berapa kelereng setiap anak?"
+    opsi: {a: "12", b: "4", c: "20"}
+    kunci: B
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Pak Tani punya 30 bibit. Bibit ditanam di 5 baris sama banyak. Berapa bibit setiap baris?"
+    teks_audio_prompt: "Pak Tani punya tiga puluh bibit. Bibit ditanam di lima baris sama banyak. Berapa bibit setiap baris?"
+    opsi: {a: "25", b: "35", c: "6"}
+    kunci: C
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Ibu membuat 14 kue untuk 2 piring sama banyak. Berapa kue di setiap piring?"
+    teks_audio_prompt: "Ibu membuat empat belas kue untuk dua piring sama banyak. Berapa kue di setiap piring?"
+    opsi: {a: "7", b: "12", c: "16"}
+    kunci: A
+soal_asesmen_ulang:
+  - jenis: HITUNG_DASAR
+    pertanyaan: "21 : 3 = ..."
+    teks_audio_prompt: "Dua puluh satu dibagi tiga sama dengan berapa?"
+    opsi: {a: "6", b: "7", c: "8"}
+    kunci: B
+  - jenis: HITUNG_DASAR
+    pertanyaan: "40 : 10 = ..."
+    teks_audio_prompt: "Empat puluh dibagi sepuluh sama dengan berapa?"
+    opsi: {a: "4", b: "30", c: "50"}
+    kunci: A
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Ada 24 buku dibagi ke 4 rak sama banyak. Berapa buku di setiap rak?"
+    teks_audio_prompt: "Ada dua puluh empat buku dibagi ke empat rak sama banyak. Berapa buku di setiap rak?"
+    opsi: {a: "20", b: "8", c: "6"}
+    kunci: C

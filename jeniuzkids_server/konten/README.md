@@ -9,15 +9,18 @@ Bab, soal, dan soal diagnostik asesmen awal untuk seed SD Negeri Jlarem 1 (PRD �
 ```
 konten/
   asesmen_awal.yaml     15 soal diagnostik (tidak terikat bab)
-  level_1/bab_01.yaml   satu berkas per bab
+  level_1/bab_01.yaml   satu berkas per bab (Level 1 = Jenjang A)
   ...
   level_1/bab_10.yaml
+  level_2/              Level 2 = Jenjang B1–B3, susunan sama
+  level_3/              Level 3 = Jenjang C, susunan sama
   audio/tts/            audio TTS draf buatan tool/buat_audio.dart + manifest.yaml
   audio/LISENSI.md      sumber, lisensi CC-BY-NC-4.0, dan atribusi audio TTS
 ```
 
 - Setiap folder `level_N` berisi 10 bab: Literasi bernomor 1–5 dan Numerasi bernomor 6–10. Nomor urut berlaku untuk seluruh level, jadi "Bab 9" Level 1 adalah bab Numerasi.
 - Setiap bab punya 10 soal latihan dan 2–3 soal asesmen ulang. Minimal 40% soal latihan bab Literasi berjenis `PEMAHAMAN_ISI`.
+- Konten seed memakai 3 soal asesmen ulang per bab di semua level (PRD §10). Soal Level 2 dan Level 3 tidak wajib punya audio.
 
 ## Format bab
 

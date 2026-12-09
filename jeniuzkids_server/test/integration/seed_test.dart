@@ -209,6 +209,32 @@ void main() {
       expect(p.izinBerbagiTbm, isFalse);
     });
 
+    test('Siti punya materi Level 2: 10 bab, 10 + 3 soal per bab', () async {
+      final siti = await siswa('Siti');
+      final bab = await MateriBab.db.find(
+        session,
+        where: (t) => t.idLevel.equals(siti.idLevelAktif!),
+        orderBy: (t) => t.nomorUrutBab,
+      );
+      expect([for (final b in bab) b.nomorUrutBab], [
+        for (var n = 1; n <= 10; n++) n,
+      ]);
+      for (final b in bab) {
+        final soal = await Soal.db.find(
+          session,
+          where: (t) => t.idBab.equals(b.id!),
+        );
+        expect(
+          soal.where((s) => s.peruntukanSoal == 'LATIHAN_BAB'),
+          hasLength(10),
+        );
+        expect(
+          soal.where((s) => s.peruntukanSoal == 'ASESMEN_ULANG'),
+          hasLength(3),
+        );
+      }
+    });
+
     test('Budi dan Siti anak Pak Slamet', () async {
       final wali = await endpoints.akun.login(
         sessionBuilder,
@@ -219,27 +245,30 @@ void main() {
       expect((await siswa('Siti')).idWali, wali.token.authUserId);
     });
 
-    test('konten Level 1 termuat beserta soal diagnostik', () async {
-      expect(
-        await MateriBab.db.count(
-          session,
-          where: (t) => t.idLevel.equals('LEVEL_1'),
-        ),
-        10,
-      );
+    test('konten Level 1–3 termuat beserta soal diagnostik', () async {
+      for (final level in ['LEVEL_1', 'LEVEL_2', 'LEVEL_3']) {
+        expect(
+          await MateriBab.db.count(
+            session,
+            where: (t) => t.idLevel.equals(level),
+          ),
+          10,
+          reason: level,
+        );
+      }
       expect(
         await Soal.db.count(
           session,
           where: (t) => t.peruntukanSoal.equals('LATIHAN_BAB'),
         ),
-        100,
+        300,
       );
       expect(
         await Soal.db.count(
           session,
           where: (t) => t.peruntukanSoal.equals('ASESMEN_ULANG'),
         ),
-        30,
+        90,
       );
       expect(
         await Soal.db.count(

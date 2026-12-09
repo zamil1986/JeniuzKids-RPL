@@ -1,0 +1,78 @@
+draf: true
+level: LEVEL_3
+kompetensi: NUMERASI
+nomor_urut: 10
+judul: "Hasil Panen Desa"
+ambang_lulus: 80
+teks_bacaan: |
+  Ada soal cerita yang butuh dua langkah hitung.
+  Baca soal pelan-pelan. Cari angka yang penting.
+  Tentukan: dijumlah, dikurang, dikali, atau dibagi.
+  Hitung bagian di dalam kurung lebih dulu.
+soal_latihan:
+  - jenis: HITUNG_DASAR
+    pertanyaan: "12 + 8 − 5 = ..."
+    teks_audio_prompt: "Dua belas tambah delapan, lalu kurang lima. Hasilnya berapa?"
+    opsi: {a: "25", b: "15", c: "5"}
+    kunci: B
+  - jenis: HITUNG_DASAR
+    pertanyaan: "(4 × 3) + 6 = ..."
+    teks_audio_prompt: "Empat kali tiga, lalu tambah enam. Hasilnya berapa?"
+    opsi: {a: "13", b: "24", c: "18"}
+    kunci: C
+  - jenis: HITUNG_DASAR
+    pertanyaan: "(20 : 4) + 5 = ..."
+    teks_audio_prompt: "Dua puluh dibagi empat, lalu tambah lima. Hasilnya berapa?"
+    opsi: {a: "10", b: "9", c: "25"}
+    kunci: A
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Pak Wiryo memanen 25 karung padi. Dia menjual 10 karung, lalu memanen lagi 8 karung. Berapa karung padi sekarang?"
+    teks_audio_prompt: "Pak Wiryo memanen dua puluh lima karung padi. Dia menjual sepuluh karung, lalu memanen lagi delapan karung. Berapa karung padi sekarang?"
+    opsi: {a: "23", b: "43", c: "7"}
+    kunci: A
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Ada 4 keranjang. Setiap keranjang berisi 6 mangga. 5 mangga busuk. Berapa mangga yang bagus?"
+    teks_audio_prompt: "Ada empat keranjang. Setiap keranjang berisi enam mangga. Lima mangga busuk. Berapa mangga yang bagus?"
+    opsi: {a: "29", b: "19", c: "15"}
+    kunci: B
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Harga 1 kg cabai Rp20.000. Ibu membeli 2 kg dan membayar dengan Rp50.000. Berapa kembaliannya?"
+    teks_audio_prompt: "Harga satu kilogram cabai dua puluh ribu rupiah. Ibu membeli dua kilogram dan membayar dengan lima puluh ribu rupiah. Berapa kembaliannya?"
+    opsi: {a: "Rp30.000", b: "Rp20.000", c: "Rp10.000"}
+    kunci: C
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Kelompok tani punya 36 bibit kopi. Bibit dibagi sama banyak kepada 4 petani. Berapa bibit untuk setiap petani?"
+    teks_audio_prompt: "Kelompok tani punya tiga puluh enam bibit kopi. Bibit dibagi sama banyak kepada empat petani. Berapa bibit untuk setiap petani?"
+    opsi: {a: "9", b: "8", c: "32"}
+    kunci: A
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Bu Lurah membagikan 30 buku. Setiap anak mendapat 3 buku. Berapa anak yang mendapat buku?"
+    teks_audio_prompt: "Bu Lurah membagikan tiga puluh buku. Setiap anak mendapat tiga buku. Berapa anak yang mendapat buku?"
+    opsi: {a: "27", b: "10", c: "33"}
+    kunci: B
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Ayam Pak Karto bertelur 5 butir setiap hari. Berapa telur dalam 6 hari?"
+    teks_audio_prompt: "Ayam Pak Karto bertelur lima butir setiap hari. Berapa telur dalam enam hari?"
+    opsi: {a: "11", b: "25", c: "30"}
+    kunci: C
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Bayu punya 3 ikat rambutan. Setiap ikat ada 10 buah. Dia memberi 7 buah kepada teman. Berapa sisa rambutan Bayu?"
+    teks_audio_prompt: "Bayu punya tiga ikat rambutan. Setiap ikat ada sepuluh buah. Dia memberi tujuh buah kepada teman. Berapa sisa rambutan Bayu?"
+    opsi: {a: "23", b: "13", c: "37"}
+    kunci: A
+soal_asesmen_ulang:
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Pak Darto punya 3 kandang. Setiap kandang berisi 5 kambing. Dia menjual 4 kambing. Berapa kambing sekarang?"
+    teks_audio_prompt: "Pak Darto punya tiga kandang. Setiap kandang berisi lima kambing. Dia menjual empat kambing. Berapa kambing sekarang?"
+    opsi: {a: "11", b: "19", c: "12"}
+    kunci: A
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Harga 1 buku Rp4.000. Dewi membeli 2 buku dan membayar dengan Rp10.000. Berapa kembaliannya?"
+    teks_audio_prompt: "Harga satu buku empat ribu rupiah. Dewi membeli dua buku dan membayar dengan sepuluh ribu rupiah. Berapa kembaliannya?"
+    opsi: {a: "Rp6.000", b: "Rp2.000", c: "Rp8.000"}
+    kunci: B
+  - jenis: HITUNG_DASAR
+    pertanyaan: "(5 × 4) − 8 = ..."
+    teks_audio_prompt: "Lima kali empat, lalu kurang delapan. Hasilnya berapa?"
+    opsi: {a: "28", b: "13", c: "12"}
+    kunci: C
