@@ -1,6 +1,6 @@
 # 15 — Domain: Progres Level dan state machine status belajar
 
-Status: ready-for-agent
+Status: done (b4ff0f5)
 Blocked by: 14
 Fase: F1 packages/domain · Spec: ../spec.md
 Pemilik (usulan): Muhammad Zamil
@@ -21,7 +21,7 @@ Rujukan: PRD §5.4, §5.5; AT-6, AT-16; roadmap F1 butir 3 (sumber state machine
 - Progres perkiraan di HP = status bab dari server ditambah antrean tertunda yang diterapkan dengan fungsi tiket 14.
 
 ## Kriteria penerimaan
-- [ ] 8/10 → 80,00 → `BERLATIH`; 9/10 → 90,00 → `SIAP_ASESMEN_ULANG`.
-- [ ] Ada 1 remedial dan 9 tuntas → `REMEDIAL_BAB`.
-- [ ] Transisi asesmen ulang dari `BERLATIH` → galat `ERR_PREREQUISITE_NOT_MET`.
-- [ ] Progres perkiraan: status bab Budi (8 tuntas) ditambah antrean Bab 9 skor 90 → 90,00.
+- [x] 8/10 → 80,00 → `BERLATIH`; 9/10 → 90,00 → `SIAP_ASESMEN_ULANG`.
+- [x] Ada 1 remedial dan 9 tuntas → `REMEDIAL_BAB`.
+- [x] Transisi asesmen ulang dari `BERLATIH` → galat `ERR_PREREQUISITE_NOT_MET`.
+- [x] Progres perkiraan: status bab Budi (8 tuntas) ditambah antrean Bab 9 skor 90 → 90,00.
