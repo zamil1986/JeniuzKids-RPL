@@ -123,3 +123,32 @@ enum Peran {
   static Peran dariKode(String kode) =>
       _dariKode(values, (e) => e.kode, kode, 'Peran');
 }
+
+/// Jenis kompetensi yang diuji satu soal (PRD §7 `jenis_kompetensi_soal`).
+enum JenisKompetensiSoal {
+  dekodeKata('DEKODE_KATA'),
+  pemahamanIsi('PEMAHAMAN_ISI'),
+  hitungDasar('HITUNG_DASAR'),
+  ceritaKontekstual('CERITA_KONTEKSTUAL');
+
+  const JenisKompetensiSoal(this.kode);
+  final String kode;
+
+  static JenisKompetensiSoal dariKode(String kode) =>
+      _dariKode(values, (e) => e.kode, kode, 'JenisKompetensiSoal');
+}
+
+/// Jenis Jejak Perubahan (PRD §7 `jenis_perubahan`, ADR-0011): perubahan
+/// status keanggotaan ke status tujuan, atau anonimisasi.
+enum JenisPerubahan {
+  aktif('AKTIF'),
+  lulus('LULUS'),
+  pindah('PINDAH'),
+  anonimisasi('ANONIMISASI');
+
+  const JenisPerubahan(this.kode);
+  final String kode;
+
+  static JenisPerubahan dariKode(String kode) =>
+      _dariKode(values, (e) => e.kode, kode, 'JenisPerubahan');
+}

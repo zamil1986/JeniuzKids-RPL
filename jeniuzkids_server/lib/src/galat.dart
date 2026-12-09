@@ -29,6 +29,21 @@ String _pesanBawaan(KodeGalat kode) => switch (kode) {
   KodeGalat.clinicalTermForbidden =>
     'Catatan memuat istilah diagnosis. Ganti dengan uraian kemampuan anak.',
   KodeGalat.observasiWajib => 'Isi dulu penilaian membaca lisan untuk Level 1.',
+  KodeGalat.pemahamanIsiKurang =>
+    'Bab Literasi butuh paling sedikit 4 dari 10 soal pemahaman isi.',
+  KodeGalat.jumlahSoalTidakSah =>
+    'Satu bab berisi 10 soal latihan dan 2 sampai 3 soal asesmen ulang.',
+  KodeGalat.audioWajib => 'Soal Level 1 wajib punya rekaman suara.',
+  KodeGalat.berkasTerlaluBesar =>
+    'Berkas terlalu besar. Rekaman suara paling besar 50 KB, gambar 30 KB.',
+  KodeGalat.paketTerlaluBesar =>
+    'Isi bab terlalu besar untuk diunduh. Kecilkan gambar atau rekaman suara.',
+  KodeGalat.kuotaRombelPenuh =>
+    'Rombel sudah penuh. Satu rombel paling banyak 28 siswa aktif.',
+  KodeGalat.siswaDianonimkan =>
+    'Data siswa ini sudah dianonimkan, jadi tidak bisa diubah lagi.',
+  KodeGalat.kataSandiTerlaluPendek =>
+    'Kata sandi terlalu pendek. Pakai paling sedikit 8 huruf atau angka.',
   KodeGalat.terlaluBanyakPercobaan =>
     'Terlalu banyak percobaan masuk. Coba lagi 15 menit lagi.',
 };

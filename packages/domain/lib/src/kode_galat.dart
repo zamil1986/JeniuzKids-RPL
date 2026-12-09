@@ -21,6 +21,34 @@ enum KodeGalat {
   ),
   observasiWajib('ERR_OBSERVASI_WAJIB', KategoriGalat.aturanBisnis),
 
+  /// Bab Literasi dengan < 40% soal latihan `PEMAHAMAN_ISI` (PRD §5.13).
+  pemahamanIsiKurang('ERR_PEMAHAMAN_ISI_KURANG', KategoriGalat.aturanBisnis),
+
+  /// Bab tidak berisi tepat 10 soal latihan dan 2–3 soal asesmen ulang.
+  jumlahSoalTidakSah('ERR_JUMLAH_SOAL_TIDAK_SAH', KategoriGalat.aturanBisnis),
+
+  /// Soal Level 1 tanpa file audio prompt (PRD §5.13).
+  audioWajib('ERR_AUDIO_WAJIB', KategoriGalat.aturanBisnis),
+
+  /// Audio soal > 50 KB atau gambar > 30 KB (PRD §5.13).
+  berkasTerlaluBesar('ERR_BERKAS_TERLALU_BESAR', KategoriGalat.aturanBisnis),
+
+  /// Paket bab > 1.536 KB (PRD §5.13).
+  paketTerlaluBesar('ERR_PAKET_TERLALU_BESAR', KategoriGalat.aturanBisnis),
+
+  /// Siswa aktif melebihi kuota rombel (PRD §5.1).
+  kuotaRombelPenuh('ERR_KUOTA_ROMBEL_PENUH', KategoriGalat.aturanBisnis),
+
+  /// Status keanggotaan siswa yang sudah dianonimkan tidak bisa diubah
+  /// (PRD §5.11).
+  siswaDianonimkan('ERR_SISWA_DIANONIMKAN', KategoriGalat.aturanBisnis),
+
+  /// Kata sandi akun kurang dari 8 karakter (PRD §5.14).
+  kataSandiTerlaluPendek(
+    'ERR_KATA_SANDI_TERLALU_PENDEK',
+    KategoriGalat.aturanBisnis,
+  ),
+
   /// Login 5 kali gagal per 15 menit (PRD §5.14).
   terlaluBanyakPercobaan(
     'ERR_TERLALU_BANYAK_PERCOBAAN',

@@ -11,3 +11,4 @@ export 'src/pin.dart';
 export 'src/status_bab.dart';
 export 'src/status_belajar.dart';
 export 'src/tipe_dasar.dart';
+export 'src/validasi.dart';
