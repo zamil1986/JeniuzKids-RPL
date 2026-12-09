@@ -1,0 +1,29 @@
+# Lingkungan pengembangan lokal JeniuzKids.
+# Untuk sekarang hanya PostgreSQL 16. Layanan Serverpod dan JeniuzKids Sekolah
+# ditambahkan oleh F2/F5 (lihat docs/roadmap.md).
+#
+# Jalankan: cp .env.example .env && docker compose up -d
+
+name: jeniuzkids
+
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?isi POSTGRES_DB di .env (salin dari .env.example)}
+      POSTGRES_USER: ${POSTGRES_USER:?isi POSTGRES_USER di .env (salin dari .env.example)}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?isi POSTGRES_PASSWORD di .env (salin dari .env.example)}
+    ports:
+      - "${POSTGRES_PORT:?isi POSTGRES_PORT di .env (salin dari .env.example)}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  postgres_data:
