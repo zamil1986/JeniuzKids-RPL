@@ -1,0 +1,73 @@
+draf: true
+level: LEVEL_1
+kompetensi: NUMERASI
+nomor_urut: 8
+judul: "Penjumlahan Sampai 10"
+ambang_lulus: 80
+soal_latihan:
+  - jenis: HITUNG_DASAR
+    pertanyaan: "2 + 3 = ..."
+    teks_audio_prompt: "Dua tambah tiga sama dengan berapa?"
+    opsi: {a: "5", b: "6", c: "4"}
+    kunci: A
+  - jenis: HITUNG_DASAR
+    pertanyaan: "4 + 4 = ..."
+    teks_audio_prompt: "Empat tambah empat sama dengan berapa?"
+    opsi: {a: "7", b: "8", c: "9"}
+    kunci: B
+  - jenis: HITUNG_DASAR
+    pertanyaan: "1 + 6 = ..."
+    teks_audio_prompt: "Satu tambah enam sama dengan berapa?"
+    opsi: {a: "5", b: "6", c: "7"}
+    kunci: C
+  - jenis: HITUNG_DASAR
+    pertanyaan: "5 + 5 = ..."
+    teks_audio_prompt: "Lima tambah lima sama dengan berapa?"
+    opsi: {a: "10", b: "9", c: "55"}
+    kunci: A
+  - jenis: HITUNG_DASAR
+    pertanyaan: "3 + 0 = ..."
+    teks_audio_prompt: "Tiga tambah nol sama dengan berapa?"
+    opsi: {a: "0", b: "3", c: "30"}
+    kunci: B
+  - jenis: HITUNG_DASAR
+    pertanyaan: "6 + 2 = ..."
+    teks_audio_prompt: "Enam tambah dua sama dengan berapa?"
+    opsi: {a: "4", b: "9", c: "8"}
+    kunci: C
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Ibu membeli 3 tomat. Lalu membeli 2 tomat lagi. Berapa tomat Ibu sekarang?"
+    teks_audio_prompt: "Ibu membeli tiga tomat. Lalu membeli dua tomat lagi. Berapa tomat Ibu sekarang?"
+    opsi: {a: "5", b: "6", c: "1"}
+    kunci: A
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Di pohon ada 4 burung. Datang 3 burung lagi. Berapa burung sekarang?"
+    teks_audio_prompt: "Di pohon ada empat burung. Datang tiga burung lagi. Berapa burung sekarang?"
+    opsi: {a: "6", b: "7", c: "8"}
+    kunci: B
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Rudi punya 5 kelereng. Kakak memberi 4 kelereng. Berapa kelereng Rudi sekarang?"
+    teks_audio_prompt: "Rudi punya lima kelereng. Kakak memberi empat kelereng. Berapa kelereng Rudi sekarang?"
+    opsi: {a: "1", b: "8", c: "9"}
+    kunci: C
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Lala memetik 2 jambu. Wati memetik 2 jambu. Berapa jambu mereka semua?"
+    teks_audio_prompt: "Lala memetik dua jambu. Wati memetik dua jambu. Berapa jambu mereka semua?"
+    opsi: {a: "4", b: "2", c: "22"}
+    kunci: A
+soal_asesmen_ulang:
+  - jenis: HITUNG_DASAR
+    pertanyaan: "3 + 4 = ..."
+    teks_audio_prompt: "Tiga tambah empat sama dengan berapa?"
+    opsi: {a: "6", b: "7", c: "8"}
+    kunci: B
+  - jenis: HITUNG_DASAR
+    pertanyaan: "2 + 7 = ..."
+    teks_audio_prompt: "Dua tambah tujuh sama dengan berapa?"
+    opsi: {a: "8", b: "10", c: "9"}
+    kunci: C
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Di kandang ada 6 ayam. Datang 1 ayam lagi. Berapa ayam sekarang?"
+    teks_audio_prompt: "Di kandang ada enam ayam. Datang satu ayam lagi. Berapa ayam sekarang?"
+    opsi: {a: "7", b: "5", c: "8"}
+    kunci: A

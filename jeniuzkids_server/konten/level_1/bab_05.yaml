@@ -1,0 +1,78 @@
+draf: true
+level: LEVEL_1
+kompetensi: LITERASI
+nomor_urut: 5
+judul: "Kambing Pak Karto"
+ambang_lulus: 80
+teks_bacaan: |
+  Pak Karto punya dua ekor kambing.
+  Kambing itu suka makan rumput.
+  Setiap sore Rudi memberi makan kambing.
+  Kambing senang lalu mengembik, mbek, mbek.
+soal_latihan:
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'kambing'."
+    teks_audio_prompt: "Dengarkan. Kambing. Pilih tulisan kambing."
+    opsi: {a: "kambing", b: "kucing", c: "kamar"}
+    kunci: A
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'rumput'."
+    teks_audio_prompt: "Dengarkan. Rumput. Pilih tulisan rumput."
+    opsi: {a: "rambut", b: "rumah", c: "rumput"}
+    kunci: C
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'sore'."
+    teks_audio_prompt: "Dengarkan. Sore. Pilih tulisan sore."
+    opsi: {a: "sapi", b: "sore", c: "sabun"}
+    kunci: B
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih kalimat 'Kambing makan rumput'."
+    teks_audio_prompt: "Dengarkan. Kambing makan rumput. Pilih kalimat itu."
+    opsi: {a: "Kambing minum air", b: "Kambing tidur siang", c: "Kambing makan rumput"}
+    kunci: C
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Siapa yang punya kambing?"
+    teks_audio_prompt: "Siapa yang punya kambing?"
+    opsi: {a: "Pak Karto", b: "Bu Guru", c: "Wati"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Berapa ekor kambing Pak Karto?"
+    teks_audio_prompt: "Berapa ekor kambing Pak Karto?"
+    opsi: {a: "satu", b: "dua", c: "tiga"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Kambing suka makan apa?"
+    teks_audio_prompt: "Kambing suka makan apa?"
+    opsi: {a: "nasi", b: "ikan", c: "rumput"}
+    kunci: C
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Siapa yang memberi makan kambing?"
+    teks_audio_prompt: "Siapa yang memberi makan kambing?"
+    opsi: {a: "Rudi", b: "Lala", c: "Tono"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Kapan kambing diberi makan?"
+    teks_audio_prompt: "Kapan kambing diberi makan?"
+    opsi: {a: "setiap pagi", b: "setiap sore", c: "setiap malam"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Bagaimana perasaan kambing saat diberi makan?"
+    teks_audio_prompt: "Bagaimana perasaan kambing saat diberi makan?"
+    opsi: {a: "takut", b: "marah", c: "senang"}
+    kunci: C
+soal_asesmen_ulang:
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'kambing'."
+    teks_audio_prompt: "Dengarkan. Kambing. Pilih tulisan kambing."
+    opsi: {a: "kamping", b: "kambing", c: "kamera"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Bagaimana bunyi kambing di bacaan?"
+    teks_audio_prompt: "Bagaimana bunyi kambing di bacaan?"
+    opsi: {a: "mbek, mbek", b: "meong, meong", c: "guk, guk"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apa yang Rudi lakukan setiap sore?"
+    teks_audio_prompt: "Apa yang Rudi lakukan setiap sore?"
+    opsi: {a: "mandi di sungai", b: "main bola", c: "memberi makan kambing"}
+    kunci: C
