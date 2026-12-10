@@ -1,6 +1,6 @@
 # 16 — Domain: skor asesmen awal, rekomendasi level, dan override bercatatan
 
-Status: ready-for-agent
+Status: done (8ada6fb)
 Blocked by: 13
 Fase: F1 packages/domain · Spec: ../spec.md
 Pemilik (usulan): Naylla Aura Prastica
