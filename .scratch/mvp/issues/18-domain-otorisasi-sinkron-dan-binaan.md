@@ -15,6 +15,12 @@ Rujukan: PRD §5.8 butir 1, §5.9; ADR-0003; AT-5 (item tak berhak), AT-13
 - Keputusan `profil_dicabut`: siswa yang profilnya ada di HP tetapi pengirim tidak lagi berhak atasnya.
 
 ## Kriteria penerimaan
-- [ ] Izin TBM dicabut pukul 10.00: percobaan 09.30 diterima, 10.30 ditolak, dan siswa masuk `profil_dicabut`.
-- [ ] Wali mengirim percobaan anak lain → ditolak per item.
-- [ ] Persetujuan `MENUNGGU` → bukan binaan, tetapi wali tetap boleh mengirim.
+- [x] Izin TBM dicabut pukul 10.00: percobaan 09.30 diterima, 10.30 ditolak, dan siswa masuk `profil_dicabut`.
+- [x] Wali mengirim percobaan anak lain → ditolak per item.
+- [x] Persetujuan `MENUNGGU` → bukan binaan, tetapi wali tetap boleh mengirim.
+
+## Comments
+
+- Keputusan implementer: `isProfilDicabut` bernilai benar bila pengirim tidak berhak mengirim percobaan **baru** untuk siswa itu. Karena itu siswa yang tidak `AKTIF` (`LULUS`/`PINDAH`) juga masuk `profil_dicabut`, termasuk di HP walinya sendiri, sebab siswa itu tidak bisa berlatih lagi (PRD §5.11). Percobaan TBM yang dikerjakan sebelum izin dicabut tetap ditolak bila siswa sudah tidak `AKTIF`.
+- Peran selain Wali dan Relawan TBM ditolak per item dengan `ERR_TIDAK_BERHAK`. Endpoint boleh menolaknya lebih awal dengan `ERR_UNAUTHORIZED_ROLE`.
+- "Sebelum" berarti ketat: percobaan dengan `waktu_kerja_asli` tepat sama dengan waktu pencabutan ditolak. Bila `waktu_izin_tbm_dicabut` kosong dan siswa bukan binaan, TBM ditolak.
