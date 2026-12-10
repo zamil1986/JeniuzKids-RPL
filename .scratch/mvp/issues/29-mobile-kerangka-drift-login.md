@@ -16,7 +16,20 @@ Rujukan: PRD §4, §4.1, §9 Layar 0; ADR-0008; keputusan K-1
 - Tema register Pendamping, kecuali Layar 1 dan Layar 6 yang memakai register Anak.
 
 ## Kriteria penerimaan
-- [ ] Test drift: skema tiga tabel bisa dibuat dan dibaca.
-- [ ] Uji widget: peran `PERANGKAT_KELAS` tidak bisa membuka layar lain.
+- [x] Test drift: skema tiga tabel bisa dibuat dan dibaca.
+- [x] Uji widget: peran `PERANGKAT_KELAS` tidak bisa membuka layar lain.
 - [ ] APK debug bisa dibangun.
-- [ ] Uji widget: alamat yang diisi lewat "Ganti alamat server" dipakai klien dan tetap ada setelah aplikasi dibuka ulang.
+- [x] Uji widget: alamat yang diisi lewat "Ganti alamat server" dipakai klien dan tetap ada setelah aplikasi dibuka ulang.
+
+## Comments
+
+Keputusan implementer (tiket 29):
+- **Penyimpanan sesi dan alamat server** memakai `shared_preferences`, bukan tabel drift, agar `jeniuzkids_offline_db` tetap tiga tabel PRD §4.1. Token JWT disimpan lewat `ClientAuthSessionManager` dari `serverpod_auth_core_client` di penyimpanan yang sama (bukan secure storage; cukup untuk prototipe demo, perlu ditinjau sebelum dipakai di luar demo).
+- **Guru Kelas dan Kepala Sekolah** yang login di JeniuzKids ditolak dengan pesan "Akun guru dan kepala sekolah dipakai di JeniuzKids Sekolah". Sesi tidak disimpan.
+- **Logout bersandi Perangkat Kelas** memeriksa kata sandi lewat `akun.login` ke server (tanpa hash lokal), lalu mencabut token. Tanpa sambungan ke server, Perangkat Kelas tidak bisa logout; perangkat ini memang butuh server untuk asesmen ulang.
+- **Navigasi menurut peran** ditentukan oleh state sesi (`home` MaterialApp berganti), bukan tumpukan rute, sehingga tidak ada rute ke layar peran lain. Layar 6 juga memakai `PopScope(canPop: false)`.
+- **Alamat server** dinormalkan: isian tanpa skema diberi `http://`, dan diakhiri `/`. Isian dengan spasi atau tanpa host ditolak. Tanpa `--dart-define=ALAMAT_SERVER`, bawaannya `http://10.0.2.2:8080/` (emulator).
+- **Kolom `paket_level`** (PRD hanya menyebut isinya): `id_level`, `isi` (JSON bab/soal/ilustrasi), `folder_berkas` (folder audio lokal), `ukuran_byte`, `diunduh_pada`. `status_bab` di `profil_anak` disimpan sebagai JSON array.
+- Kode hasil drift (`basis_data.g.dart`) di-commit agar `./periksa` tidak butuh `build_runner`. Setelah mengubah tabel: `cd apps/mobile && dart run build_runner build`.
+- Bottom sheet "Ganti Profil Anak" (Layar 0) belum dibangun di tiket ini.
+- **APK debug belum terverifikasi**: mesin implementer tidak punya Java maupun Android SDK (hanya platform-tools), sehingga `flutter build apk --debug` gagal di Gradle ("Unable to locate a Java Runtime"). Perlu dibangun di mesin dengan Android SDK, atau ditambahkan sebagai langkah CI.
