@@ -6,6 +6,7 @@
 library;
 
 import 'dart:math';
+import 'dart:typed_data';
 
 import 'package:jeniuzkids_domain/jeniuzkids_domain.dart';
 import 'package:serverpod/serverpod.dart';
@@ -14,9 +15,11 @@ import '../akun/kepemilikan.dart';
 import '../akun/peran.dart';
 import '../galat.dart';
 import '../generated/protocol.dart';
+import '../seed/seed_jlarem.dart' show storageAudio;
 
 const _peranGuru = {Peran.guruKelas};
 const _peranPerangkat = {Peran.perangkatKelas};
+const _soalAsesmen = 'ASESMEN_ULANG';
 
 final _acak = Random.secure();
 
@@ -221,12 +224,45 @@ Future<SesiAsesmenMasuk> masukSesi(
   };
 }
 
+/// `asesmen.audioSoal`: berkas audio soal [idSoal] untuk Perangkat Kelas yang
+/// membuka sesi [idSesi]. Sesi harus `DIKERJAKAN` (422). Soal di luar sesi itu
+/// dan soal tanpa audio → 403.
+Future<ByteData> audioSoal(
+  Session session, {
+  required UuidValue idSesi,
+  required UuidValue idSoal,
+}) async {
+  final perangkat = await identitasPengguna(session, _peranPerangkat);
+  final sesi = await SesiAsesmenUlang.db.findById(session, idSesi);
+  if (sesi == null || !_milikPerangkat(sesi, perangkat)) {
+    throw galatDari(KodeGalat.tidakBerhak);
+  }
+  if (StatusSesi.dariKode(sesi.statusSesi) != StatusSesi.dikerjakan) {
+    throw galatDari(KodeGalat.prerequisiteNotMet);
+  }
+  final soal = await Soal.db.findById(session, idSoal);
+  final idBab = soal?.idBab;
+  final kunci = soal?.urlAudioPrompt;
+  if (soal == null ||
+      idBab == null ||
+      kunci == null ||
+      soal.peruntukanSoal != _soalAsesmen ||
+      (await MateriBab.db.findById(session, idBab))?.idLevel !=
+          sesi.idLevelDiuji) {
+    throw galatDari(KodeGalat.tidakBerhak);
+  }
+  return session.storage.retrieveFile(storageId: storageAudio, path: kunci);
+}
+
 /// `asesmen.kirimJawaban`: hanya Perangkat Kelas yang membuka sesi itu yang
 /// boleh mengirim (selain itu 403). Sesi harus `DIKERJAKAN` (422); jawaban
 /// yang dikirim sesudah `kedaluwarsa_pada` token tetap diterima, karena batas
 /// token hanya membatasi `masukSesi`. Setiap jawaban harus untuk soal sesi itu, paling banyak
 /// satu per soal, dan berisi A, B, atau C (422). Soal tanpa jawaban dinilai
 /// salah. Status sesi menjadi `DIKIRIM`.
+///
+/// Kiriman ulang dengan jawaban yang sama diterima tanpa mengubah apa pun:
+/// bila balasan pertama hilang di jaringan, perangkat boleh mengirim lagi.
 Future<void> kirimJawaban(
   Session session, {
   required UuidValue idSesi,
@@ -241,13 +277,13 @@ Future<void> kirimJawaban(
       transaction: t,
       lockMode: LockMode.forUpdate,
     );
-    if (sesi == null ||
-        sesi.idRombel != perangkat.idRombelPerangkat ||
-        (sesi.idPerangkatPengguna != null &&
-            sesi.idPerangkatPengguna != perangkat.idPengguna)) {
+    if (sesi == null || !_milikPerangkat(sesi, perangkat)) {
       return KodeGalat.tidakBerhak;
     }
     final tersimpan = StatusSesi.dariKode(sesi.statusSesi);
+    if (tersimpan.adaJawaban && _jawabanSama(sesi.jawaban, jawaban)) {
+      return null;
+    }
     final statusBaru = kirimJawabanSesi(
       statusSesiPada(
         tersimpan,
@@ -355,6 +391,18 @@ Future<TinjauanSesiAsesmen> tinjauanSesi(
   });
 }
 
+/// Sesi di rombel perangkat ini yang tidak dibuka oleh perangkat lain.
+bool _milikPerangkat(SesiAsesmenUlang sesi, IdentitasPengguna perangkat) =>
+    sesi.idRombel == perangkat.idRombelPerangkat &&
+    (sesi.idPerangkatPengguna == null ||
+        sesi.idPerangkatPengguna == perangkat.idPengguna);
+
+bool _jawabanSama(List<JawabanSesi>? tersimpan, List<JawabanSesi> dikirim) {
+  if (tersimpan == null || tersimpan.length != dikirim.length) return false;
+  final perSoal = {for (final j in tersimpan) j.idSoal: j.jawaban};
+  return dikirim.every((j) => perSoal[j.idSoal] == j.jawaban);
+}
+
 Expression<dynamic> _aktif(SesiAsesmenUlangTable s) => s.statusSesi.inSet({
   for (final st in StatusSesi.values)
     if (st.aktif) st.kode,
@@ -430,7 +478,7 @@ Future<List<(MateriBab, Soal)>> _soalAsesmenUlang(
     session,
     where: (s) =>
         s.idBab.inSet(babById.keys.toSet()) &
-        s.peruntukanSoal.equals('ASESMEN_ULANG'),
+        s.peruntukanSoal.equals(_soalAsesmen),
     orderBy: (s) => s.id,
     transaction: t,
   );

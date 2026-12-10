@@ -13,6 +13,7 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _ida;
 import 'dart:io' as _idi;
+import 'dart:typed_data' as _idt;
 import 'package:jeniuzkids_server/src/generated/batch_latihan.dart'
     as _iix7cpch;
 import 'package:jeniuzkids_server/src/generated/data_siswa_baru.dart'
@@ -363,6 +364,41 @@ class _AsesmenEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_i4ov60hc.SesiAsesmenMasuk>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_idt.ByteData> audioSoal(
+    _ist.TestSessionBuilder sessionBuilder,
+    _is.UuidValue idSesi,
+    _is.UuidValue idSoal,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'asesmen',
+            method: 'audioSoal',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'asesmen',
+          methodName: 'audioSoal',
+          parameters: _ist.testObjectToJson({
+            'idSesi': idSesi,
+            'idSoal': idSoal,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_idt.ByteData>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

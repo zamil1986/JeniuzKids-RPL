@@ -11,6 +11,7 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _ida;
+import 'dart:typed_data' as _idt;
 import 'package:http/http.dart' as _i85jenna;
 import 'package:jeniuzkids_client/src/protocol/batch_latihan.dart' as _i5i82n1e;
 import 'package:jeniuzkids_client/src/protocol/data_siswa_baru.dart'
@@ -121,6 +122,19 @@ class EndpointAsesmen extends _isc.EndpointRef {
         'masukSesi',
         {'token': token},
       );
+
+  /// Perangkat Kelas: berkas audio satu soal di sesi yang sedang dikerjakan.
+  _ida.Future<_idt.ByteData> audioSoal(
+    _isc.UuidValue idSesi,
+    _isc.UuidValue idSoal,
+  ) => caller.callServerEndpoint<_idt.ByteData>(
+    'asesmen',
+    'audioSoal',
+    {
+      'idSesi': idSesi,
+      'idSoal': idSoal,
+    },
+  );
 
   /// Perangkat Kelas: kirim jawaban; status sesi menjadi `DIKIRIM`.
   _ida.Future<void> kirimJawaban(

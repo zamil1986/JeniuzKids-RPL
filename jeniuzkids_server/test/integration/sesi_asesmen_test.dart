@@ -236,6 +236,34 @@ void main() {
         },
       );
 
+      test('kiriman ulang dengan jawaban yang sama diterima tanpa mengubah '
+          'sesi; jawaban yang berbeda → 422', () async {
+        final token = await endpoints.asesmen.buatToken(
+          await bantuan.guru(),
+          siti.id!,
+        );
+        final p = await bantuan.perangkat3A();
+        final masuk = await endpoints.asesmen.masukSesi(p, token.token);
+        List<JawabanSesi> semua(String jawaban) => [
+          for (final s in masuk.soal)
+            JawabanSesi(idSoal: s.id, jawaban: jawaban),
+        ];
+        await endpoints.asesmen.kirimJawaban(p, token.idSesi, semua('A'));
+        final pertama = await sesi(token.idSesi);
+
+        // Balasan pertama hilang di jaringan, jadi perangkat mengirim lagi.
+        await endpoints.asesmen.kirimJawaban(p, token.idSesi, semua('A'));
+        await expectLater(
+          () => endpoints.asesmen.kirimJawaban(p, token.idSesi, semua('B')),
+          melemparGalat('ERR_PREREQUISITE_NOT_MET', 422),
+        );
+
+        final akhir = await sesi(token.idSesi);
+        expect(akhir.statusSesi, 'DIKIRIM');
+        expect(akhir.waktuDikirim, pertama.waktuDikirim);
+        expect(akhir.jawaban!.map((j) => j.jawaban).toSet(), {'A'});
+      });
+
       test('jawaban untuk sesi yang belum dimasuki → 422', () async {
         final token = await endpoints.asesmen.buatToken(
           await bantuan.guru(),
@@ -260,6 +288,110 @@ void main() {
 
         expect(tinjauan.statusSesi, 'MENUNGGU');
         expect(tinjauan.skorPerBab, isEmpty);
+      });
+    });
+
+    group('audioSoal', () {
+      late TestSessionBuilder perangkat;
+
+      /// Siti di [level], sudah memasukkan tokennya di perangkat III-A.
+      Future<SesiAsesmenMasuk> masukDiLevel(String level) async {
+        await Siswa.db.updateRow(db, siti.copyWith(idLevelAktif: level));
+        final token = await endpoints.asesmen.buatToken(
+          await bantuan.guru(),
+          siti.id!,
+        );
+        perangkat = await bantuan.perangkat3A();
+        return endpoints.asesmen.masukSesi(perangkat, token.token);
+      }
+
+      test('semua soal Level 1 di sesi punya audio yang bisa diambil', () async {
+        final masuk = await masukDiLevel('LEVEL_1');
+
+        expect(masuk.soal.map((s) => s.urlAudioPrompt), everyElement(isNotNull));
+        final audio = await endpoints.asesmen.audioSoal(
+          perangkat,
+          masuk.idSesi,
+          masuk.soal.first.id,
+        );
+        expect(audio.lengthInBytes, inInclusiveRange(1, 50 * 1024));
+      });
+
+      test('soal latihan, soal level lain, dan soal tanpa audio → 403', () async {
+        final masuk = await masukDiLevel('LEVEL_2');
+        Future<Soal> soal(String level, String peruntukan) async {
+          final bab = await MateriBab.db.find(
+            db,
+            where: (b) => b.idLevel.equals(level),
+          );
+          return (await Soal.db.findFirstRow(
+            db,
+            where: (s) =>
+                s.idBab.inSet({for (final b in bab) b.id!}) &
+                s.peruntukanSoal.equals(peruntukan),
+          ))!;
+        }
+
+        for (final id in [
+          (await soal('LEVEL_2', 'LATIHAN_BAB')).id!,
+          (await soal('LEVEL_1', 'ASESMEN_ULANG')).id!,
+          masuk.soal.first.id, // soal sesi ini, tetapi Level 2 tanpa audio
+          const Uuid().v4obj(),
+        ]) {
+          await expectLater(
+            () => endpoints.asesmen.audioSoal(perangkat, masuk.idSesi, id),
+            melemparGalat('ERR_TIDAK_BERHAK', 403),
+          );
+        }
+      });
+
+      test('sesi milik perangkat lain atau tidak dikenal → 403', () async {
+        final masuk = await masukDiLevel('LEVEL_1');
+        await buatAkun(
+          db,
+          namaLengkap: 'Tablet Kedua III-A',
+          username: 'perangkat_3a_2',
+          kataSandi: 'Kelas3A!2',
+          peran: Peran.perangkatKelas,
+          idRombelPerangkat: siti.idRombel,
+        );
+        final lain = await bantuan.sebagai('perangkat_3a_2', 'Kelas3A!2');
+
+        await expectLater(
+          () => endpoints.asesmen.audioSoal(
+            lain,
+            masuk.idSesi,
+            masuk.soal.first.id,
+          ),
+          melemparGalat('ERR_TIDAK_BERHAK', 403),
+        );
+        await expectLater(
+          () => endpoints.asesmen.audioSoal(
+            perangkat,
+            const Uuid().v4obj(),
+            masuk.soal.first.id,
+          ),
+          melemparGalat('ERR_TIDAK_BERHAK', 403),
+        );
+      });
+
+      test('sesudah jawaban dikirim → 422; akun wali → 403', () async {
+        final masuk = await masukDiLevel('LEVEL_1');
+        final idSoal = masuk.soal.first.id;
+        await endpoints.asesmen.kirimJawaban(perangkat, masuk.idSesi, []);
+
+        await expectLater(
+          () => endpoints.asesmen.audioSoal(perangkat, masuk.idSesi, idSoal),
+          melemparGalat('ERR_PREREQUISITE_NOT_MET', 422),
+        );
+        await expectLater(
+          () async => endpoints.asesmen.audioSoal(
+            await bantuan.wali(),
+            masuk.idSesi,
+            idSoal,
+          ),
+          melemparGalat('ERR_UNAUTHORIZED_ROLE', 403),
+        );
       });
     });
 
