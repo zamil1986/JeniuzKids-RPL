@@ -13,13 +13,13 @@ const alamatServer = String.fromEnvironment(
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   final penyimpanan = PenyimpananSesiPeramban();
+  final layananAkun = LayananAkunServerpod(alamatServer, penyimpanan);
   runApp(
     ProviderScope(
       overrides: [
         penyimpananSesiProvider.overrideWithValue(penyimpanan),
-        layananAkunProvider.overrideWithValue(
-          LayananAkunServerpod(alamatServer, penyimpanan),
-        ),
+        layananAkunProvider.overrideWithValue(layananAkun),
+        klienProvider.overrideWithValue(layananAkun.klien),
       ],
       child: const AplikasiSekolah(),
     ),

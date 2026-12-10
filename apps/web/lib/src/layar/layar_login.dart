@@ -4,6 +4,7 @@ import 'package:jeniuzkids_tampilan/jeniuzkids_tampilan.dart';
 
 import '../akun/pesan_galat.dart';
 import '../akun/sesi.dart';
+import 'pesan_galat.dart';
 
 /// Layar 0 versi web: login dewasa dengan username/no. HP dan kata sandi,
 /// tanpa Ganti Profil Anak (PRD §9).
@@ -105,7 +106,7 @@ class _LayarLoginState extends ConsumerState<LayarLogin> {
                         ),
                         if (_galat case final pesan?) ...[
                           const SizedBox(height: Ruang.r4),
-                          _PesanGalat(pesan),
+                          PesanGalat(pesan),
                         ],
                         const SizedBox(height: Ruang.r6),
                         FilledButton(
@@ -118,44 +119,6 @@ class _LayarLoginState extends ConsumerState<LayarLogin> {
                 ),
               ),
             ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Galat login: warna galat + ikon + teks, diumumkan ke pembaca layar.
-class _PesanGalat extends StatelessWidget {
-  const _PesanGalat(this.pesan);
-
-  final String pesan;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      liveRegion: true,
-      child: DecoratedBox(
-        decoration: const BoxDecoration(
-          color: WarnaJeniuzKids.galatLembut,
-          borderRadius: BorderRadius.all(RadiusJeniuzKids.sedang),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(Ruang.r3),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Icon(IkonJeniuzKids.galat, color: WarnaJeniuzKids.galat),
-              const SizedBox(width: Ruang.r2),
-              Expanded(
-                child: Text(
-                  pesan,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: WarnaJeniuzKids.galat,
-                  ),
-                ),
-              ),
-            ],
           ),
         ),
       ),
