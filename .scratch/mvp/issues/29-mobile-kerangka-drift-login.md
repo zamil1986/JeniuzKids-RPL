@@ -33,3 +33,5 @@ Keputusan implementer (tiket 29):
 - Kode hasil drift (`basis_data.g.dart`) di-commit agar `./periksa` tidak butuh `build_runner`. Setelah mengubah tabel: `cd apps/mobile && dart run build_runner build`.
 - Bottom sheet "Ganti Profil Anak" (Layar 0) belum dibangun di tiket ini.
 - **APK debug belum terverifikasi**: mesin implementer tidak punya Java maupun Android SDK (hanya platform-tools), sehingga `flutter build apk --debug` gagal di Gradle ("Unable to locate a Java Runtime"). Perlu dibangun di mesin dengan Android SDK, atau ditambahkan sebagai langkah CI.
+
+(gelombang-1) Kode digabung di e128c7f. Tiket tetap terbuka sampai APK debug dibangun di mesin yang punya Android SDK/Java.
