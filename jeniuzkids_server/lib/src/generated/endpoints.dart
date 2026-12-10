@@ -10,8 +10,11 @@
 // ignore_for_file: invalid_use_of_internal_member
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'dart:typed_data' as _idt;
 import 'package:jeniuzkids_server/src/generated/data_siswa_baru.dart'
     as _igsxulbv;
+import 'package:jeniuzkids_server/src/generated/isian_bab.dart' as _ikur49jj;
+import 'package:jeniuzkids_server/src/generated/isian_soal.dart' as _i2nkxq60;
 import 'package:jeniuzkids_server/src/generated/jawaban_sesi.dart' as _iig152yn;
 import 'package:serverpod/serverpod.dart' as _is;
 import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
@@ -19,6 +22,7 @@ import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
 import '../akun/akun_endpoint.dart' as _inn83cfx;
 import '../akun/refresh_jwt_tokens_endpoint.dart' as _i61cw6r9;
 import '../asesmen/asesmen_endpoint.dart' as _i4mq37vz;
+import '../materi/materi_paket_endpoint.dart' as _i8peyuwi;
 import '../rombel/rombel_pdp_endpoint.dart' as _imqqha0g;
 
 class Endpoints extends _is.EndpointDispatch {
@@ -48,6 +52,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'asesmen',
+          null,
+        ),
+      'materiPaket': _i8peyuwi.MateriPaketEndpoint()
+        ..initialize(
+          server,
+          'materiPaket',
           null,
         ),
       'rombelPdp': _imqqha0g.RombelPdpEndpoint()
@@ -199,6 +209,135 @@ class Endpoints extends _is.EndpointDispatch {
                     session,
                     params['idSesi'],
                   ),
+        ),
+      },
+    );
+    connectors['materiPaket'] = _is.EndpointConnector(
+      name: 'materiPaket',
+      endpoint: endpoints['materiPaket']!,
+      methodConnectors: {
+        'daftarBab': _is.MethodConnector(
+          name: 'daftarBab',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['materiPaket'] as _i8peyuwi.MateriPaketEndpoint)
+                      .daftarBab(session),
+        ),
+        'detailBab': _is.MethodConnector(
+          name: 'detailBab',
+          params: {
+            'idBab': _is.ParameterDescription(
+              name: 'idBab',
+              type: _is.getType<_is.UuidValue>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['materiPaket'] as _i8peyuwi.MateriPaketEndpoint)
+                      .detailBab(
+                        session,
+                        params['idBab'],
+                      ),
+        ),
+        'simpanBab': _is.MethodConnector(
+          name: 'simpanBab',
+          params: {
+            'bab': _is.ParameterDescription(
+              name: 'bab',
+              type: _is.getType<_ikur49jj.IsianBab>(),
+              nullable: false,
+            ),
+            'soal': _is.ParameterDescription(
+              name: 'soal',
+              type: _is.getType<List<_i2nkxq60.IsianSoal>>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['materiPaket'] as _i8peyuwi.MateriPaketEndpoint)
+                      .simpanBab(
+                        session,
+                        params['bab'],
+                        params['soal'],
+                      ),
+        ),
+        'simpanSoal': _is.MethodConnector(
+          name: 'simpanSoal',
+          params: {
+            'soal': _is.ParameterDescription(
+              name: 'soal',
+              type: _is.getType<_i2nkxq60.IsianSoal>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['materiPaket'] as _i8peyuwi.MateriPaketEndpoint)
+                      .simpanSoal(
+                        session,
+                        params['soal'],
+                      ),
+        ),
+        'unggahBerkasSoal': _is.MethodConnector(
+          name: 'unggahBerkasSoal',
+          params: {
+            'jenis': _is.ParameterDescription(
+              name: 'jenis',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'isi': _is.ParameterDescription(
+              name: 'isi',
+              type: _is.getType<_idt.ByteData>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['materiPaket'] as _i8peyuwi.MateriPaketEndpoint)
+                      .unggahBerkasSoal(
+                        session,
+                        params['jenis'],
+                        params['isi'],
+                      ),
+        ),
+        'berkasSoal': _is.MethodConnector(
+          name: 'berkasSoal',
+          params: {
+            'kunci': _is.ParameterDescription(
+              name: 'kunci',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['materiPaket'] as _i8peyuwi.MateriPaketEndpoint)
+                      .berkasSoal(
+                        session,
+                        params['kunci'],
+                      ),
         ),
       },
     );

@@ -7,6 +7,13 @@ asesmen:
   - masukSesi:
   - kirimJawaban:
   - tinjauanSesi:
+materiPaket:
+  - daftarBab:
+  - detailBab:
+  - simpanBab:
+  - simpanSoal:
+  - unggahBerkasSoal:
+  - berkasSoal:
 rombelPdp:
   - daftarRombel:
   - buatRombel:

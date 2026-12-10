@@ -81,6 +81,10 @@ void main() {
     expect(find.text('Andi Kurniawan'), findsOneWidget);
     expect(find.text('Level 1, Progres Level 80%'), findsOneWidget);
     expect(find.text('Citra Lestari'), findsNothing);
+    expect(
+      find.widgetWithText(OutlinedButton, 'Kelola Bab & Soal'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('tab filter menyaring menurut level', (tester) async {

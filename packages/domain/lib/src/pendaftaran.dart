@@ -22,10 +22,11 @@ const tingkatKelasMin = 1;
 const tingkatKelasMaks = 6;
 
 /// [teks] tanpa spasi tepi; kosong atau lebih dari [panjangMaks] karakter
-/// ditolak.
-HasilDomain<String> rapikanTeksWajib(String teks, {required int panjangMaks}) {
+/// ditolak. [panjangMaks] `null` = kolom `TEXT` tanpa batas.
+HasilDomain<String> rapikanTeksWajib(String teks, {int? panjangMaks}) {
   final rapi = teks.trim();
-  return rapi.isEmpty || rapi.runes.length > panjangMaks
+  return rapi.isEmpty ||
+          (panjangMaks != null && rapi.runes.length > panjangMaks)
       ? const Gagal(KodeGalat.masukanTidakSah)
       : Berhasil(rapi);
 }

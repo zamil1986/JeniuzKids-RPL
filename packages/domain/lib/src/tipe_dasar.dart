@@ -152,6 +152,19 @@ enum JenisKompetensiSoal {
       _dariKode(values, (e) => e.kode, kode, 'JenisKompetensiSoal');
 }
 
+/// Kegunaan satu soal (PRD §7 `peruntukan_soal`).
+enum PeruntukanSoal {
+  asesmenAwal('ASESMEN_AWAL'),
+  latihanBab('LATIHAN_BAB'),
+  asesmenUlang('ASESMEN_ULANG');
+
+  const PeruntukanSoal(this.kode);
+  final String kode;
+
+  static PeruntukanSoal dariKode(String kode) =>
+      _dariKode(values, (e) => e.kode, kode, 'PeruntukanSoal');
+}
+
 /// Jenis Jejak Perubahan (PRD §7 `jenis_perubahan`, ADR-0011): perubahan
 /// status keanggotaan ke status tujuan, atau anonimisasi.
 enum JenisPerubahan {

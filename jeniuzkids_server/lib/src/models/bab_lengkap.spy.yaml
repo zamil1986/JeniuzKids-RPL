@@ -1,0 +1,6 @@
+### Satu bab beserta semua soalnya untuk formulir Guru Kelas.
+class: BabLengkap
+fields:
+  bab: IsianBab
+  soal: List<IsianSoal>
+  ukuranPaketKb: int

@@ -331,11 +331,13 @@ void _periksaSusunanLevel(
 /// pengemasan; angka ini mengisi `materi_bab.ukuran_paket_kb` saat seed.
 int ukuranPaketBabKb(String folder, BabKonten bab) {
   final ukuran = _ukuranPaketBab(folder, bab);
-  final total =
-      ukuran.json +
-      [...ukuran.audio, ...ukuran.gambar].fold(0, (n, byte) => n + byte);
-  return (total + 1023) ~/ 1024;
+  return totalPaketKb(ukuran.json, [...ukuran.audio, ...ukuran.gambar]);
 }
+
+/// Jumlah byte JSON dan semua media dalam KB, dibulatkan ke atas.
+int totalPaketKb(int ukuranJsonByte, Iterable<int> ukuranMediaByte) =>
+    (ukuranMediaByte.fold(ukuranJsonByte, (n, byte) => n + byte) + 1023) ~/
+    1024;
 
 /// Ukuran byte bagian-bagian Paket Offline satu bab.
 ({int json, List<int> audio, List<int> gambar}) _ukuranPaketBab(
@@ -343,33 +345,37 @@ int ukuranPaketBabKb(String folder, BabKonten bab) {
   BabKonten bab,
 ) {
   final soal = bab.semuaSoal;
-  final json = utf8
-      .encode(
-        jsonEncode({
-          'level': bab.level.kode,
-          'kompetensi': bab.kompetensi.kode,
-          'nomorUrut': bab.nomorUrut,
-          'judul': bab.judul,
-          'teksBacaan': bab.teksBacaan,
-          'ambangLulus': bab.ambangLulus,
-          'soal': [
-            for (final s in soal)
-              {
-                'jenis': s.jenis.kode,
-                'pertanyaan': s.pertanyaan,
-                'opsi': [s.opsiA, s.opsiB, s.opsiC],
-                'kunci': s.kunci,
-              },
-          ],
-        }),
-      )
-      .length;
   return (
-    json: json,
+    json: ukuranJsonPaketByte(bab),
     audio: [for (final s in soal) ?_ukuranBerkas(folder, s.audio)],
     gambar: [for (final s in soal) ?_ukuranBerkas(folder, s.ilustrasi)],
   );
 }
+
+/// Ukuran byte teks satu bab dan soalnya sebagai JSON UTF-8. Dipakai seed dan
+/// `materiPaket.simpanBab`, agar `ukuran_paket_kb` dihitung dengan cara yang
+/// sama.
+int ukuranJsonPaketByte(BabKonten bab) => utf8
+    .encode(
+      jsonEncode({
+        'level': bab.level.kode,
+        'kompetensi': bab.kompetensi.kode,
+        'nomorUrut': bab.nomorUrut,
+        'judul': bab.judul,
+        'teksBacaan': bab.teksBacaan,
+        'ambangLulus': bab.ambangLulus,
+        'soal': [
+          for (final s in bab.semuaSoal)
+            {
+              'jenis': s.jenis.kode,
+              'pertanyaan': s.pertanyaan,
+              'opsi': [s.opsiA, s.opsiB, s.opsiC],
+              'kunci': s.kunci,
+            },
+        ],
+      }),
+    )
+    .length;
 
 /// Ukuran berkas media dalam byte; `null` bila [path] kosong atau berkasnya
 /// tidak ada.
