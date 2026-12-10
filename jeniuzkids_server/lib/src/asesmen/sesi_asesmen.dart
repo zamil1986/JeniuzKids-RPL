@@ -10,6 +10,7 @@ import 'dart:math';
 import 'package:jeniuzkids_domain/jeniuzkids_domain.dart';
 import 'package:serverpod/serverpod.dart';
 
+import '../akun/kepemilikan.dart';
 import '../akun/peran.dart';
 import '../galat.dart';
 import '../generated/protocol.dart';
@@ -32,7 +33,7 @@ Future<TokenSesiAsesmen> buatToken(
   final guru = await identitasPengguna(session, _peranGuru);
   final siswa = await Siswa.db.findById(session, idSiswa);
   if (siswa == null) throw galatDari(KodeGalat.tidakBerhak);
-  await _pastikanGuruRombel(session, guru, siswa.idRombel);
+  await pastikanGuruRombel(session, guru, siswa.idRombel);
   final kedaluwarsaPada = isiAtauLempar(
     periksaBuatTokenSesi(
       StatusBelajar.dariKode(siswa.statusBelajar),
@@ -304,7 +305,7 @@ Future<TinjauanSesiAsesmen> tinjauanSesi(
   final guru = await identitasPengguna(session, _peranGuru);
   final sesi = await SesiAsesmenUlang.db.findById(session, idSesi);
   if (sesi == null) throw galatDari(KodeGalat.tidakBerhak);
-  await _pastikanGuruRombel(session, guru, sesi.idRombel);
+  await pastikanGuruRombel(session, guru, sesi.idRombel);
 
   return session.db.transaction((t) async {
     final status = await _simpanBilaKedaluwarsa(session, t, sesi, sekarang);
@@ -358,18 +359,6 @@ Expression<dynamic> _aktif(SesiAsesmenUlangTable s) => s.statusSesi.inSet({
   for (final st in StatusSesi.values)
     if (st.aktif) st.kode,
 });
-
-/// Guru hanya mengurus sesi siswa di rombel yang ia pegang (403).
-Future<void> _pastikanGuruRombel(
-  Session session,
-  IdentitasPengguna guru,
-  UuidValue idRombel,
-) async {
-  final rombel = await Rombel.db.findById(session, idRombel);
-  if (rombel?.idGuruWali != guru.idPengguna) {
-    throw galatDari(KodeGalat.tidakBerhak);
-  }
-}
 
 Future<void> _kunciAdvisory(Session session, Transaction t, String kunci) =>
     session.db.unsafeExecute(
