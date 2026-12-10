@@ -90,8 +90,11 @@ Status siswa ketika progres level sudah mencapai syarat dan tidak ada bab yang s
 Penanda pada bab tertentu yang skornya di bawah 80 pada asesmen ulang yang gagal. Penanda baru hilang setelah anak menuntaskan latihan bab itu sesudah penanda dipasang.
 _Hindari_: mengulang level, tinggal kelas
 
+**Gagal Beruntun**:
+Jumlah asesmen ulang yang gagal berturut-turut. Bertambah satu setiap kali gagal dan kembali ke 0 saat lulus.
+
 **Perlu Pendampingan Khusus**:
-Penanda non-klinis untuk siswa yang gagal asesmen ulang tiga kali berturut-turut.
+Penanda non-klinis untuk siswa yang gagal asesmen ulang tiga kali berturut-turut. Penanda mati saat siswa lulus asesmen ulang.
 _Hindari_: istilah diagnosis medis apa pun (disleksia, diskalkulia, autisme, dll.)
 
 **Lulus Fase**:
