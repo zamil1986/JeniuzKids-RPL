@@ -35,3 +35,4 @@ Keputusan implementer (tiket 29):
 - **APK debug belum terverifikasi**: mesin implementer tidak punya Java maupun Android SDK (hanya platform-tools), sehingga `flutter build apk --debug` gagal di Gradle ("Unable to locate a Java Runtime"). Perlu dibangun di mesin dengan Android SDK, atau ditambahkan sebagai langkah CI.
 
 (gelombang-1) Kode digabung di e128c7f. Tiket tetap terbuka sampai APK debug dibangun di mesin yang punya Android SDK/Java.
+- (gelombang-1) Job CI `apk` di `.github/workflows/ci.yaml` membangun APK debug dan mengunggahnya sebagai artefak `jeniuzkids-debug-apk`. Kotak "APK debug bisa dibangun" dicentang setelah job itu hijau di GitHub.
