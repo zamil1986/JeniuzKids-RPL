@@ -11,3 +11,4 @@ workspace:
   - packages/domain
   - packages/tampilan
   - apps/mobile
+  - apps/web

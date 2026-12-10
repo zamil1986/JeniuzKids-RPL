@@ -15,9 +15,10 @@ class LayarDasborPendamping extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('Dasbor Pendamping'),
         actions: [
-          TextButton(
+          TextButton.icon(
             onPressed: () => ref.read(sesiProvider.notifier).keluar(),
-            child: const Text('Keluar'),
+            icon: const Icon(IkonJeniuzKids.keluar),
+            label: const Text('Keluar'),
           ),
         ],
       ),

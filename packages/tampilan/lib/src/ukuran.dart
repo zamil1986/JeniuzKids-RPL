@@ -29,6 +29,16 @@ abstract final class TargetSentuh {
   static const double pendamping = 48;
 }
 
+/// Lebar maksimum isi layar pendamping di layar lebar (dp). Di HP isi
+/// memakai lebar penuh dikurangi [Ruang.r4] di kiri-kanan.
+abstract final class LebarIsi {
+  /// Formulir satu kolom, mis. layar login JeniuzKids Sekolah.
+  static const double formulir = 420;
+
+  /// Dasbor JeniuzKids Sekolah.
+  static const double dasbor = 1200;
+}
+
 /// Bayangan kartu dan elemen melayang.
 abstract final class Bayangan {
   static const kartu = [

@@ -21,7 +21,7 @@ class LayarPerangkatKelas extends ConsumerWidget {
           automaticallyImplyLeading: false,
           title: const Text('Perangkat Kelas'),
           actions: [
-            TextButton(
+            TextButton.icon(
               onPressed: () async {
                 final keluar = await showDialog<bool>(
                   context: context,
@@ -31,7 +31,8 @@ class LayarPerangkatKelas extends ConsumerWidget {
                   await ref.read(sesiProvider.notifier).keluar();
                 }
               },
-              child: const Text('Keluar'),
+              icon: const Icon(IkonJeniuzKids.keluar),
+              label: const Text('Keluar'),
             ),
           ],
         ),
