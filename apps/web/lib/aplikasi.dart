@@ -15,6 +15,7 @@ export 'src/akun/layanan_akun.dart';
 export 'src/akun/penyimpanan_sesi.dart';
 export 'src/akun/sesi.dart';
 export 'src/klien.dart';
+export 'src/rombel/layanan_rombel.dart';
 
 /// Akar aplikasi: tema register Pendamping, lalu layar menurut sesi.
 /// Sesi tersimpan sedang dipulihkan → layar memuat; tanpa sesi → Layar 0

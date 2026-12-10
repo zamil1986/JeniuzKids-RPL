@@ -7,5 +7,12 @@ asesmen:
   - masukSesi:
   - kirimJawaban:
   - tinjauanSesi:
+rombelPdp:
+  - daftarRombel:
+  - buatRombel:
+  - buatPerangkatKelas:
+  - daftarSiswa:
+  - daftarkanSiswa:
+  - ubahStatusKeanggotaan:
 sinkronisasi:
   - kirimLatihanBatch:

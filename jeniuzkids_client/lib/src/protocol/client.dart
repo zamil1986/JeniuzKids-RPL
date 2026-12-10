@@ -13,11 +13,18 @@
 import 'dart:async' as _ida;
 import 'package:http/http.dart' as _i85jenna;
 import 'package:jeniuzkids_client/src/protocol/batch_latihan.dart' as _i5i82n1e;
+import 'package:jeniuzkids_client/src/protocol/data_siswa_baru.dart'
+    as _iaot0vyu;
 import 'package:jeniuzkids_client/src/protocol/hasil_login.dart' as _ija2pwx8;
+import 'package:jeniuzkids_client/src/protocol/hasil_pendaftaran_siswa.dart'
+    as _i2ogh405;
 import 'package:jeniuzkids_client/src/protocol/hasil_sinkron.dart' as _i454n8gv;
 import 'package:jeniuzkids_client/src/protocol/jawaban_sesi.dart' as _ihakhsw2;
+import 'package:jeniuzkids_client/src/protocol/ringkasan_rombel.dart'
+    as _i0kelew3;
 import 'package:jeniuzkids_client/src/protocol/sesi_asesmen_masuk.dart'
     as _i696a66a;
+import 'package:jeniuzkids_client/src/protocol/siswa_rombel.dart' as _ibdd9txc;
 import 'package:jeniuzkids_client/src/protocol/tinjauan_sesi_asesmen.dart'
     as _i3kmy2ey;
 import 'package:jeniuzkids_client/src/protocol/token_sesi_asesmen.dart'
@@ -138,6 +145,90 @@ class EndpointAsesmen extends _isc.EndpointRef {
   );
 }
 
+/// Kelompok endpoint `rombelPdp` (PRD §8): rombel, pendaftaran, dan
+/// perlindungan data pribadi. Setiap method hanya meneruskan ke satu berkas
+/// di folder ini, yang memeriksa peran dan kepemilikannya sendiri; waktu
+/// adalah jam server.
+/// {@category Endpoint}
+class EndpointRombelPdp extends _isc.EndpointRef {
+  EndpointRombelPdp(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'rombelPdp';
+
+  /// Semua rombel yang diampu guru pemanggil.
+  _ida.Future<List<_i0kelew3.RingkasanRombel>> daftarRombel() =>
+      caller.callServerEndpoint<List<_i0kelew3.RingkasanRombel>>(
+        'rombelPdp',
+        'daftarRombel',
+        {},
+      );
+
+  _ida.Future<_i0kelew3.RingkasanRombel> buatRombel(
+    String namaRombel,
+    int tingkatKelas,
+    String tahunAjaran,
+  ) => caller.callServerEndpoint<_i0kelew3.RingkasanRombel>(
+    'rombelPdp',
+    'buatRombel',
+    {
+      'namaRombel': namaRombel,
+      'tingkatKelas': tingkatKelas,
+      'tahunAjaran': tahunAjaran,
+    },
+  );
+
+  /// Membuat akun Perangkat Kelas untuk rombel itu; mengembalikan username
+  /// yang tersimpan.
+  _ida.Future<String> buatPerangkatKelas(
+    _isc.UuidValue idRombel,
+    String username,
+    String kataSandi,
+  ) => caller.callServerEndpoint<String>(
+    'rombelPdp',
+    'buatPerangkatKelas',
+    {
+      'idRombel': idRombel,
+      'username': username,
+      'kataSandi': kataSandi,
+    },
+  );
+
+  /// Semua siswa rombel itu, termasuk yang `LULUS` dan `PINDAH`.
+  _ida.Future<List<_ibdd9txc.SiswaRombel>> daftarSiswa(
+    _isc.UuidValue idRombel,
+  ) => caller.callServerEndpoint<List<_ibdd9txc.SiswaRombel>>(
+    'rombelPdp',
+    'daftarSiswa',
+    {'idRombel': idRombel},
+  );
+
+  _ida.Future<_i2ogh405.HasilPendaftaranSiswa> daftarkanSiswa(
+    _isc.UuidValue idRombel,
+    _iaot0vyu.DataSiswaBaru data,
+  ) => caller.callServerEndpoint<_i2ogh405.HasilPendaftaranSiswa>(
+    'rombelPdp',
+    'daftarkanSiswa',
+    {
+      'idRombel': idRombel,
+      'data': data,
+    },
+  );
+
+  /// [status] adalah `StatusKeanggotaan.kode`.
+  _ida.Future<_ibdd9txc.SiswaRombel> ubahStatusKeanggotaan(
+    _isc.UuidValue idSiswa,
+    String status,
+  ) => caller.callServerEndpoint<_ibdd9txc.SiswaRombel>(
+    'rombelPdp',
+    'ubahStatusKeanggotaan',
+    {
+      'idSiswa': idSiswa,
+      'status': status,
+    },
+  );
+}
+
 /// Kelompok endpoint `sinkronisasi` (PRD §5.8, §8.1). Waktu adalah jam server.
 /// {@category Endpoint}
 class EndpointSinkronisasi extends _isc.EndpointRef {
@@ -199,6 +290,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointAsesmen asesmen = EndpointAsesmen(this);
 
+  late final EndpointRombelPdp rombelPdp = EndpointRombelPdp(this);
+
   late final EndpointSinkronisasi sinkronisasi = EndpointSinkronisasi(this);
 
   late final Modules modules = Modules(this);
@@ -208,6 +301,7 @@ class Client extends _isc.ServerpodClientShared {
     'akun': akun,
     'refreshJwtTokens': refreshJwtTokens,
     'asesmen': asesmen,
+    'rombelPdp': rombelPdp,
     'sinkronisasi': sinkronisasi,
   };
 

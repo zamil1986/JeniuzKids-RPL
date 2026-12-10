@@ -1,0 +1,7 @@
+# Respons rombelPdp.daftarkanSiswa.
+class: HasilPendaftaranSiswa
+fields:
+  siswa: SiswaRombel
+  ### true bila akun wali yang sudah ada ditautkan (kata sandinya tidak
+  ### berubah); false bila akun wali baru dibuat.
+  waliSudahPunyaAkun: bool
