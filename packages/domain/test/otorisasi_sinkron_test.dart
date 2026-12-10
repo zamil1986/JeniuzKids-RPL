@@ -175,6 +175,57 @@ void main() {
     );
   });
 
+  group('periksaPercobaanSinkron (PRD §5.2, §5.3)', () {
+    HasilDomain<void> periksa({
+      Level? levelAktif = Level.level2,
+      Level levelBab = Level.level2,
+      double skor = 80,
+    }) => periksaPercobaanSinkron(
+      levelAktif: levelAktif,
+      levelBab: levelBab,
+      skor: skor,
+    );
+
+    test('bab di level aktif dan level di bawahnya → diterima', () {
+      expect(periksa(), diterima);
+      expect(periksa(levelBab: Level.level1), diterima);
+    });
+
+    test('bab di atas level aktif → ERR_TIDAK_BERHAK', () {
+      expect(
+        periksa(levelBab: Level.level3),
+        const Gagal(KodeGalat.tidakBerhak),
+      );
+    });
+
+    test('belum asesmen awal (tanpa level aktif) → '
+        'ERR_PREREQUISITE_NOT_MET', () {
+      expect(
+        periksa(levelAktif: null, levelBab: Level.level1),
+        const Gagal(KodeGalat.prerequisiteNotMet),
+      );
+    });
+
+    test('skor 0 dan 100 diterima', () {
+      expect(periksa(skor: 0), diterima);
+      expect(periksa(skor: 100), diterima);
+    });
+
+    for (final skor in [-0.01, 100.01, double.nan, double.infinity]) {
+      test('skor $skor → ERR_MASUKAN_TIDAK_SAH', () {
+        expect(periksa(skor: skor), const Gagal(KodeGalat.masukanTidakSah));
+      });
+    }
+  });
+
+  test('periksaIdPerangkat: 1–64 karakter (PRD §7)', () {
+    const ditolak = Gagal(KodeGalat.masukanTidakSah);
+    expect(periksaIdPerangkat('android-family-device-01'), diterima);
+    expect(periksaIdPerangkat('a' * 64), diterima);
+    expect(periksaIdPerangkat('a' * 65), ditolak);
+    expect(periksaIdPerangkat('  '), ditolak);
+  });
+
   group('isSiswaBinaan (PRD §5.9)', () {
     test('DISETUJUI dan izin TBM aktif → binaan', () {
       expect(

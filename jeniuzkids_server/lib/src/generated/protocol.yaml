@@ -19,3 +19,5 @@ rombelPdp:
   - daftarSiswa:
   - daftarkanSiswa:
   - ubahStatusKeanggotaan:
+sinkronisasi:
+  - kirimLatihanBatch:
