@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jeniuzkids_client/jeniuzkids_client.dart';
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart';
 
+import 'penyimpanan_sesi.dart';
+
 /// Pintu JeniuzKids Sekolah ke endpoint akun server. Uji widget menggantinya
 /// dengan server palsu lewat `layananAkunProvider.overrideWithValue`.
 abstract interface class LayananAkun {
@@ -11,6 +13,11 @@ abstract interface class LayananAkun {
 
   /// Melupakan token di peramban ini.
   Future<void> keluar();
+
+  /// Memuat token tersimpan lalu memeriksanya ke server. `false` bila tidak
+  /// ada token atau server menolaknya (kedaluwarsa, tidak sah); token itu
+  /// sudah dilupakan. Gangguan jaringan diteruskan sebagai galat.
+  Future<bool> pulihkan();
 }
 
 /// Layanan akun yang dipasang di `main.dart`.
@@ -20,12 +27,23 @@ final layananAkunProvider = Provider<LayananAkun>(
   ),
 );
 
-/// [LayananAkun] sungguhan lewat klien Serverpod. Token JWT hanya disimpan
-/// di memori tab ini: memuat ulang halaman berarti login lagi.
+/// Kunci token JWT di [PenyimpananSesi].
+const kunciToken = 'jeniuzkids.token';
+
+/// [LayananAkun] sungguhan lewat klien Serverpod. Token JWT (termasuk hasil
+/// pembaruan otomatis) disimpan di [PenyimpananSesi], sehingga sesi bertahan
+/// saat halaman dimuat ulang.
 final class LayananAkunServerpod implements LayananAkun {
-  LayananAkunServerpod(String alamatServer)
+  LayananAkunServerpod(String alamatServer, PenyimpananSesi penyimpanan)
     : _klien = Client(alamatServer),
-      _sesi = ClientAuthSessionManager(storage: _PenyimpananMemori()) {
+      _sesi = ClientAuthSessionManager(
+        storage: CachedClientAuthSuccessStorage(
+          delegate: KeyValueClientAuthSuccessStorage(
+            keyValueStorage: _KunciNilai(penyimpanan),
+            authSuccessStorageKey: kunciToken,
+          ),
+        ),
+      ) {
     _klien.authSessionManager = _sesi;
   }
 
@@ -44,14 +62,26 @@ final class LayananAkunServerpod implements LayananAkun {
 
   @override
   Future<void> keluar() => _sesi.updateSignedInUser(null);
+
+  @override
+  Future<bool> pulihkan() async {
+    await _sesi.restore();
+    if (!_sesi.isAuthenticated) return false;
+    // Token refresh ditolak atau `status.isSignedIn` false → modul auth
+    // mengeluarkan perangkat ini dan menghapus token tersimpan.
+    await _sesi.validateAuthentication();
+    return _sesi.isAuthenticated;
+  }
 }
 
-final class _PenyimpananMemori implements ClientAuthSuccessStorage {
-  AuthSuccess? _isi;
+final class _KunciNilai implements KeyValueStorage {
+  _KunciNilai(this._penyimpanan);
+
+  final PenyimpananSesi _penyimpanan;
 
   @override
-  Future<AuthSuccess?> get() async => _isi;
+  Future<String?> get(String key) => _penyimpanan.baca(key);
 
   @override
-  Future<void> set(AuthSuccess? data) async => _isi = data;
+  Future<void> set(String key, String? value) => _penyimpanan.tulis(key, value);
 }

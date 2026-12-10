@@ -14,6 +14,10 @@ class LayananAkunPalsu implements LayananAkun {
   final Map<String, Object> jawaban;
   int jumlahKeluar = 0;
 
+  /// Jawaban server saat token tersimpan diperiksa ulang ketika aplikasi
+  /// dibuka: `false` berarti token kedaluwarsa atau tidak sah.
+  bool tokenSah = true;
+
   @override
   Future<HasilLogin> masuk(String username, String kataSandi) async {
     final j = jawaban[username];
@@ -23,6 +27,9 @@ class LayananAkunPalsu implements LayananAkun {
 
   @override
   Future<void> keluar() async => jumlahKeluar++;
+
+  @override
+  Future<bool> pulihkan() async => tokenSah;
 }
 
 HasilLogin hasil(String peran, String nama) => HasilLogin(
@@ -38,16 +45,32 @@ HasilLogin hasil(String peran, String nama) => HasilLogin(
 
 Future<LayananAkunPalsu> pasang(
   WidgetTester tester,
-  Map<String, Object> jawaban,
-) async {
+  Map<String, Object> jawaban, {
+  PenyimpananSesi? penyimpanan,
+}) async {
   final layanan = LayananAkunPalsu(jawaban);
+  await bukaAplikasi(tester, layanan, penyimpanan ?? PenyimpananSesiMemori());
+  return layanan;
+}
+
+/// Memasang aplikasi dari awal, seperti memuat ulang halaman: sesi hanya
+/// bisa kembali lewat [penyimpanan].
+Future<void> bukaAplikasi(
+  WidgetTester tester,
+  LayananAkun layanan,
+  PenyimpananSesi penyimpanan,
+) async {
+  await tester.pumpWidget(const SizedBox());
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [layananAkunProvider.overrideWithValue(layanan)],
+      overrides: [
+        layananAkunProvider.overrideWithValue(layanan),
+        penyimpananSesiProvider.overrideWithValue(penyimpanan),
+      ],
       child: const AplikasiSekolah(),
     ),
   );
-  return layanan;
+  await tester.pumpAndSettle();
 }
 
 Future<void> login(WidgetTester tester, String username) async {
@@ -152,9 +175,7 @@ void main() {
     expect(layanan.jumlahKeluar, 1);
   });
 
-  testWidgets('login dan dasbor muat di lebar HP tanpa meluap', (
-    tester,
-  ) async {
+  testWidgets('login dan dasbor muat di lebar HP tanpa meluap', (tester) async {
     tester.view.physicalSize = const Size(360, 640);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -165,5 +186,68 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(find.text('Dasbor Guru'), findsOneWidget);
+  });
+
+  group('sesi tersimpan di peramban', () {
+    testWidgets('memuat ulang halaman sesudah login tetap di Dasbor Guru', (
+      tester,
+    ) async {
+      final penyimpanan = PenyimpananSesiMemori();
+      final layanan = await pasang(tester, {
+        'bu.sari': hasil('GURU_KELAS', 'Sari Wulandari'),
+      }, penyimpanan: penyimpanan);
+      await login(tester, 'bu.sari');
+
+      await bukaAplikasi(tester, layanan, penyimpanan);
+
+      expect(find.text('Dasbor Guru'), findsOneWidget);
+      expect(find.text('Sari Wulandari'), findsOneWidget);
+    });
+
+    testWidgets(
+      'memuat ulang sesudah login kepala sekolah kembali ke Layar 5',
+      (tester) async {
+        final penyimpanan = PenyimpananSesiMemori();
+        final layanan = await pasang(tester, {
+          'pak.kepsek': hasil('KEPALA_SEKOLAH', 'Hadi'),
+        }, penyimpanan: penyimpanan);
+        await login(tester, 'pak.kepsek');
+
+        await bukaAplikasi(tester, layanan, penyimpanan);
+
+        expect(find.text('Dasbor Kepala Sekolah'), findsOneWidget);
+      },
+    );
+
+    testWidgets('Keluar menghapus sesi tersimpan', (tester) async {
+      final penyimpanan = PenyimpananSesiMemori();
+      final layanan = await pasang(tester, {
+        'bu.sari': hasil('GURU_KELAS', 'Sari Wulandari'),
+      }, penyimpanan: penyimpanan);
+      await login(tester, 'bu.sari');
+      await tester.tap(find.widgetWithText(TextButton, 'Keluar'));
+      await tester.pumpAndSettle();
+
+      expect(penyimpanan.isi, isEmpty);
+      await bukaAplikasi(tester, layanan, penyimpanan);
+      expect(find.widgetWithText(FilledButton, 'Masuk'), findsOneWidget);
+    });
+
+    testWidgets('token yang ditolak server kembali ke login dan dihapus', (
+      tester,
+    ) async {
+      final penyimpanan = PenyimpananSesiMemori();
+      final layanan = await pasang(tester, {
+        'bu.sari': hasil('GURU_KELAS', 'Sari Wulandari'),
+      }, penyimpanan: penyimpanan);
+      await login(tester, 'bu.sari');
+
+      layanan.tokenSah = false;
+      await bukaAplikasi(tester, layanan, penyimpanan);
+
+      expect(find.widgetWithText(FilledButton, 'Masuk'), findsOneWidget);
+      expect(find.text('Sari Wulandari'), findsNothing);
+      expect(penyimpanan.isi, isEmpty);
+    });
   });
 }
