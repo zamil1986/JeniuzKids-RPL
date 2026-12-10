@@ -1,0 +1,79 @@
+draf: true
+level: LEVEL_2
+kompetensi: LITERASI
+nomor_urut: 2
+judul: "Pak Darto di Sawah"
+ambang_lulus: 80
+teks_bacaan: |
+  Pak Darto pergi ke sawah pagi-pagi.
+  Dia membawa cangkul dan caping.
+  Di sawah, padi sudah mulai menguning.
+  Burung pipit datang mau makan padi.
+  Pak Darto mengusir burung dengan orang-orangan sawah.
+soal_latihan:
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'cangkul'."
+    teks_audio_prompt: "Dengarkan. Cangkul. Pilih tulisan cangkul."
+    opsi: {a: "cangkir", b: "cangkul", c: "cantik"}
+    kunci: B
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'menguning'."
+    teks_audio_prompt: "Dengarkan. Menguning. Pilih tulisan menguning."
+    opsi: {a: "menguning", b: "mengering", c: "menunggu"}
+    kunci: A
+  - jenis: DEKODE_KATA
+    pertanyaan: "Gabungkan suku kata: pa - di. Jadi kata apa?"
+    teks_audio_prompt: "Pa. Di. Gabungkan suku kata ini. Jadi kata apa?"
+    opsi: {a: "padi", b: "pagi", c: "pada"}
+    kunci: A
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'burung pipit'."
+    teks_audio_prompt: "Dengarkan. Burung pipit. Pilih tulisan burung pipit."
+    opsi: {a: "burung pipi", b: "burung pipit", c: "bubur pipit"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Ke mana Pak Darto pergi?"
+    teks_audio_prompt: "Menurut bacaan, ke mana Pak Darto pergi?"
+    opsi: {a: "ke pasar", b: "ke sekolah", c: "ke sawah"}
+    kunci: C
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apa yang dibawa Pak Darto?"
+    teks_audio_prompt: "Menurut bacaan, apa yang dibawa Pak Darto?"
+    opsi: {a: "cangkul dan caping", b: "ember dan sapu", c: "buku dan pensil"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Padi di sawah mulai berwarna apa?"
+    teks_audio_prompt: "Menurut bacaan, padi di sawah mulai berwarna apa?"
+    opsi: {a: "hijau", b: "kuning", c: "putih"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Siapa yang datang mau makan padi?"
+    teks_audio_prompt: "Menurut bacaan, siapa yang datang mau makan padi?"
+    opsi: {a: "ayam", b: "burung pipit", c: "kambing"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Dengan apa Pak Darto mengusir burung?"
+    teks_audio_prompt: "Menurut bacaan, dengan apa Pak Darto mengusir burung?"
+    opsi: {a: "orang-orangan sawah", b: "batu", c: "air"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Kapan Pak Darto pergi ke sawah?"
+    teks_audio_prompt: "Menurut bacaan, kapan Pak Darto pergi ke sawah?"
+    opsi: {a: "siang hari", b: "malam hari", c: "pagi-pagi"}
+    kunci: C
+soal_asesmen_ulang:
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'caping'."
+    teks_audio_prompt: "Dengarkan. Caping. Pilih tulisan caping."
+    opsi: {a: "capai", b: "caping", c: "kaping"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Siapa yang pergi ke sawah?"
+    teks_audio_prompt: "Menurut bacaan, siapa yang pergi ke sawah?"
+    opsi: {a: "Pak Darto", b: "Bu Darto", c: "Rudi"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Burung pipit mau makan apa?"
+    teks_audio_prompt: "Menurut bacaan, burung pipit mau makan apa?"
+    opsi: {a: "jagung", b: "rumput", c: "padi"}
+    kunci: C

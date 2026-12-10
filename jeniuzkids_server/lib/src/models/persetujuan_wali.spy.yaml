@@ -1,0 +1,15 @@
+class: PersetujuanWali
+table: persetujuan_wali
+fields:
+  id: UuidValue?, defaultPersist=random
+  idSiswa: UuidValue, relation(parent=siswa, onDelete=Cascade), column=id_siswa
+  statusPersetujuan: String, default='MENUNGGU', column=status_persetujuan
+  izinBerbagiTbm: bool, default=false, column=izin_berbagi_tbm
+  metodePersetujuan: String?, column=metode_persetujuan
+  pathBuktiForm: String?, column=path_bukti_form
+  waktuPersetujuan: DateTime?, column=waktu_persetujuan
+  waktuIzinTbmDicabut: DateTime?, column=waktu_izin_tbm_dicabut
+indexes:
+  uq_persetujuan_siswa:
+    fields: idSiswa
+    unique: true

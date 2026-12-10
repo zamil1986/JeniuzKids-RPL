@@ -1,0 +1,21 @@
+class: RiwayatAsesmen
+table: riwayat_asesmen
+fields:
+  id: UuidValue?, defaultPersist=random
+  idSiswa: UuidValue, relation(parent=siswa, onDelete=Cascade), column=id_siswa
+  jenisAsesmen: String, column=jenis_asesmen
+  idSesi: UuidValue?, relation(parent=sesi_asesmen_ulang, onDelete=NoAction), column=id_sesi
+  idLevelDiuji: String?, column=id_level_diuji
+  idLevelRekomendasi: String?, column=id_level_rekomendasi
+  idLevelHasil: String?, column=id_level_hasil
+  idGuruPenguji: UuidValue, relation(parent=pengguna, onDelete=Restrict), column=id_guru_penguji
+  # Nama indikator observasi lisan → skor 0–100.
+  skorObservasiLisan: Map<String, double>?, column=skor_observasi_lisan
+  skorDiagnostik: double?, column=skor_diagnostik
+  # id bab (UUID string) → skor bab 0–100.
+  rincianSkorPerBab: Map<String, double>?, column=rincian_skor_per_bab
+  nilaiTotal: double, column=nilai_total
+  keputusanAsesmen: String, column=keputusan_asesmen
+  catatanPedagogisGuru: String?, column=catatan_pedagogis_guru
+  waktuMulai: DateTime, column=waktu_mulai
+  waktuPengesahan: DateTime, default=now, column=waktu_pengesahan

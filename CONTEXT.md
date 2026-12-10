@@ -77,6 +77,14 @@ _Hindari_: ujian, ujian kenaikan, post-test
 **Observasi Lisan**:
 Penilaian guru atas tiga indikator membaca lisan anak, dipakai pada asesmen awal dan asesmen ulang Level 1.
 
+**Skor Awal**:
+Skor gabungan asesmen awal: 0,4 × rata-rata tiga indikator Observasi Lisan + 0,6 × skor soal diagnostik, dibulatkan dua desimal. Skor awal menentukan rekomendasi level (di bawah 55 → Level 1, 55–79,99 → Level 2, 80 ke atas → Level 3).
+_Hindari_: nilai awal, nilai pre-test
+
+**Catatan Pedagogis**:
+Alasan tertulis guru kelas saat mengesahkan level yang berbeda dari rekomendasi sistem pada asesmen awal. Wajib diisi bila levelnya berbeda (`ERR_CATATAN_PEDAGOGIS_WAJIB`) dan tidak boleh memuat istilah diagnosis klinis.
+_Hindari_: catatan medis, diagnosis
+
 **Nilai Total**:
 Skor gabungan satu asesmen yang menjadi dasar keputusan guru.
 
@@ -90,8 +98,11 @@ Status siswa ketika progres level sudah mencapai syarat dan tidak ada bab yang s
 Penanda pada bab tertentu yang skornya di bawah 80 pada asesmen ulang yang gagal. Penanda baru hilang setelah anak menuntaskan latihan bab itu sesudah penanda dipasang.
 _Hindari_: mengulang level, tinggal kelas
 
+**Gagal Beruntun**:
+Jumlah asesmen ulang yang gagal berturut-turut. Bertambah satu setiap kali gagal dan kembali ke 0 saat lulus.
+
 **Perlu Pendampingan Khusus**:
-Penanda non-klinis untuk siswa yang gagal asesmen ulang tiga kali berturut-turut.
+Penanda non-klinis untuk siswa yang gagal asesmen ulang tiga kali berturut-turut. Penanda mati saat siswa lulus asesmen ulang.
 _Hindari_: istilah diagnosis medis apa pun (disleksia, diskalkulia, autisme, dll.)
 
 **Lulus Fase**:
@@ -100,6 +111,10 @@ Status siswa yang sudah lulus asesmen ulang Level 3.
 **Token Sesi Asesmen**:
 Kode 4 digit yang dibuat guru untuk satu siswa dan satu asesmen ulang. Token berlaku 60 menit dan diketik di perangkat kelas.
 _Hindari_: token kelas, kode ujian
+
+**Status Sesi**:
+Tahap satu sesi asesmen ulang bertoken: Menunggu (token dibuat), Dikerjakan (token sudah diketik di perangkat kelas), Dikirim (jawaban masuk), Disahkan (guru mengesahkan), atau Kedaluwarsa (60 menit lewat sebelum jawaban dikirim). Token hanya bisa dipakai saat Menunggu.
+_Hindari_: status ujian
 
 ## Perangkat dan pendampingan
 
@@ -128,6 +143,10 @@ _Hindari_: pending, data offline
 
 Hanya ada lima peran: Guru Kelas, Wali, Relawan TBM, Kepala Sekolah, dan Perangkat Kelas. Tidak ada peran admin. Pekerjaan "kontrol dan admin" adalah wewenang guru kelas dan kepala sekolah di JeniuzKids Sekolah.
 _Hindari_: admin, operator, superuser
+
+**Akun**:
+Identitas login di server milik orang dewasa (guru kelas, wali, relawan TBM, kepala sekolah) atau perangkat kelas, berupa username/no. HP dan kata sandi. Siswa tidak punya akun.
+_Hindari_: user, pengguna (dalam teks UI; `pengguna` hanya nama tabel)
 
 **Guru Kelas**:
 Guru yang mengampu satu rombel, mendaftarkan siswa, dan memegang satu-satunya wewenang pengesahan.

@@ -1,0 +1,5 @@
+tags:
+  # Test integrasi mengisi seed Jlarem per test (±10 dtk) dan beberapa
+  # berkas berjalan paralel ke Postgres yang sama, jadi 30 dtk bawaan kurang.
+  integration:
+    timeout: 3x

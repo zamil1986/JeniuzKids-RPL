@@ -1,0 +1,80 @@
+draf: true
+level: LEVEL_3
+kompetensi: LITERASI
+nomor_urut: 5
+judul: "Lomba Tujuh Belasan"
+ambang_lulus: 80
+teks_bacaan: |
+  Setiap tanggal 17 Agustus, desa kami mengadakan lomba.
+  Ada lomba balap karung, makan kerupuk, dan tarik tambang.
+  Tahun ini Bayu ikut lomba balap karung. Dia sudah berlatih setiap sore.
+  Saat lomba, Bayu sempat jatuh. Tetapi dia bangun lagi dan terus melompat.
+  Bayu tidak menjadi juara. Meski begitu, dia tetap tersenyum.
+  Bayu berkata, "Tahun depan aku akan berlatih lebih giat."
+soal_latihan:
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'tarik tambang'."
+    teks_audio_prompt: "Dengarkan. Tarik tambang. Pilih tulisan tarik tambang."
+    opsi: {a: "tarik tambang", b: "tarik tembang", c: "taruk tambang"}
+    kunci: A
+  - jenis: DEKODE_KATA
+    pertanyaan: "Kata 'giat' artinya ..."
+    teks_audio_prompt: "Kata giat artinya apa?"
+    opsi: {a: "malas", b: "rajin dan bersemangat", c: "lambat"}
+    kunci: B
+  - jenis: DEKODE_KATA
+    pertanyaan: "Kata dasar dari 'berlatih' adalah ..."
+    teks_audio_prompt: "Kata dasar dari berlatih adalah apa?"
+    opsi: {a: "berlat", b: "lati", c: "latih"}
+    kunci: C
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Kapan lomba di desa diadakan?"
+    teks_audio_prompt: "Menurut bacaan, kapan lomba di desa diadakan?"
+    opsi: {a: "1 Januari", b: "17 Agustus", c: "2 Mei"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Bayu ikut lomba apa?"
+    teks_audio_prompt: "Menurut bacaan, Bayu ikut lomba apa?"
+    opsi: {a: "balap karung", b: "makan kerupuk", c: "tarik tambang"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apa yang terjadi saat Bayu lomba?"
+    teks_audio_prompt: "Menurut bacaan, apa yang terjadi saat Bayu lomba?"
+    opsi: {a: "Bayu menang", b: "Bayu tidak datang", c: "Bayu jatuh, lalu bangun dan melompat lagi"}
+    kunci: C
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apakah Bayu menjadi juara?"
+    teks_audio_prompt: "Menurut bacaan, apakah Bayu menjadi juara?"
+    opsi: {a: "tidak", b: "ya, juara satu", c: "ya, juara dua"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Sifat baik Bayu dalam cerita ini adalah ..."
+    teks_audio_prompt: "Sifat baik Bayu dalam cerita ini adalah apa?"
+    opsi: {a: "mudah menyerah", b: "pantang menyerah", c: "suka marah"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apa yang dilakukan Bayu sebelum lomba?"
+    teks_audio_prompt: "Menurut bacaan, apa yang dilakukan Bayu sebelum lomba?"
+    opsi: {a: "tidur sepanjang hari", b: "berlatih setiap sore", c: "menonton televisi"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apa rencana Bayu tahun depan?"
+    teks_audio_prompt: "Menurut bacaan, apa rencana Bayu tahun depan?"
+    opsi: {a: "tidak ikut lomba", b: "pindah desa", c: "berlatih lebih giat"}
+    kunci: C
+soal_asesmen_ulang:
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'kerupuk'."
+    teks_audio_prompt: "Dengarkan. Kerupuk. Pilih tulisan kerupuk."
+    opsi: {a: "kerupuk", b: "kerikil", c: "keruh"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Lomba apa saja yang ada di desa?"
+    teks_audio_prompt: "Menurut bacaan, lomba apa saja yang ada di desa?"
+    opsi: {a: "balap sepeda dan renang", b: "balap karung, makan kerupuk, tarik tambang", c: "lari dan sepak bola"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Bagaimana sikap Bayu walau tidak menjadi juara?"
+    teks_audio_prompt: "Bagaimana sikap Bayu walau tidak menjadi juara?"
+    opsi: {a: "menangis", b: "marah", c: "tetap tersenyum"}
+    kunci: C

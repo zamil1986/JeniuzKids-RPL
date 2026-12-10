@@ -1,0 +1,78 @@
+draf: true
+level: LEVEL_3
+kompetensi: NUMERASI
+nomor_urut: 8
+judul: "Pecahan Sederhana"
+ambang_lulus: 80
+teks_bacaan: |
+  Sebuah roti dibagi menjadi 2 bagian sama besar.
+  Satu bagian disebut setengah, ditulis 1/2.
+  Kalau roti dibagi menjadi 4 bagian sama besar,
+  satu bagian disebut seperempat, ditulis 1/4.
+soal_latihan:
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Satu bagian dari 2 bagian sama besar disebut ..."
+    teks_audio_prompt: "Satu bagian dari dua bagian sama besar disebut apa?"
+    opsi: {a: "setengah", b: "seperempat", c: "sepertiga"}
+    kunci: A
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Seperempat ditulis ..."
+    teks_audio_prompt: "Seperempat ditulis bagaimana?"
+    opsi: {a: "1/2", b: "1/4", c: "4/1"}
+    kunci: B
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Setengah ditulis ..."
+    teks_audio_prompt: "Setengah ditulis bagaimana?"
+    opsi: {a: "2/1", b: "1/4", c: "1/2"}
+    kunci: C
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Dari satu roti yang sama, mana bagian yang lebih besar?"
+    teks_audio_prompt: "Dari satu roti yang sama, mana bagian yang lebih besar, setengah atau seperempat?"
+    opsi: {a: "1/2", b: "1/4", c: "sama besar"}
+    kunci: A
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Dua bagian seperempat sama dengan ..."
+    teks_audio_prompt: "Dua bagian seperempat sama dengan berapa?"
+    opsi: {a: "seperempat", b: "setengah", c: "satu utuh"}
+    kunci: B
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Setengah dari 10 adalah ..."
+    teks_audio_prompt: "Setengah dari sepuluh adalah berapa?"
+    opsi: {a: "2", b: "10", c: "5"}
+    kunci: C
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Ibu memotong semangka menjadi 4 bagian sama besar. Dewi makan 1 bagian. Berapa bagian semangka yang Dewi makan?"
+    teks_audio_prompt: "Ibu memotong semangka menjadi empat bagian sama besar. Dewi makan satu bagian. Berapa bagian semangka yang Dewi makan?"
+    opsi: {a: "1/4", b: "1/2", c: "4/1"}
+    kunci: A
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Ayah memotong satu papan menjadi 2 bagian sama besar. Satu bagian disebut ..."
+    teks_audio_prompt: "Ayah memotong satu papan menjadi dua bagian sama besar. Satu bagian disebut apa?"
+    opsi: {a: "seperempat", b: "setengah", c: "seluruhnya"}
+    kunci: B
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Bayu punya 8 jeruk. Setengahnya diberikan kepada adik. Berapa jeruk untuk adik?"
+    teks_audio_prompt: "Bayu punya delapan jeruk. Setengahnya diberikan kepada adik. Berapa jeruk untuk adik?"
+    opsi: {a: "2", b: "6", c: "4"}
+    kunci: C
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Kue dipotong 4 bagian sama besar. 1 bagian dimakan. Berapa bagian yang masih ada?"
+    teks_audio_prompt: "Kue dipotong empat bagian sama besar. Satu bagian dimakan. Berapa bagian yang masih ada?"
+    opsi: {a: "3 bagian", b: "4 bagian", c: "1 bagian"}
+    kunci: A
+soal_asesmen_ulang:
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Setengah dari 6 adalah ..."
+    teks_audio_prompt: "Setengah dari enam adalah berapa?"
+    opsi: {a: "2", b: "3", c: "4"}
+    kunci: B
+  - jenis: HITUNG_DASAR
+    pertanyaan: "1/4 dibaca ..."
+    teks_audio_prompt: "Satu per empat dibaca apa?"
+    opsi: {a: "seperempat", b: "setengah", c: "satu"}
+    kunci: A
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Lestari punya 12 permen. Setengahnya untuk teman. Berapa permen untuk teman?"
+    teks_audio_prompt: "Lestari punya dua belas permen. Setengahnya untuk teman. Berapa permen untuk teman?"
+    opsi: {a: "4", b: "8", c: "6"}
+    kunci: C

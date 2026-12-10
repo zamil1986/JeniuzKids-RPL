@@ -1,0 +1,8 @@
+# Jawaban akun.login: token JWT dari modul auth Serverpod beserta peran akun
+# (`Peran.kode`) dan rombel bila akunnya Perangkat Kelas (PRD §8).
+class: HasilLogin
+fields:
+  token: module:auth:AuthSuccess
+  peran: String
+  namaLengkap: String
+  idRombelPerangkat: UuidValue?

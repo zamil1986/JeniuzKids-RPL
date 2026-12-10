@@ -1,0 +1,76 @@
+draf: true
+level: LEVEL_3
+kompetensi: NUMERASI
+nomor_urut: 6
+judul: "Perkalian"
+ambang_lulus: 80
+teks_bacaan: |
+  Perkalian adalah penjumlahan berulang.
+  3 × 4 artinya 4 + 4 + 4 = 12.
+soal_latihan:
+  - jenis: HITUNG_DASAR
+    pertanyaan: "2 × 5 = ..."
+    teks_audio_prompt: "Dua kali lima sama dengan berapa?"
+    opsi: {a: "7", b: "10", c: "25"}
+    kunci: B
+  - jenis: HITUNG_DASAR
+    pertanyaan: "3 × 3 = ..."
+    teks_audio_prompt: "Tiga kali tiga sama dengan berapa?"
+    opsi: {a: "9", b: "6", c: "33"}
+    kunci: A
+  - jenis: HITUNG_DASAR
+    pertanyaan: "4 × 5 = ..."
+    teks_audio_prompt: "Empat kali lima sama dengan berapa?"
+    opsi: {a: "9", b: "25", c: "20"}
+    kunci: C
+  - jenis: HITUNG_DASAR
+    pertanyaan: "5 + 5 + 5 + 5 sama dengan ..."
+    teks_audio_prompt: "Lima tambah lima tambah lima tambah lima sama dengan perkalian apa?"
+    opsi: {a: "4 × 5", b: "5 + 4", c: "5 × 5"}
+    kunci: A
+  - jenis: HITUNG_DASAR
+    pertanyaan: "6 × 3 = ..."
+    teks_audio_prompt: "Enam kali tiga sama dengan berapa?"
+    opsi: {a: "9", b: "18", c: "16"}
+    kunci: B
+  - jenis: HITUNG_DASAR
+    pertanyaan: "7 × 2 = ..."
+    teks_audio_prompt: "Tujuh kali dua sama dengan berapa?"
+    opsi: {a: "9", b: "72", c: "14"}
+    kunci: C
+  - jenis: HITUNG_DASAR
+    pertanyaan: "10 × 4 = ..."
+    teks_audio_prompt: "Sepuluh kali empat sama dengan berapa?"
+    opsi: {a: "14", b: "40", c: "104"}
+    kunci: B
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Ada 3 kandang. Setiap kandang berisi 4 ayam. Berapa semua ayam?"
+    teks_audio_prompt: "Ada tiga kandang. Setiap kandang berisi empat ayam. Berapa semua ayam?"
+    opsi: {a: "12", b: "7", c: "10"}
+    kunci: A
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Ibu membeli 5 ikat kangkung. Harga satu ikat Rp2.000. Berapa yang harus dibayar?"
+    teks_audio_prompt: "Ibu membeli lima ikat kangkung. Harga satu ikat dua ribu rupiah. Berapa yang harus dibayar?"
+    opsi: {a: "Rp7.000", b: "Rp10.000", c: "Rp3.000"}
+    kunci: B
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Sebuah meja punya 4 kaki. Berapa kaki pada 6 meja?"
+    teks_audio_prompt: "Sebuah meja punya empat kaki. Berapa kaki pada enam meja?"
+    opsi: {a: "10", b: "20", c: "24"}
+    kunci: C
+soal_asesmen_ulang:
+  - jenis: HITUNG_DASAR
+    pertanyaan: "8 × 3 = ..."
+    teks_audio_prompt: "Delapan kali tiga sama dengan berapa?"
+    opsi: {a: "24", b: "11", c: "21"}
+    kunci: A
+  - jenis: HITUNG_DASAR
+    pertanyaan: "9 × 2 = ..."
+    teks_audio_prompt: "Sembilan kali dua sama dengan berapa?"
+    opsi: {a: "11", b: "18", c: "16"}
+    kunci: B
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Bayu membaca 5 halaman setiap hari. Berapa halaman yang dibaca dalam 7 hari?"
+    teks_audio_prompt: "Bayu membaca lima halaman setiap hari. Berapa halaman yang dibaca dalam tujuh hari?"
+    opsi: {a: "12", b: "30", c: "35"}
+    kunci: C

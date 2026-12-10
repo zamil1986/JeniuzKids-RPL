@@ -1,0 +1,76 @@
+draf: true
+level: LEVEL_1
+kompetensi: NUMERASI
+nomor_urut: 10
+judul: "Belanja di Pasar Desa"
+ambang_lulus: 80
+teks_bacaan: |
+  Hari Minggu Bu Inah pergi ke pasar desa bersama Dayu.
+  Mereka membeli sayur, buah, dan telur.
+soal_latihan:
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Bu Inah membeli 4 wortel dan 3 terong. Berapa sayur yang dibeli?"
+    teks_audio_prompt: "Bu Inah membeli empat wortel dan tiga terong. Berapa sayur yang dibeli?"
+    opsi: {a: "7", b: "6", c: "1"}
+    kunci: A
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Dayu membawa 6 jeruk. 2 jeruk dimakan di jalan. Berapa jeruk yang tersisa?"
+    teks_audio_prompt: "Dayu membawa enam jeruk. Dua jeruk dimakan di jalan. Berapa jeruk yang tersisa?"
+    opsi: {a: "4", b: "3", c: "8"}
+    kunci: A
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Penjual punya 10 ikat bayam. Terjual 5 ikat. Berapa ikat bayam yang tersisa?"
+    teks_audio_prompt: "Penjual punya sepuluh ikat bayam. Terjual lima ikat. Berapa ikat bayam yang tersisa?"
+    opsi: {a: "4", b: "15", c: "5"}
+    kunci: C
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Bu Inah membeli 2 telur, lalu 2 telur lagi, lalu 2 telur lagi. Berapa telur semuanya?"
+    teks_audio_prompt: "Bu Inah membeli dua telur, lalu dua telur lagi, lalu dua telur lagi. Berapa telur semuanya?"
+    opsi: {a: "222", b: "6", c: "4"}
+    kunci: B
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Di keranjang ada 3 mangga dan 3 jambu. Berapa buah di keranjang?"
+    teks_audio_prompt: "Di keranjang ada tiga mangga dan tiga jambu. Berapa buah di keranjang?"
+    opsi: {a: "9", b: "3", c: "6"}
+    kunci: C
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Dayu punya 9 kantong plastik. Dia memakai 4 kantong. Berapa kantong yang belum dipakai?"
+    teks_audio_prompt: "Dayu punya sembilan kantong plastik. Dia memakai empat kantong. Berapa kantong yang belum dipakai?"
+    opsi: {a: "5", b: "13", c: "4"}
+    kunci: A
+  - jenis: HITUNG_DASAR
+    pertanyaan: "4 + 5 = ..."
+    teks_audio_prompt: "Empat tambah lima sama dengan berapa?"
+    opsi: {a: "1", b: "9", c: "8"}
+    kunci: B
+  - jenis: HITUNG_DASAR
+    pertanyaan: "8 - 6 = ..."
+    teks_audio_prompt: "Delapan kurang enam sama dengan berapa?"
+    opsi: {a: "2", b: "3", c: "14"}
+    kunci: A
+  - jenis: HITUNG_DASAR
+    pertanyaan: "3 + 3 + 1 = ..."
+    teks_audio_prompt: "Tiga tambah tiga tambah satu sama dengan berapa?"
+    opsi: {a: "8", b: "6", c: "7"}
+    kunci: C
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Bu Inah dan Dayu masing-masing membawa 1 keranjang. Berapa keranjang yang mereka bawa?"
+    teks_audio_prompt: "Bu Inah dan Dayu masing-masing membawa satu keranjang. Berapa keranjang yang mereka bawa?"
+    opsi: {a: "1", b: "3", c: "2"}
+    kunci: C
+soal_asesmen_ulang:
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Bu Inah membeli 5 tahu dan 4 tempe. Berapa semuanya?"
+    teks_audio_prompt: "Bu Inah membeli lima tahu dan empat tempe. Berapa semuanya?"
+    opsi: {a: "9", b: "1", c: "8"}
+    kunci: A
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Dayu punya 7 kelengkeng. 3 diberikan ke teman. Berapa kelengkeng Dayu sekarang?"
+    teks_audio_prompt: "Dayu punya tujuh kelengkeng. Tiga diberikan ke teman. Berapa kelengkeng Dayu sekarang?"
+    opsi: {a: "10", b: "3", c: "4"}
+    kunci: C
+  - jenis: HITUNG_DASAR
+    pertanyaan: "6 + 3 = ..."
+    teks_audio_prompt: "Enam tambah tiga sama dengan berapa?"
+    opsi: {a: "8", b: "9", c: "3"}
+    kunci: B

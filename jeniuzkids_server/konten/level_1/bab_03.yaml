@@ -1,0 +1,78 @@
+draf: true
+level: LEVEL_1
+kompetensi: LITERASI
+nomor_urut: 3
+judul: "Benda di Rumah"
+ambang_lulus: 80
+teks_bacaan: |
+  Ini rumah Lala.
+  Di dapur ada panci.
+  Di kamar ada kasur.
+  Lala tidur di kasur.
+soal_latihan:
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'rumah'."
+    teks_audio_prompt: "Dengarkan. Rumah. Pilih tulisan rumah."
+    opsi: {a: "ramah", b: "rumput", c: "rumah"}
+    kunci: C
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'panci'."
+    teks_audio_prompt: "Dengarkan. Panci. Pilih tulisan panci."
+    opsi: {a: "panci", b: "pensil", c: "pancing"}
+    kunci: A
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'kasur'."
+    teks_audio_prompt: "Dengarkan. Kasur. Pilih tulisan kasur."
+    opsi: {a: "kasar", b: "kasur", c: "kursi"}
+    kunci: B
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'meja'."
+    teks_audio_prompt: "Dengarkan. Meja. Pilih tulisan meja."
+    opsi: {a: "meja", b: "mata", c: "maju"}
+    kunci: A
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'pintu'."
+    teks_audio_prompt: "Dengarkan. Pintu. Pilih tulisan pintu."
+    opsi: {a: "pinus", b: "pintu", c: "pinta"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Rumah siapa di bacaan ini?"
+    teks_audio_prompt: "Rumah siapa di bacaan ini?"
+    opsi: {a: "rumah Tono", b: "rumah Wati", c: "rumah Lala"}
+    kunci: C
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apa yang ada di dapur?"
+    teks_audio_prompt: "Apa yang ada di dapur?"
+    opsi: {a: "lemari", b: "kasur", c: "panci"}
+    kunci: C
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apa yang ada di kamar?"
+    teks_audio_prompt: "Apa yang ada di kamar?"
+    opsi: {a: "kasur", b: "kompor", c: "panci"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Lala tidur di mana?"
+    teks_audio_prompt: "Lala tidur di mana?"
+    opsi: {a: "di teras", b: "di kasur", c: "di dapur"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Panci ada di ruang apa?"
+    teks_audio_prompt: "Panci ada di ruang apa?"
+    opsi: {a: "kamar", b: "halaman", c: "dapur"}
+    kunci: C
+soal_asesmen_ulang:
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'lemari'."
+    teks_audio_prompt: "Dengarkan. Lemari. Pilih tulisan lemari."
+    opsi: {a: "lembu", b: "lemari", c: "lemak"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Siapa yang tidur di kasur?"
+    teks_audio_prompt: "Siapa yang tidur di kasur?"
+    opsi: {a: "Tono", b: "Lala", c: "Ibu"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Di mana kasur berada?"
+    teks_audio_prompt: "Di mana kasur berada?"
+    opsi: {a: "di kamar", b: "di dapur", c: "di halaman"}
+    kunci: A

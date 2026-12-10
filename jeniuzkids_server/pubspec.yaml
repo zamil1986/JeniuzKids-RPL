@@ -1,0 +1,23 @@
+name: jeniuzkids_server
+description: Server JeniuzKids (Serverpod + PostgreSQL 16). Aturan bisnis dipanggil dari jeniuzkids_domain (ADR-0008).
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.12.2
+
+resolution: workspace
+
+dependencies:
+  bcrypt: ^1.2.2
+  crypto: ^3.0.6
+  jeniuzkids_domain: any
+  path: ^1.9.0
+  serverpod: 4.2.0
+  serverpod_auth_core_server: 4.2.0
+  yaml: ^3.1.4
+
+dev_dependencies:
+  lints: ^5.1.1
+  serverpod_test: 4.2.0
+  test: ^1.31.1

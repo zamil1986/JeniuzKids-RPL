@@ -1,0 +1,84 @@
+draf: true
+level: LEVEL_3
+kompetensi: LITERASI
+nomor_urut: 3
+judul: "Surat untuk Nenek"
+ambang_lulus: 80
+teks_bacaan: |
+  Jlarem, 5 Agustus
+
+  Nenek yang aku sayangi,
+  Apa kabar Nenek di Wonosobo? Aku di sini sehat.
+  Sekarang aku sudah kelas tiga. Aku sudah lancar membaca buku cerita.
+  Minggu lalu aku ikut lomba menggambar dan mendapat juara dua.
+  Liburan nanti aku ingin menginap di rumah Nenek dan memetik kopi bersama.
+
+  Salam sayang,
+  Lestari
+soal_latihan:
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'liburan'."
+    teks_audio_prompt: "Dengarkan. Liburan. Pilih tulisan liburan."
+    opsi: {a: "leburan", b: "liburan", c: "libatan"}
+    kunci: B
+  - jenis: DEKODE_KATA
+    pertanyaan: "Kata dasar dari 'menginap' adalah ..."
+    teks_audio_prompt: "Kata dasar dari menginap adalah apa?"
+    opsi: {a: "inap", b: "nginap", c: "menginap"}
+    kunci: A
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'menggambar'."
+    teks_audio_prompt: "Dengarkan. Menggambar. Pilih tulisan menggambar."
+    opsi: {a: "mengambil", b: "menggembala", c: "menggambar"}
+    kunci: C
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Siapa yang menulis surat ini?"
+    teks_audio_prompt: "Siapa yang menulis surat ini?"
+    opsi: {a: "Nenek", b: "Lestari", c: "Ibu"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Surat ini ditujukan kepada siapa?"
+    teks_audio_prompt: "Surat ini ditujukan kepada siapa?"
+    opsi: {a: "Nenek", b: "Kakak", c: "Bu Guru"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Di mana Nenek tinggal?"
+    teks_audio_prompt: "Menurut surat, di mana Nenek tinggal?"
+    opsi: {a: "di Jlarem", b: "di Jakarta", c: "di Wonosobo"}
+    kunci: C
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Lestari sekarang kelas berapa?"
+    teks_audio_prompt: "Menurut surat, Lestari sekarang kelas berapa?"
+    opsi: {a: "kelas satu", b: "kelas tiga", c: "kelas lima"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Lestari mendapat juara berapa dalam lomba menggambar?"
+    teks_audio_prompt: "Lestari mendapat juara berapa dalam lomba menggambar?"
+    opsi: {a: "juara satu", b: "juara tiga", c: "juara dua"}
+    kunci: C
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apa yang ingin Lestari lakukan saat liburan?"
+    teks_audio_prompt: "Apa yang ingin Lestari lakukan saat liburan?"
+    opsi: {a: "menginap di rumah Nenek", b: "pergi ke kota", c: "bermain di sungai"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Bagaimana perasaan Lestari kepada Nenek?"
+    teks_audio_prompt: "Bagaimana perasaan Lestari kepada Nenek?"
+    opsi: {a: "takut", b: "sayang", c: "marah"}
+    kunci: B
+soal_asesmen_ulang:
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'sayang'."
+    teks_audio_prompt: "Dengarkan. Sayang. Pilih tulisan sayang."
+    opsi: {a: "sayur", b: "sayang", c: "siang"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Kapan surat ini ditulis?"
+    teks_audio_prompt: "Kapan surat ini ditulis?"
+    opsi: {a: "5 Agustus", b: "17 Agustus", c: "5 Mei"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Lestari ingin memetik apa bersama Nenek?"
+    teks_audio_prompt: "Lestari ingin memetik apa bersama Nenek?"
+    opsi: {a: "teh", b: "cengkih", c: "kopi"}
+    kunci: C

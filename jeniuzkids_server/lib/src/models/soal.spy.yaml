@@ -1,0 +1,15 @@
+class: Soal
+table: soal
+fields:
+  id: UuidValue?, defaultPersist=random
+  idBab: UuidValue?, relation(parent=materi_bab, onDelete=Cascade), column=id_bab
+  peruntukanSoal: String, column=peruntukan_soal
+  jenisKompetensiSoal: String, column=jenis_kompetensi_soal
+  pertanyaanTeks: String, column=pertanyaan_teks
+  teksAudioPrompt: String?, column=teks_audio_prompt
+  urlAudioPrompt: String?, column=url_audio_prompt
+  urlIlustrasi: String?, column=url_ilustrasi
+  opsiA: String, column=opsi_a
+  opsiB: String, column=opsi_b
+  opsiC: String, column=opsi_c
+  kunciJawaban: String, column=kunci_jawaban

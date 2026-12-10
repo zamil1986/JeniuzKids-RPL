@@ -1,0 +1,82 @@
+draf: true
+level: LEVEL_3
+kompetensi: LITERASI
+nomor_urut: 4
+judul: "Cara Menanam Cabai"
+ambang_lulus: 80
+teks_bacaan: |
+  Bahan dan alat: biji cabai, polibag, tanah, pupuk kandang, dan air.
+  Langkah-langkah:
+  1. Campur tanah dengan pupuk kandang.
+  2. Masukkan campuran tanah ke dalam polibag.
+  3. Tanam dua atau tiga biji cabai di setiap polibag.
+  4. Siram dengan air setiap pagi dan sore.
+  5. Letakkan polibag di tempat yang terkena sinar matahari.
+  Kira-kira tiga bulan kemudian, cabai bisa dipetik.
+soal_latihan:
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'polibag'."
+    teks_audio_prompt: "Dengarkan. Polibag. Pilih tulisan polibag."
+    opsi: {a: "polisi", b: "polibag", c: "polibak"}
+    kunci: B
+  - jenis: DEKODE_KATA
+    pertanyaan: "Kata 'campur' artinya ..."
+    teks_audio_prompt: "Kata campur artinya apa?"
+    opsi: {a: "aduk menjadi satu", b: "pisahkan", c: "buang"}
+    kunci: A
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'pupuk kandang'."
+    teks_audio_prompt: "Dengarkan. Pupuk kandang. Pilih tulisan pupuk kandang."
+    opsi: {a: "pupuk kendang", b: "pukul kandang", c: "pupuk kandang"}
+    kunci: C
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apa langkah pertama menanam cabai?"
+    teks_audio_prompt: "Menurut bacaan, apa langkah pertama menanam cabai?"
+    opsi: {a: "menyiram tanaman", b: "mencampur tanah dengan pupuk kandang", c: "memetik cabai"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Berapa biji cabai ditanam di setiap polibag?"
+    teks_audio_prompt: "Menurut bacaan, berapa biji cabai ditanam di setiap polibag?"
+    opsi: {a: "dua atau tiga biji", b: "sepuluh biji", c: "satu karung"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Kapan tanaman cabai disiram?"
+    teks_audio_prompt: "Menurut bacaan, kapan tanaman cabai disiram?"
+    opsi: {a: "malam hari saja", b: "seminggu sekali", c: "setiap pagi dan sore"}
+    kunci: C
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Di mana polibag sebaiknya diletakkan?"
+    teks_audio_prompt: "Menurut bacaan, di mana polibag sebaiknya diletakkan?"
+    opsi: {a: "di dalam lemari", b: "di tempat yang terkena sinar matahari", c: "di bawah tempat tidur"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apa yang dimasukkan ke polibag sebelum biji ditanam?"
+    teks_audio_prompt: "Apa yang dimasukkan ke polibag sebelum biji ditanam?"
+    opsi: {a: "campuran tanah dan pupuk", b: "air sabun", c: "pasir laut"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Kira-kira kapan cabai bisa dipetik?"
+    teks_audio_prompt: "Menurut bacaan, kira-kira kapan cabai bisa dipetik?"
+    opsi: {a: "besok pagi", b: "setelah satu minggu", c: "setelah tiga bulan"}
+    kunci: C
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apa tujuan bacaan ini?"
+    teks_audio_prompt: "Apa tujuan bacaan ini?"
+    opsi: {a: "menceritakan liburan", b: "menjelaskan cara menanam cabai", c: "mengajak membeli cabai"}
+    kunci: B
+soal_asesmen_ulang:
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'siram'."
+    teks_audio_prompt: "Dengarkan. Siram. Pilih tulisan siram."
+    opsi: {a: "siram", b: "sirap", c: "sisir"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Langkah apa sesudah memasukkan tanah ke polibag?"
+    teks_audio_prompt: "Menurut bacaan, langkah apa sesudah memasukkan tanah ke polibag?"
+    opsi: {a: "memetik cabai", b: "menanam biji cabai", c: "mencampur pupuk"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Bahan apa yang dicampur dengan tanah?"
+    teks_audio_prompt: "Menurut bacaan, bahan apa yang dicampur dengan tanah?"
+    opsi: {a: "garam", b: "gula", c: "pupuk kandang"}
+    kunci: C

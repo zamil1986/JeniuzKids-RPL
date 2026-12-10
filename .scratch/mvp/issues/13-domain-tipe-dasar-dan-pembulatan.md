@@ -1,6 +1,6 @@
 # 13 — Domain: tipe dasar dan pembulatan 2 desimal half-up
 
-Status: ready-for-agent
+Status: done (cb3405b)
 Blocked by: 02, 04
 Fase: F1 packages/domain · Spec: ../spec.md
 Pemilik (usulan): Muhammad Zamil
@@ -15,5 +15,5 @@ Tipe dasar yang dipakai semua aturan dan diekspor lewat barrel `jeniuzkids_domai
 Nama mengikuti `CONTEXT.md`. Tidak ada `DateTime.now()`, I/O, Flutter, atau Serverpod.
 
 ## Kriteria penerimaan
-- [ ] Test tabel: 79,995 → 80,00; 79,994 → 79,99; 72,5 → 72,50; 76,8333 → 76,83.
-- [ ] `./periksa` hijau, dan test domain ikut dijalankan.
+- [x] Test tabel: 79,995 → 80,00; 79,994 → 79,99; 72,5 → 72,50; 76,8333 → 76,83.
+- [x] `./periksa` hijau, dan test domain ikut dijalankan.

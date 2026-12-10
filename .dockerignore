@@ -1,0 +1,10 @@
+# Konteks build image server (jeniuzkids_server/Dockerfile): hanya yang perlu.
+*
+!pubspec.lock
+!packages/domain/
+!jeniuzkids_server/
+**/.dart_tool/
+**/build/
+**/.serverpod/
+jeniuzkids_server/test/
+jeniuzkids_server/env-lokal.sh

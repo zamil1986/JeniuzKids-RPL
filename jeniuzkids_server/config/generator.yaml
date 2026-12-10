@@ -1,0 +1,10 @@
+type: server
+
+client_package_path: ../jeniuzkids_client
+server_test_tools_path: test/integration/test_tools
+
+# Modul auth Serverpod hanya dipakai untuk token JWT dan tabel akunnya
+# (ADR-0014). Peran dan data akun tetap di tabel `pengguna`.
+modules:
+  serverpod_auth_core:
+    nickname: auth

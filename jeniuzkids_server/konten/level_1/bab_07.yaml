@@ -1,0 +1,73 @@
+draf: true
+level: LEVEL_1
+kompetensi: NUMERASI
+nomor_urut: 7
+judul: "Lebih Banyak, Lebih Sedikit"
+ambang_lulus: 80
+soal_latihan:
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Mana yang lebih besar, 3 atau 7?"
+    teks_audio_prompt: "Mana yang lebih besar, tiga atau tujuh?"
+    opsi: {a: "7", b: "sama besar", c: "3"}
+    kunci: A
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Mana yang lebih kecil, 9 atau 4?"
+    teks_audio_prompt: "Mana yang lebih kecil, sembilan atau empat?"
+    opsi: {a: "sama besar", b: "9", c: "4"}
+    kunci: C
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Mana yang paling besar?"
+    teks_audio_prompt: "Mana bilangan yang paling besar?"
+    opsi: {a: "5", b: "2", c: "8"}
+    kunci: C
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Mana yang paling kecil?"
+    teks_audio_prompt: "Mana bilangan yang paling kecil?"
+    opsi: {a: "6", b: "3", c: "1"}
+    kunci: C
+  - jenis: HITUNG_DASAR
+    pertanyaan: "5 dan 5, mana yang lebih besar?"
+    teks_audio_prompt: "Lima dan lima, mana yang lebih besar?"
+    opsi: {a: "yang pertama", b: "sama besar", c: "yang kedua"}
+    kunci: B
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Urutkan dari kecil ke besar: 4, 2, 6."
+    teks_audio_prompt: "Urutkan dari yang kecil ke yang besar. Empat, dua, enam."
+    opsi: {a: "6, 4, 2", b: "2, 4, 6", c: "4, 2, 6"}
+    kunci: B
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Tono punya 3 kelereng. Lala punya 6 kelereng. Siapa yang kelerengnya lebih banyak?"
+    teks_audio_prompt: "Tono punya tiga kelereng. Lala punya enam kelereng. Siapa yang kelerengnya lebih banyak?"
+    opsi: {a: "Tono", b: "Lala", c: "sama banyak"}
+    kunci: B
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Keranjang A berisi 8 mangga. Keranjang B berisi 5 mangga. Keranjang mana yang lebih sedikit?"
+    teks_audio_prompt: "Keranjang A berisi delapan mangga. Keranjang B berisi lima mangga. Keranjang mana yang lebih sedikit?"
+    opsi: {a: "sama banyak", b: "keranjang B", c: "keranjang A"}
+    kunci: B
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Rudi makan 2 pisang. Wati makan 2 pisang. Bagaimana pisang yang mereka makan?"
+    teks_audio_prompt: "Rudi makan dua pisang. Wati makan dua pisang. Bagaimana pisang yang mereka makan?"
+    opsi: {a: "sama banyak", b: "Wati lebih banyak", c: "Rudi lebih banyak"}
+    kunci: A
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Di kolam ada 7 bebek dan 4 angsa. Mana yang lebih banyak?"
+    teks_audio_prompt: "Di kolam ada tujuh bebek dan empat angsa. Mana yang lebih banyak?"
+    opsi: {a: "bebek", b: "sama banyak", c: "angsa"}
+    kunci: A
+soal_asesmen_ulang:
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Mana yang lebih besar, 6 atau 2?"
+    teks_audio_prompt: "Mana yang lebih besar, enam atau dua?"
+    opsi: {a: "sama besar", b: "6", c: "2"}
+    kunci: B
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Mana yang paling kecil?"
+    teks_audio_prompt: "Mana bilangan yang paling kecil?"
+    opsi: {a: "7", b: "3", c: "10"}
+    kunci: B
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Lala punya 4 permen. Tono punya 9 permen. Siapa yang permennya lebih sedikit?"
+    teks_audio_prompt: "Lala punya empat permen. Tono punya sembilan permen. Siapa yang permennya lebih sedikit?"
+    opsi: {a: "sama banyak", b: "Tono", c: "Lala"}
+    kunci: C

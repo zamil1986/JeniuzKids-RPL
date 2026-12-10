@@ -1,5 +1,6 @@
 #!/bin/sh
 # periksa: pub get, analyze, dan test untuk seluruh pub workspace JeniuzKids.
+# Test jeniuzkids_server butuh PostgreSQL: docker compose up -d --wait postgres
 # Berjalan di macOS dan Ubuntu (POSIX sh). Berhenti di galat pertama.
 # Daftar anggota dibaca dari `workspace:` di pubspec.yaml root.
 
@@ -59,7 +60,21 @@ for paket in $ANGGOTA; do
     langkah "$paket: tidak ada folder test/, dilewati"
     continue
   fi
-  if grep -Eq '^[ 	]+sdk:[ 	]*["'"'"']?flutter["'"'"']?[ 	]*(#.*)?$' "$paket/pubspec.yaml"; then
+  if [ -f "$paket/env-lokal.sh" ]; then
+    # Paket ini butuh PostgreSQL dari docker compose (mis. jeniuzkids_server).
+    langkah "$paket: dart test (PostgreSQL dari docker compose)"
+    (
+      JENIUZKIDS_ROOT="$ROOT"
+      . "$paket/env-lokal.sh"
+      if command -v nc >/dev/null 2>&1 \
+        && ! nc -z "$SERVERPOD_DATABASE_HOST" "$SERVERPOD_DATABASE_PORT" >/dev/null 2>&1; then
+        echo "periksa: PostgreSQL tidak menjawab di $SERVERPOD_DATABASE_HOST:$SERVERPOD_DATABASE_PORT." >&2
+        echo "periksa: nyalakan dulu: docker compose up -d --wait postgres" >&2
+        exit 1
+      fi
+      cd "$paket" && dart test
+    ) || gagal "test di $paket"
+  elif grep -Eq '^[ 	]+sdk:[ 	]*["'"'"']?flutter["'"'"']?[ 	]*(#.*)?$' "$paket/pubspec.yaml"; then
     langkah "$paket: flutter test"
     (cd "$paket" && flutter test) || gagal "test di $paket"
   else

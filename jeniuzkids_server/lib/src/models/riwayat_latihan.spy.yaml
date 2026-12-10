@@ -1,0 +1,19 @@
+# Hanya INSERT (ADR-0002). Kode aplikasi tidak pernah meng-UPDATE atau
+# men-DELETE baris tabel ini; status bab disimpan di status_bab_siswa.
+class: RiwayatLatihan
+table: riwayat_latihan
+fields:
+  id: UuidValue?, defaultPersist=random
+  idPercobaanLokal: UuidValue, column=id_percobaan_lokal
+  idSiswa: UuidValue, relation(parent=siswa, onDelete=Cascade), column=id_siswa
+  idBab: UuidValue, relation(parent=materi_bab, onDelete=Restrict), column=id_bab
+  idPendamping: UuidValue?, relation(parent=pengguna, onDelete=SetNull), column=id_pendamping
+  idPerangkat: String, column=id_perangkat
+  skorLatihan: double, column=skor_latihan
+  isTuntas: bool, column=is_tuntas
+  waktuKerjaAsli: DateTime, column=waktu_kerja_asli
+  waktuSinkronServer: DateTime, default=now, column=waktu_sinkron_server
+indexes:
+  uq_riwayat_percobaan_lokal:
+    fields: idPercobaanLokal
+    unique: true

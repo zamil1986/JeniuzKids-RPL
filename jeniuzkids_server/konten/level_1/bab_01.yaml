@@ -1,0 +1,79 @@
+draf: true
+level: LEVEL_1
+kompetensi: LITERASI
+nomor_urut: 1
+judul: "Huruf Vokal a, i, u, e, o"
+ambang_lulus: 80
+teks_bacaan: |
+  a seperti apel.
+  i seperti ikan.
+  u seperti ular.
+  e seperti ember.
+  o seperti obor.
+soal_latihan:
+  - jenis: DEKODE_KATA
+    pertanyaan: "Huruf apa yang ada di awal kata 'apel'?"
+    teks_audio_prompt: "Dengarkan. Apel. Huruf apa yang ada di awal kata apel?"
+    opsi: {a: "i", b: "u", c: "a"}
+    kunci: C
+  - jenis: DEKODE_KATA
+    pertanyaan: "Huruf apa yang ada di awal kata 'ikan'?"
+    teks_audio_prompt: "Dengarkan. Ikan. Huruf apa yang ada di awal kata ikan?"
+    opsi: {a: "i", b: "e", c: "o"}
+    kunci: A
+  - jenis: DEKODE_KATA
+    pertanyaan: "Huruf apa yang ada di awal kata 'ular'?"
+    teks_audio_prompt: "Dengarkan. Ular. Huruf apa yang ada di awal kata ular?"
+    opsi: {a: "u", b: "o", c: "a"}
+    kunci: A
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'obor'."
+    teks_audio_prompt: "Dengarkan. Obor. Pilih tulisan obor."
+    opsi: {a: "ember", b: "ubur", c: "obor"}
+    kunci: C
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'ember'."
+    teks_audio_prompt: "Dengarkan. Ember. Pilih tulisan ember."
+    opsi: {a: "obor", b: "embun", c: "ember"}
+    kunci: C
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Menurut bacaan, a seperti apa?"
+    teks_audio_prompt: "Menurut bacaan, a seperti apa?"
+    opsi: {a: "ular", b: "ikan", c: "apel"}
+    kunci: C
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Menurut bacaan, i seperti apa?"
+    teks_audio_prompt: "Menurut bacaan, i seperti apa?"
+    opsi: {a: "obor", b: "ember", c: "ikan"}
+    kunci: C
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Menurut bacaan, u seperti apa?"
+    teks_audio_prompt: "Menurut bacaan, u seperti apa?"
+    opsi: {a: "ikan", b: "ular", c: "apel"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Menurut bacaan, o seperti apa?"
+    teks_audio_prompt: "Menurut bacaan, o seperti apa?"
+    opsi: {a: "ember", b: "ular", c: "obor"}
+    kunci: C
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Ada berapa huruf vokal di bacaan?"
+    teks_audio_prompt: "Ada berapa huruf vokal di bacaan?"
+    opsi: {a: "lima", b: "tujuh", c: "tiga"}
+    kunci: A
+soal_asesmen_ulang:
+  - jenis: DEKODE_KATA
+    pertanyaan: "Huruf apa yang ada di awal kata 'obat'?"
+    teks_audio_prompt: "Dengarkan. Obat. Huruf apa yang ada di awal kata obat?"
+    opsi: {a: "e", b: "o", c: "a"}
+    kunci: B
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'ikan'."
+    teks_audio_prompt: "Dengarkan. Ikan. Pilih tulisan ikan."
+    opsi: {a: "ular", b: "apel", c: "ikan"}
+    kunci: C
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Menurut bacaan, e seperti apa?"
+    teks_audio_prompt: "Menurut bacaan, e seperti apa?"
+    opsi: {a: "obor", b: "ember", c: "apel"}
+    kunci: B

@@ -1,0 +1,78 @@
+draf: true
+level: LEVEL_1
+kompetensi: LITERASI
+nomor_urut: 4
+judul: "Pagi Hari Wati"
+ambang_lulus: 80
+teks_bacaan: |
+  Pagi hari Wati bangun.
+  Wati mandi lalu makan nasi.
+  Wati pergi ke sekolah naik sepeda.
+  Di sekolah Wati bertemu Bu Guru.
+soal_latihan:
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'mandi'."
+    teks_audio_prompt: "Dengarkan. Mandi. Pilih tulisan mandi."
+    opsi: {a: "manis", b: "mandi", c: "mundur"}
+    kunci: B
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'sepeda'."
+    teks_audio_prompt: "Dengarkan. Sepeda. Pilih tulisan sepeda."
+    opsi: {a: "sepatu", b: "sepeda", c: "sapi"}
+    kunci: B
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'sekolah'."
+    teks_audio_prompt: "Dengarkan. Sekolah. Pilih tulisan sekolah."
+    opsi: {a: "sekilas", b: "selokan", c: "sekolah"}
+    kunci: C
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'nasi'."
+    teks_audio_prompt: "Dengarkan. Nasi. Pilih tulisan nasi."
+    opsi: {a: "nanas", b: "nasi", c: "nadi"}
+    kunci: B
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih kalimat 'Wati makan nasi'."
+    teks_audio_prompt: "Dengarkan. Wati makan nasi. Pilih kalimat itu."
+    opsi: {a: "Wati mandi pagi", b: "Wati makan nasi", c: "Wati minum susu"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Kapan Wati bangun?"
+    teks_audio_prompt: "Kapan Wati bangun?"
+    opsi: {a: "pagi hari", b: "siang hari", c: "malam hari"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apa yang Wati makan?"
+    teks_audio_prompt: "Apa yang Wati makan?"
+    opsi: {a: "roti", b: "jagung", c: "nasi"}
+    kunci: C
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Wati pergi ke sekolah naik apa?"
+    teks_audio_prompt: "Wati pergi ke sekolah naik apa?"
+    opsi: {a: "perahu", b: "sepeda", c: "kuda"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Siapa yang Wati temui di sekolah?"
+    teks_audio_prompt: "Siapa yang Wati temui di sekolah?"
+    opsi: {a: "Bu Guru", b: "Pak Tani", c: "Kakek"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apa yang Wati lakukan sesudah mandi?"
+    teks_audio_prompt: "Apa yang Wati lakukan sesudah mandi?"
+    opsi: {a: "makan nasi", b: "main bola", c: "tidur lagi"}
+    kunci: A
+soal_asesmen_ulang:
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'bangun'."
+    teks_audio_prompt: "Dengarkan. Bangun. Pilih tulisan bangun."
+    opsi: {a: "bantal", b: "bawang", c: "bangun"}
+    kunci: C
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Ke mana Wati pergi naik sepeda?"
+    teks_audio_prompt: "Ke mana Wati pergi naik sepeda?"
+    opsi: {a: "ke pasar", b: "ke sekolah", c: "ke sawah"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apa yang Wati lakukan sesudah bangun?"
+    teks_audio_prompt: "Apa yang Wati lakukan sesudah bangun?"
+    opsi: {a: "makan", b: "tidur", c: "mandi"}
+    kunci: C

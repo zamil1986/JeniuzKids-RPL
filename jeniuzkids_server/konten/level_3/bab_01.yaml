@@ -1,0 +1,80 @@
+draf: true
+level: LEVEL_3
+kompetensi: LITERASI
+nomor_urut: 1
+judul: "Kerja Bakti di Kampung"
+ambang_lulus: 80
+teks_bacaan: |
+  Hari Minggu pagi, warga Kampung Sukamaju kerja bakti.
+  Bapak-bapak membersihkan selokan yang tersumbat sampah.
+  Ibu-ibu menyapu jalan dan menanam bunga di depan balai warga.
+  Anak-anak memungut sampah plastik, lalu memasukkannya ke karung.
+  Pak RT berkata, "Kalau selokan bersih, kampung kita tidak banjir saat hujan."
+  Setelah selesai, warga makan bersama. Ada nasi, sayur lodeh, dan pisang goreng.
+soal_latihan:
+  - jenis: DEKODE_KATA
+    pertanyaan: "Kata dasar dari 'membersihkan' adalah ..."
+    teks_audio_prompt: "Kata dasar dari membersihkan adalah apa?"
+    opsi: {a: "bersih", b: "membersih", c: "sih"}
+    kunci: A
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'selokan'."
+    teks_audio_prompt: "Dengarkan. Selokan. Pilih tulisan selokan."
+    opsi: {a: "solekan", b: "selokan", c: "selakon"}
+    kunci: B
+  - jenis: DEKODE_KATA
+    pertanyaan: "Kata 'tersumbat' artinya ..."
+    teks_audio_prompt: "Kata tersumbat artinya apa?"
+    opsi: {a: "sangat bersih", b: "terbuka lebar", c: "tertutup sehingga air tidak lancar"}
+    kunci: C
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Kapan warga kerja bakti?"
+    teks_audio_prompt: "Menurut bacaan, kapan warga kerja bakti?"
+    opsi: {a: "Sabtu sore", b: "Minggu pagi", c: "Senin pagi"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apa yang dikerjakan bapak-bapak?"
+    teks_audio_prompt: "Menurut bacaan, apa yang dikerjakan bapak-bapak?"
+    opsi: {a: "membersihkan selokan", b: "memasak", c: "menanam padi"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Ke mana anak-anak memasukkan sampah plastik?"
+    teks_audio_prompt: "Menurut bacaan, ke mana anak-anak memasukkan sampah plastik?"
+    opsi: {a: "ke sungai", b: "ke selokan", c: "ke karung"}
+    kunci: C
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Menurut Pak RT, apa gunanya selokan bersih?"
+    teks_audio_prompt: "Menurut Pak RT, apa gunanya selokan bersih?"
+    opsi: {a: "kampung tidak banjir saat hujan", b: "ikan menjadi banyak", c: "jalan menjadi lebar"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apa gagasan utama bacaan ini?"
+    teks_audio_prompt: "Apa gagasan utama bacaan ini?"
+    opsi: {a: "ibu-ibu memasak sayur lodeh", b: "warga bergotong royong membersihkan kampung", c: "anak-anak bermain di jalan"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apa yang dilakukan warga setelah kerja bakti selesai?"
+    teks_audio_prompt: "Menurut bacaan, apa yang dilakukan warga setelah kerja bakti selesai?"
+    opsi: {a: "tidur siang", b: "pergi ke pasar", c: "makan bersama"}
+    kunci: C
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Makanan apa saja yang ada saat makan bersama?"
+    teks_audio_prompt: "Menurut bacaan, makanan apa saja yang ada saat makan bersama?"
+    opsi: {a: "nasi, sayur lodeh, dan pisang goreng", b: "bubur dan kerupuk", c: "roti dan susu"}
+    kunci: A
+soal_asesmen_ulang:
+  - jenis: DEKODE_KATA
+    pertanyaan: "Kata dasar dari 'menanam' adalah ..."
+    teks_audio_prompt: "Kata dasar dari menanam adalah apa?"
+    opsi: {a: "tanam", b: "nanam", c: "menan"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Siapa yang menyapu jalan?"
+    teks_audio_prompt: "Menurut bacaan, siapa yang menyapu jalan?"
+    opsi: {a: "anak-anak", b: "ibu-ibu", c: "Pak RT"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Mengapa anak-anak memungut sampah plastik?"
+    teks_audio_prompt: "Mengapa anak-anak memungut sampah plastik?"
+    opsi: {a: "agar bisa dimainkan", b: "agar dijual ke pasar", c: "agar kampung bersih dan selokan tidak tersumbat"}
+    kunci: C

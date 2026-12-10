@@ -1,0 +1,79 @@
+draf: true
+level: LEVEL_2
+kompetensi: LITERASI
+nomor_urut: 1
+judul: "Bunyi ng dan ny"
+ambang_lulus: 80
+teks_bacaan: |
+  Nyoman suka menyanyi.
+  Dia menyanyi di bawah pohon nangka.
+  Kakaknya memukul gendang.
+  Bunyi gendang dang, dung, dang.
+  Burung di dahan ikut berkicau.
+soal_latihan:
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'nyanyi'."
+    teks_audio_prompt: "Dengarkan. Nyanyi. Pilih tulisan nyanyi."
+    opsi: {a: "nanas", b: "nyanyi", c: "nyamuk"}
+    kunci: B
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'nangka'."
+    teks_audio_prompt: "Dengarkan. Nangka. Pilih tulisan nangka."
+    opsi: {a: "nangka", b: "nanti", c: "angka"}
+    kunci: A
+  - jenis: DEKODE_KATA
+    pertanyaan: "Kata mana yang punya bunyi 'ng'?"
+    teks_audio_prompt: "Kata mana yang punya bunyi eng?"
+    opsi: {a: "gendang", b: "sapu", c: "meja"}
+    kunci: A
+  - jenis: DEKODE_KATA
+    pertanyaan: "Kata mana yang punya bunyi 'ny'?"
+    teks_audio_prompt: "Kata mana yang punya bunyi enye?"
+    opsi: {a: "mobil", b: "nyamuk", c: "topi"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apa yang suka dilakukan Nyoman?"
+    teks_audio_prompt: "Menurut bacaan, apa yang suka dilakukan Nyoman?"
+    opsi: {a: "menari", b: "menyanyi", c: "menggambar"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Di mana Nyoman menyanyi?"
+    teks_audio_prompt: "Menurut bacaan, di mana Nyoman menyanyi?"
+    opsi: {a: "di tepi sungai", b: "di dalam rumah", c: "di bawah pohon nangka"}
+    kunci: C
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Apa yang dipukul kakak Nyoman?"
+    teks_audio_prompt: "Menurut bacaan, apa yang dipukul kakak Nyoman?"
+    opsi: {a: "gendang", b: "kentongan", c: "panci"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Bagaimana bunyi gendang?"
+    teks_audio_prompt: "Menurut bacaan, bagaimana bunyi gendang?"
+    opsi: {a: "tok, tok, tok", b: "dang, dung, dang", c: "kring, kring"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Siapa yang ikut berkicau?"
+    teks_audio_prompt: "Menurut bacaan, siapa yang ikut berkicau?"
+    opsi: {a: "burung", b: "ayam", c: "kucing"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Pohon apa yang ada di bacaan?"
+    teks_audio_prompt: "Pohon apa yang ada di bacaan?"
+    opsi: {a: "pohon kelapa", b: "pohon mangga", c: "pohon nangka"}
+    kunci: C
+soal_asesmen_ulang:
+  - jenis: DEKODE_KATA
+    pertanyaan: "Pilih tulisan 'bunyi'."
+    teks_audio_prompt: "Dengarkan. Bunyi. Pilih tulisan bunyi."
+    opsi: {a: "bunyi", b: "bunga", c: "bunda"}
+    kunci: A
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Siapa yang memukul gendang?"
+    teks_audio_prompt: "Menurut bacaan, siapa yang memukul gendang?"
+    opsi: {a: "Nyoman", b: "kakak Nyoman", c: "ayah Nyoman"}
+    kunci: B
+  - jenis: PEMAHAMAN_ISI
+    pertanyaan: "Di mana burung berkicau?"
+    teks_audio_prompt: "Menurut bacaan, di mana burung berkicau?"
+    opsi: {a: "di atap", b: "di sawah", c: "di dahan"}
+    kunci: C

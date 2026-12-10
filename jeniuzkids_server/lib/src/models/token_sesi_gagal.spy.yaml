@@ -1,0 +1,13 @@
+# Satu token salah yang diketik di Perangkat Kelas, untuk
+# PembatasPercobaan.tokenPerangkatKelas (PRD §5.6 butir 2: 5 kali salah →
+# terkunci 60 dtk). Baris dihapus saat token diterima. Tabel infrastruktur di
+# luar 12 tabel PRD §7, seperti login_gagal (ADR-0014).
+class: TokenSesiGagal
+serverOnly: true
+table: token_sesi_gagal
+fields:
+  idPerangkat: UuidValue, column=id_perangkat
+  waktu: DateTime
+indexes:
+  idx_token_sesi_gagal_perangkat:
+    fields: idPerangkat, waktu

@@ -1,0 +1,14 @@
+# Satu baris per login gagal, untuk PembatasPercobaan.loginServer (PRD §5.14).
+# Kuncinya username yang diketik (sudah dinormalkan), sehingga username yang
+# tidak terdaftar dibatasi dengan cara yang sama. Baris dihapus saat login
+# berhasil atau setelah tidak lagi berpengaruh. Tabel infrastruktur akun, di
+# luar 12 tabel PRD §7 (ADR-0014).
+class: LoginGagal
+serverOnly: true
+table: login_gagal
+fields:
+  username: String
+  waktu: DateTime
+indexes:
+  idx_login_gagal_username:
+    fields: username, waktu

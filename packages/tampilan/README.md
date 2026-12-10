@@ -9,7 +9,7 @@ Paket ini satu-satunya sumber warna, ukuran, huruf, ikon, dan avatar. Jangan men
 | Berkas | Isi |
 |---|---|
 | `lib/src/warna.dart` | `WarnaJeniuzKids`: warna tema Terang (kertas, permukaan, tinta, aksi, status bab, galat, …). |
-| `lib/src/ukuran.dart` | `Ruang`, `RadiusJeniuzKids`, `TargetSentuh` (anak 64, pendamping 48). |
+| `lib/src/ukuran.dart` | `Ruang`, `RadiusJeniuzKids`, `TargetSentuh` (anak 64, pendamping 48), `LebarIsi` (formulir, dasbor). |
 | `lib/src/teks.dart` | `TeksAnak` dan `TeksPendamping`: gaya teks Nunito per register. |
 | `lib/src/tema.dart` | `temaJeniuzKids(Register)` dan `ThemeExtension` `RegisterTampilan` untuk register Anak/Pendamping. |
 | `lib/src/ikon.dart` | `IkonJeniuzKids`: ikon Phosphor dengan nama domain (`tuntas`, `wajibUlang`, `audio`, …). Daftar lengkapnya di `IkonJeniuzKids.semua`. |

@@ -1,0 +1,6 @@
+# Rahasia lokal Serverpod. Kata sandi basis data datang dari .env lewat
+# SERVERPOD_PASSWORD_database, jadi berkas ini tidak dipakai.
+config/passwords.yaml
+
+# PostgreSQL tertanam Serverpod (tidak dipakai; basis data dari docker compose).
+.serverpod/

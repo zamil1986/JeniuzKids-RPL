@@ -1,0 +1,77 @@
+draf: true
+level: LEVEL_2
+kompetensi: NUMERASI
+nomor_urut: 7
+judul: "Penjumlahan Sampai 20"
+ambang_lulus: 80
+teks_bacaan: |
+  8 + 5 = ?
+  Ambil 2 dari 5 supaya 8 menjadi 10.
+  8 + 2 = 10, lalu 10 + 3 = 13.
+soal_latihan:
+  - jenis: HITUNG_DASAR
+    pertanyaan: "9 + 4 = ..."
+    teks_audio_prompt: "Sembilan tambah empat sama dengan berapa?"
+    opsi: {a: "13", b: "12", c: "14"}
+    kunci: A
+  - jenis: HITUNG_DASAR
+    pertanyaan: "7 + 6 = ..."
+    teks_audio_prompt: "Tujuh tambah enam sama dengan berapa?"
+    opsi: {a: "12", b: "13", c: "14"}
+    kunci: B
+  - jenis: HITUNG_DASAR
+    pertanyaan: "8 + 8 = ..."
+    teks_audio_prompt: "Delapan tambah delapan sama dengan berapa?"
+    opsi: {a: "18", b: "15", c: "16"}
+    kunci: C
+  - jenis: HITUNG_DASAR
+    pertanyaan: "10 + 7 = ..."
+    teks_audio_prompt: "Sepuluh tambah tujuh sama dengan berapa?"
+    opsi: {a: "3", b: "70", c: "17"}
+    kunci: C
+  - jenis: HITUNG_DASAR
+    pertanyaan: "6 + 9 = ..."
+    teks_audio_prompt: "Enam tambah sembilan sama dengan berapa?"
+    opsi: {a: "15", b: "14", c: "16"}
+    kunci: A
+  - jenis: HITUNG_DASAR
+    pertanyaan: "5 + 5 + 5 = ..."
+    teks_audio_prompt: "Lima tambah lima tambah lima sama dengan berapa?"
+    opsi: {a: "10", b: "15", c: "20"}
+    kunci: B
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Joko memetik 9 mangga. Tono memetik 6 mangga. Berapa mangga mereka semua?"
+    teks_audio_prompt: "Joko memetik sembilan mangga. Tono memetik enam mangga. Berapa mangga mereka semua?"
+    opsi: {a: "15", b: "3", c: "14"}
+    kunci: A
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Di kandang ada 12 ayam. Datang lagi 5 ayam. Berapa ayam sekarang?"
+    teks_audio_prompt: "Di kandang ada dua belas ayam. Datang lagi lima ayam. Berapa ayam sekarang?"
+    opsi: {a: "7", b: "17", c: "16"}
+    kunci: B
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Ibu membeli 8 tomat pagi hari dan 7 tomat sore hari. Berapa semua tomat Ibu?"
+    teks_audio_prompt: "Ibu membeli delapan tomat pagi hari dan tujuh tomat sore hari. Berapa semua tomat Ibu?"
+    opsi: {a: "14", b: "1", c: "15"}
+    kunci: C
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Sari punya 11 kelereng. Kakak memberi 8 kelereng. Berapa kelereng Sari sekarang?"
+    teks_audio_prompt: "Sari punya sebelas kelereng. Kakak memberi delapan kelereng. Berapa kelereng Sari sekarang?"
+    opsi: {a: "19", b: "18", c: "3"}
+    kunci: A
+soal_asesmen_ulang:
+  - jenis: HITUNG_DASAR
+    pertanyaan: "9 + 9 = ..."
+    teks_audio_prompt: "Sembilan tambah sembilan sama dengan berapa?"
+    opsi: {a: "18", b: "17", c: "19"}
+    kunci: A
+  - jenis: HITUNG_DASAR
+    pertanyaan: "7 + 8 = ..."
+    teks_audio_prompt: "Tujuh tambah delapan sama dengan berapa?"
+    opsi: {a: "14", b: "16", c: "15"}
+    kunci: C
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Pak Darto menanam 10 bibit cabai, lalu 6 bibit lagi. Berapa bibit semuanya?"
+    teks_audio_prompt: "Pak Darto menanam sepuluh bibit cabai, lalu enam bibit lagi. Berapa bibit semuanya?"
+    opsi: {a: "4", b: "16", c: "15"}
+    kunci: B

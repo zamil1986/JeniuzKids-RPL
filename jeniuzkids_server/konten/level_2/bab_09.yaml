@@ -1,0 +1,78 @@
+draf: true
+level: LEVEL_2
+kompetensi: NUMERASI
+nomor_urut: 9
+judul: "Membaca Jam"
+ambang_lulus: 80
+teks_bacaan: |
+  Jarum pendek menunjuk jam.
+  Jarum panjang menunjuk menit.
+  Kalau jarum panjang di angka 12, berarti jam tepat.
+  Kalau jarum panjang di angka 6, berarti setengah jam.
+soal_latihan:
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Jarum pendek di angka 7, jarum panjang di angka 12. Pukul berapa?"
+    teks_audio_prompt: "Jarum pendek di angka tujuh, jarum panjang di angka dua belas. Pukul berapa?"
+    opsi: {a: "pukul 12", b: "pukul 7", c: "pukul 6"}
+    kunci: B
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Jarum pendek di angka 3, jarum panjang di angka 12. Pukul berapa?"
+    teks_audio_prompt: "Jarum pendek di angka tiga, jarum panjang di angka dua belas. Pukul berapa?"
+    opsi: {a: "pukul 3", b: "pukul 12", c: "pukul 4"}
+    kunci: A
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Jarum panjang di angka 12. Itu berarti ..."
+    teks_audio_prompt: "Jarum panjang di angka dua belas. Itu berarti apa?"
+    opsi: {a: "jam tepat", b: "setengah jam", c: "seperempat jam"}
+    kunci: A
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Jarum panjang menunjuk ..."
+    teks_audio_prompt: "Jarum panjang menunjuk apa?"
+    opsi: {a: "jam", b: "menit", c: "hari"}
+    kunci: B
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Satu hari ada berapa jam?"
+    teks_audio_prompt: "Satu hari ada berapa jam?"
+    opsi: {a: "12 jam", b: "60 jam", c: "24 jam"}
+    kunci: C
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Satu jam ada berapa menit?"
+    teks_audio_prompt: "Satu jam ada berapa menit?"
+    opsi: {a: "60 menit", b: "100 menit", c: "30 menit"}
+    kunci: A
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Pukul 9 lewat 1 jam menjadi pukul ..."
+    teks_audio_prompt: "Pukul sembilan lewat satu jam menjadi pukul berapa?"
+    opsi: {a: "pukul 8", b: "pukul 10", c: "pukul 11"}
+    kunci: B
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Sekolah masuk pukul 7. Tono tiba pukul 6. Apakah Tono terlambat?"
+    teks_audio_prompt: "Sekolah masuk pukul tujuh. Tono tiba pukul enam. Apakah Tono terlambat?"
+    opsi: {a: "ya, Tono terlambat", b: "tidak, Tono datang lebih awal", c: "sekolah libur"}
+    kunci: B
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Joko belajar kelompok mulai pukul 4 sore dan selesai pukul 5 sore. Berapa lama Joko belajar?"
+    teks_audio_prompt: "Joko belajar kelompok mulai pukul empat sore dan selesai pukul lima sore. Berapa lama Joko belajar?"
+    opsi: {a: "1 jam", b: "2 jam", c: "9 jam"}
+    kunci: A
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Ibu menanak nasi mulai pukul 5. Nasi matang setengah jam kemudian. Pukul berapa nasi matang?"
+    teks_audio_prompt: "Ibu menanak nasi mulai pukul lima. Nasi matang setengah jam kemudian. Pukul berapa nasi matang?"
+    opsi: {a: "pukul 6 lewat 30 menit", b: "pukul 4 lewat 30 menit", c: "pukul 5 lewat 30 menit"}
+    kunci: C
+soal_asesmen_ulang:
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Jarum pendek di angka 10, jarum panjang di angka 12. Pukul berapa?"
+    teks_audio_prompt: "Jarum pendek di angka sepuluh, jarum panjang di angka dua belas. Pukul berapa?"
+    opsi: {a: "pukul 12", b: "pukul 2", c: "pukul 10"}
+    kunci: C
+  - jenis: HITUNG_DASAR
+    pertanyaan: "Jarum panjang di angka 6. Itu berarti ..."
+    teks_audio_prompt: "Jarum panjang di angka enam. Itu berarti apa?"
+    opsi: {a: "jam tepat", b: "setengah jam", c: "dua jam"}
+    kunci: B
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Pasar buka pukul 6 pagi dan tutup pukul 9 pagi. Berapa jam pasar buka?"
+    teks_audio_prompt: "Pasar buka pukul enam pagi dan tutup pukul sembilan pagi. Berapa jam pasar buka?"
+    opsi: {a: "3 jam", b: "15 jam", c: "2 jam"}
+    kunci: A

@@ -1,0 +1,7 @@
+# Semua galat bisnis (PRD §8). `kode` = KodeGalat.kode ('ERR_*'),
+# `kategori` = KategoriGalat.angka (403/422/429). Buat lewat galatDari().
+exception: GalatJeniuzKids
+fields:
+  kode: String
+  kategori: int
+  pesan: String

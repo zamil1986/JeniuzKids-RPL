@@ -1,0 +1,6 @@
+# Respons asesmen.buatToken (PRD §8): Token Sesi Asesmen untuk satu siswa.
+class: TokenSesiAsesmen
+fields:
+  idSesi: UuidValue
+  token: String
+  kedaluwarsaPada: DateTime

@@ -1,0 +1,73 @@
+draf: true
+level: LEVEL_1
+kompetensi: NUMERASI
+nomor_urut: 9
+judul: "Pengurangan Sampai 10"
+ambang_lulus: 80
+soal_latihan:
+  - jenis: HITUNG_DASAR
+    pertanyaan: "5 - 2 = ..."
+    teks_audio_prompt: "Lima kurang dua sama dengan berapa?"
+    opsi: {a: "7", b: "3", c: "2"}
+    kunci: B
+  - jenis: HITUNG_DASAR
+    pertanyaan: "8 - 3 = ..."
+    teks_audio_prompt: "Delapan kurang tiga sama dengan berapa?"
+    opsi: {a: "11", b: "5", c: "4"}
+    kunci: B
+  - jenis: HITUNG_DASAR
+    pertanyaan: "10 - 4 = ..."
+    teks_audio_prompt: "Sepuluh kurang empat sama dengan berapa?"
+    opsi: {a: "6", b: "5", c: "7"}
+    kunci: A
+  - jenis: HITUNG_DASAR
+    pertanyaan: "7 - 7 = ..."
+    teks_audio_prompt: "Tujuh kurang tujuh sama dengan berapa?"
+    opsi: {a: "7", b: "0", c: "1"}
+    kunci: B
+  - jenis: HITUNG_DASAR
+    pertanyaan: "9 - 1 = ..."
+    teks_audio_prompt: "Sembilan kurang satu sama dengan berapa?"
+    opsi: {a: "8", b: "10", c: "7"}
+    kunci: A
+  - jenis: HITUNG_DASAR
+    pertanyaan: "6 - 4 = ..."
+    teks_audio_prompt: "Enam kurang empat sama dengan berapa?"
+    opsi: {a: "10", b: "2", c: "3"}
+    kunci: B
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Tono punya 6 permen. Dia memberi 2 permen kepada adik. Berapa permen Tono sekarang?"
+    teks_audio_prompt: "Tono punya enam permen. Dia memberi dua permen kepada adik. Berapa permen Tono sekarang?"
+    opsi: {a: "4", b: "8", c: "3"}
+    kunci: A
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Di piring ada 5 kue. Lala makan 1 kue. Berapa kue yang tersisa?"
+    teks_audio_prompt: "Di piring ada lima kue. Lala makan satu kue. Berapa kue yang tersisa?"
+    opsi: {a: "4", b: "6", c: "5"}
+    kunci: A
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Ada 9 burung di sawah. 3 burung terbang. Berapa burung yang masih di sawah?"
+    teks_audio_prompt: "Ada sembilan burung di sawah. Tiga burung terbang. Berapa burung yang masih di sawah?"
+    opsi: {a: "5", b: "6", c: "12"}
+    kunci: B
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Ibu punya 10 telur. 3 telur dimasak. Berapa telur yang tersisa?"
+    teks_audio_prompt: "Ibu punya sepuluh telur. Tiga telur dimasak. Berapa telur yang tersisa?"
+    opsi: {a: "7", b: "13", c: "6"}
+    kunci: A
+soal_asesmen_ulang:
+  - jenis: HITUNG_DASAR
+    pertanyaan: "7 - 2 = ..."
+    teks_audio_prompt: "Tujuh kurang dua sama dengan berapa?"
+    opsi: {a: "4", b: "5", c: "9"}
+    kunci: B
+  - jenis: HITUNG_DASAR
+    pertanyaan: "10 - 5 = ..."
+    teks_audio_prompt: "Sepuluh kurang lima sama dengan berapa?"
+    opsi: {a: "15", b: "5", c: "4"}
+    kunci: B
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Rudi punya 8 layang-layang. 2 layang-layang putus. Berapa layang-layang Rudi sekarang?"
+    teks_audio_prompt: "Rudi punya delapan layang-layang. Dua layang-layang putus. Berapa layang-layang Rudi sekarang?"
+    opsi: {a: "10", b: "6", c: "7"}
+    kunci: B

@@ -1,0 +1,77 @@
+draf: true
+level: LEVEL_2
+kompetensi: NUMERASI
+nomor_urut: 8
+judul: "Pengurangan Sampai 20"
+ambang_lulus: 80
+teks_bacaan: |
+  15 − 6 = ?
+  Kurangi 5 dulu: 15 − 5 = 10.
+  Lalu kurangi 1 lagi: 10 − 1 = 9.
+soal_latihan:
+  - jenis: HITUNG_DASAR
+    pertanyaan: "14 − 5 = ..."
+    teks_audio_prompt: "Empat belas kurang lima sama dengan berapa?"
+    opsi: {a: "9", b: "8", c: "10"}
+    kunci: A
+  - jenis: HITUNG_DASAR
+    pertanyaan: "18 − 9 = ..."
+    teks_audio_prompt: "Delapan belas kurang sembilan sama dengan berapa?"
+    opsi: {a: "8", b: "9", c: "7"}
+    kunci: B
+  - jenis: HITUNG_DASAR
+    pertanyaan: "20 − 10 = ..."
+    teks_audio_prompt: "Dua puluh kurang sepuluh sama dengan berapa?"
+    opsi: {a: "30", b: "2", c: "10"}
+    kunci: C
+  - jenis: HITUNG_DASAR
+    pertanyaan: "13 − 7 = ..."
+    teks_audio_prompt: "Tiga belas kurang tujuh sama dengan berapa?"
+    opsi: {a: "5", b: "6", c: "7"}
+    kunci: B
+  - jenis: HITUNG_DASAR
+    pertanyaan: "16 − 8 = ..."
+    teks_audio_prompt: "Enam belas kurang delapan sama dengan berapa?"
+    opsi: {a: "8", b: "9", c: "7"}
+    kunci: A
+  - jenis: HITUNG_DASAR
+    pertanyaan: "12 − 3 = ..."
+    teks_audio_prompt: "Dua belas kurang tiga sama dengan berapa?"
+    opsi: {a: "8", b: "10", c: "9"}
+    kunci: C
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Dewi punya 15 permen. Dia memberi 6 permen kepada adik. Berapa sisa permen Dewi?"
+    teks_audio_prompt: "Dewi punya lima belas permen. Dia memberi enam permen kepada adik. Berapa sisa permen Dewi?"
+    opsi: {a: "9", b: "21", c: "8"}
+    kunci: A
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Di pohon ada 17 burung. 8 burung terbang. Berapa burung yang masih di pohon?"
+    teks_audio_prompt: "Di pohon ada tujuh belas burung. Delapan burung terbang. Berapa burung yang masih di pohon?"
+    opsi: {a: "10", b: "9", c: "25"}
+    kunci: B
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Ibu membeli 20 telur. 4 telur pecah. Berapa telur yang tidak pecah?"
+    teks_audio_prompt: "Ibu membeli dua puluh telur. Empat telur pecah. Berapa telur yang tidak pecah?"
+    opsi: {a: "24", b: "15", c: "16"}
+    kunci: C
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Ada 11 anak bermain bola. 5 anak pulang. Berapa anak yang masih bermain?"
+    teks_audio_prompt: "Ada sebelas anak bermain bola. Lima anak pulang. Berapa anak yang masih bermain?"
+    opsi: {a: "6", b: "16", c: "5"}
+    kunci: A
+soal_asesmen_ulang:
+  - jenis: HITUNG_DASAR
+    pertanyaan: "19 − 6 = ..."
+    teks_audio_prompt: "Sembilan belas kurang enam sama dengan berapa?"
+    opsi: {a: "13", b: "12", c: "25"}
+    kunci: A
+  - jenis: HITUNG_DASAR
+    pertanyaan: "15 − 9 = ..."
+    teks_audio_prompt: "Lima belas kurang sembilan sama dengan berapa?"
+    opsi: {a: "7", b: "6", c: "5"}
+    kunci: B
+  - jenis: CERITA_KONTEKSTUAL
+    pertanyaan: "Pak Tani punya 18 karung padi. 9 karung dijual. Berapa karung yang tersisa?"
+    teks_audio_prompt: "Pak Tani punya delapan belas karung padi. Sembilan karung dijual. Berapa karung yang tersisa?"
+    opsi: {a: "8", b: "27", c: "9"}
+    kunci: C

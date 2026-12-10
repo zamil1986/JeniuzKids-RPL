@@ -114,6 +114,7 @@ Per siswa per bab:
 - **Bab Tuntas** jika tidak sedang remedial **dan** salah satu kondisi berikut terpenuhi:
   - Skor Bab ≥ ambang lulus bab (default 80), atau
   - skor bab tersebut di asesmen ulang terakhir ≥ 80. Ketuntasan dari asesmen ini berlaku walaupun bab belum tuntas di latihan.
+- Sumber tuntas `ASESMEN` bila skor asesmen ulang terakhir ≥ 80 (§5.7), selain itu `LATIHAN`.
 - **Progres Level** = jumlah Bab Tuntas ÷ jumlah bab di level aktif × 100.
 
 ### 5.5 Status belajar siswa
@@ -125,14 +126,14 @@ BERLATIH / SIAP_ASESMEN_ULANG / REMEDIAL_BAB dihitung ulang setiap kali status b
   selain itu                  -> BERLATIH
 SIAP_ASESMEN_ULANG --(asesmen ulang lulus, Level 1/2)--> BERLATIH di level berikutnya (progres 0)
 SIAP_ASESMEN_ULANG --(asesmen ulang lulus, Level 3)----> LULUS_FASE (terminal)
-SIAP_ASESMEN_ULANG --(asesmen ulang gagal)-------------> REMEDIAL_BAB
+SIAP_ASESMEN_ULANG --(asesmen ulang gagal)-------------> REMEDIAL_BAB (dihitung ulang; tanpa bab remedial tetap SIAP_ASESMEN_ULANG, §13 no. 7)
 ```
 *Contoh:* 8/10 bab tuntas = 80,00% → `BERLATIH`. Bab ke-9 tuntas = 90,00% → `SIAP_ASESMEN_ULANG`.
 
 ### 5.6 Asesmen Ulang (REQ-F07, REQ-F08) — [ADR-0005](adr/0005-asesmen-ulang-lewat-perangkat-kelas.md)
 1. Guru membuat **Token Sesi Asesmen** untuk satu siswa berstatus `SIAP_ASESMEN_ULANG`.
    - Token terdiri dari 4 digit dan unik di antara token aktif rombel itu.
-   - Berlaku 60 menit dan hanya bisa dipakai sekali.
+   - Berlaku 60 menit dan hanya bisa dipakai sekali. Batas 60 menit hanya berlaku untuk memasukkan token; jawaban sesi yang sudah dibuka tetap diterima walau dikirim sesudahnya. Token yang tidak dipakai sampai batasnya menjadi `KEDALUWARSA`.
 2. Siswa mengetik token di **Perangkat Kelas** milik rombelnya.
    - Perangkat menampilkan nama panggilan siswa, lalu soal asesmen ulang untuk **semua bab di level aktif** (2–3 soal per bab).
    - Setelah 5 kali salah token, perangkat terkunci selama 60 detik.
@@ -250,7 +251,7 @@ MoSCoW: 13 Must, 6 Should, 3 Could (Must 59,09%). Ringkasan G1 v1 menulis 12/7/3
 
 Perubahan dari G1 ditandai `-- [DEV]`.
 
-DDL di bawah adalah **skema target**. Tabel dibangun dari model Serverpod (`.spy.yaml`, id `UuidValue`), sedangkan CHECK, constraint lintas kolom, dan partial unique index yang tidak dihasilkan Serverpod ditambahkan dengan SQL tangan di `migration.sql`. Aturan yang sama juga divalidasi di `packages/domain` sebelum data disimpan ([ADR-0008](adr/0008-flutter-serverpod-semua-dart.md)). Tabel akun milik modul auth Serverpod boleh ada di samping tabel-tabel ini, tetapi peran dan data akun tetap mengikuti tabel `pengguna`.
+DDL di bawah adalah **skema target**. Tabel dibangun dari model Serverpod (`.spy.yaml`, id `UuidValue`), sedangkan CHECK, constraint lintas kolom, dan partial unique index yang tidak dihasilkan Serverpod ditambahkan dengan SQL tangan (satu sumber: `jeniuzkids_server/migrations/sql_tangan.sql`, disalin ke `migration.sql` dan `definition.sql` migrasi). Aturan yang sama juga divalidasi di `packages/domain` sebelum data disimpan ([ADR-0008](adr/0008-flutter-serverpod-semua-dart.md)). Tabel akun milik modul auth Serverpod dan tabel `login_gagal` (pembatas login §5.14) boleh ada di samping tabel-tabel ini, tetapi peran dan data akun tetap mengikuti tabel `pengguna`, yang `id`-nya sama dengan id AuthUser ([ADR-0014](adr/0014-auth-jwt-modul-serverpod-dan-tabel-login-gagal.md)). Penyesuaian untuk Serverpod (PK selalu kolom `id` UUID, kode level dijaga CHECK alih-alih FK, tipe kolom Serverpod) dicatat di [ADR-0013](adr/0013-skema-serverpod-id-uuid-dan-kode-level.md).
 
 ```sql
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
@@ -350,7 +351,7 @@ CREATE TABLE soal (
         CHECK (jenis_kompetensi_soal IN ('DEKODE_KATA','PEMAHAMAN_ISI','HITUNG_DASAR','CERITA_KONTEKSTUAL')),
     pertanyaan_teks TEXT NOT NULL,
     teks_audio_prompt TEXT NULL,                                                  -- [DEV] sumber pembuatan file audio
-    url_audio_prompt VARCHAR(255) NULL,                                           -- file Opus/MP3 <= 50 KB; wajib untuk Level 1
+    url_audio_prompt VARCHAR(255) NULL,                                           -- file Opus/MP3 <= 50 KB; wajib untuk Level 1. [DEV] kunci storage private, bukan URL publik
     url_ilustrasi VARCHAR(255) NULL,
     opsi_a VARCHAR(150) NOT NULL,
     opsi_b VARCHAR(150) NOT NULL,
@@ -426,10 +427,11 @@ CREATE TABLE riwayat_asesmen (
     waktu_mulai TIMESTAMPTZ NOT NULL,                                             -- [DEV] MD-01
     waktu_pengesahan TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     CONSTRAINT chk_jenis CHECK (
-        (jenis_asesmen = 'ASESMEN_AWAL'  AND id_sesi IS NULL AND id_level_diuji IS NULL AND id_level_rekomendasi IS NOT NULL) OR
+        (jenis_asesmen = 'ASESMEN_AWAL'  AND id_sesi IS NULL AND id_level_diuji IS NULL AND id_level_rekomendasi IS NOT NULL
+            AND id_level_hasil IS NOT NULL) OR
         (jenis_asesmen = 'ASESMEN_ULANG' AND id_sesi IS NOT NULL AND id_level_diuji IS NOT NULL AND rincian_skor_per_bab IS NOT NULL)),
     CONSTRAINT chk_override_bercatatan CHECK (
-        jenis_asesmen <> 'ASESMEN_AWAL' OR id_level_hasil = id_level_rekomendasi OR catatan_pedagogis_guru IS NOT NULL)
+        jenis_asesmen <> 'ASESMEN_AWAL' OR id_level_hasil IS NOT DISTINCT FROM id_level_rekomendasi OR catatan_pedagogis_guru IS NOT NULL)
 );
 
 CREATE TABLE jejak_perubahan (                                                    -- [DEV] tabel baru (ADR-0011), hanya INSERT
@@ -447,7 +449,7 @@ CREATE TABLE jejak_perubahan (                                                  
 
 API berbentuk **endpoint Serverpod** (RPC), dipanggil lewat `jeniuzkids_client` hasil generate ([ADR-0008](adr/0008-flutter-serverpod-semua-dart.md)). Setiap baris di bawah adalah `endpoint.method`. Peran diperiksa lewat `Scope` endpoint, ditambah pemeriksaan kepemilikan dan consent di dalam method.
 
-**Galat.** Semua galat bisnis dilempar sebagai exception terserialisasi `GalatJeniuzKids { kode, kategori, pesan }`. `kategori` memakai angka yang sama dengan PRD: `403` (tidak berhak), `422` (aturan bisnis/prasyarat), `429` (terlalu banyak percobaan). Jadi setiap "→ 403/422/429" di PRD ini berarti exception dengan kategori itu. Kode `ERR_*` (mis. `ERR_UNAUTHORIZED_ROLE`, `ERR_PREREQUISITE_NOT_MET`, `ERR_CLINICAL_TERM_FORBIDDEN`, `ERR_OBSERVASI_WAJIB`, `ERR_TIDAK_BERHAK`) tetap dipakai.
+**Galat.** Semua galat bisnis dilempar sebagai exception terserialisasi `GalatJeniuzKids { kode, kategori, pesan }`. `kategori` memakai angka yang sama dengan PRD: `403` (tidak berhak), `422` (aturan bisnis/prasyarat), `429` (terlalu banyak percobaan). Jadi setiap "→ 403/422/429" di PRD ini berarti exception dengan kategori itu. Kode `ERR_*` (mis. `ERR_UNAUTHORIZED_ROLE`, `ERR_PREREQUISITE_NOT_MET`, `ERR_CLINICAL_TERM_FORBIDDEN`, `ERR_OBSERVASI_WAJIB`, `ERR_CATATAN_PEDAGOGIS_WAJIB`, `ERR_TIDAK_BERHAK`) tetap dipakai. Kategori `429` memakai `ERR_TERLALU_BANYAK_PERCOBAAN`. Login gagal (username/no. HP atau kata sandi salah, atau akun nonaktif) memakai `ERR_LOGIN_GAGAL` (403) tanpa membedakan penyebabnya. Daftar kode dan kategorinya ada di `KodeGalat` (`packages/domain`).
 
 Contoh di §8.1–§8.2 memakai nama field PRD (snake_case). Di model Serverpod nama yang sama ditulis camelCase (mis. `idPercobaanLokal`).
 
@@ -569,7 +571,7 @@ Konten bab dan soal adalah **DRAF buatan AI**. Setiap item ditandai `draf: true`
 | :--- | :--- | :--- |
 | Ibu Siti Aminah, S.Pd. | Guru Kelas | `guru_jlarem1` / `Guru123!` |
 | Pak Slamet Raharjo | Wali (Budi & Siti) | `wali_slamet` / `Wali123!` |
-| Kak Dimas Pratama | Relawan TBM | `relawan_tbm` / `Tbm123!` |
+| Kak Dimas Pratama | Relawan TBM | `relawan_tbm` / `Tbm1234!` |
 | Bapak H. Bambang Sutrisno, M.Pd. | Kepala Sekolah | `kepsek_jlarem1` / `Kepsek123!` |
 | Tablet Kelas III-A | Perangkat Kelas | `perangkat_3a` / `Kelas3A!` |
 
@@ -579,7 +581,9 @@ Konten bab dan soal adalah **DRAF buatan AI**. Setiap item ditandai `draf: true`
   - **Andi** (PIN 1111, I-A): `BELUM_ASESMEN_AWAL`.
   - **Budi** (PIN 1234, I-A, anak Pak Slamet): Level 1, 8/10 bab tuntas (80%). Di HP demo ada 1 percobaan Bab 9 skor 90 yang masih tertunda. Setelah sinkron → 90% → `SIAP_ASESMEN_ULANG`. Persetujuan disetujui, izin TBM aktif.
   - **Siti** (PIN 5678, III-A, anak Pak Slamet): Level 2 (bukti rombel ≠ level), dipakai untuk demo ganti profil. Persetujuan disetujui, izin TBM **mati**, sehingga tidak muncul di akun Kak Dimas.
-  - **Citra** (PIN 9999, III-A): Level 1, `REMEDIAL_BAB` pada Bab 4. 8 bab lain tuntas (progres 80%). Gagal beruntun 3 → Perlu Pendampingan Khusus. Siswa binaan TBM.
+  - **Citra** (PIN 9999, III-A): Level 1, `REMEDIAL_BAB` pada Bab 4 dan Bab 10 (skor asesmen ulang ketiga < 80). 8 bab lain tuntas (progres 80%). Gagal beruntun 3 → Perlu Pendampingan Khusus. Siswa binaan TBM. *(Satu bab remedial saja tidak mungkin berprogres 80%: setelah asesmen ulang gagal, setiap bab tuntas atau remedial, §5.7.)*
+  - **Siswa lain** (fiktif): tanpa akun wali, persetujuan `MENUNGGU`, berstatus `BELUM_ASESMEN_AWAL` atau `BERLATIH` dengan progres 0. Siswa contoh `LULUS` (Rina) berstatus `LULUS_FASE` di Level 3.
+- Seed belum memuat `riwayat_asesmen` maupun `sesi_asesmen_ulang`; gagal beruntun Citra hanya tercatat di kolom siswa.
 
 ## 11. Acceptance Test (`jeniuzkids_server/test/acceptance/*_test.dart`)
 
@@ -639,6 +643,7 @@ Konten bab dan soal adalah **DRAF buatan AI**. Setiap item ditandai `draf: true`
 | 33 | Palet hangat (krem/terakota) tidak serasi dengan logo dan maskot JeniuzKids | Palet sejuk turunan logo: aksi biru, Bab Tuntas hijau, Bab Siap nila; aturan semantik ADR-0007 tetap | ADR-0009 |
 | 34 | Tidak ada catatan siapa/kapan untuk status keanggotaan dan anonimisasi | Tabel ke-12 `jejak_perubahan` (hanya INSERT); siswa boleh kembali ke `AKTIF` sebelum dianonimkan | K-2, ADR-0011 |
 | 35 | PRD awal: demo G2 lewat satu instance HTTPS | Demo UAS di laptop kelompok dengan `docker compose`, jaringan lokal tanpa internet, HTTP polos dari APK | ADR-0012 |
+| 36 | `url_audio_prompt` dianggap URL berkas audio | Kunci storage `private` server (`konten/audio/tts/<hash>.mp3`); audio sampai ke HP lewat Paket Offline, bukan URL publik | Tiket 26 |
 
 ## 13. Asumsi yang perlu dikonfirmasi dosen
 1. **Dasar hukum consent:** pemrosesan data belajar oleh sekolah untuk tugas pembelajaran tidak menunggu persetujuan wali. Persetujuan (UU PDP Ps. 25) hanya menjadi gerbang untuk berbagi ke pihak di luar sekolah (Relawan TBM).
@@ -647,3 +652,4 @@ Konten bab dan soal adalah **DRAF buatan AI**. Setiap item ditandai `draf: true`
 4. Deviasi skema G1 (9 → 12 tabel) dapat diterima selama tercatat di §12.
 5. Batas 28 siswa aktif per rombel diberlakukan kaku, walaupun Permendikbudristek 47/2023 Ps. 8 ayat (4) membolehkan pengecualian di wilayah dengan akses atau jumlah pendidik terbatas. Bila dosen menganggap pengecualian ini penting untuk konteks 3T, `kuota_maksimal` perlu dibuat bisa diatur di atas 28.
 6. ~~Hosting demo belum diputuskan.~~ **Sudah diputuskan** ([ADR-0012](adr/0012-demo-uas-jaringan-lokal-tanpa-internet.md)): demo UAS di laptop kelompok dengan `docker compose` di jaringan lokal tanpa internet, tanpa hosting publik.
+7. **Gagal Level 1 tanpa bab remedial:** di Level 1, siswa bisa gagal asesmen ulang karena Observasi Lisan walaupun semua skor bab ≥ 80. Setelah §5.7 diterapkan, semua bab tuntas (sumber `ASESMEN`) dan tidak ada bab remedial. Status belajar lalu dihitung ulang dengan aturan §5.5, jadi siswa tetap `SIAP_ASESMEN_ULANG` (progres 100%), bukan `REMEDIAL_BAB`. Gagal beruntun tetap +1. Alasannya, `REMEDIAL_BAB` tanpa bab remedial tidak bisa ditinggalkan karena tidak ada penanda yang bisa dihapus lewat latihan. Guru bisa langsung membuat token asesmen ulang berikutnya.
