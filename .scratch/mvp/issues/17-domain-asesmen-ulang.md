@@ -1,6 +1,6 @@
 # 17 — Domain: Nilai Total asesmen ulang, keputusan, Remedial Bab, dan pendampingan
 
-Status: ready-for-agent
+Status: done (36283a9)
 Blocked by: 15, 16
 Fase: F1 packages/domain · Spec: ../spec.md
 Pemilik (usulan): Naylla Aura Prastica
