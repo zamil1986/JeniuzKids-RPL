@@ -80,7 +80,7 @@ flutter build web --dart-define=ALAMAT_SERVER=http://192.168.43.10:8080/   # has
 
 Tidak punya Chrome? Pakai `flutter run -d web-server --web-port 5050`, lalu buka `http://localhost:5050` di peramban apa saja.
 
-Login dengan akun Guru Kelas atau Kepala Sekolah (lihat [Akun demo](#akun-demo)). Akun Wali, Relawan TBM, dan Perangkat Kelas ditolak di sini karena dipakai di JeniuzKids. Sesi hanya tersimpan di tab itu: setelah halaman dimuat ulang, login lagi.
+Login dengan akun Guru Kelas atau Kepala Sekolah (lihat [Akun demo](#akun-demo)). Akun Wali, Relawan TBM, dan Perangkat Kelas ditolak di sini karena dipakai di JeniuzKids. Sesi disimpan di peramban, jadi memuat ulang halaman tidak perlu login lagi. Tekan "Keluar" bila laptop dipakai bergantian.
 
 ### Menjalankan JeniuzKids (Android)
 
