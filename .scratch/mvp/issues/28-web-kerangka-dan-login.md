@@ -1,6 +1,6 @@
 # 28 — Kerangka JeniuzKids Sekolah (`apps/web`) dan login
 
-Status: ready-for-agent
+Status: done (edcc3b0)
 Blocked by: 23, 03
 Fase: F5 JeniuzKids Sekolah · Spec: ../spec.md
 Pemilik (usulan): Nadine Berliana Haty Imany
@@ -14,6 +14,15 @@ Rujukan: PRD §9 Layar 0 (versi web), §4; ADR-0008
 - Logout tersedia, dan tata letak responsif untuk lebar HP.
 
 ## Kriteria penerimaan
-- [ ] Uji widget: login guru → Layar 3; login wali → pesan penolakan.
-- [ ] Tidak ada warna atau ukuran yang ditulis langsung di widget.
-- [ ] `./periksa` hijau.
+- [x] Uji widget: login guru → Layar 3; login wali → pesan penolakan.
+- [x] Tidak ada warna atau ukuran yang ditulis langsung di widget.
+- [x] `./periksa` hijau.
+
+## Comments
+
+- Paket `apps/web` bernama `jeniuzkids_web`. Alamat server dari `--dart-define=ALAMAT_SERVER` (bawaan `http://localhost:8080/`).
+- Token JWT hanya disimpan di memori tab (`ClientAuthSessionManager` dengan penyimpanan memori). Memuat ulang halaman berarti login lagi; penyimpanan di `localStorage` ditunda sampai dibutuhkan.
+- Navigasi tanpa router: `AplikasiSekolah` memilih layar menurut `sesiProvider` (tanpa sesi → login, Guru Kelas → Layar 3, Kepala Sekolah → Layar 5). Akun peran lain langsung dikeluarkan lagi di klien.
+- Pesan galat login dipetakan per kategori `GalatJeniuzKids` (403, 422, 429); galat lain dianggap gangguan jaringan.
+- Token baru di `packages/tampilan`: `LebarIsi.formulir` (420) dan `LebarIsi.dasbor` (1200). Logout berupa tombol teks "Keluar" karena `IkonJeniuzKids` belum punya ikon keluar.
+- `apps/web/test/nilai_visual_test.dart` menolak `Color(`, `Colors.`, `TextStyle(`, `fontSize`, dan angka selain 0/1 di kode widget.

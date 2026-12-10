@@ -10,3 +10,4 @@ workspace:
   - jeniuzkids_client
   - packages/domain
   - packages/tampilan
+  - apps/web

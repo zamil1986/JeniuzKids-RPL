@@ -82,6 +82,20 @@ enum SumberTuntas {
       _dariKode(values, (e) => e.kode, kode, 'SumberTuntas');
 }
 
+/// Keputusan yang tercatat di riwayat asesmen (PRD §7 `keputusan_asesmen`).
+enum KeputusanAsesmen {
+  penetapanLevelAwal('PENETAPAN_LEVEL_AWAL'),
+  naikLevel('NAIK_LEVEL'),
+  lulusFase('LULUS_FASE'),
+  tetapPadaLevelRemedial('TETAP_PADA_LEVEL_REMEDIAL');
+
+  const KeputusanAsesmen(this.kode);
+  final String kode;
+
+  static KeputusanAsesmen dariKode(String kode) =>
+      _dariKode(values, (e) => e.kode, kode, 'KeputusanAsesmen');
+}
+
 /// Status keanggotaan siswa di rombel (PRD §5.11).
 enum StatusKeanggotaan {
   aktif('AKTIF'),

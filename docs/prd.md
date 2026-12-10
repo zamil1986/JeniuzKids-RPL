@@ -126,7 +126,7 @@ BERLATIH / SIAP_ASESMEN_ULANG / REMEDIAL_BAB dihitung ulang setiap kali status b
   selain itu                  -> BERLATIH
 SIAP_ASESMEN_ULANG --(asesmen ulang lulus, Level 1/2)--> BERLATIH di level berikutnya (progres 0)
 SIAP_ASESMEN_ULANG --(asesmen ulang lulus, Level 3)----> LULUS_FASE (terminal)
-SIAP_ASESMEN_ULANG --(asesmen ulang gagal)-------------> REMEDIAL_BAB
+SIAP_ASESMEN_ULANG --(asesmen ulang gagal)-------------> REMEDIAL_BAB (dihitung ulang; tanpa bab remedial tetap SIAP_ASESMEN_ULANG, §13 no. 7)
 ```
 *Contoh:* 8/10 bab tuntas = 80,00% → `BERLATIH`. Bab ke-9 tuntas = 90,00% → `SIAP_ASESMEN_ULANG`.
 
@@ -449,7 +449,7 @@ CREATE TABLE jejak_perubahan (                                                  
 
 API berbentuk **endpoint Serverpod** (RPC), dipanggil lewat `jeniuzkids_client` hasil generate ([ADR-0008](adr/0008-flutter-serverpod-semua-dart.md)). Setiap baris di bawah adalah `endpoint.method`. Peran diperiksa lewat `Scope` endpoint, ditambah pemeriksaan kepemilikan dan consent di dalam method.
 
-**Galat.** Semua galat bisnis dilempar sebagai exception terserialisasi `GalatJeniuzKids { kode, kategori, pesan }`. `kategori` memakai angka yang sama dengan PRD: `403` (tidak berhak), `422` (aturan bisnis/prasyarat), `429` (terlalu banyak percobaan). Jadi setiap "→ 403/422/429" di PRD ini berarti exception dengan kategori itu. Kode `ERR_*` (mis. `ERR_UNAUTHORIZED_ROLE`, `ERR_PREREQUISITE_NOT_MET`, `ERR_CLINICAL_TERM_FORBIDDEN`, `ERR_OBSERVASI_WAJIB`, `ERR_TIDAK_BERHAK`) tetap dipakai. Kategori `429` memakai `ERR_TERLALU_BANYAK_PERCOBAAN`. Login gagal (username/no. HP atau kata sandi salah, atau akun nonaktif) memakai `ERR_LOGIN_GAGAL` (403) tanpa membedakan penyebabnya. Daftar kode dan kategorinya ada di `KodeGalat` (`packages/domain`).
+**Galat.** Semua galat bisnis dilempar sebagai exception terserialisasi `GalatJeniuzKids { kode, kategori, pesan }`. `kategori` memakai angka yang sama dengan PRD: `403` (tidak berhak), `422` (aturan bisnis/prasyarat), `429` (terlalu banyak percobaan). Jadi setiap "→ 403/422/429" di PRD ini berarti exception dengan kategori itu. Kode `ERR_*` (mis. `ERR_UNAUTHORIZED_ROLE`, `ERR_PREREQUISITE_NOT_MET`, `ERR_CLINICAL_TERM_FORBIDDEN`, `ERR_OBSERVASI_WAJIB`, `ERR_CATATAN_PEDAGOGIS_WAJIB`, `ERR_TIDAK_BERHAK`) tetap dipakai. Kategori `429` memakai `ERR_TERLALU_BANYAK_PERCOBAAN`. Login gagal (username/no. HP atau kata sandi salah, atau akun nonaktif) memakai `ERR_LOGIN_GAGAL` (403) tanpa membedakan penyebabnya. Daftar kode dan kategorinya ada di `KodeGalat` (`packages/domain`).
 
 Contoh di §8.1–§8.2 memakai nama field PRD (snake_case). Di model Serverpod nama yang sama ditulis camelCase (mis. `idPercobaanLokal`).
 
@@ -652,3 +652,4 @@ Konten bab dan soal adalah **DRAF buatan AI**. Setiap item ditandai `draf: true`
 4. Deviasi skema G1 (9 → 12 tabel) dapat diterima selama tercatat di §12.
 5. Batas 28 siswa aktif per rombel diberlakukan kaku, walaupun Permendikbudristek 47/2023 Ps. 8 ayat (4) membolehkan pengecualian di wilayah dengan akses atau jumlah pendidik terbatas. Bila dosen menganggap pengecualian ini penting untuk konteks 3T, `kuota_maksimal` perlu dibuat bisa diatur di atas 28.
 6. ~~Hosting demo belum diputuskan.~~ **Sudah diputuskan** ([ADR-0012](adr/0012-demo-uas-jaringan-lokal-tanpa-internet.md)): demo UAS di laptop kelompok dengan `docker compose` di jaringan lokal tanpa internet, tanpa hosting publik.
+7. **Gagal Level 1 tanpa bab remedial:** di Level 1, siswa bisa gagal asesmen ulang karena Observasi Lisan walaupun semua skor bab ≥ 80. Setelah §5.7 diterapkan, semua bab tuntas (sumber `ASESMEN`) dan tidak ada bab remedial. Status belajar lalu dihitung ulang dengan aturan §5.5, jadi siswa tetap `SIAP_ASESMEN_ULANG` (progres 100%), bukan `REMEDIAL_BAB`. Gagal beruntun tetap +1. Alasannya, `REMEDIAL_BAB` tanpa bab remedial tidak bisa ditinggalkan karena tidak ada penanda yang bisa dihapus lewat latihan. Guru bisa langsung membuat token asesmen ulang berikutnya.

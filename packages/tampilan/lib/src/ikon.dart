@@ -243,6 +243,14 @@ abstract final class IkonJeniuzKids {
     matchTextDirection: true,
   ); // check
 
+  /// Keluar (logout)
+  static const IconData keluar = IconData(
+    0xe42a,
+    fontFamily: _bold,
+    fontPackage: _paket,
+    matchTextDirection: true,
+  ); // signOut
+
   /// Semua ikon menurut nama domain, untuk galeri dan uji.
   static const Map<String, IconData> semua = {
     'tuntas': tuntas,
@@ -274,5 +282,6 @@ abstract final class IkonJeniuzKids {
     'tutup': tutup,
     'lanjut': lanjut,
     'centang': centang,
+    'keluar': keluar,
   };
 }
