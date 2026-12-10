@@ -1,6 +1,6 @@
 # 08 — README root
 
-Status: ready-for-agent
+Status: done (aae9e3b)
 Blocked by: 04, 05, 07
 Fase: F0 Fondasi repo · Spec: ../spec.md
 Pemilik (usulan): Nadine Berliana Haty Imany
@@ -16,6 +16,6 @@ Kerangka README berbahasa Indonesia yang ramah pembaca awam. Istilahnya mengikut
 - tempat tautan video demo yang diisi di F7.
 
 ## Kriteria penerimaan
-- [ ] Semua perintah di README benar-benar berjalan di repo hasil tiket 02–07.
-- [ ] Tidak ada data pribadi anggota selain nama dan peran yang sudah ada di PRD.
-- [ ] Tidak memakai "admin", "kelas" (untuk rombel), atau "nilai" (untuk skor).
+- [x] Semua perintah di README benar-benar berjalan di repo hasil tiket 02–07.
+- [x] Tidak ada data pribadi anggota selain nama dan peran yang sudah ada di PRD.
+- [x] Tidak memakai "admin", "kelas" (untuk rombel), atau "nilai" (untuk skor).
