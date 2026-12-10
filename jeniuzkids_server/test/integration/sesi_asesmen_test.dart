@@ -6,10 +6,10 @@ import 'package:jeniuzkids_server/src/akun/akun.dart';
 import 'package:jeniuzkids_server/src/generated/protocol.dart';
 import 'package:jeniuzkids_server/src/seed/seed_jlarem.dart';
 import 'package:serverpod/serverpod.dart';
-import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart';
 import 'package:test/test.dart';
 
 import 'bantuan_auth.dart';
+import 'bantuan_seed.dart';
 import 'test_tools/serverpod_test_tools.dart';
 
 /// Token Sesi Asesmen dan sesi asesmen ulang di server (PRD §5.6 butir 1–3,
@@ -21,52 +21,23 @@ void main() {
   setUpAll(pasangLayananAuthUji);
 
   withServerpod('Sesi asesmen ulang', (sessionBuilder, endpoints) {
+    final bantuan = BantuanSeed(sessionBuilder, endpoints);
     late Session db;
     late Siswa siti;
     late Siswa budi;
 
-    Future<TestSessionBuilder> sebagai(String username, String sandi) async {
-      final hasil = await endpoints.akun.login(sessionBuilder, username, sandi);
-      final info = await AuthServices.instance.tokenManager.validateToken(
-        db,
-        hasil.token.token,
-      );
-      return sessionBuilder.copyWith(
-        authentication: AuthenticationOverride.authenticationInfo(
-          info!.userIdentifier,
-          info.scopes,
-        ),
-      );
-    }
-
-    Future<TestSessionBuilder> guru() => sebagai('guru_jlarem1', 'Guru123!');
-    Future<TestSessionBuilder> perangkat3A() =>
-        sebagai('perangkat_3a', 'Kelas3A!');
-
-    Future<Siswa> siswa(String namaPanggilan) async =>
-        (await Siswa.db.findFirstRow(
-          db,
-          where: (t) => t.namaPanggilan.equals(namaPanggilan),
-        ))!;
-
     Future<SesiAsesmenUlang> sesi(UuidValue id) async =>
         (await SesiAsesmenUlang.db.findById(db, id))!;
-
-    Matcher galat(String kode, int kategori) => throwsA(
-      isA<GalatJeniuzKids>()
-          .having((g) => g.kode, 'kode', kode)
-          .having((g) => g.kategori, 'kategori', kategori),
-    );
 
     setUp(() async {
       db = sessionBuilder.build();
       await pulihkanSeedJlarem(db, sekarang: DateTime.now().toUtc());
-      siti = await siswa('Siti');
+      siti = await siswaSeed(db, 'Siti');
       siti = await Siswa.db.updateRow(
         db,
         siti.copyWith(statusBelajar: StatusBelajar.siapAsesmenUlang.kode),
       );
-      budi = await siswa('Budi');
+      budi = await siswaSeed(db, 'Budi');
     });
 
     group('buatToken', () {
@@ -75,7 +46,7 @@ void main() {
         () async {
           final sebelum = DateTime.now().toUtc();
           final token = await endpoints.asesmen.buatToken(
-            await guru(),
+            await bantuan.guru(),
             siti.id!,
           );
 
@@ -93,13 +64,14 @@ void main() {
 
       test('siswa yang tidak SIAP_ASESMEN_ULANG → 422', () async {
         await expectLater(
-          () async => endpoints.asesmen.buatToken(await guru(), budi.id!),
-          galat('ERR_PREREQUISITE_NOT_MET', 422),
+          () async =>
+              endpoints.asesmen.buatToken(await bantuan.guru(), budi.id!),
+          melemparGalat('ERR_PREREQUISITE_NOT_MET', 422),
         );
       });
 
       test('token aktif di satu rombel selalu unik', () async {
-        final g = await guru();
+        final g = await bantuan.guru();
         final rombel = await Siswa.db.find(
           db,
           where: (t) =>
@@ -122,7 +94,7 @@ void main() {
       test(
         'token baru untuk siswa yang sama mematikan token lamanya',
         () async {
-          final g = await guru();
+          final g = await bantuan.guru();
           final lama = await endpoints.asesmen.buatToken(g, siti.id!);
           await endpoints.asesmen.buatToken(g, siti.id!);
 
@@ -140,10 +112,10 @@ void main() {
         );
         await expectLater(
           () async => endpoints.asesmen.buatToken(
-            await sebagai('guru.lain', 'rahasia123'),
+            await bantuan.sebagai('guru.lain', 'rahasia123'),
             siti.id!,
           ),
-          galat('ERR_TIDAK_BERHAK', 403),
+          melemparGalat('ERR_TIDAK_BERHAK', 403),
         );
       });
     });
@@ -153,15 +125,15 @@ void main() {
         '5 kali salah token → terkunci (429) walau token ke-6 benar',
         () async {
           final token = await endpoints.asesmen.buatToken(
-            await guru(),
+            await bantuan.guru(),
             siti.id!,
           );
           final salah = token.token == '0000' ? '1111' : '0000';
-          final p = await perangkat3A();
+          final p = await bantuan.perangkat3A();
           for (var i = 0; i < 5; i++) {
             await expectLater(
               () => endpoints.asesmen.masukSesi(p, salah),
-              galat('ERR_PREREQUISITE_NOT_MET', 422),
+              melemparGalat('ERR_PREREQUISITE_NOT_MET', 422),
             );
           }
 
@@ -185,8 +157,11 @@ void main() {
 
     group('kirimJawaban dan tinjauanSesi', () {
       test('jawaban dikirim → DIKIRIM; guru melihat skor per bab', () async {
-        final token = await endpoints.asesmen.buatToken(await guru(), siti.id!);
-        final p = await perangkat3A();
+        final token = await endpoints.asesmen.buatToken(
+          await bantuan.guru(),
+          siti.id!,
+        );
+        final p = await bantuan.perangkat3A();
         final masuk = await endpoints.asesmen.masukSesi(p, token.token);
         final kunci = {
           for (final s in await Soal.db.find(
@@ -213,7 +188,7 @@ void main() {
         expect(tersimpan.waktuDikirim, isNotNull);
 
         final tinjauan = await endpoints.asesmen.tinjauanSesi(
-          await guru(),
+          await bantuan.guru(),
           token.idSesi,
         );
         expect(tinjauan.statusSesi, 'DIKIRIM');
@@ -231,10 +206,10 @@ void main() {
         'jawaban telat untuk sesi DIKERJAKAN tetap diterima → DIKIRIM',
         () async {
           final token = await endpoints.asesmen.buatToken(
-            await guru(),
+            await bantuan.guru(),
             siti.id!,
           );
-          final p = await perangkat3A();
+          final p = await bantuan.perangkat3A();
           final masuk = await endpoints.asesmen.masukSesi(p, token.token);
           final dibuka = await sesi(token.idSesi);
           await SesiAsesmenUlang.db.updateRow(
@@ -248,7 +223,7 @@ void main() {
 
           // Guru memantau sesudah batas token: sesi tetap DIKERJAKAN.
           final dipantau = await endpoints.asesmen.tinjauanSesi(
-            await guru(),
+            await bantuan.guru(),
             token.idSesi,
           );
           expect(dipantau.statusSesi, 'DIKERJAKAN');
@@ -262,20 +237,23 @@ void main() {
       );
 
       test('jawaban untuk sesi yang belum dimasuki → 422', () async {
-        final token = await endpoints.asesmen.buatToken(await guru(), siti.id!);
+        final token = await endpoints.asesmen.buatToken(
+          await bantuan.guru(),
+          siti.id!,
+        );
 
         await expectLater(
           () async => endpoints.asesmen.kirimJawaban(
-            await perangkat3A(),
+            await bantuan.perangkat3A(),
             token.idSesi,
             [],
           ),
-          galat('ERR_PREREQUISITE_NOT_MET', 422),
+          melemparGalat('ERR_PREREQUISITE_NOT_MET', 422),
         );
       });
 
       test('tinjauan sesi yang masih MENUNGGU: status tanpa skor', () async {
-        final g = await guru();
+        final g = await bantuan.guru();
         final token = await endpoints.asesmen.buatToken(g, siti.id!);
 
         final tinjauan = await endpoints.asesmen.tinjauanSesi(g, token.idSesi);
@@ -287,13 +265,16 @@ void main() {
 
     group('peran (REQ-F07, AT-9)', () {
       test('wali dan TBM memanggil endpoint asesmen → 403', () async {
-        final token = await endpoints.asesmen.buatToken(await guru(), siti.id!);
+        final token = await endpoints.asesmen.buatToken(
+          await bantuan.guru(),
+          siti.id!,
+        );
         for (final (u, s) in [
           ('wali_slamet', 'Wali123!'),
           ('relawan_tbm', 'Tbm1234!'),
         ]) {
-          final b = await sebagai(u, s);
-          final ditolak = galat('ERR_UNAUTHORIZED_ROLE', 403);
+          final b = await bantuan.sebagai(u, s);
+          final ditolak = melemparGalat('ERR_UNAUTHORIZED_ROLE', 403);
           await expectLater(
             () => endpoints.asesmen.buatToken(b, siti.id!),
             ditolak,
@@ -317,11 +298,11 @@ void main() {
         'Perangkat Kelas tidak bisa membaca skor atau membuat token → 403',
         () async {
           final token = await endpoints.asesmen.buatToken(
-            await guru(),
+            await bantuan.guru(),
             siti.id!,
           );
-          final p = await perangkat3A();
-          final ditolak = galat('ERR_UNAUTHORIZED_ROLE', 403);
+          final p = await bantuan.perangkat3A();
+          final ditolak = melemparGalat('ERR_UNAUTHORIZED_ROLE', 403);
 
           await expectLater(
             () => endpoints.asesmen.tinjauanSesi(p, token.idSesi),
