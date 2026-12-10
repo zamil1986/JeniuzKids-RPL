@@ -12,3 +12,10 @@ materiPaket:
   - paketOffline:
   - audioSoal:
   - ilustrasiSoal:
+rombelPdp:
+  - daftarRombel:
+  - buatRombel:
+  - buatPerangkatKelas:
+  - daftarSiswa:
+  - daftarkanSiswa:
+  - ubahStatusKeanggotaan:

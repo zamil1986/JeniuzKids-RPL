@@ -14,14 +14,21 @@
 import 'dart:async' as _ida;
 import 'dart:io' as _idi;
 import 'dart:typed_data' as _idt;
+import 'package:jeniuzkids_server/src/generated/data_siswa_baru.dart'
+    as _igsxulbv;
 import 'package:jeniuzkids_server/src/generated/hasil_login.dart' as _i3otcdiw;
+import 'package:jeniuzkids_server/src/generated/hasil_pendaftaran_siswa.dart'
+    as _iv2wu0vp;
 import 'package:jeniuzkids_server/src/generated/jawaban_sesi.dart' as _iig152yn;
 import 'package:jeniuzkids_server/src/generated/paket_offline.dart'
     as _igprpcu9;
 import 'package:jeniuzkids_server/src/generated/profil_anak_perangkat.dart'
     as _igcxhurn;
+import 'package:jeniuzkids_server/src/generated/ringkasan_rombel.dart'
+    as _iwj8vu2v;
 import 'package:jeniuzkids_server/src/generated/sesi_asesmen_masuk.dart'
     as _i4ov60hc;
+import 'package:jeniuzkids_server/src/generated/siswa_rombel.dart' as _i5h7cg4o;
 import 'package:jeniuzkids_server/src/generated/tinjauan_sesi_asesmen.dart'
     as _i9uo6u2r;
 import 'package:jeniuzkids_server/src/generated/token_sesi_asesmen.dart'
@@ -170,6 +177,8 @@ class TestEndpoints {
   late final _AsesmenEndpoint asesmen;
 
   late final _MateriPaketEndpoint materiPaket;
+
+  late final _RombelPdpEndpoint rombelPdp;
 }
 
 class _InternalTestEndpoints extends TestEndpoints
@@ -192,6 +201,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     materiPaket = _MateriPaketEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    rombelPdp = _RombelPdpEndpoint(
       endpoints,
       serializationManager,
     );
@@ -563,6 +576,222 @@ class _MateriPaketEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_idt.ByteData>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _RombelPdpEndpoint {
+  _RombelPdpEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<List<_iwj8vu2v.RingkasanRombel>> daftarRombel(
+    _ist.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'rombelPdp',
+            method: 'daftarRombel',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'rombelPdp',
+          methodName: 'daftarRombel',
+          parameters: _ist.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_iwj8vu2v.RingkasanRombel>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_iwj8vu2v.RingkasanRombel> buatRombel(
+    _ist.TestSessionBuilder sessionBuilder,
+    String namaRombel,
+    int tingkatKelas,
+    String tahunAjaran,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'rombelPdp',
+            method: 'buatRombel',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'rombelPdp',
+          methodName: 'buatRombel',
+          parameters: _ist.testObjectToJson({
+            'namaRombel': namaRombel,
+            'tingkatKelas': tingkatKelas,
+            'tahunAjaran': tahunAjaran,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iwj8vu2v.RingkasanRombel>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<String> buatPerangkatKelas(
+    _ist.TestSessionBuilder sessionBuilder,
+    _is.UuidValue idRombel,
+    String username,
+    String kataSandi,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'rombelPdp',
+            method: 'buatPerangkatKelas',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'rombelPdp',
+          methodName: 'buatPerangkatKelas',
+          parameters: _ist.testObjectToJson({
+            'idRombel': idRombel,
+            'username': username,
+            'kataSandi': kataSandi,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<String>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<List<_i5h7cg4o.SiswaRombel>> daftarSiswa(
+    _ist.TestSessionBuilder sessionBuilder,
+    _is.UuidValue idRombel,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'rombelPdp',
+            method: 'daftarSiswa',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'rombelPdp',
+          methodName: 'daftarSiswa',
+          parameters: _ist.testObjectToJson({'idRombel': idRombel}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_i5h7cg4o.SiswaRombel>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_iv2wu0vp.HasilPendaftaranSiswa> daftarkanSiswa(
+    _ist.TestSessionBuilder sessionBuilder,
+    _is.UuidValue idRombel,
+    _igsxulbv.DataSiswaBaru data,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'rombelPdp',
+            method: 'daftarkanSiswa',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'rombelPdp',
+          methodName: 'daftarkanSiswa',
+          parameters: _ist.testObjectToJson({
+            'idRombel': idRombel,
+            'data': data,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iv2wu0vp.HasilPendaftaranSiswa>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i5h7cg4o.SiswaRombel> ubahStatusKeanggotaan(
+    _ist.TestSessionBuilder sessionBuilder,
+    _is.UuidValue idSiswa,
+    String status,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'rombelPdp',
+            method: 'ubahStatusKeanggotaan',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'rombelPdp',
+          methodName: 'ubahStatusKeanggotaan',
+          parameters: _ist.testObjectToJson({
+            'idSiswa': idSiswa,
+            'status': status,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i5h7cg4o.SiswaRombel>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
