@@ -22,3 +22,7 @@ Rujukan: PRD §8 `pelaporan.raporSiswa`, §9 Layar 2 (tab rapor); REQ-F10 (versi
 ## Kriteria penerimaan
 - [ ] AT-9: wali meminta rapor anak lain → 403; Perangkat Kelas → 403.
 - [ ] Rapor tidak memuat peringkat maupun perbandingan dengan siswa lain.
+
+## Comments
+
+- (dari tiket 40) Tambahkan uji Perangkat Kelas → 403 untuk endpoint di tiket ini (bagian AT-9); tiket 40 hanya mengujinya lewat `tinjauanSesi` dan `buatToken`.

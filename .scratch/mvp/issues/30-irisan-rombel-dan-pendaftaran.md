@@ -27,3 +27,7 @@ Rujukan: PRD §5.1, §5.11 (bagian guru), §8 `rombelPdp.*`, §9 Layar 3; REQ-F0
 - [ ] Setiap perubahan status keanggotaan menambah tepat satu baris `jejak_perubahan` berisi guru dan waktu; bila perubahan gagal, tidak ada baris yang ditambah.
 - [ ] Guru rombel lain → 403.
 - [ ] Siswa Kelas III bisa berada di Level 1 (REQ-D01, dibuktikan dengan data seed).
+
+## Comments
+
+- (dari tiket 40) Tambahkan uji Perangkat Kelas → 403 untuk endpoint di tiket ini (bagian AT-9); tiket 40 hanya mengujinya lewat `tinjauanSesi` dan `buatToken`.
