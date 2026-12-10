@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart' hide isNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jeniuzkids_client/jeniuzkids_client.dart';
 import 'package:jeniuzkids_domain/jeniuzkids_domain.dart';
 import 'package:jeniuzkids_mobile/data/basis_data.dart';
 
@@ -10,7 +11,7 @@ void main() {
   setUp(() => db = JeniuzKidsOfflineDb(NativeDatabase.memory()));
   tearDown(() => db.close());
 
-  test('skema berisi tiga tabel PRD §4.1', () async {
+  test('skema berisi empat tabel PRD §4.1', () async {
     final tabel = await db
         .customSelect(
           "SELECT name FROM sqlite_master WHERE type = 'table' "
@@ -19,22 +20,39 @@ void main() {
         .map((b) => b.read<String>('name'))
         .get();
 
-    expect(tabel, ['antrean_latihan', 'paket_level', 'profil_anak']);
+    expect(
+      tabel,
+      ['antrean_latihan', 'paket_level', 'pin_gagal', 'profil_anak'],
+    );
   });
 
   test('profil_anak bisa ditulis dan dibaca', () async {
     final disinkron = DateTime.utc(2026, 10, 20, 12);
     await db.into(db.profilAnak).insert(
           ProfilAnakCompanion.insert(
+            idPendamping: 'p1',
             idSiswa: 'a1111111-2222-3333-4444-555555555555',
             namaPanggilan: 'Budi',
             namaRombel: 'Kelas I-A',
             levelAktif: const Value(Level.level1),
             statusBelajar: StatusBelajar.berlatih,
+            persentaseProgres: 80,
             pinHash: 'ab' * 32,
             pinSalt: 'cd' * 16,
+            statusPersetujuan: StatusPersetujuan.disetujui,
             izinBerbagiTbm: true,
-            statusBab: '[{"id_bab":"b1","skor_bab":90.0,"is_tuntas":true}]',
+            statusBab: [
+              StatusBabProfil(
+                idBab: UuidValue.fromString(
+                  'b1000000-0000-4000-8000-000000000004',
+                ),
+                skorBab: 80,
+                skorAsesmenTerakhir: 33.33,
+                isTuntas: false,
+                wajibUlangRemedial: true,
+                waktuRemedialDitetapkan: DateTime.utc(2026, 10, 13, 8, 30),
+              ),
+            ],
             lastSyncedAt: Value(disinkron),
           ),
         );
@@ -46,21 +64,26 @@ void main() {
     expect(profil.levelAktif, Level.level1);
     expect(profil.statusBelajar, StatusBelajar.berlatih);
     expect(profil.izinBerbagiTbm, isTrue);
-    expect(profil.statusBab, contains('"is_tuntas":true'));
+    final bab = profil.statusBab.single;
+    expect(bab.skorAsesmenTerakhir, 33.33);
+    expect(bab.waktuRemedialDitetapkan, DateTime.utc(2026, 10, 13, 8, 30));
     expect(profil.lastSyncedAt!.toUtc(), disinkron);
   });
 
   test('profil_anak menyimpan kode domain apa adanya', () async {
     await db.into(db.profilAnak).insert(
           ProfilAnakCompanion.insert(
+            idPendamping: 'p1',
             idSiswa: 's1',
             namaPanggilan: 'Sari',
             namaRombel: 'Kelas II-B',
             statusBelajar: StatusBelajar.belumAsesmenAwal,
+            persentaseProgres: 0,
             pinHash: 'ab',
             pinSalt: 'cd',
+            statusPersetujuan: StatusPersetujuan.menunggu,
             izinBerbagiTbm: false,
-            statusBab: '[]',
+            statusBab: const [],
           ),
         );
 

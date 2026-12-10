@@ -11,9 +11,13 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _ida;
+import 'dart:typed_data' as _idt;
 import 'package:http/http.dart' as _i85jenna;
 import 'package:jeniuzkids_client/src/protocol/hasil_login.dart' as _ija2pwx8;
 import 'package:jeniuzkids_client/src/protocol/jawaban_sesi.dart' as _ihakhsw2;
+import 'package:jeniuzkids_client/src/protocol/paket_offline.dart' as _i1vzivv8;
+import 'package:jeniuzkids_client/src/protocol/profil_anak_perangkat.dart'
+    as _igiyhrhp;
 import 'package:jeniuzkids_client/src/protocol/sesi_asesmen_masuk.dart'
     as _i696a66a;
 import 'package:jeniuzkids_client/src/protocol/tinjauan_sesi_asesmen.dart'
@@ -136,6 +140,63 @@ class EndpointAsesmen extends _isc.EndpointRef {
   );
 }
 
+/// Kelompok endpoint `materiPaket` (PRD §8). Peran diperiksa di setiap method
+/// lewat `identitasPengguna`.
+/// {@category Endpoint}
+class EndpointMateriPaket extends _isc.EndpointRef {
+  EndpointMateriPaket(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'materiPaket';
+
+  /// Wali, Relawan TBM: Profil Anak yang berhak di HP ini.
+  _ida.Future<List<_igiyhrhp.ProfilAnakPerangkat>> profilAnakPerangkat() =>
+      caller.callServerEndpoint<List<_igiyhrhp.ProfilAnakPerangkat>>(
+        'materiPaket',
+        'profilAnakPerangkat',
+        {},
+      );
+
+  /// Wali, Relawan TBM: bab dan soal latihan satu level.
+  _ida.Future<_i1vzivv8.PaketOffline> paketOffline(
+    String idLevel,
+    _isc.UuidValue idSiswa,
+  ) => caller.callServerEndpoint<_i1vzivv8.PaketOffline>(
+    'materiPaket',
+    'paketOffline',
+    {
+      'idLevel': idLevel,
+      'idSiswa': idSiswa,
+    },
+  );
+
+  /// Wali, Relawan TBM: berkas audio satu soal latihan.
+  _ida.Future<_idt.ByteData> audioSoal(
+    _isc.UuidValue idSiswa,
+    _isc.UuidValue idSoal,
+  ) => caller.callServerEndpoint<_idt.ByteData>(
+    'materiPaket',
+    'audioSoal',
+    {
+      'idSiswa': idSiswa,
+      'idSoal': idSoal,
+    },
+  );
+
+  /// Wali, Relawan TBM: berkas ilustrasi satu soal latihan.
+  _ida.Future<_idt.ByteData> ilustrasiSoal(
+    _isc.UuidValue idSiswa,
+    _isc.UuidValue idSoal,
+  ) => caller.callServerEndpoint<_idt.ByteData>(
+    'materiPaket',
+    'ilustrasiSoal',
+    {
+      'idSiswa': idSiswa,
+      'idSoal': idSoal,
+    },
+  );
+}
+
 class Modules {
   Modules(Client client) : _client = client;
 
@@ -179,6 +240,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointAsesmen asesmen = EndpointAsesmen(this);
 
+  late final EndpointMateriPaket materiPaket = EndpointMateriPaket(this);
+
   late final Modules modules = Modules(this);
 
   @override
@@ -186,6 +249,7 @@ class Client extends _isc.ServerpodClientShared {
     'akun': akun,
     'refreshJwtTokens': refreshJwtTokens,
     'asesmen': asesmen,
+    'materiPaket': materiPaket,
   };
 
   @override

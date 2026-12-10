@@ -17,6 +17,7 @@ import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
 import '../akun/akun_endpoint.dart' as _inn83cfx;
 import '../akun/refresh_jwt_tokens_endpoint.dart' as _i61cw6r9;
 import '../asesmen/asesmen_endpoint.dart' as _i4mq37vz;
+import '../materi/materi_paket_endpoint.dart' as _i8peyuwi;
 
 class Endpoints extends _is.EndpointDispatch {
   @override
@@ -45,6 +46,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'asesmen',
+          null,
+        ),
+      'materiPaket': _i8peyuwi.MateriPaketEndpoint()
+        ..initialize(
+          server,
+          'materiPaket',
           null,
         ),
     };
@@ -190,6 +197,101 @@ class Endpoints extends _is.EndpointDispatch {
                     session,
                     params['idSesi'],
                   ),
+        ),
+      },
+    );
+    connectors['materiPaket'] = _is.EndpointConnector(
+      name: 'materiPaket',
+      endpoint: endpoints['materiPaket']!,
+      methodConnectors: {
+        'profilAnakPerangkat': _is.MethodConnector(
+          name: 'profilAnakPerangkat',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['materiPaket'] as _i8peyuwi.MateriPaketEndpoint)
+                      .profilAnakPerangkat(session),
+        ),
+        'paketOffline': _is.MethodConnector(
+          name: 'paketOffline',
+          params: {
+            'idLevel': _is.ParameterDescription(
+              name: 'idLevel',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'idSiswa': _is.ParameterDescription(
+              name: 'idSiswa',
+              type: _is.getType<_is.UuidValue>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['materiPaket'] as _i8peyuwi.MateriPaketEndpoint)
+                      .paketOffline(
+                        session,
+                        params['idLevel'],
+                        params['idSiswa'],
+                      ),
+        ),
+        'audioSoal': _is.MethodConnector(
+          name: 'audioSoal',
+          params: {
+            'idSiswa': _is.ParameterDescription(
+              name: 'idSiswa',
+              type: _is.getType<_is.UuidValue>(),
+              nullable: false,
+            ),
+            'idSoal': _is.ParameterDescription(
+              name: 'idSoal',
+              type: _is.getType<_is.UuidValue>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['materiPaket'] as _i8peyuwi.MateriPaketEndpoint)
+                      .audioSoal(
+                        session,
+                        params['idSiswa'],
+                        params['idSoal'],
+                      ),
+        ),
+        'ilustrasiSoal': _is.MethodConnector(
+          name: 'ilustrasiSoal',
+          params: {
+            'idSiswa': _is.ParameterDescription(
+              name: 'idSiswa',
+              type: _is.getType<_is.UuidValue>(),
+              nullable: false,
+            ),
+            'idSoal': _is.ParameterDescription(
+              name: 'idSoal',
+              type: _is.getType<_is.UuidValue>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['materiPaket'] as _i8peyuwi.MateriPaketEndpoint)
+                      .ilustrasiSoal(
+                        session,
+                        params['idSiswa'],
+                        params['idSoal'],
+                      ),
         ),
       },
     );

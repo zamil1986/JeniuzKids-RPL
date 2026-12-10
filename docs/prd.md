@@ -79,9 +79,11 @@ Detailnya ada di [ADR-0008](adr/0008-flutter-serverpod-semua-dart.md). Prinsip r
   - **JeniuzKids Sekolah:** pengalih Guru Kelas / Kepala Sekolah dan tombol **Reset Data Demo**.
 
 ### 4.1 Penyimpanan lokal (drift `jeniuzkids_offline_db`)
-- `profil_anak`: id_siswa, nama_panggilan, nama_rombel, level_aktif, status_belajar, pin_hash, pin_salt, izin_berbagi_tbm, status_bab[] (salinan dari server), last_synced_at.
-- `paket_level`: per level, berisi bab, soal, ilustrasi, dan file audio soal. Dipakai bersama oleh semua profil di level yang sama.
-- `antrean_latihan`: id_percobaan_lokal (UUID v4), id_siswa, id_bab, id_pendamping, skor, waktu_kerja_asli, status (`TERTUNDA` | `DITERIMA`).
+- `profil_anak`: id_pendamping, id_siswa, nama_panggilan, nama_rombel, level_aktif, status_belajar, persentase_progres, pin_hash, pin_salt, status_persetujuan, izin_berbagi_tbm, status_bab[] (salinan dari server), ukuran_paket_kb, last_synced_at, dicabut_pada. Profil terpisah per akun pendamping, karena satu HP Bersama bisa dipakai akun wali dan akun TBM.
+  - Saat HP memperbarui profil, profil yang tidak lagi dikembalikan server dihapus beserta antreannya. Bila masih ada antrean tertunda, profil itu hanya disembunyikan (`dicabut_pada` terisi), lalu dihapus setelah antreannya dikirim (§5.8).
+- `paket_level`: per level, berisi bab, soal, ilustrasi, dan file audio soal. Dipakai bersama oleh semua profil di level yang sama. Paket baru menggantikan paket lama hanya setelah semua berkasnya lengkap.
+- `antrean_latihan`: id_percobaan_lokal (UUID v4), id_siswa, id_bab, id_pendamping, skor, waktu_kerja_asli, status (`TERTUNDA` | `DITERIMA` | `DITOLAK`), kode_tolak. Item `DITOLAK` (dari `ditolak[]`, §8.1) tetap disimpan, tetapi tidak dikirim ulang dan tidak dihitung di banner.
+- `pin_gagal`: id_siswa, waktu. Menjaga jeda PIN (§5.10) tetap berlaku setelah aplikasi ditutup.
 - Progres yang tampil di HP dihitung oleh `packages/domain` dari salinan status bab ditambah antrean tertunda. Angka di HP adalah **perkiraan**, sedangkan angka resmi berasal dari server.
 
 ## 5. Aturan Bisnis
@@ -463,8 +465,9 @@ Contoh di §8.1–§8.2 memakai nama field PRD (snake_case). Di model Serverpod 
 | `rombelPdp.siswaBinaanTbm()` | JeniuzKids | TBM | Atribut minimal (§5.9) |
 | `rombelPdp.anonimkanSiswa(idSiswa, konfirmasiNama)` | Sekolah | kepsek | Tidak bisa dibatalkan; catat Jejak Perubahan `ANONIMISASI` |
 | `materiPaket.simpanBab`, `materiPaket.simpanSoal` | Sekolah | guru | Validasi §5.13; ukuran paket dihitung server |
-| `materiPaket.profilAnakPerangkat()` | JeniuzKids | wali, TBM | Profil yang berhak di HP ini (termasuk `pin_hash`, `pin_salt`, status bab) |
-| `materiPaket.paketOffline(idLevel, idSiswa)` | JeniuzKids | wali, TBM | Paket + file audio; 422 bila belum asesmen awal; 403 bila level di atas level aktif |
+| `materiPaket.profilAnakPerangkat()` | JeniuzKids | wali, TBM | Profil siswa `AKTIF` yang berhak di HP ini (termasuk `pin_hash`, `pin_salt`, status persetujuan, progres, status bab level aktif, dan perkiraan ukuran paket) |
+| `materiPaket.paketOffline(idLevel, idSiswa)` | JeniuzKids | wali, TBM | Bab dan soal latihan (dengan kunci, tanpa soal asesmen ulang) serta nama berkasnya; 422 bila belum asesmen awal; 403 bila level di atas level aktif |
+| `materiPaket.audioSoal(idSiswa, idSoal)`, `materiPaket.ilustrasiSoal(idSiswa, idSoal)` | JeniuzKids | wali, TBM | Isi satu berkas paket. Syaratnya sama dengan `paketOffline`; soal selain soal latihan → 403 |
 | `sinkronisasi.kirimLatihanBatch(batch)` | JeniuzKids | wali, TBM | Lihat §8.1 |
 | `asesmen.sahkanAsesmenAwal(idSiswa, …)` | Sekolah | guru | Observasi, jawaban diagnostik, level dipilih, catatan, waktu_mulai |
 | `asesmen.buatToken(idSiswa)` | Sekolah | guru | → `{id_sesi, token, kedaluwarsa_pada}`; 422 bila tidak `SIAP_ASESMEN_ULANG` |

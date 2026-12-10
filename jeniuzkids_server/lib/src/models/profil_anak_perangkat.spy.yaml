@@ -1,0 +1,21 @@
+# Satu Profil Anak untuk HP pendamping yang berhak, hasil
+# materiPaket.profilAnakPerangkat (PRD §8). Tanpa nama lengkap, NISN, tanggal
+# lahir, dan data wali.
+class: ProfilAnakPerangkat
+fields:
+  idSiswa: UuidValue
+  namaPanggilan: String
+  namaRombel: String
+  ### `Level.kode`; kosong sampai asesmen awal disahkan.
+  idLevelAktif: String?
+  statusBelajar: String
+  persentaseProgres: double
+  pinHash: String
+  pinSalt: String
+  statusPersetujuan: String
+  izinBerbagiTbm: bool
+  ### Status bab di level aktif. Bab tanpa baris tidak dikirim.
+  statusBab: List<StatusBabProfil>
+  ### Perkiraan ukuran Paket Offline level aktif, untuk ditampilkan sebelum
+  ### diunduh. Kosong bila belum ada level atau babnya.
+  ukuranPaketKb: int?

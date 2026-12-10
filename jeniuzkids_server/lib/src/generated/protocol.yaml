@@ -7,3 +7,8 @@ asesmen:
   - masukSesi:
   - kirimJawaban:
   - tinjauanSesi:
+materiPaket:
+  - profilAnakPerangkat:
+  - paketOffline:
+  - audioSoal:
+  - ilustrasiSoal:

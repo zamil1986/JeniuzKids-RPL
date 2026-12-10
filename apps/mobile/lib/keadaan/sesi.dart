@@ -11,12 +11,16 @@ import 'klien.dart';
 
 class Sesi {
   const Sesi({
+    required this.idPengguna,
     required this.peran,
     required this.namaLengkap,
     required this.username,
     this.idRombelPerangkat,
   });
 
+  /// Id akun di server. Untuk wali dan Relawan TBM, inilah `id_pendamping` di
+  /// `profil_anak` dan `antrean_latihan`.
+  final String idPengguna;
   final Peran peran;
   final String namaLengkap;
 
@@ -27,18 +31,26 @@ class Sesi {
   final String? idRombelPerangkat;
 
   Map<String, dynamic> keJson() => {
+        'idPengguna': idPengguna,
         'peran': peran.kode,
         'namaLengkap': namaLengkap,
         'username': username,
         'idRombelPerangkat': idRombelPerangkat,
       };
 
-  static Sesi dariJson(Map<String, dynamic> json) => Sesi(
-        peran: Peran.dariKode(json['peran'] as String),
-        namaLengkap: json['namaLengkap'] as String,
-        username: json['username'] as String,
-        idRombelPerangkat: json['idRombelPerangkat'] as String?,
-      );
+  /// `null` untuk sesi yang disimpan sebelum id akun dicatat; pengguna masuk
+  /// sekali lagi.
+  static Sesi? dariJson(Map<String, dynamic> json) {
+    final idPengguna = json['idPengguna'] as String?;
+    if (idPengguna == null) return null;
+    return Sesi(
+      idPengguna: idPengguna,
+      peran: Peran.dariKode(json['peran'] as String),
+      namaLengkap: json['namaLengkap'] as String,
+      username: json['username'] as String,
+      idRombelPerangkat: json['idRombelPerangkat'] as String?,
+    );
+  }
 }
 
 /// Login gagal; [pesan] siap ditampilkan ke pengguna.
@@ -78,6 +90,7 @@ class SesiNotifier extends Notifier<Sesi?> {
       await penyimpanan.simpanGagalSandi(const []);
     }
     final sesi = Sesi(
+      idPengguna: hasil.token.authUserId.toString(),
       peran: peran,
       namaLengkap: hasil.namaLengkap,
       username: username.trim(),

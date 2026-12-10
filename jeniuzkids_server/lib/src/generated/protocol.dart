@@ -12,10 +12,13 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:jeniuzkids_server/src/generated/jawaban_sesi.dart' as _iig152yn;
+import 'package:jeniuzkids_server/src/generated/profil_anak_perangkat.dart'
+    as _igcxhurn;
 import 'package:serverpod/protocol.dart' as _isp;
 import 'package:serverpod/serverpod.dart' as _is;
 import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _iacs;
+import 'bab_paket.dart' as _ie5ah0za;
 import 'galat_jeniuzkids.dart' as _il5xf3vz;
 import 'hasil_login.dart' as _i8ygdml8;
 import 'jawaban_sesi.dart' as _ik4bshbc;
@@ -23,8 +26,10 @@ import 'jejak_perubahan.dart' as _i25hr5gz;
 import 'level_pembelajaran.dart' as _iyivjlai;
 import 'login_gagal.dart' as _irql0dai;
 import 'materi_bab.dart' as _i3hf9ts8;
+import 'paket_offline.dart' as _iym0fnj5;
 import 'pengguna.dart' as _ih72qjt8;
 import 'persetujuan_wali.dart' as _iyznchs6;
+import 'profil_anak_perangkat.dart' as _i01r05e6;
 import 'riwayat_asesmen.dart' as _ih6po2fq;
 import 'riwayat_latihan.dart' as _iiobrg3q;
 import 'rombel.dart' as _iqc9upb4;
@@ -34,11 +39,13 @@ import 'siswa.dart' as _ijkgezli;
 import 'skor_bab_sesi.dart' as _in9ap628;
 import 'soal.dart' as _icz042aj;
 import 'soal_asesmen_ulang.dart' as _icept1j2;
+import 'soal_paket.dart' as _ij5uctl8;
 import 'status_bab_profil.dart' as _iijpjqfq;
 import 'status_bab_siswa.dart' as _icdt435a;
 import 'tinjauan_sesi_asesmen.dart' as _ikh0uruq;
 import 'token_sesi_asesmen.dart' as _iqceok83;
 import 'token_sesi_gagal.dart' as _iqvubsrb;
+export 'bab_paket.dart';
 export 'galat_jeniuzkids.dart';
 export 'hasil_login.dart';
 export 'jawaban_sesi.dart';
@@ -46,8 +53,10 @@ export 'jejak_perubahan.dart';
 export 'level_pembelajaran.dart';
 export 'login_gagal.dart';
 export 'materi_bab.dart';
+export 'paket_offline.dart';
 export 'pengguna.dart';
 export 'persetujuan_wali.dart';
+export 'profil_anak_perangkat.dart';
 export 'riwayat_asesmen.dart';
 export 'riwayat_latihan.dart';
 export 'rombel.dart';
@@ -57,6 +66,7 @@ export 'siswa.dart';
 export 'skor_bab_sesi.dart';
 export 'soal.dart';
 export 'soal_asesmen_ulang.dart';
+export 'soal_paket.dart';
 export 'status_bab_profil.dart';
 export 'status_bab_siswa.dart';
 export 'tinjauan_sesi_asesmen.dart';
@@ -76,6 +86,7 @@ class Protocol extends _is.DatabaseSerializationManager
       _is.ProtocolDeserialization.cached(
         this,
         types: const [
+          _is.getType<_ie5ah0za.BabPaket>,
           _is.getType<_il5xf3vz.GalatJeniuzKids>,
           _is.getType<_i8ygdml8.HasilLogin>,
           _is.getType<_ik4bshbc.JawabanSesi>,
@@ -83,8 +94,10 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_iyivjlai.LevelPembelajaran>,
           _is.getType<_irql0dai.LoginGagal>,
           _is.getType<_i3hf9ts8.MateriBab>,
+          _is.getType<_iym0fnj5.PaketOffline>,
           _is.getType<_ih72qjt8.Pengguna>,
           _is.getType<_iyznchs6.PersetujuanWali>,
+          _is.getType<_i01r05e6.ProfilAnakPerangkat>,
           _is.getType<_ih6po2fq.RiwayatAsesmen>,
           _is.getType<_iiobrg3q.RiwayatLatihan>,
           _is.getType<_iqc9upb4.Rombel>,
@@ -94,11 +107,13 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_in9ap628.SkorBabSesi>,
           _is.getType<_icz042aj.Soal>,
           _is.getType<_icept1j2.SoalAsesmenUlang>,
+          _is.getType<_ij5uctl8.SoalPaket>,
           _is.getType<_iijpjqfq.StatusBabProfil>,
           _is.getType<_icdt435a.StatusBabSiswa>,
           _is.getType<_ikh0uruq.TinjauanSesiAsesmen>,
           _is.getType<_iqceok83.TokenSesiAsesmen>,
           _is.getType<_iqvubsrb.TokenSesiGagal>,
+          _is.getType<_ie5ah0za.BabPaket?>,
           _is.getType<_il5xf3vz.GalatJeniuzKids?>,
           _is.getType<_i8ygdml8.HasilLogin?>,
           _is.getType<_ik4bshbc.JawabanSesi?>,
@@ -106,8 +121,10 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_iyivjlai.LevelPembelajaran?>,
           _is.getType<_irql0dai.LoginGagal?>,
           _is.getType<_i3hf9ts8.MateriBab?>,
+          _is.getType<_iym0fnj5.PaketOffline?>,
           _is.getType<_ih72qjt8.Pengguna?>,
           _is.getType<_iyznchs6.PersetujuanWali?>,
+          _is.getType<_i01r05e6.ProfilAnakPerangkat?>,
           _is.getType<_ih6po2fq.RiwayatAsesmen?>,
           _is.getType<_iiobrg3q.RiwayatLatihan?>,
           _is.getType<_iqc9upb4.Rombel?>,
@@ -117,11 +134,15 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_in9ap628.SkorBabSesi?>,
           _is.getType<_icz042aj.Soal?>,
           _is.getType<_icept1j2.SoalAsesmenUlang?>,
+          _is.getType<_ij5uctl8.SoalPaket?>,
           _is.getType<_iijpjqfq.StatusBabProfil?>,
           _is.getType<_icdt435a.StatusBabSiswa?>,
           _is.getType<_ikh0uruq.TinjauanSesiAsesmen?>,
           _is.getType<_iqceok83.TokenSesiAsesmen?>,
           _is.getType<_iqvubsrb.TokenSesiGagal?>,
+          _is.getType<List<_ij5uctl8.SoalPaket>>,
+          _is.getType<List<_ie5ah0za.BabPaket>>,
+          _is.getType<List<_iijpjqfq.StatusBabProfil>>,
           _is.getType<Map<String, double>>,
           _is.getType<Map<String, double>?>,
           _is.getType<List<_icept1j2.SoalAsesmenUlang>>,
@@ -129,12 +150,14 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<List<_ik4bshbc.JawabanSesi>?>,
           _is.getType<List<_in9ap628.SkorBabSesi>>,
           _is.getType<List<_iig152yn.JawabanSesi>>,
+          _is.getType<List<_igcxhurn.ProfilAnakPerangkat>>,
         ],
         modules: const [
           _iacs.Protocol.new,
           _isp.Protocol.new,
         ],
         classNames: const [
+          'BabPaket',
           'GalatJeniuzKids',
           'HasilLogin',
           'JawabanSesi',
@@ -142,8 +165,10 @@ class Protocol extends _is.DatabaseSerializationManager
           'LevelPembelajaran',
           'LoginGagal',
           'MateriBab',
+          'PaketOffline',
           'Pengguna',
           'PersetujuanWali',
+          'ProfilAnakPerangkat',
           'RiwayatAsesmen',
           'RiwayatLatihan',
           'Rombel',
@@ -153,6 +178,7 @@ class Protocol extends _is.DatabaseSerializationManager
           'SkorBabSesi',
           'Soal',
           'SoalAsesmenUlang',
+          'SoalPaket',
           'StatusBabProfil',
           'StatusBabSiswa',
           'TinjauanSesiAsesmen',
@@ -1495,6 +1521,9 @@ class Protocol extends _is.DatabaseSerializationManager
       }
     }
 
+    if (t == _ie5ah0za.BabPaket) {
+      return _ie5ah0za.BabPaket.fromJson(data) as T;
+    }
     if (t == _il5xf3vz.GalatJeniuzKids) {
       return _il5xf3vz.GalatJeniuzKids.fromJson(data) as T;
     }
@@ -1516,11 +1545,17 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _i3hf9ts8.MateriBab) {
       return _i3hf9ts8.MateriBab.fromJson(data) as T;
     }
+    if (t == _iym0fnj5.PaketOffline) {
+      return _iym0fnj5.PaketOffline.fromJson(data) as T;
+    }
     if (t == _ih72qjt8.Pengguna) {
       return _ih72qjt8.Pengguna.fromJson(data) as T;
     }
     if (t == _iyznchs6.PersetujuanWali) {
       return _iyznchs6.PersetujuanWali.fromJson(data) as T;
+    }
+    if (t == _i01r05e6.ProfilAnakPerangkat) {
+      return _i01r05e6.ProfilAnakPerangkat.fromJson(data) as T;
     }
     if (t == _ih6po2fq.RiwayatAsesmen) {
       return _ih6po2fq.RiwayatAsesmen.fromJson(data) as T;
@@ -1549,6 +1584,9 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _icept1j2.SoalAsesmenUlang) {
       return _icept1j2.SoalAsesmenUlang.fromJson(data) as T;
     }
+    if (t == _ij5uctl8.SoalPaket) {
+      return _ij5uctl8.SoalPaket.fromJson(data) as T;
+    }
     if (t == _iijpjqfq.StatusBabProfil) {
       return _iijpjqfq.StatusBabProfil.fromJson(data) as T;
     }
@@ -1563,6 +1601,9 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == _iqvubsrb.TokenSesiGagal) {
       return _iqvubsrb.TokenSesiGagal.fromJson(data) as T;
+    }
+    if (t == _is.getType<_ie5ah0za.BabPaket?>()) {
+      return (data != null ? _ie5ah0za.BabPaket.fromJson(data) : null) as T;
     }
     if (t == _is.getType<_il5xf3vz.GalatJeniuzKids?>()) {
       return (data != null ? _il5xf3vz.GalatJeniuzKids.fromJson(data) : null)
@@ -1588,11 +1629,20 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _is.getType<_i3hf9ts8.MateriBab?>()) {
       return (data != null ? _i3hf9ts8.MateriBab.fromJson(data) : null) as T;
     }
+    if (t == _is.getType<_iym0fnj5.PaketOffline?>()) {
+      return (data != null ? _iym0fnj5.PaketOffline.fromJson(data) : null) as T;
+    }
     if (t == _is.getType<_ih72qjt8.Pengguna?>()) {
       return (data != null ? _ih72qjt8.Pengguna.fromJson(data) : null) as T;
     }
     if (t == _is.getType<_iyznchs6.PersetujuanWali?>()) {
       return (data != null ? _iyznchs6.PersetujuanWali.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_i01r05e6.ProfilAnakPerangkat?>()) {
+      return (data != null
+              ? _i01r05e6.ProfilAnakPerangkat.fromJson(data)
+              : null)
           as T;
     }
     if (t == _is.getType<_ih6po2fq.RiwayatAsesmen?>()) {
@@ -1627,6 +1677,9 @@ class Protocol extends _is.DatabaseSerializationManager
       return (data != null ? _icept1j2.SoalAsesmenUlang.fromJson(data) : null)
           as T;
     }
+    if (t == _is.getType<_ij5uctl8.SoalPaket?>()) {
+      return (data != null ? _ij5uctl8.SoalPaket.fromJson(data) : null) as T;
+    }
     if (t == _is.getType<_iijpjqfq.StatusBabProfil?>()) {
       return (data != null ? _iijpjqfq.StatusBabProfil.fromJson(data) : null)
           as T;
@@ -1647,6 +1700,24 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == _is.getType<_iqvubsrb.TokenSesiGagal?>()) {
       return (data != null ? _iqvubsrb.TokenSesiGagal.fromJson(data) : null)
+          as T;
+    }
+    if (t == List<_ij5uctl8.SoalPaket>) {
+      return (data as List)
+              .map((e) => deserialize<_ij5uctl8.SoalPaket>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ie5ah0za.BabPaket>) {
+      return (data as List)
+              .map((e) => deserialize<_ie5ah0za.BabPaket>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_iijpjqfq.StatusBabProfil>) {
+      return (data as List)
+              .map((e) => deserialize<_iijpjqfq.StatusBabProfil>(e))
+              .toList()
           as T;
     }
     if (t == Map<String, double>) {
@@ -1696,6 +1767,12 @@ class Protocol extends _is.DatabaseSerializationManager
               .toList()
           as T;
     }
+    if (t == List<_igcxhurn.ProfilAnakPerangkat>) {
+      return (data as List)
+              .map((e) => deserialize<_igcxhurn.ProfilAnakPerangkat>(e))
+              .toList()
+          as T;
+    }
     final modules = deserializationMetadata.modulesForDeserialization(
       t,
       className: rawDataClassName,
@@ -1711,6 +1788,7 @@ class Protocol extends _is.DatabaseSerializationManager
 
   static String? getClassNameForType(Type type) {
     return switch (type) {
+      _ie5ah0za.BabPaket => 'BabPaket',
       _il5xf3vz.GalatJeniuzKids => 'GalatJeniuzKids',
       _i8ygdml8.HasilLogin => 'HasilLogin',
       _ik4bshbc.JawabanSesi => 'JawabanSesi',
@@ -1718,8 +1796,10 @@ class Protocol extends _is.DatabaseSerializationManager
       _iyivjlai.LevelPembelajaran => 'LevelPembelajaran',
       _irql0dai.LoginGagal => 'LoginGagal',
       _i3hf9ts8.MateriBab => 'MateriBab',
+      _iym0fnj5.PaketOffline => 'PaketOffline',
       _ih72qjt8.Pengguna => 'Pengguna',
       _iyznchs6.PersetujuanWali => 'PersetujuanWali',
+      _i01r05e6.ProfilAnakPerangkat => 'ProfilAnakPerangkat',
       _ih6po2fq.RiwayatAsesmen => 'RiwayatAsesmen',
       _iiobrg3q.RiwayatLatihan => 'RiwayatLatihan',
       _iqc9upb4.Rombel => 'Rombel',
@@ -1729,6 +1809,7 @@ class Protocol extends _is.DatabaseSerializationManager
       _in9ap628.SkorBabSesi => 'SkorBabSesi',
       _icz042aj.Soal => 'Soal',
       _icept1j2.SoalAsesmenUlang => 'SoalAsesmenUlang',
+      _ij5uctl8.SoalPaket => 'SoalPaket',
       _iijpjqfq.StatusBabProfil => 'StatusBabProfil',
       _icdt435a.StatusBabSiswa => 'StatusBabSiswa',
       _ikh0uruq.TinjauanSesiAsesmen => 'TinjauanSesiAsesmen',
@@ -1748,6 +1829,8 @@ class Protocol extends _is.DatabaseSerializationManager
     }
 
     switch (data) {
+      case _ie5ah0za.BabPaket():
+        return 'BabPaket';
       case _il5xf3vz.GalatJeniuzKids():
         return 'GalatJeniuzKids';
       case _i8ygdml8.HasilLogin():
@@ -1762,10 +1845,14 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'LoginGagal';
       case _i3hf9ts8.MateriBab():
         return 'MateriBab';
+      case _iym0fnj5.PaketOffline():
+        return 'PaketOffline';
       case _ih72qjt8.Pengguna():
         return 'Pengguna';
       case _iyznchs6.PersetujuanWali():
         return 'PersetujuanWali';
+      case _i01r05e6.ProfilAnakPerangkat():
+        return 'ProfilAnakPerangkat';
       case _ih6po2fq.RiwayatAsesmen():
         return 'RiwayatAsesmen';
       case _iiobrg3q.RiwayatLatihan():
@@ -1784,6 +1871,8 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'Soal';
       case _icept1j2.SoalAsesmenUlang():
         return 'SoalAsesmenUlang';
+      case _ij5uctl8.SoalPaket():
+        return 'SoalPaket';
       case _iijpjqfq.StatusBabProfil():
         return 'StatusBabProfil';
       case _icdt435a.StatusBabSiswa():
@@ -1814,6 +1903,9 @@ class Protocol extends _is.DatabaseSerializationManager
     if (dataClassName is! String) {
       return super.deserializeByClassName(data);
     }
+    if (dataClassName == 'BabPaket') {
+      return deserialize<_ie5ah0za.BabPaket>(data['data']);
+    }
     if (dataClassName == 'GalatJeniuzKids') {
       return deserialize<_il5xf3vz.GalatJeniuzKids>(data['data']);
     }
@@ -1835,11 +1927,17 @@ class Protocol extends _is.DatabaseSerializationManager
     if (dataClassName == 'MateriBab') {
       return deserialize<_i3hf9ts8.MateriBab>(data['data']);
     }
+    if (dataClassName == 'PaketOffline') {
+      return deserialize<_iym0fnj5.PaketOffline>(data['data']);
+    }
     if (dataClassName == 'Pengguna') {
       return deserialize<_ih72qjt8.Pengguna>(data['data']);
     }
     if (dataClassName == 'PersetujuanWali') {
       return deserialize<_iyznchs6.PersetujuanWali>(data['data']);
+    }
+    if (dataClassName == 'ProfilAnakPerangkat') {
+      return deserialize<_i01r05e6.ProfilAnakPerangkat>(data['data']);
     }
     if (dataClassName == 'RiwayatAsesmen') {
       return deserialize<_ih6po2fq.RiwayatAsesmen>(data['data']);
@@ -1867,6 +1965,9 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (dataClassName == 'SoalAsesmenUlang') {
       return deserialize<_icept1j2.SoalAsesmenUlang>(data['data']);
+    }
+    if (dataClassName == 'SoalPaket') {
+      return deserialize<_ij5uctl8.SoalPaket>(data['data']);
     }
     if (dataClassName == 'StatusBabProfil') {
       return deserialize<_iijpjqfq.StatusBabProfil>(data['data']);
