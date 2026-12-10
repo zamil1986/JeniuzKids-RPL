@@ -1,6 +1,6 @@
 # 28 — Kerangka JeniuzKids Sekolah (`apps/web`) dan login
 
-Status: ready-for-agent
+Status: done (edcc3b0)
 Blocked by: 23, 03
 Fase: F5 JeniuzKids Sekolah · Spec: ../spec.md
 Pemilik (usulan): Nadine Berliana Haty Imany
