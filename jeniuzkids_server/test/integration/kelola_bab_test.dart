@@ -178,7 +178,9 @@ void main() {
       await expectLater(
         endpoints.materiPaket.simpanBab(guru, babUji(), [
           lain.soal.first.copyWith(peruntukanSoal: 'LATIHAN_BAB'),
-          ...soalBabUji().skip(1),
+          // Urutan soal seed acak, jadi jenis soal pertamanya tidak pasti:
+          // sisanya harus sudah memenuhi 40% PEMAHAMAN_ISI sendiri.
+          ...soalBabUji(pemahamanIsi: 5).skip(1),
         ]),
         melemparGalat('ERR_TIDAK_BERHAK', 403),
       );
