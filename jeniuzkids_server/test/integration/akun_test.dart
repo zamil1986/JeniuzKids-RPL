@@ -75,7 +75,14 @@ void main() {
         );
         await expectLater(
           endpoints.akun.login(sessionBuilder, 'bu.sri', 'rahasia123'),
-          throwsA(_galat('ERR_TERLALU_BANYAK_PERCOBAAN', 429)),
+          throwsA(
+            _galat('ERR_TERLALU_BANYAK_PERCOBAAN', 429).having(
+              (g) => g.pesan,
+              'pesan',
+              'Terlalu banyak percobaan masuk. Tunggu 15 menit, '
+                  'lalu coba lagi.',
+            ),
+          ),
         );
       },
     );
@@ -176,6 +183,7 @@ void main() {
   });
 }
 
-Matcher _galat(String kode, int kategori) => isA<GalatJeniuzKids>()
-    .having((g) => g.kode, 'kode', kode)
-    .having((g) => g.kategori, 'kategori', kategori);
+TypeMatcher<GalatJeniuzKids> _galat(String kode, int kategori) =>
+    isA<GalatJeniuzKids>()
+        .having((g) => g.kode, 'kode', kode)
+        .having((g) => g.kategori, 'kategori', kategori);

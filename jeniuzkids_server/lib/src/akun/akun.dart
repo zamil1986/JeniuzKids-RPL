@@ -130,6 +130,9 @@ Future<HasilLogin> login(
   });
   // Galat dilempar sesudah transaksi selesai agar catatan gagal tersimpan.
   final pengguna = switch (hasil) {
+    KodeGalat.terlaluBanyakPercobaan => throw galatTerlaluBanyakPercobaan(
+      pembatas,
+    ),
     KodeGalat kode => throw galatDari(kode),
     Pengguna p => p,
     _ => throw StateError('hasil login tidak dikenal: $hasil'),

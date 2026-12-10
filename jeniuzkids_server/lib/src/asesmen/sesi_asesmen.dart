@@ -203,6 +203,9 @@ Future<SesiAsesmenMasuk> masukSesi(
     );
   });
   return switch (hasil) {
+    KodeGalat.terlaluBanyakPercobaan => throw galatTerlaluBanyakPercobaan(
+      pembatas,
+    ),
     KodeGalat kode => throw galatDari(kode),
     SesiAsesmenMasuk masuk => masuk,
     _ => throw StateError('hasil masukSesi tidak dikenal: $hasil'),

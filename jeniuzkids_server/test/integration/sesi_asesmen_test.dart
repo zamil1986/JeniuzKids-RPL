@@ -256,7 +256,16 @@ void main() {
 
           await expectLater(
             () => endpoints.asesmen.masukSesi(p, token.token),
-            galat('ERR_TERLALU_BANYAK_PERCOBAAN', 429),
+            throwsA(
+              isA<GalatJeniuzKids>()
+                  .having((g) => g.kategori, 'kategori', 429)
+                  .having(
+                    (g) => g.pesan,
+                    'pesan',
+                    'Terlalu banyak token yang salah. Tunggu 1 menit, '
+                        'lalu coba lagi.',
+                  ),
+            ),
           );
           expect((await sesi(token.idSesi)).statusSesi, 'MENUNGGU');
         },
