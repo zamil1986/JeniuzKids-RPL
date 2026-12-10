@@ -302,27 +302,26 @@ Future<TinjauanSesiAsesmen> tinjauanSesi(
     if (jawaban != null &&
         (status == StatusSesi.dikirim || status == StatusSesi.disahkan)) {
       final soal = await _soalAsesmenUlang(session, t, sesi.idLevelDiuji);
-      final skor = skorPerBabSesi(
-        soal: [
-          for (final (bab, s) in soal)
-            (
-              idSoal: s.id!.uuid,
-              idBab: bab.id!.uuid,
-              kunci: s.kunciJawaban,
-            ),
-        ],
-        jawaban: {for (final j in jawaban) j.idSoal.uuid: j.jawaban},
-      );
-      final sudah = <UuidValue>{};
-      for (final (bab, _) in soal) {
-        if (!sudah.add(bab.id!)) continue;
+      final jawabanPerSoal = {
+        for (final j in jawaban) j.idSoal.uuid: j.jawaban,
+      };
+      final babUrut = <UuidValue, MateriBab>{};
+      final kunciPerBab = <UuidValue, Map<String, String>>{};
+      for (final (bab, s) in soal) {
+        babUrut[bab.id!] = bab;
+        (kunciPerBab[bab.id!] ??= {})[s.id!.uuid] = s.kunciJawaban;
+      }
+      for (final bab in babUrut.values) {
         skorPerBab.add(
           SkorBabSesi(
             idBab: bab.id!,
             nomorUrutBab: bab.nomorUrutBab,
             kategoriKompetensi: bab.kategoriKompetensi,
             judulBab: bab.judulBab,
-            skor: skor[bab.id!.uuid]!,
+            skor: skorAsesmenBab(
+              jawaban: jawabanPerSoal,
+              kunci: kunciPerBab[bab.id!]!,
+            ),
           ),
         );
       }

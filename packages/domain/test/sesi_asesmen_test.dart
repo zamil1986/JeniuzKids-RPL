@@ -159,23 +159,4 @@ void main() {
       }
     });
   });
-
-  group('skorPerBabSesi: % benar soal asesmen ulang per bab', () {
-    test(
-      '2 dari 3 benar di bab 1, 0 dari 2 di bab 2, jawaban kosong salah',
-      () {
-        final skor = skorPerBabSesi(
-          soal: const [
-            (idSoal: 's1', idBab: 'b1', kunci: 'A'),
-            (idSoal: 's2', idBab: 'b1', kunci: 'B'),
-            (idSoal: 's3', idBab: 'b1', kunci: 'C'),
-            (idSoal: 's4', idBab: 'b2', kunci: 'A'),
-            (idSoal: 's5', idBab: 'b2', kunci: 'A'),
-          ],
-          jawaban: const {'s1': 'A', 's2': 'B', 's3': 'A', 's4': 'C'},
-        );
-        expect(skor, {'b1': 66.67, 'b2': 0.0});
-      },
-    );
-  });
 }

@@ -25,7 +25,7 @@ Rujukan: PRD §5.6 butir 1–3, §8 `asesmen.buatToken/masukSesi/kirimJawaban/ti
 
 ## Comments
 
-- Aturan sesi ada di `packages/domain/lib/src/sesi_asesmen.dart`: `StatusSesi`, `masaBerlakuTokenSesi` (60 menit), `statusSesiPada` (sesi `MENUNGGU`/`DIKERJAKAN` yang mencapai `kedaluwarsa_pada` → `KEDALUWARSA`), `periksaBuatTokenSesi`, `masukSesiAsesmen`, `kirimJawabanSesi`, dan `skorPerBabSesi` (% benar per bab lewat `skorPercobaan`; soal tanpa jawaban dihitung salah). Tiket 17 boleh memakai atau menggantikan `skorPerBabSesi` untuk "skor per bab dari daftar jawaban".
+- Aturan sesi ada di `packages/domain/lib/src/sesi_asesmen.dart`: `StatusSesi`, `masaBerlakuTokenSesi` (60 menit), `statusSesiPada` (sesi `MENUNGGU`/`DIKERJAKAN` yang mencapai `kedaluwarsa_pada` → `KEDALUWARSA`), `periksaBuatTokenSesi`, `masukSesiAsesmen`, dan `kirimJawabanSesi`. Skor per bab di `tinjauanSesi` memakai `skorAsesmenBab` dari tiket 17 (soal tanpa jawaban dihitung salah).
 - Batas 60 menit berlaku sampai jawaban dikirim: `kirimJawaban` setelah `kedaluwarsa_pada` → 422 dan sesi menjadi `KEDALUWARSA`. Dengan begitu token tidak memegang `uq_token_aktif` selamanya bila perangkat tidak pernah mengirim.
 - Sesi lewat waktu ditandai `KEDALUWARSA` saat dibaca (`buatToken`/`masukSesi` di rombel itu, atau `kirimJawaban`/`tinjauanSesi` untuk sesi itu), tanpa job terjadwal.
 - `buatToken` untuk siswa yang masih punya token `MENUNGGU` menandai token lama `KEDALUWARSA`, sehingga satu siswa paling banyak punya satu token yang belum dipakai. Token dipilih acak (`Random.secure`) di antara angka yang tidak dipakai token aktif rombel, di bawah advisory lock per rombel.

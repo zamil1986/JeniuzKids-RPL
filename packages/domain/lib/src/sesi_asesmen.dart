@@ -6,7 +6,6 @@ library;
 
 import 'hasil_domain.dart';
 import 'kode_galat.dart';
-import 'status_bab.dart';
 import 'tipe_dasar.dart';
 
 /// Token Sesi Asesmen berlaku 60 menit sejak dibuat (PRD §5.6 butir 1).
@@ -86,27 +85,3 @@ HasilDomain<StatusSesi> kirimJawabanSesi(
         StatusSesi.dikerjakan
     ? const Berhasil(StatusSesi.dikirim)
     : _prasyarat;
-
-/// Satu soal asesmen ulang beserta kuncinya, untuk penilaian di server.
-typedef SoalBernilai = ({String idSoal, String idBab, String kunci});
-
-/// Skor per bab sesi asesmen ulang = % benar soal bab itu (PRD §5.6 butir 4),
-/// dibulatkan 2 desimal. Soal tanpa jawaban dihitung salah. Kunci peta hasil
-/// adalah `idBab`, untuk setiap bab yang punya soal di [soal].
-Map<String, double> skorPerBabSesi({
-  required List<SoalBernilai> soal,
-  required Map<String, String> jawaban,
-}) {
-  final jumlah = <String, ({int benar, int total})>{};
-  for (final s in soal) {
-    final lama = jumlah[s.idBab] ?? (benar: 0, total: 0);
-    jumlah[s.idBab] = (
-      benar: lama.benar + (jawaban[s.idSoal] == s.kunci ? 1 : 0),
-      total: lama.total + 1,
-    );
-  }
-  return {
-    for (final MapEntry(key: idBab, value: j) in jumlah.entries)
-      idBab: skorPercobaan(jumlahBenar: j.benar, jumlahSoal: j.total),
-  };
-}
