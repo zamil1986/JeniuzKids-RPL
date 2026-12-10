@@ -1,0 +1,10 @@
+# Satu rombel yang diampu guru pemanggil (rombelPdp.daftarRombel), untuk
+# pemilih rombel dan header "26 / 28 siswa aktif" di Layar 3.
+class: RingkasanRombel
+fields:
+  id: UuidValue
+  namaRombel: String
+  tingkatKelas: int
+  tahunAjaran: String
+  kuotaMaksimal: int
+  jumlahSiswaAktif: int
