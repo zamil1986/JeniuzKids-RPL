@@ -1,0 +1,27 @@
+name: jeniuzkids_web
+description: "JeniuzKids Sekolah: website Flutter untuk Guru Kelas dan Kepala Sekolah. Selalu online."
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.12.2
+  flutter: ">=3.35.0"
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+  jeniuzkids_client: any
+  jeniuzkids_domain: any
+  jeniuzkids_tampilan: any
+  serverpod_auth_core_client: 4.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
