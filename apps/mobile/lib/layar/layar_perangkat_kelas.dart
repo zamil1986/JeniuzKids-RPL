@@ -58,8 +58,9 @@ class LayarPerangkatKelas extends ConsumerWidget {
   }
 }
 
-/// Logout Perangkat Kelas: kata sandi akun diperiksa ke server lebih dulu,
-/// agar anak tidak bisa keluar dari layar asesmen.
+/// Logout Perangkat Kelas: kata sandi akun diperiksa lebih dulu (di HP,
+/// terhadap hash yang disimpan saat login, jadi bisa offline), agar anak
+/// tidak bisa keluar dari layar asesmen.
 class _DialogKeluarBersandi extends ConsumerStatefulWidget {
   const _DialogKeluarBersandi();
 
