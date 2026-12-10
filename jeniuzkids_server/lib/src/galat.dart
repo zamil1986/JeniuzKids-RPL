@@ -68,6 +68,15 @@ String _pesanBawaan(KodeGalat kode) => switch (kode) {
     'Data siswa ini sudah dianonimkan, jadi tidak bisa diubah lagi.',
   KodeGalat.kataSandiTerlaluPendek =>
     'Kata sandi terlalu pendek. Pakai paling sedikit 8 huruf atau angka.',
+  KodeGalat.usernameTerpakai =>
+    'Nama pengguna atau no. HP ini sudah dipakai akun lain. Pakai yang lain.',
+  KodeGalat.nisnGanda =>
+    'NISN ini sudah dipakai siswa lain. Periksa lagi nomornya.',
+  KodeGalat.konfirmasiNamaTidakCocok =>
+    'Nama yang diketik tidak sama dengan nama siswa. Periksa lalu ketik lagi.',
+  KodeGalat.masukanTidakSah =>
+    'Ada isian yang belum benar. Periksa lalu coba lagi.',
+  KodeGalat.modeDemoMati => 'Mode Demo sedang tidak aktif di server ini.',
   KodeGalat.terlaluBanyakPercobaan =>
     'Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.',
 };
