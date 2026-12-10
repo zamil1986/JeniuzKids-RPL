@@ -29,6 +29,19 @@ abstract final class TargetSentuh {
   static const double pendamping = 48;
 }
 
+/// Ukuran `Numpad` (dp). Tiga tombol dan selanya muat di HP selebar 320 dp.
+abstract final class UkuranNumpad {
+  static const double lebarTombol = 88;
+  static const double tinggiTombol = TargetSentuh.anak;
+
+  /// Kotak isian di atas tombol, satu per angka.
+  static const double lebarKotak = 48;
+  static const double tinggiKotak = 56;
+
+  /// Titik pengganti angka saat isian disembunyikan (PIN Profil).
+  static const double titik = 16;
+}
+
 /// Lebar maksimum isi layar pendamping di layar lebar (dp). Di HP isi
 /// memakai lebar penuh dikurangi [Ruang.r4] di kiri-kanan.
 abstract final class LebarIsi {

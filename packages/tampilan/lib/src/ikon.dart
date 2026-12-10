@@ -251,6 +251,38 @@ abstract final class IkonJeniuzKids {
     matchTextDirection: true,
   ); // signOut
 
+  /// Tambah (siswa, bab, soal)
+  static const IconData tambah = IconData(
+    0xe3d4,
+    fontFamily: _bold,
+    fontPackage: _paket,
+    matchTextDirection: true,
+  ); // plus
+
+  /// Ubah isi yang sudah ada
+  static const IconData ubah = IconData(
+    0xe3b4,
+    fontFamily: _bold,
+    fontPackage: _paket,
+    matchTextDirection: true,
+  ); // pencilSimple
+
+  /// Unggah berkas audio atau gambar
+  static const IconData unggah = IconData(
+    0xe4c0,
+    fontFamily: _bold,
+    fontPackage: _paket,
+    matchTextDirection: true,
+  ); // uploadSimple
+
+  /// Kembali ke layar sebelumnya
+  static const IconData kembali = IconData(
+    0xe058,
+    fontFamily: _bold,
+    fontPackage: _paket,
+    matchTextDirection: true,
+  ); // arrowLeft
+
   /// Semua ikon menurut nama domain, untuk galeri dan uji.
   static const Map<String, IconData> semua = {
     'tuntas': tuntas,
@@ -283,5 +315,9 @@ abstract final class IkonJeniuzKids {
     'lanjut': lanjut,
     'centang': centang,
     'keluar': keluar,
+    'tambah': tambah,
+    'ubah': ubah,
+    'unggah': unggah,
+    'kembali': kembali,
   };
 }

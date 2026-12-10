@@ -40,6 +40,10 @@ void main() {
     expect(IkonJeniuzKids.centang.codePoint, 0xe182);
     expect(IkonJeniuzKids.keluar.codePoint, 0xe42a);
     expect(IkonJeniuzKids.keluar.fontFamily, 'PhosphorBold');
+    expect(IkonJeniuzKids.tambah.codePoint, 0xe3d4);
+    expect(IkonJeniuzKids.ubah.codePoint, 0xe3b4);
+    expect(IkonJeniuzKids.unggah.codePoint, 0xe4c0);
+    expect(IkonJeniuzKids.kembali.codePoint, 0xe058);
   });
 
   testWidgets('ikon dapat ditampilkan', (tester) async {
