@@ -16,6 +16,6 @@ Kerangka README berbahasa Indonesia yang ramah pembaca awam. Istilahnya mengikut
 - tempat tautan video demo yang diisi di F7.
 
 ## Kriteria penerimaan
-- [ ] Semua perintah di README benar-benar berjalan di repo hasil tiket 02–07.
-- [ ] Tidak ada data pribadi anggota selain nama dan peran yang sudah ada di PRD.
-- [ ] Tidak memakai "admin", "kelas" (untuk rombel), atau "nilai" (untuk skor).
+- [x] Semua perintah di README benar-benar berjalan di repo hasil tiket 02–07.
+- [x] Tidak ada data pribadi anggota selain nama dan peran yang sudah ada di PRD.
+- [x] Tidak memakai "admin", "kelas" (untuk rombel), atau "nilai" (untuk skor).
