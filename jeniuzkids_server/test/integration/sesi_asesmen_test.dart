@@ -13,7 +13,8 @@ import 'bantuan_auth.dart';
 import 'test_tools/serverpod_test_tools.dart';
 
 /// Token Sesi Asesmen dan sesi asesmen ulang di server (PRD §5.6 butir 1–3,
-/// §8; ADR-0005; REQ-F07; AT-14; tiket 40). Data awal dari seed Jlarem:
+/// §8; ADR-0005; REQ-F07; tiket 40). Kasus AT-14 ada di
+/// `test/acceptance/at14_token_sesi_test.dart`. Data awal dari seed Jlarem:
 /// Siti (Kelas III-A, Level 2) dijadikan `SIAP_ASESMEN_ULANG`, Budi (Kelas
 /// I-A) tetap `BERLATIH`.
 void main() {
@@ -147,97 +148,7 @@ void main() {
       });
     });
 
-    group('masukSesi (AT-14)', () {
-      test(
-        'respons memuat nama panggilan dan soal semua bab level aktif, '
-        'tanpa kunci jawaban; sesi menjadi DIKERJAKAN',
-        () async {
-          final token = await endpoints.asesmen.buatToken(
-            await guru(),
-            siti.id!,
-          );
-
-          final masuk = await endpoints.asesmen.masukSesi(
-            await perangkat3A(),
-            token.token,
-          );
-
-          expect(masuk.idSesi, token.idSesi);
-          expect(masuk.namaPanggilan, 'Siti');
-          final bab = await MateriBab.db.find(
-            db,
-            where: (t) => t.idLevel.equals(siti.idLevelAktif!),
-          );
-          expect(
-            {for (final s in masuk.soal) s.idBab},
-            {for (final b in bab) b.id},
-          );
-          final soalUlang = await Soal.db.find(
-            db,
-            where: (t) =>
-                t.peruntukanSoal.equals('ASESMEN_ULANG') &
-                t.idBab.inSet({for (final b in bab) b.id!}),
-          );
-          expect(masuk.soal, hasLength(soalUlang.length));
-          final json = masuk.toJson().toString();
-          expect(json, isNot(contains('kunci')));
-          expect((await sesi(token.idSesi)).statusSesi, 'DIKERJAKAN');
-        },
-      );
-
-      test('token yang sudah terpakai → 422', () async {
-        final token = await endpoints.asesmen.buatToken(await guru(), siti.id!);
-        final p = await perangkat3A();
-        await endpoints.asesmen.masukSesi(p, token.token);
-
-        await expectLater(
-          () => endpoints.asesmen.masukSesi(p, token.token),
-          galat('ERR_PREREQUISITE_NOT_MET', 422),
-        );
-      });
-
-      test('token kedaluwarsa → 422 dan sesi ditandai KEDALUWARSA', () async {
-        final token = await endpoints.asesmen.buatToken(await guru(), siti.id!);
-        final lama = await sesi(token.idSesi);
-        await SesiAsesmenUlang.db.updateRow(
-          db,
-          lama.copyWith(
-            kedaluwarsaPada: DateTime.now().toUtc().subtract(
-              const Duration(minutes: 1),
-            ),
-          ),
-        );
-        final p = await perangkat3A();
-
-        await expectLater(
-          () => endpoints.asesmen.masukSesi(p, token.token),
-          galat('ERR_PREREQUISITE_NOT_MET', 422),
-        );
-        expect((await sesi(token.idSesi)).statusSesi, 'KEDALUWARSA');
-      });
-
-      test('Perangkat Kelas dari rombel lain → 403', () async {
-        final rombelIA = budi.idRombel;
-        await buatAkun(
-          db,
-          namaLengkap: 'Tablet Kelas I-A',
-          username: 'perangkat_1a',
-          kataSandi: 'Kelas1A!x',
-          peran: Peran.perangkatKelas,
-          idRombelPerangkat: rombelIA,
-        );
-        final token = await endpoints.asesmen.buatToken(await guru(), siti.id!);
-
-        await expectLater(
-          () async => endpoints.asesmen.masukSesi(
-            await sebagai('perangkat_1a', 'Kelas1A!x'),
-            token.token,
-          ),
-          galat('ERR_TIDAK_BERHAK', 403),
-        );
-        expect((await sesi(token.idSesi)).statusSesi, 'MENUNGGU');
-      });
-
+    group('masukSesi', () {
       test(
         '5 kali salah token → terkunci (429) walau token ke-6 benar',
         () async {

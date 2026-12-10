@@ -90,8 +90,9 @@ Future<TokenSesiAsesmen> buatToken(
 ///
 /// - 5 kali gagal → terkunci 60 dtk (429, `PembatasPercobaan
 ///   .tokenPerangkatKelas`), dicatat per perangkat;
-/// - token kedaluwarsa, sudah terpakai, atau tidak dikenal → 422;
-/// - token aktif milik rombel lain → 403.
+/// - token yang tidak aktif di rombel perangkat (kedaluwarsa, sudah
+///   terpakai, atau tidak dikenal) → 422;
+/// - token yang hanya aktif di rombel lain → 403 (AT-14).
 ///
 /// Setiap penolakan selain 429 dihitung sebagai satu kali gagal. Semua
 /// langkah berjalan dalam satu transaksi dengan advisory lock per perangkat,
@@ -138,16 +139,20 @@ Future<SesiAsesmenMasuk> masukSesi(
     }
 
     await _tandaiKedaluwarsa(session, t, idRombel, sekarang);
+    // Hanya token aktif yang dicari: token lama (terpakai atau kedaluwarsa)
+    // berangka sama di rombel ini tidak boleh menutupi token aktif rombel
+    // lain, yang harus 403.
     final sesi = await SesiAsesmenUlang.db.findFirstRow(
       session,
-      where: (s) => s.idRombel.equals(idRombel) & s.token.equals(token),
-      orderBy: (s) => s.kedaluwarsaPada.desc(),
+      where: (s) =>
+          s.idRombel.equals(idRombel) & s.token.equals(token) & _aktif(s),
       transaction: t,
     );
     if (sesi == null) {
       final diRombelLain = await SesiAsesmenUlang.db.findFirstRow(
         session,
-        where: (s) => s.token.equals(token) & _aktif(s),
+        where: (s) =>
+            s.idRombel.notEquals(idRombel) & s.token.equals(token) & _aktif(s),
         transaction: t,
       );
       return gagal(
