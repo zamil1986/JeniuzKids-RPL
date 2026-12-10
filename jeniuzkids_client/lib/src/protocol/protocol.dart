@@ -31,6 +31,7 @@ import 'siswa.dart' as _ijkgezli;
 import 'skor_bab_sesi.dart' as _in9ap628;
 import 'soal.dart' as _icz042aj;
 import 'soal_asesmen_ulang.dart' as _icept1j2;
+import 'status_bab_profil.dart' as _iijpjqfq;
 import 'status_bab_siswa.dart' as _icdt435a;
 import 'tinjauan_sesi_asesmen.dart' as _ikh0uruq;
 import 'token_sesi_asesmen.dart' as _iqceok83;
@@ -50,6 +51,7 @@ export 'siswa.dart';
 export 'skor_bab_sesi.dart';
 export 'soal.dart';
 export 'soal_asesmen_ulang.dart';
+export 'status_bab_profil.dart';
 export 'status_bab_siswa.dart';
 export 'tinjauan_sesi_asesmen.dart';
 export 'token_sesi_asesmen.dart';
@@ -84,6 +86,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_in9ap628.SkorBabSesi>,
           _isc.getType<_icz042aj.Soal>,
           _isc.getType<_icept1j2.SoalAsesmenUlang>,
+          _isc.getType<_iijpjqfq.StatusBabProfil>,
           _isc.getType<_icdt435a.StatusBabSiswa>,
           _isc.getType<_ikh0uruq.TinjauanSesiAsesmen>,
           _isc.getType<_iqceok83.TokenSesiAsesmen>,
@@ -103,6 +106,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_in9ap628.SkorBabSesi?>,
           _isc.getType<_icz042aj.Soal?>,
           _isc.getType<_icept1j2.SoalAsesmenUlang?>,
+          _isc.getType<_iijpjqfq.StatusBabProfil?>,
           _isc.getType<_icdt435a.StatusBabSiswa?>,
           _isc.getType<_ikh0uruq.TinjauanSesiAsesmen?>,
           _isc.getType<_iqceok83.TokenSesiAsesmen?>,
@@ -132,6 +136,7 @@ class Protocol extends _isc.SerializationManager
           'SkorBabSesi',
           'Soal',
           'SoalAsesmenUlang',
+          'StatusBabProfil',
           'StatusBabSiswa',
           'TinjauanSesiAsesmen',
           'TokenSesiAsesmen',
@@ -210,6 +215,9 @@ class Protocol extends _isc.SerializationManager
     if (t == _icept1j2.SoalAsesmenUlang) {
       return _icept1j2.SoalAsesmenUlang.fromJson(data) as T;
     }
+    if (t == _iijpjqfq.StatusBabProfil) {
+      return _iijpjqfq.StatusBabProfil.fromJson(data) as T;
+    }
     if (t == _icdt435a.StatusBabSiswa) {
       return _icdt435a.StatusBabSiswa.fromJson(data) as T;
     }
@@ -274,6 +282,10 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _isc.getType<_icept1j2.SoalAsesmenUlang?>()) {
       return (data != null ? _icept1j2.SoalAsesmenUlang.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_iijpjqfq.StatusBabProfil?>()) {
+      return (data != null ? _iijpjqfq.StatusBabProfil.fromJson(data) : null)
           as T;
     }
     if (t == _isc.getType<_icdt435a.StatusBabSiswa?>()) {
@@ -368,6 +380,7 @@ class Protocol extends _isc.SerializationManager
       _in9ap628.SkorBabSesi => 'SkorBabSesi',
       _icz042aj.Soal => 'Soal',
       _icept1j2.SoalAsesmenUlang => 'SoalAsesmenUlang',
+      _iijpjqfq.StatusBabProfil => 'StatusBabProfil',
       _icdt435a.StatusBabSiswa => 'StatusBabSiswa',
       _ikh0uruq.TinjauanSesiAsesmen => 'TinjauanSesiAsesmen',
       _iqceok83.TokenSesiAsesmen => 'TokenSesiAsesmen',
@@ -417,6 +430,8 @@ class Protocol extends _isc.SerializationManager
         return 'Soal';
       case _icept1j2.SoalAsesmenUlang():
         return 'SoalAsesmenUlang';
+      case _iijpjqfq.StatusBabProfil():
+        return 'StatusBabProfil';
       case _icdt435a.StatusBabSiswa():
         return 'StatusBabSiswa';
       case _ikh0uruq.TinjauanSesiAsesmen():
@@ -486,6 +501,9 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'SoalAsesmenUlang') {
       return deserialize<_icept1j2.SoalAsesmenUlang>(data['data']);
+    }
+    if (dataClassName == 'StatusBabProfil') {
+      return deserialize<_iijpjqfq.StatusBabProfil>(data['data']);
     }
     if (dataClassName == 'StatusBabSiswa') {
       return deserialize<_icdt435a.StatusBabSiswa>(data['data']);

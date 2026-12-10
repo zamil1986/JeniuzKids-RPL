@@ -1,0 +1,16 @@
+# Status satu bab milik satu siswa, seperti yang diterima HP (PRD §8.1).
+# Dipakai oleh materiPaket.profilAnakPerangkat dan
+# sinkronisasi.kirimLatihanBatch. Memuat semua field `StatusBab` di
+# jeniuzkids_domain agar HP bisa menghitung progres perkiraan. Bab yang belum
+# punya baris `status_bab_siswa` boleh tidak dikirim (= `StatusBab.awal`).
+class: StatusBabProfil
+fields:
+  idBab: UuidValue
+  skorBab: double?
+  skorAsesmenTerakhir: double?
+  isTuntas: bool
+  ### `SumberTuntas.kode`; terisi tepat ketika [isTuntas].
+  sumberTuntas: String?
+  wajibUlangRemedial: bool
+  ### Terisi tepat ketika [wajibUlangRemedial].
+  waktuRemedialDitetapkan: DateTime?

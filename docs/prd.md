@@ -491,10 +491,14 @@ Contoh di §8.1–§8.2 memakai nama field PRD (snake_case). Di model Serverpod 
   "ditolak": [],                                   // [{id_percobaan_lokal, kode: "ERR_TIDAK_BERHAK"}]
   "ringkasan_siswa": [
     { "id_siswa": "a1111111-2222-3333-4444-555555555555",
+      "id_level_aktif": "LEVEL_1",
       "persentase_progres": 90.0, "status_belajar": "SIAP_ASESMEN_ULANG",
-      "status_bab": [ { "id_bab": "b1000000-0000-0000-0000-000000000009", "skor_bab": 90.0, "is_tuntas": true, "wajib_ulang_remedial": false } ] } ],
+      "status_bab": [ { "id_bab": "b1000000-0000-0000-0000-000000000009", "skor_bab": 90.0, "skor_asesmen_terakhir": null,
+                        "is_tuntas": true, "sumber_tuntas": "LATIHAN",
+                        "wajib_ulang_remedial": false, "waktu_remedial_ditetapkan": null } ] } ],
   "profil_dicabut": [] }
 ```
+Setiap isi `status_bab` memakai satu bentuk (`StatusBabProfil`), sama dengan status bab di `materiPaket.profilAnakPerangkat()`. Bentuk ini memuat semua field `StatusBab` di `packages/domain`, sehingga HP menghitung progres perkiraan dengan fungsi yang sama seperti server. Bab yang tidak ada di daftar berarti belum pernah dilatih maupun diases.
 
 ### 8.2 `asesmen.sahkanAsesmenUlang`
 ```json
