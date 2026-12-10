@@ -12,6 +12,8 @@ resolution: workspace
 dependencies:
   flutter:
     sdk: flutter
+  audioplayers: ^6.8.1
+  connectivity_plus: ^7.3.2
   drift: ^2.35.4
   drift_flutter: ^0.3.1
   flutter_riverpod: ^3.5.0
@@ -19,6 +21,7 @@ dependencies:
   jeniuzkids_client: any
   jeniuzkids_domain: any
   jeniuzkids_tampilan: any
+  path_provider: ^2.1.6
   pointycastle: ^4.0.0
   serverpod_auth_core_client: 4.2.0
   shared_preferences: ^2.5.6
