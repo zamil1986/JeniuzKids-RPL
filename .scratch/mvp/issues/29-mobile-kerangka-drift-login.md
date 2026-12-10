@@ -1,6 +1,6 @@
 # 29 — Kerangka JeniuzKids (`apps/mobile`), drift, dan login per peran
 
-Status: ready-for-agent
+Status: done (6b3241f)
 Blocked by: 23, 03, 10
 Fase: F4 JeniuzKids · Spec: ../spec.md
 Pemilik (usulan): Muhammad Zamil
@@ -18,7 +18,7 @@ Rujukan: PRD §4, §4.1, §9 Layar 0; ADR-0008; keputusan K-1
 ## Kriteria penerimaan
 - [x] Test drift: skema tiga tabel bisa dibuat dan dibaca.
 - [x] Uji widget: peran `PERANGKAT_KELAS` tidak bisa membuka layar lain.
-- [ ] APK debug bisa dibangun.
+- [x] APK debug bisa dibangun.
 - [x] Uji widget: alamat yang diisi lewat "Ganti alamat server" dipakai klien dan tetap ada setelah aplikasi dibuka ulang.
 
 ## Comments
@@ -38,3 +38,4 @@ Keputusan implementer (tiket 29):
 - (gelombang-1) Job CI `apk` di `.github/workflows/ci.yaml` membangun APK debug dan mengunggahnya sebagai artefak `jeniuzkids-debug-apk`. Kotak "APK debug bisa dibangun" dicentang setelah job itu hijau di GitHub.
 
 (perbaikan review gelombang-1) **Keputusan pengguna: logout Perangkat Kelas bisa offline.** Menggantikan butir "Logout bersandi Perangkat Kelas" di atas. Saat Perangkat Kelas berhasil login, HP menyimpan hash PBKDF2-HMAC-SHA256 kata sandinya (salt acak 16 byte, 100.000 iterasi, dihitung di isolate lain; `apps/mobile/lib/data/sandi_lokal.dart`) di `shared_preferences`. Kata sandi mentah tidak pernah disimpan. Logout Layar 6 memeriksa kata sandi terhadap hash itu, tanpa server. 5 kali salah → terkunci 30 detik (`PembatasPercobaan.pinProfil`, riwayat gagal disimpan di HP). Logout yang berhasil mencabut token di server bila terjangkau, lalu menghapus hash, riwayat gagal, token, dan sesi. Sesi lama tanpa hash tersimpan masih diperiksa ke server seperti dulu.
+- (gelombang-1) Job CI `apk` hijau di PR #2 (run 48459441916, 8m59s); APK debug terunggah sebagai artefak `jeniuzkids-debug-apk`.
