@@ -101,12 +101,7 @@ class SesiNotifier extends Notifier<Sesi?> {
     try {
       return await ref.read(klienProvider).akun.login(username.trim(), kataSandi);
     } on GalatJeniuzKids catch (g) {
-      throw GagalMasuk(switch (g.kode) {
-        'ERR_LOGIN_GAGAL' => 'Username/no. HP atau kata sandi salah.',
-        'ERR_TERLALU_BANYAK_PERCOBAAN' =>
-          'Terlalu banyak percobaan masuk. Tunggu 15 menit, lalu coba lagi.',
-        _ => g.pesan,
-      });
+      throw GagalMasuk(_pesanGalatLogin(g));
     } on Exception {
       throw const GagalMasuk(
         'Server tidak terjangkau. Periksa sambungan HP ke hotspot, '
@@ -114,6 +109,19 @@ class SesiNotifier extends Notifier<Sesi?> {
       );
     }
   }
+}
+
+/// Pesan galat login, sama dengan JeniuzKids Sekolah. Kode yang belum
+/// dikenal aplikasi ini memakai pesan dari server.
+String _pesanGalatLogin(GalatJeniuzKids g) {
+  final kode = KodeGalat.values.where((k) => k.kode == g.kode).firstOrNull;
+  return switch (kode) {
+    KodeGalat.loginGagal =>
+      'Nama pengguna atau kata sandi salah. Periksa lalu coba lagi.',
+    KodeGalat.terlaluBanyakPercobaan =>
+      'Terlalu banyak percobaan masuk. Tunggu 15 menit, lalu coba lagi.',
+    _ => g.pesan,
+  };
 }
 
 final sesiProvider = NotifierProvider<SesiNotifier, Sesi?>(SesiNotifier.new);

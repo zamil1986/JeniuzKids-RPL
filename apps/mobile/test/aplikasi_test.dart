@@ -23,12 +23,18 @@ class _ServerPalsu {
   String peran;
   String kataSandiBenar;
   bool mati = false;
+
+  /// Bila diisi, setiap login ditolak dengan galat ini.
+  GalatJeniuzKids? galatLogin;
   final permintaan = <Uri>[];
 
   http.Client get klien => MockClient((req) async {
         permintaan.add(req.url);
         if (mati) throw const SocketException('tidak ada jaringan');
         final isi = jsonDecode(req.body) as Map<String, dynamic>;
+        if (galatLogin case final galat?) {
+          return http.Response(Protocol().encodeWithType(galat), 400);
+        }
         if (isi['kataSandi'] != kataSandiBenar) {
           final galat = GalatJeniuzKids(
             kode: 'ERR_LOGIN_GAGAL',
@@ -194,8 +200,47 @@ void main() {
 
       await _masuk(tester, kataSandi: 'salah');
 
-      expect(find.textContaining('kata sandi salah'), findsOneWidget);
+      expect(
+        find.text(
+          'Nama pengguna atau kata sandi salah. Periksa lalu coba lagi.',
+        ),
+        findsOneWidget,
+      );
       expect(find.widgetWithText(FilledButton, 'Masuk'), findsOneWidget);
+    });
+
+    testWidgets('terlalu banyak percobaan menampilkan jeda 15 menit',
+        (tester) async {
+      final server = _ServerPalsu()
+        ..galatLogin = GalatJeniuzKids(
+          kode: 'ERR_TERLALU_BANYAK_PERCOBAAN',
+          kategori: 429,
+          pesan: 'pesan server',
+        );
+      await _bukaAplikasi(tester, server: server);
+
+      await _masuk(tester);
+
+      expect(
+        find.text(
+          'Terlalu banyak percobaan masuk. Tunggu 15 menit, lalu coba lagi.',
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('galat lain menampilkan pesan dari server', (tester) async {
+      final server = _ServerPalsu()
+        ..galatLogin = GalatJeniuzKids(
+          kode: 'ERR_KODE_BARU',
+          kategori: 422,
+          pesan: 'Pesan dari server.',
+        );
+      await _bukaAplikasi(tester, server: server);
+
+      await _masuk(tester);
+
+      expect(find.text('Pesan dari server.'), findsOneWidget);
     });
   });
 
