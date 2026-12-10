@@ -11,6 +11,7 @@ export 'src/otorisasi_sinkron.dart';
 export 'src/pembatas_percobaan.dart';
 export 'src/pembulatan.dart';
 export 'src/pin.dart';
+export 'src/sesi_asesmen.dart';
 export 'src/status_bab.dart';
 export 'src/status_belajar.dart';
 export 'src/tipe_dasar.dart';

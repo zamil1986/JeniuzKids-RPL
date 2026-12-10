@@ -104,6 +104,10 @@ Status siswa yang sudah lulus asesmen ulang Level 3.
 Kode 4 digit yang dibuat guru untuk satu siswa dan satu asesmen ulang. Token berlaku 60 menit dan diketik di perangkat kelas.
 _Hindari_: token kelas, kode ujian
 
+**Status Sesi**:
+Tahap satu sesi asesmen ulang bertoken: Menunggu (token dibuat), Dikerjakan (token sudah diketik di perangkat kelas), Dikirim (jawaban masuk), Disahkan (guru mengesahkan), atau Kedaluwarsa (60 menit lewat sebelum jawaban dikirim). Token hanya bisa dipakai saat Menunggu.
+_Hindari_: status ujian
+
 ## Perangkat dan pendampingan
 
 **HP Bersama**:

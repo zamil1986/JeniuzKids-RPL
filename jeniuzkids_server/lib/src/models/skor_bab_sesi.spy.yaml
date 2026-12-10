@@ -1,0 +1,8 @@
+# Skor sementara satu bab di sesi asesmen ulang = % benar soal bab itu.
+class: SkorBabSesi
+fields:
+  idBab: UuidValue
+  nomorUrutBab: int
+  kategoriKompetensi: String
+  judulBab: String
+  skor: double

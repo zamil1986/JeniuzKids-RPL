@@ -2,3 +2,8 @@ akun:
   - login:
 refreshJwtTokens:
   - refreshAccessToken:
+asesmen:
+  - buatToken:
+  - masukSesi:
+  - kirimJawaban:
+  - tinjauanSesi:

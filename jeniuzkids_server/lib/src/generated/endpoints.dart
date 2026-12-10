@@ -10,11 +10,13 @@
 // ignore_for_file: invalid_use_of_internal_member
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:jeniuzkids_server/src/generated/jawaban_sesi.dart' as _iig152yn;
 import 'package:serverpod/serverpod.dart' as _is;
 import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _iacs;
 import '../akun/akun_endpoint.dart' as _inn83cfx;
 import '../akun/refresh_jwt_tokens_endpoint.dart' as _i61cw6r9;
+import '../asesmen/asesmen_endpoint.dart' as _i4mq37vz;
 
 class Endpoints extends _is.EndpointDispatch {
   @override
@@ -37,6 +39,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'refreshJwtTokens',
+          null,
+        ),
+      'asesmen': _i4mq37vz.AsesmenEndpoint()
+        ..initialize(
+          server,
+          'asesmen',
           null,
         ),
     };
@@ -94,6 +102,94 @@ class Endpoints extends _is.EndpointDispatch {
                         session,
                         refreshToken: params['refreshToken'],
                       ),
+        ),
+      },
+    );
+    connectors['asesmen'] = _is.EndpointConnector(
+      name: 'asesmen',
+      endpoint: endpoints['asesmen']!,
+      methodConnectors: {
+        'buatToken': _is.MethodConnector(
+          name: 'buatToken',
+          params: {
+            'idSiswa': _is.ParameterDescription(
+              name: 'idSiswa',
+              type: _is.getType<_is.UuidValue>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['asesmen'] as _i4mq37vz.AsesmenEndpoint).buatToken(
+                    session,
+                    params['idSiswa'],
+                  ),
+        ),
+        'masukSesi': _is.MethodConnector(
+          name: 'masukSesi',
+          params: {
+            'token': _is.ParameterDescription(
+              name: 'token',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['asesmen'] as _i4mq37vz.AsesmenEndpoint).masukSesi(
+                    session,
+                    params['token'],
+                  ),
+        ),
+        'kirimJawaban': _is.MethodConnector(
+          name: 'kirimJawaban',
+          params: {
+            'idSesi': _is.ParameterDescription(
+              name: 'idSesi',
+              type: _is.getType<_is.UuidValue>(),
+              nullable: false,
+            ),
+            'jawaban': _is.ParameterDescription(
+              name: 'jawaban',
+              type: _is.getType<List<_iig152yn.JawabanSesi>>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['asesmen'] as _i4mq37vz.AsesmenEndpoint)
+                  .kirimJawaban(
+                    session,
+                    params['idSesi'],
+                    params['jawaban'],
+                  ),
+        ),
+        'tinjauanSesi': _is.MethodConnector(
+          name: 'tinjauanSesi',
+          params: {
+            'idSesi': _is.ParameterDescription(
+              name: 'idSesi',
+              type: _is.getType<_is.UuidValue>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['asesmen'] as _i4mq37vz.AsesmenEndpoint)
+                  .tinjauanSesi(
+                    session,
+                    params['idSesi'],
+                  ),
         ),
       },
     );
