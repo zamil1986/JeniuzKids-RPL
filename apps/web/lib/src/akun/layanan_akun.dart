@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:http/http.dart' as http;
 import 'package:jeniuzkids_client/jeniuzkids_client.dart';
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart';
 
@@ -11,7 +12,8 @@ abstract interface class LayananAkun {
   /// `GalatJeniuzKids` (403, 422, 429).
   Future<HasilLogin> masuk(String username, String kataSandi);
 
-  /// Melupakan token di peramban ini.
+  /// Mencabut token di server bila terjangkau, lalu melupakannya di
+  /// peramban ini.
   Future<void> keluar();
 
   /// Memuat token tersimpan lalu memeriksanya ke server. `false` bila tidak
@@ -34,16 +36,22 @@ const kunciToken = 'jeniuzkids.token';
 /// pembaruan otomatis) disimpan di [PenyimpananSesi], sehingga sesi bertahan
 /// saat halaman dimuat ulang.
 final class LayananAkunServerpod implements LayananAkun {
-  LayananAkunServerpod(String alamatServer, PenyimpananSesi penyimpanan)
-    : _klien = Client(alamatServer),
-      _sesi = ClientAuthSessionManager(
-        storage: CachedClientAuthSuccessStorage(
-          delegate: KeyValueClientAuthSuccessStorage(
-            keyValueStorage: _KunciNilai(penyimpanan),
-            authSuccessStorageKey: kunciToken,
-          ),
-        ),
-      ) {
+  ///
+  /// [httpKlien] menggantikan klien HTTP bawaan; uji memakainya untuk server
+  /// palsu.
+  LayananAkunServerpod(
+    String alamatServer,
+    PenyimpananSesi penyimpanan, {
+    http.Client? httpKlien,
+  }) : _klien = Client(alamatServer, httpClientOverride: httpKlien),
+       _sesi = ClientAuthSessionManager(
+         storage: CachedClientAuthSuccessStorage(
+           delegate: KeyValueClientAuthSuccessStorage(
+             keyValueStorage: _KunciNilai(penyimpanan),
+             authSuccessStorageKey: kunciToken,
+           ),
+         ),
+       ) {
     _klien.authSessionManager = _sesi;
   }
 
@@ -60,8 +68,10 @@ final class LayananAkunServerpod implements LayananAkun {
     return hasil;
   }
 
+  /// Mencabut token di server bila terjangkau (sama dengan JeniuzKids di HP);
+  /// token di peramban tetap dihapus walau server tak terjangkau.
   @override
-  Future<void> keluar() => _sesi.updateSignedInUser(null);
+  Future<void> keluar() => _sesi.signOutDevice();
 
   @override
   Future<bool> pulihkan() async {

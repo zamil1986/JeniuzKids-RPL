@@ -77,6 +77,14 @@ _Hindari_: ujian, ujian kenaikan, post-test
 **Observasi Lisan**:
 Penilaian guru atas tiga indikator membaca lisan anak, dipakai pada asesmen awal dan asesmen ulang Level 1.
 
+**Skor Awal**:
+Skor gabungan asesmen awal: 0,4 × rata-rata tiga indikator Observasi Lisan + 0,6 × skor soal diagnostik, dibulatkan dua desimal. Skor awal menentukan rekomendasi level (di bawah 55 → Level 1, 55–79,99 → Level 2, 80 ke atas → Level 3).
+_Hindari_: nilai awal, nilai pre-test
+
+**Catatan Pedagogis**:
+Alasan tertulis guru kelas saat mengesahkan level yang berbeda dari rekomendasi sistem pada asesmen awal. Wajib diisi bila levelnya berbeda (`ERR_CATATAN_PEDAGOGIS_WAJIB`) dan tidak boleh memuat istilah diagnosis klinis.
+_Hindari_: catatan medis, diagnosis
+
 **Nilai Total**:
 Skor gabungan satu asesmen yang menjadi dasar keputusan guru.
 

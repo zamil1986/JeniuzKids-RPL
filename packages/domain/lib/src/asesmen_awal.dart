@@ -13,16 +13,14 @@ const jumlahIndikatorObservasiLisan = 3;
 
 /// `skor_awal = 0,4 × rata-rata 3 indikator Observasi Lisan + 0,6 × skor
 /// diagnostik`, dibulatkan 2 desimal half-up. Semua skor harus 0–100.
-double hitungSkorAwal({
+/// Observasi Lisan yang tidak berisi tepat 3 indikator →
+/// `ERR_OBSERVASI_WAJIB` (422).
+HasilDomain<double> hitungSkorAwal({
   required List<double> observasiLisan,
   required double skorDiagnostik,
 }) {
   if (observasiLisan.length != jumlahIndikatorObservasiLisan) {
-    throw ArgumentError.value(
-      observasiLisan,
-      'observasiLisan',
-      'harus berisi tepat $jumlahIndikatorObservasiLisan indikator',
-    );
+    return const Gagal(KodeGalat.observasiWajib);
   }
   for (final skor in [...observasiLisan, skorDiagnostik]) {
     if (skor < 0 || skor > 100) {
@@ -31,7 +29,9 @@ double hitungSkorAwal({
   }
   final rataObservasi =
       observasiLisan.reduce((a, b) => a + b) / observasiLisan.length;
-  return bulatkanDuaDesimal(0.4 * rataObservasi + 0.6 * skorDiagnostik);
+  return Berhasil(
+    bulatkanDuaDesimal(0.4 * rataObservasi + 0.6 * skorDiagnostik),
+  );
 }
 
 /// Skor awal minimal untuk rekomendasi Level 2 dan Level 3.

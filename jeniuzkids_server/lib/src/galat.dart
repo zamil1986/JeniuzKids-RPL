@@ -14,6 +14,26 @@ GalatJeniuzKids galatDari(KodeGalat kode, {String? pesan}) => GalatJeniuzKids(
   pesan: pesan ?? _pesanBawaan(kode),
 );
 
+/// 429 `ERR_TERLALU_BANYAK_PERCOBAAN` dengan pesan yang menyebut apa yang
+/// salah dan lama jeda [pembatas] (PRD §5.6, §5.10, §5.14).
+GalatJeniuzKids galatTerlaluBanyakPercobaan(PembatasPercobaan pembatas) {
+  final apa = switch (pembatas) {
+    PembatasPercobaan.tokenPerangkatKelas => 'token yang salah',
+    PembatasPercobaan.pinProfil => 'PIN yang salah',
+    _ => 'percobaan masuk',
+  };
+  return galatDari(
+    KodeGalat.terlaluBanyakPercobaan,
+    pesan:
+        'Terlalu banyak $apa. Tunggu ${_lamaJeda(pembatas.jeda)}, '
+        'lalu coba lagi.',
+  );
+}
+
+String _lamaJeda(Duration jeda) => jeda.inSeconds % 60 == 0
+    ? '${jeda.inMinutes} menit'
+    : '${jeda.inSeconds} detik';
+
 /// Isi [Berhasil], atau lempar `GalatJeniuzKids` untuk [Gagal].
 T isiAtauLempar<T>(HasilDomain<T> hasil) => switch (hasil) {
   Berhasil(:final isi) => isi,
@@ -30,7 +50,7 @@ String _pesanBawaan(KodeGalat kode) => switch (kode) {
     'Langkah ini belum bisa dilakukan. Selesaikan langkah sebelumnya dulu.',
   KodeGalat.clinicalTermForbidden =>
     'Catatan memuat istilah diagnosis. Ganti dengan uraian kemampuan anak.',
-  KodeGalat.observasiWajib => 'Isi dulu penilaian membaca lisan untuk Level 1.',
+  KodeGalat.observasiWajib => 'Isi dulu ketiga penilaian membaca lisan.',
   KodeGalat.catatanPedagogisWajib =>
     'Level yang dipilih berbeda dari saran sistem. Tulis catatan alasannya.',
   KodeGalat.pemahamanIsiKurang =>
@@ -49,5 +69,5 @@ String _pesanBawaan(KodeGalat kode) => switch (kode) {
   KodeGalat.kataSandiTerlaluPendek =>
     'Kata sandi terlalu pendek. Pakai paling sedikit 8 huruf atau angka.',
   KodeGalat.terlaluBanyakPercobaan =>
-    'Terlalu banyak percobaan masuk. Coba lagi 15 menit lagi.',
+    'Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.',
 };

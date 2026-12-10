@@ -6,8 +6,23 @@ void main() {
     test('observasi 70/60/65 dan diagnostik 50 → 56,00', () {
       expect(
         hitungSkorAwal(observasiLisan: [70, 60, 65], skorDiagnostik: 50),
-        56.0,
+        const Berhasil(56.0),
       );
+    });
+
+    test('Observasi Lisan kurang dari 3 indikator → ERR_OBSERVASI_WAJIB', () {
+      for (final observasi in <List<double>>[
+        [],
+        [70],
+        [70, 60],
+        [70, 60, 65, 80],
+      ]) {
+        expect(
+          hitungSkorAwal(observasiLisan: observasi, skorDiagnostik: 50),
+          const Gagal(KodeGalat.observasiWajib),
+          reason: '$observasi',
+        );
+      }
     });
   });
 

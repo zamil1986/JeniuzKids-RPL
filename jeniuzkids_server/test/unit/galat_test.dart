@@ -32,6 +32,31 @@ void main() {
     });
   });
 
+  group('galatTerlaluBanyakPercobaan: pesan mengikuti pembatas', () {
+    for (final (pembatas, pesan) in [
+      (
+        PembatasPercobaan.loginServer,
+        'Terlalu banyak percobaan masuk. Tunggu 15 menit, lalu coba lagi.',
+      ),
+      (
+        PembatasPercobaan.tokenPerangkatKelas,
+        'Terlalu banyak token yang salah. Tunggu 1 menit, lalu coba lagi.',
+      ),
+      (
+        PembatasPercobaan.pinProfil,
+        'Terlalu banyak PIN yang salah. Tunggu 30 detik, lalu coba lagi.',
+      ),
+    ]) {
+      test(pesan, () {
+        final galat = galatTerlaluBanyakPercobaan(pembatas);
+
+        expect(galat.kode, 'ERR_TERLALU_BANYAK_PERCOBAAN');
+        expect(galat.kategori, 429);
+        expect(galat.pesan, pesan);
+      });
+    }
+  });
+
   test('Gagal dari packages/domain menjadi GalatJeniuzKids', () {
     const HasilDomain<int> hasil = Gagal(KodeGalat.observasiWajib);
 

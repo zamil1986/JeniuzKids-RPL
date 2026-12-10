@@ -9,6 +9,7 @@ import 'package:http/testing.dart';
 import 'package:jeniuzkids_client/jeniuzkids_client.dart';
 import 'package:jeniuzkids_mobile/aplikasi.dart';
 import 'package:jeniuzkids_mobile/data/penyimpanan_lokal.dart';
+import 'package:jeniuzkids_mobile/data/sandi_lokal.dart';
 import 'package:jeniuzkids_mobile/keadaan/klien.dart';
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
     show AuthSuccess;
@@ -23,12 +24,18 @@ class _ServerPalsu {
   String peran;
   String kataSandiBenar;
   bool mati = false;
+
+  /// Bila diisi, setiap login ditolak dengan galat ini.
+  GalatJeniuzKids? galatLogin;
   final permintaan = <Uri>[];
 
   http.Client get klien => MockClient((req) async {
         permintaan.add(req.url);
         if (mati) throw const SocketException('tidak ada jaringan');
         final isi = jsonDecode(req.body) as Map<String, dynamic>;
+        if (galatLogin case final galat?) {
+          return http.Response(Protocol().encodeWithType(galat), 400);
+        }
         if (isi['kataSandi'] != kataSandiBenar) {
           final galat = GalatJeniuzKids(
             kode: 'ERR_LOGIN_GAGAL',
@@ -70,6 +77,10 @@ Future<void> _bukaAplikasi(
         penyimpananProvider.overrideWithValue(PenyimpananLokal(prefs)),
         alamatBawaanProvider.overrideWithValue(_alamatBawaan),
         httpKlienProvider.overrideWithValue(server.klien),
+        // Iterasi kecil agar uji cepat; aplikasi memakai iterasiSandiLokal.
+        penyandiLokalProvider.overrideWithValue(
+          const PenyandiLokal(iterasi: 1000, diIsolate: false),
+        ),
       ],
       child: const JeniuzKidsApp(),
     ),
@@ -194,8 +205,47 @@ void main() {
 
       await _masuk(tester, kataSandi: 'salah');
 
-      expect(find.textContaining('kata sandi salah'), findsOneWidget);
+      expect(
+        find.text(
+          'Nama pengguna atau kata sandi salah. Periksa lalu coba lagi.',
+        ),
+        findsOneWidget,
+      );
       expect(find.widgetWithText(FilledButton, 'Masuk'), findsOneWidget);
+    });
+
+    testWidgets('terlalu banyak percobaan menampilkan jeda 15 menit',
+        (tester) async {
+      final server = _ServerPalsu()
+        ..galatLogin = GalatJeniuzKids(
+          kode: 'ERR_TERLALU_BANYAK_PERCOBAAN',
+          kategori: 429,
+          pesan: 'pesan server',
+        );
+      await _bukaAplikasi(tester, server: server);
+
+      await _masuk(tester);
+
+      expect(
+        find.text(
+          'Terlalu banyak percobaan masuk. Tunggu 15 menit, lalu coba lagi.',
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('galat lain menampilkan pesan dari server', (tester) async {
+      final server = _ServerPalsu()
+        ..galatLogin = GalatJeniuzKids(
+          kode: 'ERR_KODE_BARU',
+          kategori: 422,
+          pesan: 'Pesan dari server.',
+        );
+      await _bukaAplikasi(tester, server: server);
+
+      await _masuk(tester);
+
+      expect(find.text('Pesan dari server.'), findsOneWidget);
     });
   });
 
@@ -225,6 +275,7 @@ void main() {
 
       await tester.tap(find.text('Keluar'));
       await tester.pumpAndSettle();
+      expect(find.text('Keluar dari Perangkat Kelas'), findsOneWidget);
       await tester.enterText(
         find.widgetWithText(TextField, 'Kata sandi'),
         'salah',
@@ -232,6 +283,81 @@ void main() {
       await tester.tap(find.widgetWithText(FilledButton, 'Keluar'));
       await tester.pumpAndSettle();
       expect(find.text('Perangkat Kelas'), findsOneWidget);
+      expect(find.widgetWithText(FilledButton, 'Masuk'), findsNothing);
+    });
+
+    Future<void> keluarDenganSandi(WidgetTester tester, String sandi) async {
+      await tester.tap(find.text('Keluar'));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.widgetWithText(TextField, 'Kata sandi'),
+        sandi,
+      );
+      await tester.tap(find.widgetWithText(FilledButton, 'Keluar'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('logout offline dengan kata sandi benar berhasil',
+        (tester) async {
+      final server = _ServerPalsu(peran: 'PERANGKAT_KELAS');
+      await _bukaAplikasi(tester, server: server);
+      await _masuk(tester, username: 'perangkat-1a');
+
+      // Kata sandi tidak pernah disimpan mentah di HP.
+      final prefs = await SharedPreferences.getInstance();
+      for (final k in prefs.getKeys()) {
+        expect('${prefs.get(k)}', isNot(contains('rahasia123')), reason: k);
+      }
+
+      server.mati = true;
+      await _bukaAplikasi(tester, server: server);
+      await keluarDenganSandi(tester, 'rahasia123');
+
+      expect(find.widgetWithText(FilledButton, 'Masuk'), findsOneWidget);
+      expect(find.text('Perangkat Kelas'), findsNothing);
+      expect(prefs.getKeys().where((k) => k.contains('sandi')), isEmpty);
+    });
+
+    testWidgets('logout offline dengan kata sandi salah ditolak',
+        (tester) async {
+      final server = _ServerPalsu(peran: 'PERANGKAT_KELAS');
+      await _bukaAplikasi(tester, server: server);
+      await _masuk(tester, username: 'perangkat-1a');
+      server.mati = true;
+
+      await keluarDenganSandi(tester, 'salah');
+
+      expect(
+        find.text('Kata sandi salah. Periksa lalu coba lagi.'),
+        findsOneWidget,
+      );
+      expect(find.widgetWithText(FilledButton, 'Masuk'), findsNothing);
+    });
+
+    testWidgets('5 kali salah → terkunci 30 detik walau sandi ke-6 benar',
+        (tester) async {
+      final server = _ServerPalsu(peran: 'PERANGKAT_KELAS');
+      await _bukaAplikasi(tester, server: server);
+      await _masuk(tester, username: 'perangkat-1a');
+      server.mati = true;
+
+      await keluarDenganSandi(tester, 'salah');
+      for (final sandi in ['salah', 'salah', 'salah', 'salah', 'rahasia123']) {
+        await tester.enterText(
+          find.widgetWithText(TextField, 'Kata sandi'),
+          sandi,
+        );
+        await tester.tap(find.widgetWithText(FilledButton, 'Keluar'));
+        await tester.pumpAndSettle();
+      }
+
+      expect(
+        find.text(
+          'Terlalu banyak kata sandi yang salah. Tunggu 30 detik, '
+          'lalu coba lagi.',
+        ),
+        findsOneWidget,
+      );
       expect(find.widgetWithText(FilledButton, 'Masuk'), findsNothing);
     });
 

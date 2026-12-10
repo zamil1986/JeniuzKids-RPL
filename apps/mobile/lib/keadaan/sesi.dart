@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jeniuzkids_client/jeniuzkids_client.dart';
 import 'package:jeniuzkids_domain/jeniuzkids_domain.dart';
 
+import '../data/sandi_lokal.dart';
 import 'klien.dart';
 
 class Sesi {
@@ -70,43 +71,71 @@ class SesiNotifier extends Notifier<Sesi?> {
       );
     }
     await ref.read(manajerTokenProvider).updateSignedInUser(hasil.token);
+    final penyimpanan = ref.read(penyimpananProvider);
+    if (peran == Peran.perangkatKelas) {
+      final hash = await ref.read(penyandiLokalProvider).buat(kataSandi);
+      await penyimpanan.simpanSandiPerangkat(hashSandiKeJson(hash));
+      await penyimpanan.simpanGagalSandi(const []);
+    }
     final sesi = Sesi(
       peran: peran,
       namaLengkap: hasil.namaLengkap,
       username: username.trim(),
       idRombelPerangkat: hasil.idRombelPerangkat?.toString(),
     );
-    await ref.read(penyimpananProvider).simpanSesi(sesi.keJson());
+    await penyimpanan.simpanSesi(sesi.keJson());
     state = sesi;
   }
 
-  /// Memeriksa kata sandi akun yang sedang masuk ke server, untuk logout
-  /// bersandi Perangkat Kelas.
+  /// Memeriksa kata sandi untuk logout bersandi Perangkat Kelas, di HP
+  /// terhadap hash yang disimpan saat login, sehingga bisa offline. 5 kali
+  /// salah → terkunci 30 detik. Sesi lama tanpa hash tersimpan diperiksa ke
+  /// server seperti dulu.
   Future<void> periksaKataSandi(String kataSandi) async {
     final sesi = state;
     if (sesi == null) return;
-    final hasil = await _login(sesi.username, kataSandi);
-    // Token baru menggantikan yang lama, agar `keluar` mencabut yang terbaru.
-    await ref.read(manajerTokenProvider).updateSignedInUser(hasil.token);
+    final penyimpanan = ref.read(penyimpananProvider);
+    final hash = hashSandiDariJson(penyimpanan.sandiPerangkat);
+    if (hash == null) {
+      final hasil = await _login(sesi.username, kataSandi);
+      await ref.read(manajerTokenProvider).updateSignedInUser(hasil.token);
+      return;
+    }
+    final sekarang = DateTime.now().toUtc();
+    final riwayat = penyimpanan.gagalSandi;
+    if (_pembatasSandiKeluar.periksa(riwayat, sekarang) is Gagal) {
+      throw const GagalMasuk(
+        'Terlalu banyak kata sandi yang salah. Tunggu 30 detik, '
+        'lalu coba lagi.',
+      );
+    }
+    if (!await ref.read(penyandiLokalProvider).cocok(kataSandi, hash)) {
+      await penyimpanan.simpanGagalSandi(
+        _pembatasSandiKeluar.catatGagal(riwayat, sekarang),
+      );
+      throw const GagalMasuk('Kata sandi salah. Periksa lalu coba lagi.');
+    }
+    await penyimpanan.simpanGagalSandi(const []);
   }
 
   Future<void> keluar() async {
     // Mencabut token di server bila terjangkau; token lokal tetap dihapus.
     await ref.read(manajerTokenProvider).signOutDevice();
-    await ref.read(penyimpananProvider).simpanSesi(null);
+    final penyimpanan = ref.read(penyimpananProvider);
+    await penyimpanan.simpanSandiPerangkat(null);
+    await penyimpanan.simpanGagalSandi(const []);
+    await penyimpanan.simpanSesi(null);
     state = null;
   }
 
   Future<HasilLogin> _login(String username, String kataSandi) async {
     try {
-      return await ref.read(klienProvider).akun.login(username.trim(), kataSandi);
+      return await ref
+          .read(klienProvider)
+          .akun
+          .login(username.trim(), kataSandi);
     } on GalatJeniuzKids catch (g) {
-      throw GagalMasuk(switch (g.kode) {
-        'ERR_LOGIN_GAGAL' => 'Username/no. HP atau kata sandi salah.',
-        'ERR_TERLALU_BANYAK_PERCOBAAN' =>
-          'Terlalu banyak percobaan masuk. Tunggu 15 menit, lalu coba lagi.',
-        _ => g.pesan,
-      });
+      throw GagalMasuk(_pesanGalatLogin(g));
     } on Exception {
       throw const GagalMasuk(
         'Server tidak terjangkau. Periksa sambungan HP ke hotspot, '
@@ -114,6 +143,23 @@ class SesiNotifier extends Notifier<Sesi?> {
       );
     }
   }
+}
+
+/// Logout bersandi Perangkat Kelas: 5 kali salah → jeda 30 detik, sama
+/// dengan PIN Profil (PRD §5.10).
+const _pembatasSandiKeluar = PembatasPercobaan.pinProfil;
+
+/// Pesan galat login, sama dengan JeniuzKids Sekolah. Kode yang belum
+/// dikenal aplikasi ini memakai pesan dari server.
+String _pesanGalatLogin(GalatJeniuzKids g) {
+  final kode = KodeGalat.values.where((k) => k.kode == g.kode).firstOrNull;
+  return switch (kode) {
+    KodeGalat.loginGagal =>
+      'Nama pengguna atau kata sandi salah. Periksa lalu coba lagi.',
+    KodeGalat.terlaluBanyakPercobaan =>
+      'Terlalu banyak percobaan masuk. Tunggu 15 menit, lalu coba lagi.',
+    _ => g.pesan,
+  };
 }
 
 final sesiProvider = NotifierProvider<SesiNotifier, Sesi?>(SesiNotifier.new);

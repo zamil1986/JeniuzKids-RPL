@@ -166,3 +166,25 @@ enum JenisPerubahan {
   static JenisPerubahan dariKode(String kode) =>
       _dariKode(values, (e) => e.kode, kode, 'JenisPerubahan');
 }
+
+/// Status sesi asesmen ulang (PRD §5.6; ADR-0005); `kode` sama dengan CHECK
+/// `status_sesi` PRD §7.
+enum StatusSesi {
+  menunggu('MENUNGGU'),
+  dikerjakan('DIKERJAKAN'),
+  dikirim('DIKIRIM'),
+  disahkan('DISAHKAN'),
+  kedaluwarsa('KEDALUWARSA');
+
+  const StatusSesi(this.kode);
+  final String kode;
+
+  /// Token sesi yang aktif masih memegang tempat di `uq_token_aktif`.
+  bool get aktif => this == menunggu || this == dikerjakan;
+
+  /// Jawaban sudah dikirim, jadi skor per bab boleh dilihat guru.
+  bool get adaJawaban => this == dikirim || this == disahkan;
+
+  static StatusSesi dariKode(String kode) =>
+      _dariKode(values, (e) => e.kode, kode, 'StatusSesi');
+}

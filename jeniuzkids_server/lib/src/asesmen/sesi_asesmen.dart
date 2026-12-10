@@ -90,8 +90,9 @@ Future<TokenSesiAsesmen> buatToken(
 ///
 /// - 5 kali gagal → terkunci 60 dtk (429, `PembatasPercobaan
 ///   .tokenPerangkatKelas`), dicatat per perangkat;
-/// - token kedaluwarsa, sudah terpakai, atau tidak dikenal → 422;
-/// - token aktif milik rombel lain → 403.
+/// - token yang tidak aktif di rombel perangkat (kedaluwarsa, sudah
+///   terpakai, atau tidak dikenal) → 422;
+/// - token yang hanya aktif di rombel lain → 403 (AT-14).
 ///
 /// Setiap penolakan selain 429 dihitung sebagai satu kali gagal. Semua
 /// langkah berjalan dalam satu transaksi dengan advisory lock per perangkat,
@@ -122,12 +123,14 @@ Future<SesiAsesmenMasuk> masukSesi(
       return kode;
     }
 
+    Future<void> hapusRiwayatGagal() => TokenSesiGagal.db.deleteWhere(
+      session,
+      where: (g) => g.idPerangkat.equals(idPerangkat),
+      transaction: t,
+    );
+
     Future<KodeGalat> gagal(KodeGalat kode) async {
-      await TokenSesiGagal.db.deleteWhere(
-        session,
-        where: (g) => g.idPerangkat.equals(idPerangkat),
-        transaction: t,
-      );
+      await hapusRiwayatGagal();
       await TokenSesiGagal.db.insert(session, [
         for (final w in pembatas.catatGagal(riwayat, sekarang))
           TokenSesiGagal(idPerangkat: idPerangkat, waktu: w),
@@ -136,16 +139,20 @@ Future<SesiAsesmenMasuk> masukSesi(
     }
 
     await _tandaiKedaluwarsa(session, t, idRombel, sekarang);
+    // Hanya token aktif yang dicari: token lama (terpakai atau kedaluwarsa)
+    // berangka sama di rombel ini tidak boleh menutupi token aktif rombel
+    // lain, yang harus 403.
     final sesi = await SesiAsesmenUlang.db.findFirstRow(
       session,
-      where: (s) => s.idRombel.equals(idRombel) & s.token.equals(token),
-      orderBy: (s) => s.kedaluwarsaPada.desc(),
+      where: (s) =>
+          s.idRombel.equals(idRombel) & s.token.equals(token) & _aktif(s),
       transaction: t,
     );
     if (sesi == null) {
       final diRombelLain = await SesiAsesmenUlang.db.findFirstRow(
         session,
-        where: (s) => s.token.equals(token) & _aktif(s),
+        where: (s) =>
+            s.idRombel.notEquals(idRombel) & s.token.equals(token) & _aktif(s),
         transaction: t,
       );
       return gagal(
@@ -154,22 +161,23 @@ Future<SesiAsesmenMasuk> masukSesi(
             : KodeGalat.prerequisiteNotMet,
       );
     }
-    final statusBaru = masukSesiAsesmen(
+    final StatusSesi statusBaru;
+    switch (masukSesiAsesmen(
       StatusSesi.dariKode(sesi.statusSesi),
       kedaluwarsaPada: sesi.kedaluwarsaPada,
       sekarang: sekarang,
-    );
-    if (statusBaru case Gagal(:final kode)) return gagal(kode);
+    )) {
+      case Gagal(:final kode):
+        return gagal(kode);
+      case Berhasil(:final isi):
+        statusBaru = isi;
+    }
 
-    await TokenSesiGagal.db.deleteWhere(
-      session,
-      where: (g) => g.idPerangkat.equals(idPerangkat),
-      transaction: t,
-    );
+    await hapusRiwayatGagal();
     await SesiAsesmenUlang.db.updateRow(
       session,
       sesi.copyWith(
-        statusSesi: (statusBaru as Berhasil<StatusSesi>).isi.kode,
+        statusSesi: statusBaru.kode,
         idPerangkatPengguna: idPerangkat,
         waktuMulai: sekarang,
       ),
@@ -203,6 +211,9 @@ Future<SesiAsesmenMasuk> masukSesi(
     );
   });
   return switch (hasil) {
+    KodeGalat.terlaluBanyakPercobaan => throw galatTerlaluBanyakPercobaan(
+      pembatas,
+    ),
     KodeGalat kode => throw galatDari(kode),
     SesiAsesmenMasuk masuk => masuk,
     _ => throw StateError('hasil masukSesi tidak dikenal: $hasil'),
@@ -210,8 +221,9 @@ Future<SesiAsesmenMasuk> masukSesi(
 }
 
 /// `asesmen.kirimJawaban`: hanya Perangkat Kelas yang membuka sesi itu yang
-/// boleh mengirim (selain itu 403). Sesi harus `DIKERJAKAN` dan belum
-/// kedaluwarsa (422). Setiap jawaban harus untuk soal sesi itu, paling banyak
+/// boleh mengirim (selain itu 403). Sesi harus `DIKERJAKAN` (422); jawaban
+/// yang dikirim sesudah `kedaluwarsa_pada` token tetap diterima, karena batas
+/// token hanya membatasi `masukSesi`. Setiap jawaban harus untuk soal sesi itu, paling banyak
 /// satu per soal, dan berisi A, B, atau C (422). Soal tanpa jawaban dinilai
 /// salah. Status sesi menjadi `DIKIRIM`.
 Future<void> kirimJawaban(
@@ -236,9 +248,11 @@ Future<void> kirimJawaban(
     }
     final tersimpan = StatusSesi.dariKode(sesi.statusSesi);
     final statusBaru = kirimJawabanSesi(
-      tersimpan,
-      kedaluwarsaPada: sesi.kedaluwarsaPada,
-      sekarang: sekarang,
+      statusSesiPada(
+        tersimpan,
+        kedaluwarsaPada: sesi.kedaluwarsaPada,
+        sekarang: sekarang,
+      ),
     );
     switch (statusBaru) {
       case Gagal(:final kode):
@@ -251,15 +265,17 @@ Future<void> kirimJawaban(
             t,
             sesi.idLevelDiuji,
           ))
-            s.id!,
+            s.id!.uuid,
         };
-        final dijawab = <UuidValue>{};
-        for (final j in jawaban) {
-          if (!idSoalSesi.contains(j.idSoal) ||
-              !dijawab.add(j.idSoal) ||
-              !const {'A', 'B', 'C'}.contains(j.jawaban)) {
-            return KodeGalat.prerequisiteNotMet;
-          }
+        if (periksaJawabanSesi(
+              [
+                for (final j in jawaban)
+                  (idSoal: j.idSoal.uuid, jawaban: j.jawaban),
+              ],
+              idSoalSesi: idSoalSesi,
+            )
+            case Gagal(:final kode)) {
+          return kode;
         }
         await SesiAsesmenUlang.db.updateRow(
           session,
@@ -299,8 +315,7 @@ Future<TinjauanSesiAsesmen> tinjauanSesi(
     ))!;
     final jawaban = sesi.jawaban;
     final skorPerBab = <SkorBabSesi>[];
-    if (jawaban != null &&
-        (status == StatusSesi.dikirim || status == StatusSesi.disahkan)) {
+    if (jawaban != null && status.adaJawaban) {
       final soal = await _soalAsesmenUlang(session, t, sesi.idLevelDiuji);
       final jawabanPerSoal = {
         for (final j in jawaban) j.idSoal.uuid: j.jawaban,

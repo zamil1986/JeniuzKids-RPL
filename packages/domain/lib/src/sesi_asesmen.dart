@@ -11,36 +11,15 @@ import 'tipe_dasar.dart';
 /// Token Sesi Asesmen berlaku 60 menit sejak dibuat (PRD §5.6 butir 1).
 const masaBerlakuTokenSesi = Duration(minutes: 60);
 
-/// Status sesi asesmen ulang; `kode` sama dengan CHECK `status_sesi` PRD §7.
-enum StatusSesi {
-  menunggu('MENUNGGU'),
-  dikerjakan('DIKERJAKAN'),
-  dikirim('DIKIRIM'),
-  disahkan('DISAHKAN'),
-  kedaluwarsa('KEDALUWARSA');
-
-  const StatusSesi(this.kode);
-  final String kode;
-
-  /// Token sesi yang aktif masih memegang tempat di `uq_token_aktif`.
-  bool get aktif => this == menunggu || this == dikerjakan;
-
-  static StatusSesi dariKode(String kode) {
-    for (final s in values) {
-      if (s.kode == kode) return s;
-    }
-    throw ArgumentError.value(kode, 'kode', 'bukan kode StatusSesi');
-  }
-}
-
-/// Status sesi pada [sekarang]: sesi aktif (`MENUNGGU`/`DIKERJAKAN`) yang
-/// sudah mencapai [kedaluwarsaPada] menjadi `KEDALUWARSA`. Batas 60 menit
-/// berlaku sampai jawaban dikirim.
+/// Status sesi pada [sekarang]: sesi `MENUNGGU` yang sudah mencapai
+/// [kedaluwarsaPada] menjadi `KEDALUWARSA`. Batas 60 menit hanya membatasi
+/// penukaran token; sesi yang sudah `DIKERJAKAN` tidak kedaluwarsa, agar
+/// jawaban yang dikirim telat tetap diterima (keputusan pengguna, tiket 40).
 StatusSesi statusSesiPada(
   StatusSesi tersimpan, {
   required DateTime kedaluwarsaPada,
   required DateTime sekarang,
-}) => tersimpan.aktif && !sekarang.isBefore(kedaluwarsaPada)
+}) => tersimpan == StatusSesi.menunggu && !sekarang.isBefore(kedaluwarsaPada)
     ? StatusSesi.kedaluwarsa
     : tersimpan;
 
@@ -71,17 +50,30 @@ HasilDomain<StatusSesi> masukSesiAsesmen(
     ? const Berhasil(StatusSesi.dikerjakan)
     : _prasyarat;
 
-/// Jawaban hanya diterima dari sesi `DIKERJAKAN` yang belum kedaluwarsa.
-HasilDomain<StatusSesi> kirimJawabanSesi(
-  StatusSesi tersimpan, {
-  required DateTime kedaluwarsaPada,
-  required DateTime sekarang,
-}) =>
-    statusSesiPada(
-          tersimpan,
-          kedaluwarsaPada: kedaluwarsaPada,
-          sekarang: sekarang,
-        ) ==
-        StatusSesi.dikerjakan
+/// Jawaban hanya diterima dari sesi `DIKERJAKAN`, walau sudah lewat
+/// `kedaluwarsa_pada` token.
+HasilDomain<StatusSesi> kirimJawabanSesi(StatusSesi tersimpan) =>
+    tersimpan == StatusSesi.dikerjakan
     ? const Berhasil(StatusSesi.dikirim)
     : _prasyarat;
+
+/// Pilihan jawaban setiap soal pilihan ganda (PRD §5.3).
+const opsiJawabanSoal = {'A', 'B', 'C'};
+
+/// Jawaban yang dikirim Perangkat Kelas sah bila setiap jawaban untuk soal
+/// di [idSoalSesi], paling banyak satu per soal, dan berisi
+/// [opsiJawabanSoal]. Soal yang tidak dijawab boleh; nilainya salah.
+HasilDomain<void> periksaJawabanSesi(
+  Iterable<({String idSoal, String jawaban})> jawaban, {
+  required Set<String> idSoalSesi,
+}) {
+  final dijawab = <String>{};
+  for (final j in jawaban) {
+    if (!idSoalSesi.contains(j.idSoal) ||
+        !dijawab.add(j.idSoal) ||
+        !opsiJawabanSoal.contains(j.jawaban)) {
+      return _prasyarat;
+    }
+  }
+  return const Berhasil(null);
+}

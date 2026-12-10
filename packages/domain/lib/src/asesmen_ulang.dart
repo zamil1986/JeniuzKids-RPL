@@ -4,7 +4,6 @@ library;
 
 import 'asesmen_awal.dart';
 import 'hasil_domain.dart';
-import 'kode_galat.dart';
 import 'pembulatan.dart';
 import 'status_bab.dart';
 import 'status_belajar.dart' as sb;
@@ -80,7 +79,8 @@ const double ambangLulusAsesmenUlang = 80;
 /// - Level 2/3: rata-rata [skorPerBab], setiap bab berbobot sama;
 ///   [observasiLisan] diabaikan.
 /// - Level 1: `0,4 × rata-rata Observasi Lisan + 0,6 × rata-rata skor per
-///   bab`. Tanpa [observasiLisan] → `ERR_OBSERVASI_WAJIB`.
+///   bab`. [observasiLisan] yang kosong atau tidak berisi tepat 3
+///   indikator → `ERR_OBSERVASI_WAJIB`.
 ///
 /// Semua skor harus 0–100 dan [skorPerBab] tidak boleh kosong.
 HasilDomain<double> hitungNilaiTotal({
@@ -98,12 +98,11 @@ HasilDomain<double> hitungNilaiTotal({
   }
   final rataBab = skorPerBab.reduce((a, b) => a + b) / skorPerBab.length;
   if (level != Level.level1) return Berhasil(bulatkanDuaDesimal(rataBab));
-  if (observasiLisan == null || observasiLisan.isEmpty) {
-    return const Gagal(KodeGalat.observasiWajib);
-  }
   // Rumusnya sama dengan skor awal: 0,4 × rata-rata observasi + 0,6 × skor.
-  return Berhasil(
-    hitungSkorAwal(observasiLisan: observasiLisan, skorDiagnostik: rataBab),
+  // Observasi kosong atau tidak lengkap → `ERR_OBSERVASI_WAJIB`.
+  return hitungSkorAwal(
+    observasiLisan: observasiLisan ?? const [],
+    skorDiagnostik: rataBab,
   );
 }
 

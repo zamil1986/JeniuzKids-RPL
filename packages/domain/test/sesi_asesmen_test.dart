@@ -20,7 +20,7 @@ void main() {
     expect(StatusSesi.dariKode('DIKIRIM'), StatusSesi.dikirim);
   });
 
-  group('statusSesiPada: sesi aktif yang lewat waktunya → KEDALUWARSA', () {
+  group('statusSesiPada: sesi MENUNGGU yang lewat waktunya → KEDALUWARSA', () {
     test('MENUNGGU sebelum batas tetap MENUNGGU', () {
       expect(
         statusSesiPada(
@@ -32,18 +32,30 @@ void main() {
       );
     });
 
-    test('MENUNGGU dan DIKERJAKAN tepat pada batas → KEDALUWARSA', () {
-      for (final s in [StatusSesi.menunggu, StatusSesi.dikerjakan]) {
+    test('MENUNGGU tepat pada batas → KEDALUWARSA', () {
+      expect(
+        statusSesiPada(
+          StatusSesi.menunggu,
+          kedaluwarsaPada: kedaluwarsaPada,
+          sekarang: kedaluwarsaPada,
+        ),
+        StatusSesi.kedaluwarsa,
+      );
+    });
+
+    test(
+      'DIKERJAKAN lewat batas tetap DIKERJAKAN (jawaban telat diterima)',
+      () {
         expect(
           statusSesiPada(
-            s,
+            StatusSesi.dikerjakan,
             kedaluwarsaPada: kedaluwarsaPada,
-            sekarang: kedaluwarsaPada,
+            sekarang: kedaluwarsaPada.add(const Duration(hours: 2)),
           ),
-          StatusSesi.kedaluwarsa,
+          StatusSesi.dikerjakan,
         );
-      }
-    });
+      },
+    );
 
     test('DIKIRIM tidak pernah kedaluwarsa', () {
       expect(
@@ -100,43 +112,23 @@ void main() {
     });
   });
 
-  group('kirimJawabanSesi', () {
-    test('DIKERJAKAN yang masih berlaku → DIKIRIM', () {
+  group('kirimJawabanSesi: batas token hanya untuk masuk', () {
+    test('DIKERJAKAN → DIKIRIM', () {
       expect(
-        kirimJawabanSesi(
-          StatusSesi.dikerjakan,
-          kedaluwarsaPada: kedaluwarsaPada,
-          sekarang: dibuat.add(const Duration(minutes: 30)),
-        ),
+        kirimJawabanSesi(StatusSesi.dikerjakan),
         const Berhasil(StatusSesi.dikirim),
       );
     });
 
-    test('belum masuk, sudah dikirim, atau kedaluwarsa → 422', () {
-      expect(
-        kirimJawabanSesi(
-          StatusSesi.menunggu,
-          kedaluwarsaPada: kedaluwarsaPada,
-          sekarang: dibuat,
-        ),
-        prasyarat,
-      );
-      expect(
-        kirimJawabanSesi(
-          StatusSesi.dikirim,
-          kedaluwarsaPada: kedaluwarsaPada,
-          sekarang: dibuat,
-        ),
-        prasyarat,
-      );
-      expect(
-        kirimJawabanSesi(
-          StatusSesi.dikerjakan,
-          kedaluwarsaPada: kedaluwarsaPada,
-          sekarang: kedaluwarsaPada,
-        ),
-        prasyarat,
-      );
+    test('belum masuk, sudah dikirim, disahkan, atau kedaluwarsa → 422', () {
+      for (final st in [
+        StatusSesi.menunggu,
+        StatusSesi.dikirim,
+        StatusSesi.disahkan,
+        StatusSesi.kedaluwarsa,
+      ]) {
+        expect(kirimJawabanSesi(st), prasyarat, reason: st.kode);
+      }
     });
   });
 
@@ -155,6 +147,65 @@ void main() {
           periksaBuatTokenSesi(s, sekarang: dibuat),
           prasyarat,
           reason: s.kode,
+        );
+      }
+    });
+  });
+
+  test('kode tak dikenal → ArgumentError', () {
+    expect(() => StatusSesi.dariKode('SELESAI'), throwsArgumentError);
+  });
+
+  test('skor terlihat hanya setelah jawaban dikirim', () {
+    expect(
+      {
+        for (final s in StatusSesi.values)
+          if (s.adaJawaban) s,
+      },
+      {StatusSesi.dikirim, StatusSesi.disahkan},
+    );
+  });
+
+  group('periksaJawabanSesi', () {
+    const soalSesi = {'s1', 's2', 's3'};
+
+    test('jawaban A/B/C untuk soal sesi, sebagian kosong → sah', () {
+      expect(
+        periksaJawabanSesi([
+          (idSoal: 's1', jawaban: 'A'),
+          (idSoal: 's3', jawaban: 'C'),
+        ], idSoalSesi: soalSesi),
+        const Berhasil<void>(null),
+      );
+    });
+
+    test('soal di luar sesi → ERR_PREREQUISITE_NOT_MET', () {
+      expect(
+        periksaJawabanSesi([
+          (idSoal: 's9', jawaban: 'A'),
+        ], idSoalSesi: soalSesi),
+        prasyarat,
+      );
+    });
+
+    test('dua jawaban untuk satu soal → ERR_PREREQUISITE_NOT_MET', () {
+      expect(
+        periksaJawabanSesi([
+          (idSoal: 's1', jawaban: 'A'),
+          (idSoal: 's1', jawaban: 'B'),
+        ], idSoalSesi: soalSesi),
+        prasyarat,
+      );
+    });
+
+    test('jawaban selain A, B, C → ERR_PREREQUISITE_NOT_MET', () {
+      for (final j in ['D', 'a', '']) {
+        expect(
+          periksaJawabanSesi([
+            (idSoal: 's1', jawaban: j),
+          ], idSoalSesi: soalSesi),
+          prasyarat,
+          reason: j,
         );
       }
     });

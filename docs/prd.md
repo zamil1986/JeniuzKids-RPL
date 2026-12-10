@@ -133,7 +133,7 @@ SIAP_ASESMEN_ULANG --(asesmen ulang gagal)-------------> REMEDIAL_BAB (dihitung 
 ### 5.6 Asesmen Ulang (REQ-F07, REQ-F08) — [ADR-0005](adr/0005-asesmen-ulang-lewat-perangkat-kelas.md)
 1. Guru membuat **Token Sesi Asesmen** untuk satu siswa berstatus `SIAP_ASESMEN_ULANG`.
    - Token terdiri dari 4 digit dan unik di antara token aktif rombel itu.
-   - Berlaku 60 menit dan hanya bisa dipakai sekali.
+   - Berlaku 60 menit dan hanya bisa dipakai sekali. Batas 60 menit hanya berlaku untuk memasukkan token; jawaban sesi yang sudah dibuka tetap diterima walau dikirim sesudahnya. Token yang tidak dipakai sampai batasnya menjadi `KEDALUWARSA`.
 2. Siswa mengetik token di **Perangkat Kelas** milik rombelnya.
    - Perangkat menampilkan nama panggilan siswa, lalu soal asesmen ulang untuk **semua bab di level aktif** (2–3 soal per bab).
    - Setelah 5 kali salah token, perangkat terkunci selama 60 detik.
