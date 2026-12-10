@@ -98,6 +98,19 @@ void main() {
         ),
         const Gagal(KodeGalat.observasiWajib),
       );
+      expect(
+        evaluasiAsesmenUlang(
+          level: Level.level1,
+          statusBelajar: StatusBelajar.siapAsesmenUlang,
+          skorPerBab: {'bab1': 90},
+          ambangLulusBab: ambang80(['bab1']),
+          statusBab: const {},
+          observasiLisan: const [70, 60],
+          gagalBeruntun: 0,
+          waktuPengesahan: pengesahan,
+        ),
+        const Gagal(KodeGalat.observasiWajib),
+      );
     });
 
     test('AT-7: 85,00 di Level 1 → Level 2, progres 0, gagal beruntun 0', () {
