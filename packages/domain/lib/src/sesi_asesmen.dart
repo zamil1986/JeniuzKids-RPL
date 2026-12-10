@@ -11,14 +11,15 @@ import 'tipe_dasar.dart';
 /// Token Sesi Asesmen berlaku 60 menit sejak dibuat (PRD §5.6 butir 1).
 const masaBerlakuTokenSesi = Duration(minutes: 60);
 
-/// Status sesi pada [sekarang]: sesi aktif (`MENUNGGU`/`DIKERJAKAN`) yang
-/// sudah mencapai [kedaluwarsaPada] menjadi `KEDALUWARSA`. Batas 60 menit
-/// berlaku sampai jawaban dikirim.
+/// Status sesi pada [sekarang]: sesi `MENUNGGU` yang sudah mencapai
+/// [kedaluwarsaPada] menjadi `KEDALUWARSA`. Batas 60 menit hanya membatasi
+/// penukaran token; sesi yang sudah `DIKERJAKAN` tidak kedaluwarsa, agar
+/// jawaban yang dikirim telat tetap diterima (keputusan pengguna, tiket 40).
 StatusSesi statusSesiPada(
   StatusSesi tersimpan, {
   required DateTime kedaluwarsaPada,
   required DateTime sekarang,
-}) => tersimpan.aktif && !sekarang.isBefore(kedaluwarsaPada)
+}) => tersimpan == StatusSesi.menunggu && !sekarang.isBefore(kedaluwarsaPada)
     ? StatusSesi.kedaluwarsa
     : tersimpan;
 
@@ -49,18 +50,10 @@ HasilDomain<StatusSesi> masukSesiAsesmen(
     ? const Berhasil(StatusSesi.dikerjakan)
     : _prasyarat;
 
-/// Jawaban hanya diterima dari sesi `DIKERJAKAN` yang belum kedaluwarsa.
-HasilDomain<StatusSesi> kirimJawabanSesi(
-  StatusSesi tersimpan, {
-  required DateTime kedaluwarsaPada,
-  required DateTime sekarang,
-}) =>
-    statusSesiPada(
-          tersimpan,
-          kedaluwarsaPada: kedaluwarsaPada,
-          sekarang: sekarang,
-        ) ==
-        StatusSesi.dikerjakan
+/// Jawaban hanya diterima dari sesi `DIKERJAKAN`, walau sudah lewat
+/// `kedaluwarsa_pada` token.
+HasilDomain<StatusSesi> kirimJawabanSesi(StatusSesi tersimpan) =>
+    tersimpan == StatusSesi.dikerjakan
     ? const Berhasil(StatusSesi.dikirim)
     : _prasyarat;
 

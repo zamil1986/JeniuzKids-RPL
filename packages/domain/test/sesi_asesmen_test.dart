@@ -20,7 +20,7 @@ void main() {
     expect(StatusSesi.dariKode('DIKIRIM'), StatusSesi.dikirim);
   });
 
-  group('statusSesiPada: sesi aktif yang lewat waktunya → KEDALUWARSA', () {
+  group('statusSesiPada: sesi MENUNGGU yang lewat waktunya → KEDALUWARSA', () {
     test('MENUNGGU sebelum batas tetap MENUNGGU', () {
       expect(
         statusSesiPada(
@@ -32,18 +32,30 @@ void main() {
       );
     });
 
-    test('MENUNGGU dan DIKERJAKAN tepat pada batas → KEDALUWARSA', () {
-      for (final s in [StatusSesi.menunggu, StatusSesi.dikerjakan]) {
+    test('MENUNGGU tepat pada batas → KEDALUWARSA', () {
+      expect(
+        statusSesiPada(
+          StatusSesi.menunggu,
+          kedaluwarsaPada: kedaluwarsaPada,
+          sekarang: kedaluwarsaPada,
+        ),
+        StatusSesi.kedaluwarsa,
+      );
+    });
+
+    test(
+      'DIKERJAKAN lewat batas tetap DIKERJAKAN (jawaban telat diterima)',
+      () {
         expect(
           statusSesiPada(
-            s,
+            StatusSesi.dikerjakan,
             kedaluwarsaPada: kedaluwarsaPada,
-            sekarang: kedaluwarsaPada,
+            sekarang: kedaluwarsaPada.add(const Duration(hours: 2)),
           ),
-          StatusSesi.kedaluwarsa,
+          StatusSesi.dikerjakan,
         );
-      }
-    });
+      },
+    );
 
     test('DIKIRIM tidak pernah kedaluwarsa', () {
       expect(
@@ -100,43 +112,23 @@ void main() {
     });
   });
 
-  group('kirimJawabanSesi', () {
-    test('DIKERJAKAN yang masih berlaku → DIKIRIM', () {
+  group('kirimJawabanSesi: batas token hanya untuk masuk', () {
+    test('DIKERJAKAN → DIKIRIM', () {
       expect(
-        kirimJawabanSesi(
-          StatusSesi.dikerjakan,
-          kedaluwarsaPada: kedaluwarsaPada,
-          sekarang: dibuat.add(const Duration(minutes: 30)),
-        ),
+        kirimJawabanSesi(StatusSesi.dikerjakan),
         const Berhasil(StatusSesi.dikirim),
       );
     });
 
-    test('belum masuk, sudah dikirim, atau kedaluwarsa → 422', () {
-      expect(
-        kirimJawabanSesi(
-          StatusSesi.menunggu,
-          kedaluwarsaPada: kedaluwarsaPada,
-          sekarang: dibuat,
-        ),
-        prasyarat,
-      );
-      expect(
-        kirimJawabanSesi(
-          StatusSesi.dikirim,
-          kedaluwarsaPada: kedaluwarsaPada,
-          sekarang: dibuat,
-        ),
-        prasyarat,
-      );
-      expect(
-        kirimJawabanSesi(
-          StatusSesi.dikerjakan,
-          kedaluwarsaPada: kedaluwarsaPada,
-          sekarang: kedaluwarsaPada,
-        ),
-        prasyarat,
-      );
+    test('belum masuk, sudah dikirim, disahkan, atau kedaluwarsa → 422', () {
+      for (final st in [
+        StatusSesi.menunggu,
+        StatusSesi.dikirim,
+        StatusSesi.disahkan,
+        StatusSesi.kedaluwarsa,
+      ]) {
+        expect(kirimJawabanSesi(st), prasyarat, reason: st.kode);
+      }
     });
   });
 

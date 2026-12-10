@@ -221,8 +221,9 @@ Future<SesiAsesmenMasuk> masukSesi(
 }
 
 /// `asesmen.kirimJawaban`: hanya Perangkat Kelas yang membuka sesi itu yang
-/// boleh mengirim (selain itu 403). Sesi harus `DIKERJAKAN` dan belum
-/// kedaluwarsa (422). Setiap jawaban harus untuk soal sesi itu, paling banyak
+/// boleh mengirim (selain itu 403). Sesi harus `DIKERJAKAN` (422); jawaban
+/// yang dikirim sesudah `kedaluwarsa_pada` token tetap diterima, karena batas
+/// token hanya membatasi `masukSesi`. Setiap jawaban harus untuk soal sesi itu, paling banyak
 /// satu per soal, dan berisi A, B, atau C (422). Soal tanpa jawaban dinilai
 /// salah. Status sesi menjadi `DIKIRIM`.
 Future<void> kirimJawaban(
@@ -247,9 +248,11 @@ Future<void> kirimJawaban(
     }
     final tersimpan = StatusSesi.dariKode(sesi.statusSesi);
     final statusBaru = kirimJawabanSesi(
-      tersimpan,
-      kedaluwarsaPada: sesi.kedaluwarsaPada,
-      sekarang: sekarang,
+      statusSesiPada(
+        tersimpan,
+        kedaluwarsaPada: sesi.kedaluwarsaPada,
+        sekarang: sekarang,
+      ),
     );
     switch (statusBaru) {
       case Gagal(:final kode):

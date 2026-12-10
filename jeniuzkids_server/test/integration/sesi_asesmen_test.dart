@@ -227,6 +227,40 @@ void main() {
         );
       });
 
+      test(
+        'jawaban telat untuk sesi DIKERJAKAN tetap diterima → DIKIRIM',
+        () async {
+          final token = await endpoints.asesmen.buatToken(
+            await guru(),
+            siti.id!,
+          );
+          final p = await perangkat3A();
+          final masuk = await endpoints.asesmen.masukSesi(p, token.token);
+          final dibuka = await sesi(token.idSesi);
+          await SesiAsesmenUlang.db.updateRow(
+            db,
+            dibuka.copyWith(
+              kedaluwarsaPada: DateTime.now().toUtc().subtract(
+                const Duration(minutes: 5),
+              ),
+            ),
+          );
+
+          // Guru memantau sesudah batas token: sesi tetap DIKERJAKAN.
+          final dipantau = await endpoints.asesmen.tinjauanSesi(
+            await guru(),
+            token.idSesi,
+          );
+          expect(dipantau.statusSesi, 'DIKERJAKAN');
+
+          await endpoints.asesmen.kirimJawaban(p, token.idSesi, [
+            JawabanSesi(idSoal: masuk.soal.first.id, jawaban: 'A'),
+          ]);
+
+          expect((await sesi(token.idSesi)).statusSesi, 'DIKIRIM');
+        },
+      );
+
       test('jawaban untuk sesi yang belum dimasuki → 422', () async {
         final token = await endpoints.asesmen.buatToken(await guru(), siti.id!);
 
