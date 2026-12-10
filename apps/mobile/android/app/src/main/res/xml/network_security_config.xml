@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ADR-0012 (K-1): demo UAS memakai HTTP polos ke laptop di hotspot HP.
+     IP laptop berasal dari DHCP, jadi cleartext diizinkan untuk semua alamat.
+     Sebelum dipakai di luar demo, hapus izin ini dan pasang server di balik HTTPS. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
