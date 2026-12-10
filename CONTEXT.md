@@ -149,7 +149,7 @@ Identitas login di server milik orang dewasa (guru kelas, wali, relawan TBM, kep
 _Hindari_: user, pengguna (dalam teks UI; `pengguna` hanya nama tabel)
 
 **Guru Kelas**:
-Guru yang mengampu satu rombel, mendaftarkan siswa, dan memegang satu-satunya wewenang pengesahan.
+Guru yang mengampu satu rombel atau lebih, mendaftarkan siswa, dan memegang satu-satunya wewenang pengesahan. Setiap rombel diampu tepat satu guru kelas.
 
 **Siswa**:
 Anak SD usia 6–12 tahun. Siswa tidak punya akun sendiri dan hanya muncul sebagai profil anak di bawah pendamping atau di perangkat kelas.

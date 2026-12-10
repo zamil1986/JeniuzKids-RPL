@@ -7,6 +7,8 @@ import 'package:jeniuzkids_web/aplikasi.dart';
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
     show AuthSuccess;
 
+import 'layanan_rombel_palsu.dart';
+
 /// Server palsu: memetakan username ke hasil login atau galat.
 class LayananAkunPalsu implements LayananAkun {
   LayananAkunPalsu(this.jawaban);
@@ -66,6 +68,7 @@ Future<void> bukaAplikasi(
       overrides: [
         layananAkunProvider.overrideWithValue(layanan),
         penyimpananSesiProvider.overrideWithValue(penyimpanan),
+        layananRombelProvider.overrideWithValue(LayananRombelPalsu()),
       ],
       child: const AplikasiSekolah(),
     ),
