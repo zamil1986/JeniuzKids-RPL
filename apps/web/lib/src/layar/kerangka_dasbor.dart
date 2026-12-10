@@ -46,9 +46,10 @@ class KerangkaDasbor extends ConsumerWidget {
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: Ruang.r2),
-            child: TextButton(
+            child: TextButton.icon(
               onPressed: () => ref.read(sesiProvider.notifier).keluar(),
-              child: const Text('Keluar'),
+              icon: const Icon(IkonJeniuzKids.keluar),
+              label: const Text('Keluar'),
             ),
           ),
         ],

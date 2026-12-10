@@ -38,6 +38,8 @@ void main() {
     expect(IkonJeniuzKids.bintangKosong.codePoint, 0xe46a);
     expect(IkonJeniuzKids.bintangKosong.fontFamily, 'PhosphorBold');
     expect(IkonJeniuzKids.centang.codePoint, 0xe182);
+    expect(IkonJeniuzKids.keluar.codePoint, 0xe42a);
+    expect(IkonJeniuzKids.keluar.fontFamily, 'PhosphorBold');
   });
 
   testWidgets('ikon dapat ditampilkan', (tester) async {

@@ -1,0 +1,12 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  # Kode hasil `dart run build_runner build` (drift) tidak dianalisis.
+  exclude:
+    - build/**
+    - lib/**/*.g.dart
+    - android/**
+
+linter:
+  rules:
+    unawaited_futures: true

@@ -126,7 +126,7 @@ BERLATIH / SIAP_ASESMEN_ULANG / REMEDIAL_BAB dihitung ulang setiap kali status b
   selain itu                  -> BERLATIH
 SIAP_ASESMEN_ULANG --(asesmen ulang lulus, Level 1/2)--> BERLATIH di level berikutnya (progres 0)
 SIAP_ASESMEN_ULANG --(asesmen ulang lulus, Level 3)----> LULUS_FASE (terminal)
-SIAP_ASESMEN_ULANG --(asesmen ulang gagal)-------------> REMEDIAL_BAB
+SIAP_ASESMEN_ULANG --(asesmen ulang gagal)-------------> REMEDIAL_BAB (dihitung ulang; tanpa bab remedial tetap SIAP_ASESMEN_ULANG, §13 no. 7)
 ```
 *Contoh:* 8/10 bab tuntas = 80,00% → `BERLATIH`. Bab ke-9 tuntas = 90,00% → `SIAP_ASESMEN_ULANG`.
 
@@ -652,3 +652,4 @@ Konten bab dan soal adalah **DRAF buatan AI**. Setiap item ditandai `draf: true`
 4. Deviasi skema G1 (9 → 12 tabel) dapat diterima selama tercatat di §12.
 5. Batas 28 siswa aktif per rombel diberlakukan kaku, walaupun Permendikbudristek 47/2023 Ps. 8 ayat (4) membolehkan pengecualian di wilayah dengan akses atau jumlah pendidik terbatas. Bila dosen menganggap pengecualian ini penting untuk konteks 3T, `kuota_maksimal` perlu dibuat bisa diatur di atas 28.
 6. ~~Hosting demo belum diputuskan.~~ **Sudah diputuskan** ([ADR-0012](adr/0012-demo-uas-jaringan-lokal-tanpa-internet.md)): demo UAS di laptop kelompok dengan `docker compose` di jaringan lokal tanpa internet, tanpa hosting publik.
+7. **Gagal Level 1 tanpa bab remedial:** di Level 1, siswa bisa gagal asesmen ulang karena Observasi Lisan walaupun semua skor bab ≥ 80. Setelah §5.7 diterapkan, semua bab tuntas (sumber `ASESMEN`) dan tidak ada bab remedial. Status belajar lalu dihitung ulang dengan aturan §5.5, jadi siswa tetap `SIAP_ASESMEN_ULANG` (progres 100%), bukan `REMEDIAL_BAB`. Gagal beruntun tetap +1. Alasannya, `REMEDIAL_BAB` tanpa bab remedial tidak bisa ditinggalkan karena tidak ada penanda yang bisa dihapus lewat latihan. Guru bisa langsung membuat token asesmen ulang berikutnya.
