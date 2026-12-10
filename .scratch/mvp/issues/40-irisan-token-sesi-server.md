@@ -1,6 +1,6 @@
 # 40 — Irisan: Token Sesi Asesmen dan sesi asesmen ulang di server
 
-Status: done (b890e48)
+Status: done (1bb6b22)
 Blocked by: 24, 15
 Fase: F3 · Spec: ../spec.md
 Pemilik (usulan): Naylla Aura Prastica
