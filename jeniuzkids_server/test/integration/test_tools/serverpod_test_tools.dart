@@ -14,6 +14,13 @@
 import 'dart:async' as _ida;
 import 'dart:io' as _idi;
 import 'package:jeniuzkids_server/src/generated/hasil_login.dart' as _i3otcdiw;
+import 'package:jeniuzkids_server/src/generated/jawaban_sesi.dart' as _iig152yn;
+import 'package:jeniuzkids_server/src/generated/sesi_asesmen_masuk.dart'
+    as _i4ov60hc;
+import 'package:jeniuzkids_server/src/generated/tinjauan_sesi_asesmen.dart'
+    as _i9uo6u2r;
+import 'package:jeniuzkids_server/src/generated/token_sesi_asesmen.dart'
+    as _i390wxtl;
 import 'package:serverpod/serverpod.dart' as _is;
 import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _iacs;
@@ -154,6 +161,8 @@ class TestEndpoints {
   late final _AkunEndpoint akun;
 
   late final _RefreshJwtTokensEndpoint refreshJwtTokens;
+
+  late final _AsesmenEndpoint asesmen;
 }
 
 class _InternalTestEndpoints extends TestEndpoints
@@ -168,6 +177,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     refreshJwtTokens = _RefreshJwtTokensEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    asesmen = _AsesmenEndpoint(
       endpoints,
       serializationManager,
     );
@@ -254,6 +267,145 @@ class _RefreshJwtTokensEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_iacs.AuthSuccess>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _AsesmenEndpoint {
+  _AsesmenEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_i390wxtl.TokenSesiAsesmen> buatToken(
+    _ist.TestSessionBuilder sessionBuilder,
+    _is.UuidValue idSiswa,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'asesmen',
+            method: 'buatToken',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'asesmen',
+          methodName: 'buatToken',
+          parameters: _ist.testObjectToJson({'idSiswa': idSiswa}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i390wxtl.TokenSesiAsesmen>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i4ov60hc.SesiAsesmenMasuk> masukSesi(
+    _ist.TestSessionBuilder sessionBuilder,
+    String token,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'asesmen',
+            method: 'masukSesi',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'asesmen',
+          methodName: 'masukSesi',
+          parameters: _ist.testObjectToJson({'token': token}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i4ov60hc.SesiAsesmenMasuk>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<void> kirimJawaban(
+    _ist.TestSessionBuilder sessionBuilder,
+    _is.UuidValue idSesi,
+    List<_iig152yn.JawabanSesi> jawaban,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'asesmen',
+            method: 'kirimJawaban',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'asesmen',
+          methodName: 'kirimJawaban',
+          parameters: _ist.testObjectToJson({
+            'idSesi': idSesi,
+            'jawaban': jawaban,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<void>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i9uo6u2r.TinjauanSesiAsesmen> tinjauanSesi(
+    _ist.TestSessionBuilder sessionBuilder,
+    _is.UuidValue idSesi,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'asesmen',
+            method: 'tinjauanSesi',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'asesmen',
+          methodName: 'tinjauanSesi',
+          parameters: _ist.testObjectToJson({'idSesi': idSesi}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i9uo6u2r.TinjauanSesiAsesmen>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

@@ -13,6 +13,13 @@
 import 'dart:async' as _ida;
 import 'package:http/http.dart' as _i85jenna;
 import 'package:jeniuzkids_client/src/protocol/hasil_login.dart' as _ija2pwx8;
+import 'package:jeniuzkids_client/src/protocol/jawaban_sesi.dart' as _ihakhsw2;
+import 'package:jeniuzkids_client/src/protocol/sesi_asesmen_masuk.dart'
+    as _i696a66a;
+import 'package:jeniuzkids_client/src/protocol/tinjauan_sesi_asesmen.dart'
+    as _i3kmy2ey;
+import 'package:jeniuzkids_client/src/protocol/token_sesi_asesmen.dart'
+    as _iif53l1v;
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
     as _iacc;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
@@ -81,6 +88,54 @@ class EndpointRefreshJwtTokens extends _iacc.EndpointRefreshJwtTokens {
       );
 }
 
+/// Kelompok endpoint `asesmen` (PRD §8). Peran diperiksa di setiap method
+/// lewat `identitasPengguna`; waktu adalah jam server.
+/// {@category Endpoint}
+class EndpointAsesmen extends _isc.EndpointRef {
+  EndpointAsesmen(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'asesmen';
+
+  /// Guru: Token Sesi Asesmen untuk siswa `SIAP_ASESMEN_ULANG`.
+  _ida.Future<_iif53l1v.TokenSesiAsesmen> buatToken(_isc.UuidValue idSiswa) =>
+      caller.callServerEndpoint<_iif53l1v.TokenSesiAsesmen>(
+        'asesmen',
+        'buatToken',
+        {'idSiswa': idSiswa},
+      );
+
+  /// Perangkat Kelas: tukar token dengan soal, tanpa kunci jawaban.
+  _ida.Future<_i696a66a.SesiAsesmenMasuk> masukSesi(String token) =>
+      caller.callServerEndpoint<_i696a66a.SesiAsesmenMasuk>(
+        'asesmen',
+        'masukSesi',
+        {'token': token},
+      );
+
+  /// Perangkat Kelas: kirim jawaban; status sesi menjadi `DIKIRIM`.
+  _ida.Future<void> kirimJawaban(
+    _isc.UuidValue idSesi,
+    List<_ihakhsw2.JawabanSesi> jawaban,
+  ) => caller.callServerEndpoint<void>(
+    'asesmen',
+    'kirimJawaban',
+    {
+      'idSesi': idSesi,
+      'jawaban': jawaban,
+    },
+  );
+
+  /// Guru: status sesi dan skor per bab sementara.
+  _ida.Future<_i3kmy2ey.TinjauanSesiAsesmen> tinjauanSesi(
+    _isc.UuidValue idSesi,
+  ) => caller.callServerEndpoint<_i3kmy2ey.TinjauanSesiAsesmen>(
+    'asesmen',
+    'tinjauanSesi',
+    {'idSesi': idSesi},
+  );
+}
+
 class Modules {
   Modules(Client client) : _client = client;
 
@@ -122,12 +177,15 @@ class Client extends _isc.ServerpodClientShared {
   late final EndpointRefreshJwtTokens refreshJwtTokens =
       EndpointRefreshJwtTokens(this);
 
+  late final EndpointAsesmen asesmen = EndpointAsesmen(this);
+
   late final Modules modules = Modules(this);
 
   @override
   Map<String, _isc.EndpointRef> get endpointRefLookup => {
     'akun': akun,
     'refreshJwtTokens': refreshJwtTokens,
+    'asesmen': asesmen,
   };
 
   @override

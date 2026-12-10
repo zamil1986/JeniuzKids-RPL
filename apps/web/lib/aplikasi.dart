@@ -12,26 +12,37 @@ import 'src/layar/dasbor_kepala_sekolah.dart';
 import 'src/layar/layar_login.dart';
 
 export 'src/akun/layanan_akun.dart';
+export 'src/akun/penyimpanan_sesi.dart';
 export 'src/akun/sesi.dart';
 
 /// Akar aplikasi: tema register Pendamping, lalu layar menurut sesi.
-/// Tanpa sesi → Layar 0 (login); Guru Kelas → Layar 3; Kepala Sekolah →
-/// Layar 5.
+/// Sesi tersimpan sedang dipulihkan → layar memuat; tanpa sesi → Layar 0
+/// (login); Guru Kelas → Layar 3; Kepala Sekolah → Layar 5.
 class AplikasiSekolah extends ConsumerWidget {
   const AplikasiSekolah({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final sesi = ref.watch(sesiProvider);
+    final status = ref.watch(sesiProvider);
     return MaterialApp(
       title: 'JeniuzKids Sekolah',
       debugShowCheckedModeBanner: false,
       theme: temaJeniuzKids(Register.pendamping),
-      home: switch (sesi) {
+      home: switch (status.value) {
+        _ when status.isLoading => const _LayarMemuat(),
         null => const LayarLogin(),
-        Sesi(peran: Peran.kepalaSekolah) => DasborKepalaSekolah(sesi: sesi),
-        Sesi() => DasborGuru(sesi: sesi),
+        final Sesi sesi when sesi.peran == Peran.kepalaSekolah =>
+          DasborKepalaSekolah(sesi: sesi),
+        final Sesi sesi => DasborGuru(sesi: sesi),
       },
     );
   }
+}
+
+class _LayarMemuat extends StatelessWidget {
+  const _LayarMemuat();
+
+  @override
+  Widget build(BuildContext context) =>
+      const Scaffold(body: Center(child: CircularProgressIndicator()));
 }

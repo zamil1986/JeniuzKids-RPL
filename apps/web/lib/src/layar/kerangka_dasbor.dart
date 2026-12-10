@@ -59,10 +59,7 @@ class KerangkaDasbor extends ConsumerWidget {
           alignment: Alignment.topCenter,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: LebarIsi.dasbor),
-            child: Padding(
-              padding: const EdgeInsets.all(Ruang.r4),
-              child: isi,
-            ),
+            child: Padding(padding: const EdgeInsets.all(Ruang.r4), child: isi),
           ),
         ),
       ),

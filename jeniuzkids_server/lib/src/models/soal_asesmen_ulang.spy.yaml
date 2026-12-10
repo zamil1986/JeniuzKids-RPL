@@ -1,0 +1,15 @@
+# Satu soal asesmen ulang untuk Perangkat Kelas. Sengaja tanpa kunci jawaban
+# (AT-14): kunci hanya dibaca server saat menilai.
+class: SoalAsesmenUlang
+fields:
+  id: UuidValue
+  idBab: UuidValue
+  nomorUrutBab: int
+  kategoriKompetensi: String
+  pertanyaanTeks: String
+  teksAudioPrompt: String?
+  urlAudioPrompt: String?
+  urlIlustrasi: String?
+  opsiA: String
+  opsiB: String
+  opsiC: String

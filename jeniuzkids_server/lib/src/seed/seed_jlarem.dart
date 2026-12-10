@@ -147,6 +147,7 @@ const _tabelDikosongkan = [
   'pengguna',
   'rombel',
   'login_gagal',
+  'token_sesi_gagal',
   'serverpod_auth_core_user',
 ];
 

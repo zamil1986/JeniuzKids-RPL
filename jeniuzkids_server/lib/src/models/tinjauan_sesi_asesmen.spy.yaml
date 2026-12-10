@@ -1,0 +1,12 @@
+# Respons asesmen.tinjauanSesi (PRD §8): status sesi untuk polling guru dan
+# skor per bab sementara. `skorPerBab` kosong sebelum jawaban dikirim.
+class: TinjauanSesiAsesmen
+fields:
+  idSesi: UuidValue
+  idSiswa: UuidValue
+  namaPanggilan: String
+  idLevelDiuji: String
+  statusSesi: String
+  kedaluwarsaPada: DateTime
+  waktuDikirim: DateTime?
+  skorPerBab: List<SkorBabSesi>
