@@ -170,8 +170,9 @@ Jika asesmen ulang gagal:
      - Wali hanya boleh mengirim percobaan anaknya sendiri.
      - Relawan TBM hanya boleh mengirim percobaan siswa binaan, **atau** percobaan dengan `waktu_kerja_asli` sebelum waktu izin TBM dicabut.
      - Item yang tidak berhak ditolak per item, tanpa menggagalkan satu batch.
-  2. **Idempoten:** `id_percobaan_lokal` yang sudah ada tidak disisipkan ulang, tetapi tetap di-ack.
-  3. Riwayat disisipkan (append-only) beserta `id_perangkat`, lalu status bab dan status belajar siswa dihitung ulang dalam **transaksi yang sama**.
+     - Juga ditolak per item: siswa atau bab tidak dikenal, dan bab di atas level aktif (`ERR_TIDAK_BERHAK`); siswa belum asesmen awal (`ERR_PREREQUISITE_NOT_MET`); skor di luar 0–100 (`ERR_MASUKAN_TIDAK_SAH`). Bab level yang sudah dilewati tetap diterima, tetapi progres dan status belajar hanya dihitung dari bab level aktif.
+  2. **Idempoten:** `id_percobaan_lokal` yang sudah ada tidak disisipkan ulang, tetapi tetap di-ack. Kiriman ulang dari pendamping yang sama di-ack sebelum otorisasi, karena haknya bisa dicabut setelah respons pertama hilang. UUID yang sudah dipakai siswa lain ditolak (`ERR_TIDAK_BERHAK`).
+  3. Riwayat disisipkan (append-only) beserta `id_perangkat`, lalu status bab dan status belajar siswa dihitung ulang dalam **transaksi yang sama**. Setiap item punya transaksinya sendiri dengan baris siswa dikunci, sehingga batch serentak dari beberapa HP tidak saling menimpa.
 - Respons berisi `ack_ids`, ringkasan status per siswa, dan `profil_dicabut[]`. HP **menghapus** profil dan antrean milik siswa di `profil_dicabut` setelah item yang di-ack selesai, lalu menampilkan pemberitahuan netral ("Profil Budi tidak lagi tersedia di perangkat ini").
 - HP menampilkan banner selama ada antrean tertunda.
 
@@ -504,8 +505,10 @@ Contoh di §8.1–§8.2 memakai nama field PRD (snake_case). Di model Serverpod 
       "status_bab": [ { "id_bab": "b1000000-0000-0000-0000-000000000009", "skor_bab": 90.0, "skor_asesmen_terakhir": null,
                         "is_tuntas": true, "sumber_tuntas": "LATIHAN",
                         "wajib_ulang_remedial": false, "waktu_remedial_ditetapkan": null } ] } ],
-  "profil_dicabut": [] }
+  "profil_dicabut": [] }                           // [id_siswa]
 ```
+`ringkasan_siswa` dan `profil_dicabut` hanya menyangkut siswa di batch itu, dan setiap siswa muncul di tepat satu dari keduanya: siswa yang profilnya dicabut tidak punya ringkasan, agar datanya tidak terkirim ke pendamping yang tidak lagi berhak. `id_perangkat` kosong atau lebih dari 64 karakter → 422 `ERR_MASUKAN_TIDAK_SAH` untuk seluruh batch.
+
 Setiap isi `status_bab` memakai satu bentuk (`StatusBabProfil`), sama dengan status bab di `materiPaket.profilAnakPerangkat()`. Bentuk ini memuat semua field `StatusBab` di `packages/domain`, sehingga HP menghitung progres perkiraan dengan fungsi yang sama seperti server. Bab yang tidak ada di daftar berarti belum pernah dilatih maupun diases.
 
 ### 8.2 `asesmen.sahkanAsesmenUlang`
