@@ -1,6 +1,6 @@
 # 30 — Irisan: rombel, pendaftaran siswa, kuota, dan status keanggotaan
 
-Status: ready-for-agent
+Status: done (6b45299)
 Blocked by: 24, 28, 19
 Fase: F3+F5 · Spec: ../spec.md
 Pemilik (usulan): Nadine Berliana Haty Imany
