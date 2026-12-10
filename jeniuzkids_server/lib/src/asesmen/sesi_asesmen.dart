@@ -122,12 +122,14 @@ Future<SesiAsesmenMasuk> masukSesi(
       return kode;
     }
 
+    Future<void> hapusRiwayatGagal() => TokenSesiGagal.db.deleteWhere(
+      session,
+      where: (g) => g.idPerangkat.equals(idPerangkat),
+      transaction: t,
+    );
+
     Future<KodeGalat> gagal(KodeGalat kode) async {
-      await TokenSesiGagal.db.deleteWhere(
-        session,
-        where: (g) => g.idPerangkat.equals(idPerangkat),
-        transaction: t,
-      );
+      await hapusRiwayatGagal();
       await TokenSesiGagal.db.insert(session, [
         for (final w in pembatas.catatGagal(riwayat, sekarang))
           TokenSesiGagal(idPerangkat: idPerangkat, waktu: w),
@@ -154,22 +156,23 @@ Future<SesiAsesmenMasuk> masukSesi(
             : KodeGalat.prerequisiteNotMet,
       );
     }
-    final statusBaru = masukSesiAsesmen(
+    final StatusSesi statusBaru;
+    switch (masukSesiAsesmen(
       StatusSesi.dariKode(sesi.statusSesi),
       kedaluwarsaPada: sesi.kedaluwarsaPada,
       sekarang: sekarang,
-    );
-    if (statusBaru case Gagal(:final kode)) return gagal(kode);
+    )) {
+      case Gagal(:final kode):
+        return gagal(kode);
+      case Berhasil(:final isi):
+        statusBaru = isi;
+    }
 
-    await TokenSesiGagal.db.deleteWhere(
-      session,
-      where: (g) => g.idPerangkat.equals(idPerangkat),
-      transaction: t,
-    );
+    await hapusRiwayatGagal();
     await SesiAsesmenUlang.db.updateRow(
       session,
       sesi.copyWith(
-        statusSesi: (statusBaru as Berhasil<StatusSesi>).isi.kode,
+        statusSesi: statusBaru.kode,
         idPerangkatPengguna: idPerangkat,
         waktuMulai: sekarang,
       ),
@@ -254,15 +257,17 @@ Future<void> kirimJawaban(
             t,
             sesi.idLevelDiuji,
           ))
-            s.id!,
+            s.id!.uuid,
         };
-        final dijawab = <UuidValue>{};
-        for (final j in jawaban) {
-          if (!idSoalSesi.contains(j.idSoal) ||
-              !dijawab.add(j.idSoal) ||
-              !const {'A', 'B', 'C'}.contains(j.jawaban)) {
-            return KodeGalat.prerequisiteNotMet;
-          }
+        if (periksaJawabanSesi(
+              [
+                for (final j in jawaban)
+                  (idSoal: j.idSoal.uuid, jawaban: j.jawaban),
+              ],
+              idSoalSesi: idSoalSesi,
+            )
+            case Gagal(:final kode)) {
+          return kode;
         }
         await SesiAsesmenUlang.db.updateRow(
           session,
@@ -302,8 +307,7 @@ Future<TinjauanSesiAsesmen> tinjauanSesi(
     ))!;
     final jawaban = sesi.jawaban;
     final skorPerBab = <SkorBabSesi>[];
-    if (jawaban != null &&
-        (status == StatusSesi.dikirim || status == StatusSesi.disahkan)) {
+    if (jawaban != null && status.adaJawaban) {
       final soal = await _soalAsesmenUlang(session, t, sesi.idLevelDiuji);
       final jawabanPerSoal = {
         for (final j in jawaban) j.idSoal.uuid: j.jawaban,

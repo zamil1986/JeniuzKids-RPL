@@ -159,4 +159,63 @@ void main() {
       }
     });
   });
+
+  test('kode tak dikenal → ArgumentError', () {
+    expect(() => StatusSesi.dariKode('SELESAI'), throwsArgumentError);
+  });
+
+  test('skor terlihat hanya setelah jawaban dikirim', () {
+    expect(
+      {
+        for (final s in StatusSesi.values)
+          if (s.adaJawaban) s,
+      },
+      {StatusSesi.dikirim, StatusSesi.disahkan},
+    );
+  });
+
+  group('periksaJawabanSesi', () {
+    const soalSesi = {'s1', 's2', 's3'};
+
+    test('jawaban A/B/C untuk soal sesi, sebagian kosong → sah', () {
+      expect(
+        periksaJawabanSesi([
+          (idSoal: 's1', jawaban: 'A'),
+          (idSoal: 's3', jawaban: 'C'),
+        ], idSoalSesi: soalSesi),
+        const Berhasil<void>(null),
+      );
+    });
+
+    test('soal di luar sesi → ERR_PREREQUISITE_NOT_MET', () {
+      expect(
+        periksaJawabanSesi([
+          (idSoal: 's9', jawaban: 'A'),
+        ], idSoalSesi: soalSesi),
+        prasyarat,
+      );
+    });
+
+    test('dua jawaban untuk satu soal → ERR_PREREQUISITE_NOT_MET', () {
+      expect(
+        periksaJawabanSesi([
+          (idSoal: 's1', jawaban: 'A'),
+          (idSoal: 's1', jawaban: 'B'),
+        ], idSoalSesi: soalSesi),
+        prasyarat,
+      );
+    });
+
+    test('jawaban selain A, B, C → ERR_PREREQUISITE_NOT_MET', () {
+      for (final j in ['D', 'a', '']) {
+        expect(
+          periksaJawabanSesi([
+            (idSoal: 's1', jawaban: j),
+          ], idSoalSesi: soalSesi),
+          prasyarat,
+          reason: j,
+        );
+      }
+    });
+  });
 }
