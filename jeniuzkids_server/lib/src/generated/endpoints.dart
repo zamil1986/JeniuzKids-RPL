@@ -10,6 +10,8 @@
 // ignore_for_file: invalid_use_of_internal_member
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:jeniuzkids_server/src/generated/batch_latihan.dart'
+    as _iix7cpch;
 import 'package:jeniuzkids_server/src/generated/data_siswa_baru.dart'
     as _igsxulbv;
 import 'package:jeniuzkids_server/src/generated/jawaban_sesi.dart' as _iig152yn;
@@ -20,6 +22,7 @@ import '../akun/akun_endpoint.dart' as _inn83cfx;
 import '../akun/refresh_jwt_tokens_endpoint.dart' as _i61cw6r9;
 import '../asesmen/asesmen_endpoint.dart' as _i4mq37vz;
 import '../rombel/rombel_pdp_endpoint.dart' as _imqqha0g;
+import '../sinkronisasi/sinkronisasi_endpoint.dart' as _ix6zm6pb;
 
 class Endpoints extends _is.EndpointDispatch {
   @override
@@ -54,6 +57,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'rombelPdp',
+          null,
+        ),
+      'sinkronisasi': _ix6zm6pb.SinkronisasiEndpoint()
+        ..initialize(
+          server,
+          'sinkronisasi',
           null,
         ),
     };
@@ -346,6 +355,32 @@ class Endpoints extends _is.EndpointDispatch {
                     params['idSiswa'],
                     params['status'],
                   ),
+        ),
+      },
+    );
+    connectors['sinkronisasi'] = _is.EndpointConnector(
+      name: 'sinkronisasi',
+      endpoint: endpoints['sinkronisasi']!,
+      methodConnectors: {
+        'kirimLatihanBatch': _is.MethodConnector(
+          name: 'kirimLatihanBatch',
+          params: {
+            'batch': _is.ParameterDescription(
+              name: 'batch',
+              type: _is.getType<_iix7cpch.BatchLatihan>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['sinkronisasi'] as _ix6zm6pb.SinkronisasiEndpoint)
+                      .kirimLatihanBatch(
+                        session,
+                        params['batch'],
+                      ),
         ),
       },
     );

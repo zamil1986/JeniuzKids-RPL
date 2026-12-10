@@ -1,0 +1,10 @@
+# Satu Percobaan Latihan dari Antrean Tertunda HP (PRD §8.1).
+class: PercobaanKirim
+fields:
+  ### UUID v4 buatan HP; kunci idempoten (ADR-0003).
+  idPercobaanLokal: UuidValue
+  idSiswa: UuidValue
+  idBab: UuidValue
+  skorLatihan: double
+  ### Waktu anak menyelesaikan bab menurut jam HP.
+  waktuKerjaAsli: DateTime

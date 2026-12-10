@@ -1,0 +1,6 @@
+# Permintaan sinkronisasi.kirimLatihanBatch (PRD §8.1).
+class: BatchLatihan
+fields:
+  ### Pengenal tetap HP pengirim, 1–64 karakter.
+  idPerangkat: String
+  antreanPercobaan: List<PercobaanKirim>

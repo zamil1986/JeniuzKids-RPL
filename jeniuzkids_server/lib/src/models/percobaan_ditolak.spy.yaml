@@ -1,0 +1,6 @@
+# Percobaan yang ditolak server tanpa menggagalkan batch (PRD §5.8, §8.1).
+class: PercobaanDitolak
+fields:
+  idPercobaanLokal: UuidValue
+  ### `KodeGalat.kode`, mis. `ERR_TIDAK_BERHAK`.
+  kode: String
