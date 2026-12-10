@@ -1,0 +1,14 @@
+# Isian formulir Daftarkan Siswa (PRD §5.1). Tidak ada email atau no. HP
+# siswa. `usernameWali` adalah username atau no. HP milik wali.
+class: DataSiswaBaru
+fields:
+  namaLengkap: String
+  namaPanggilan: String
+  nisnLokal: String
+  tanggalLahir: DateTime
+  ### PIN Profil 4 angka; server hanya menyimpan hash-nya.
+  pin: String
+  usernameWali: String
+  ### Wajib bila akun wali belum ada; diabaikan bila akun lama ditautkan.
+  namaWali: String?
+  kataSandiWali: String?

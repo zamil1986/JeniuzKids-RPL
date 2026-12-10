@@ -92,6 +92,8 @@ Semua ambang dibandingkan setelah dibulatkan ke 2 desimal (half-up).
 - Rombel memuat paling banyak **28 siswa berstatus keanggotaan `AKTIF`** (Permendikbudristek 47/2023 Ps. 8 ayat (2) huruf d). Pendaftaran siswa aktif ke-29 ditolak `422`. Pengecualian Ps. 8 ayat (4) untuk wilayah dengan akses atau jumlah pendidik terbatas belum didukung v1 (§13).
 - Data siswa: nama lengkap, nama panggilan, NISN lokal (unik), tanggal lahir, wali, PIN Profil. **Tidak ada** email atau no. HP siswa.
 - Siswa baru berstatus `BELUM_ASESMEN_AWAL`, tanpa level, dengan persetujuan wali `MENUNGGU`.
+- Satu guru kelas boleh mengampu beberapa rombel; setiap rombel diampu tepat satu guru.
+- **Akun wali** ikut dibuat saat pendaftaran. Guru mengisi username/no. HP wali, nama wali, dan kata sandi awal (§5.14). Bila username itu sudah milik akun wali, siswa ditautkan ke akun tersebut dan kata sandinya tidak berubah; bila milik peran lain → 422. Kata sandi awal akun Perangkat Kelas juga diketik guru.
 
 ### 5.2 Asesmen Awal (REQ-F02, REQ-D02)
 - `skor_awal = 0,4 × rata-rata(3 indikator Observasi Lisan) + 0,6 × skor soal diagnostik`.
@@ -457,7 +459,9 @@ Contoh di §8.1–§8.2 memakai nama field PRD (snake_case). Di model Serverpod 
 | :--- | :--- | :--- | :--- |
 | `akun.login(username, kataSandi)` | kedua app | semua akun | IdP custom → token JWT + peran; 5 gagal/15 menit → 429 (§5.14) |
 | `rombelPdp.buatRombel`, `rombelPdp.daftarkanSiswa`, `rombelPdp.ubahStatusKeanggotaan` | Sekolah | guru | Kuota 28 → 422 (termasuk kembali ke `AKTIF`); status keanggotaan → 422 bila sudah dianonimkan; catat Jejak Perubahan |
-| `rombelPdp.buatPerangkatKelas(idRombel)` | Sekolah | guru | Buat akun perangkat kelas |
+| `rombelPdp.daftarRombel()` | Sekolah | guru | Rombel yang diampunya beserta jumlah siswa aktif |
+| `rombelPdp.daftarSiswa(idRombel)` | Sekolah | guru | Semua siswa rombel itu (termasuk lulus/pindah) tanpa data PIN; memuat id, status, dan waktu kedaluwarsa sesi asesmen ulang terakhir, tanpa token |
+| `rombelPdp.buatPerangkatKelas(idRombel, username, kataSandi)` | Sekolah | guru | Buat akun perangkat kelas |
 | `rombelPdp.simpanPersetujuanWali(idSiswa, status, izinBerbagiTbm)` | JeniuzKids | wali | Persetujuan & izin TBM |
 | `rombelPdp.unggahFormFisik(idSiswa)` | Sekolah | guru | Unggahan file Serverpod, JPG/PNG/PDF ≤ 2 MB |
 | `rombelPdp.siswaBinaanTbm()` | JeniuzKids | TBM | Atribut minimal (§5.9) |

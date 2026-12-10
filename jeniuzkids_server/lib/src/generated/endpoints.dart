@@ -10,6 +10,8 @@
 // ignore_for_file: invalid_use_of_internal_member
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:jeniuzkids_server/src/generated/data_siswa_baru.dart'
+    as _igsxulbv;
 import 'package:jeniuzkids_server/src/generated/jawaban_sesi.dart' as _iig152yn;
 import 'package:serverpod/serverpod.dart' as _is;
 import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
@@ -17,6 +19,7 @@ import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
 import '../akun/akun_endpoint.dart' as _inn83cfx;
 import '../akun/refresh_jwt_tokens_endpoint.dart' as _i61cw6r9;
 import '../asesmen/asesmen_endpoint.dart' as _i4mq37vz;
+import '../rombel/rombel_pdp_endpoint.dart' as _imqqha0g;
 
 class Endpoints extends _is.EndpointDispatch {
   @override
@@ -45,6 +48,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'asesmen',
+          null,
+        ),
+      'rombelPdp': _imqqha0g.RombelPdpEndpoint()
+        ..initialize(
+          server,
+          'rombelPdp',
           null,
         ),
     };
@@ -189,6 +198,153 @@ class Endpoints extends _is.EndpointDispatch {
                   .tinjauanSesi(
                     session,
                     params['idSesi'],
+                  ),
+        ),
+      },
+    );
+    connectors['rombelPdp'] = _is.EndpointConnector(
+      name: 'rombelPdp',
+      endpoint: endpoints['rombelPdp']!,
+      methodConnectors: {
+        'daftarRombel': _is.MethodConnector(
+          name: 'daftarRombel',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['rombelPdp'] as _imqqha0g.RombelPdpEndpoint)
+                  .daftarRombel(session),
+        ),
+        'buatRombel': _is.MethodConnector(
+          name: 'buatRombel',
+          params: {
+            'namaRombel': _is.ParameterDescription(
+              name: 'namaRombel',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'tingkatKelas': _is.ParameterDescription(
+              name: 'tingkatKelas',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'tahunAjaran': _is.ParameterDescription(
+              name: 'tahunAjaran',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['rombelPdp'] as _imqqha0g.RombelPdpEndpoint)
+                  .buatRombel(
+                    session,
+                    params['namaRombel'],
+                    params['tingkatKelas'],
+                    params['tahunAjaran'],
+                  ),
+        ),
+        'buatPerangkatKelas': _is.MethodConnector(
+          name: 'buatPerangkatKelas',
+          params: {
+            'idRombel': _is.ParameterDescription(
+              name: 'idRombel',
+              type: _is.getType<_is.UuidValue>(),
+              nullable: false,
+            ),
+            'username': _is.ParameterDescription(
+              name: 'username',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'kataSandi': _is.ParameterDescription(
+              name: 'kataSandi',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['rombelPdp'] as _imqqha0g.RombelPdpEndpoint)
+                  .buatPerangkatKelas(
+                    session,
+                    params['idRombel'],
+                    params['username'],
+                    params['kataSandi'],
+                  ),
+        ),
+        'daftarSiswa': _is.MethodConnector(
+          name: 'daftarSiswa',
+          params: {
+            'idRombel': _is.ParameterDescription(
+              name: 'idRombel',
+              type: _is.getType<_is.UuidValue>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['rombelPdp'] as _imqqha0g.RombelPdpEndpoint)
+                  .daftarSiswa(
+                    session,
+                    params['idRombel'],
+                  ),
+        ),
+        'daftarkanSiswa': _is.MethodConnector(
+          name: 'daftarkanSiswa',
+          params: {
+            'idRombel': _is.ParameterDescription(
+              name: 'idRombel',
+              type: _is.getType<_is.UuidValue>(),
+              nullable: false,
+            ),
+            'data': _is.ParameterDescription(
+              name: 'data',
+              type: _is.getType<_igsxulbv.DataSiswaBaru>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['rombelPdp'] as _imqqha0g.RombelPdpEndpoint)
+                  .daftarkanSiswa(
+                    session,
+                    params['idRombel'],
+                    params['data'],
+                  ),
+        ),
+        'ubahStatusKeanggotaan': _is.MethodConnector(
+          name: 'ubahStatusKeanggotaan',
+          params: {
+            'idSiswa': _is.ParameterDescription(
+              name: 'idSiswa',
+              type: _is.getType<_is.UuidValue>(),
+              nullable: false,
+            ),
+            'status': _is.ParameterDescription(
+              name: 'status',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['rombelPdp'] as _imqqha0g.RombelPdpEndpoint)
+                  .ubahStatusKeanggotaan(
+                    session,
+                    params['idSiswa'],
+                    params['status'],
                   ),
         ),
       },
