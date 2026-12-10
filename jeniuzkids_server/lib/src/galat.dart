@@ -31,6 +31,8 @@ String _pesanBawaan(KodeGalat kode) => switch (kode) {
   KodeGalat.clinicalTermForbidden =>
     'Catatan memuat istilah diagnosis. Ganti dengan uraian kemampuan anak.',
   KodeGalat.observasiWajib => 'Isi dulu penilaian membaca lisan untuk Level 1.',
+  KodeGalat.catatanPedagogisWajib =>
+    'Level yang dipilih berbeda dari saran sistem. Tulis catatan alasannya.',
   KodeGalat.pemahamanIsiKurang =>
     'Bab Literasi butuh paling sedikit 4 dari 10 soal pemahaman isi.',
   KodeGalat.jumlahSoalTidakSah =>

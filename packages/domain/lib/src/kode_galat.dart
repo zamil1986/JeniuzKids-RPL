@@ -25,6 +25,13 @@ enum KodeGalat {
   ),
   observasiWajib('ERR_OBSERVASI_WAJIB', KategoriGalat.aturanBisnis),
 
+  /// Level asesmen awal yang disahkan berbeda dari rekomendasi tanpa catatan
+  /// pedagogis (PRD §5.2).
+  catatanPedagogisWajib(
+    'ERR_CATATAN_PEDAGOGIS_WAJIB',
+    KategoriGalat.aturanBisnis,
+  ),
+
   /// Bab Literasi dengan < 40% soal latihan `PEMAHAMAN_ISI` (PRD §5.13).
   pemahamanIsiKurang('ERR_PEMAHAMAN_ISI_KURANG', KategoriGalat.aturanBisnis),
 
