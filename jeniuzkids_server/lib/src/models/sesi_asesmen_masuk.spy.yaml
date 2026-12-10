@@ -1,0 +1,7 @@
+# Respons asesmen.masukSesi (PRD §8): nama panggilan siswa dan soal asesmen
+# ulang semua bab di level aktif, tanpa kunci jawaban.
+class: SesiAsesmenMasuk
+fields:
+  idSesi: UuidValue
+  namaPanggilan: String
+  soal: List<SoalAsesmenUlang>
