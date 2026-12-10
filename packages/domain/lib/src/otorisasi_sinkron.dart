@@ -57,6 +57,39 @@ HasilDomain<void> otorisasiItemSinkron({
   return berhak ? diterima : const Gagal(KodeGalat.tidakBerhak);
 }
 
+/// Keabsahan isi satu percobaan dalam batch sinkron, diperiksa setelah
+/// [otorisasiItemSinkron]. Seperti otorisasi, penolakannya per item.
+///
+/// - [levelAktif] `null` berarti asesmen awal belum disahkan, jadi siswa belum
+///   boleh berlatih (PRD §5.2) → `ERR_PREREQUISITE_NOT_MET`.
+/// - Bab di atas level aktif → `ERR_TIDAK_BERHAK` (PRD §5.3). Bab level yang
+///   sudah dilewati tetap diterima: latihannya bisa terlambat sinkron.
+/// - [skor] di luar 0–100 → `ERR_MASUKAN_TIDAK_SAH`.
+HasilDomain<void> periksaPercobaanSinkron({
+  required Level? levelAktif,
+  required Level levelBab,
+  required double skor,
+}) {
+  if (levelAktif == null) return const Gagal(KodeGalat.prerequisiteNotMet);
+  if (levelBab.urutan > levelAktif.urutan) {
+    return const Gagal(KodeGalat.tidakBerhak);
+  }
+  // Bentuk ini juga menolak NaN.
+  final skorSah = skor >= 0 && skor <= 100;
+  return skorSah ? diterima : const Gagal(KodeGalat.masukanTidakSah);
+}
+
+/// Panjang maksimal `riwayat_latihan.id_perangkat` (PRD §7).
+const int panjangMaksimalIdPerangkat = 64;
+
+/// `id_perangkat` pengirim batch wajib terisi dan paling panjang
+/// [panjangMaksimalIdPerangkat] karakter → selain itu `ERR_MASUKAN_TIDAK_SAH`.
+HasilDomain<void> periksaIdPerangkat(String idPerangkat) =>
+    idPerangkat.trim().isEmpty ||
+        idPerangkat.length > panjangMaksimalIdPerangkat
+    ? const Gagal(KodeGalat.masukanTidakSah)
+    : diterima;
+
 /// Apakah profil siswa harus dihapus dari HP pengirim (`profil_dicabut[]`,
 /// PRD §5.8): pengirim tidak lagi berhak mengirim percobaan baru untuknya.
 /// Siswa yang tidak `AKTIF` tidak bisa berlatih lagi (PRD §5.11), sehingga

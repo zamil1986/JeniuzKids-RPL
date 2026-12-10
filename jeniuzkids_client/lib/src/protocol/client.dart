@@ -12,7 +12,9 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _ida;
 import 'package:http/http.dart' as _i85jenna;
+import 'package:jeniuzkids_client/src/protocol/batch_latihan.dart' as _i5i82n1e;
 import 'package:jeniuzkids_client/src/protocol/hasil_login.dart' as _ija2pwx8;
+import 'package:jeniuzkids_client/src/protocol/hasil_sinkron.dart' as _i454n8gv;
 import 'package:jeniuzkids_client/src/protocol/jawaban_sesi.dart' as _ihakhsw2;
 import 'package:jeniuzkids_client/src/protocol/sesi_asesmen_masuk.dart'
     as _i696a66a;
@@ -136,6 +138,24 @@ class EndpointAsesmen extends _isc.EndpointRef {
   );
 }
 
+/// Kelompok endpoint `sinkronisasi` (PRD §5.8, §8.1). Waktu adalah jam server.
+/// {@category Endpoint}
+class EndpointSinkronisasi extends _isc.EndpointRef {
+  EndpointSinkronisasi(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'sinkronisasi';
+
+  /// Wali dan Relawan TBM: kirim Antrean Tertunda. Aman dikirim ulang.
+  _ida.Future<_i454n8gv.HasilSinkron> kirimLatihanBatch(
+    _i5i82n1e.BatchLatihan batch,
+  ) => caller.callServerEndpoint<_i454n8gv.HasilSinkron>(
+    'sinkronisasi',
+    'kirimLatihanBatch',
+    {'batch': batch},
+  );
+}
+
 class Modules {
   Modules(Client client) : _client = client;
 
@@ -179,6 +199,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointAsesmen asesmen = EndpointAsesmen(this);
 
+  late final EndpointSinkronisasi sinkronisasi = EndpointSinkronisasi(this);
+
   late final Modules modules = Modules(this);
 
   @override
@@ -186,6 +208,7 @@ class Client extends _isc.ServerpodClientShared {
     'akun': akun,
     'refreshJwtTokens': refreshJwtTokens,
     'asesmen': asesmen,
+    'sinkronisasi': sinkronisasi,
   };
 
   @override

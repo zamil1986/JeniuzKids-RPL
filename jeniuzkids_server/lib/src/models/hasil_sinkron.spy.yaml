@@ -1,0 +1,10 @@
+# Respons sinkronisasi.kirimLatihanBatch (PRD §8.1).
+class: HasilSinkron
+fields:
+  ### Percobaan yang sudah tersimpan di server, termasuk kiriman ulang.
+  ackIds: List<UuidValue>
+  ditolak: List<PercobaanDitolak>
+  ### Siswa di batch yang masih boleh didampingi pengirim.
+  ringkasanSiswa: List<RingkasanSiswa>
+  ### Id siswa di batch yang profilnya harus dihapus dari HP pengirim.
+  profilDicabut: List<UuidValue>

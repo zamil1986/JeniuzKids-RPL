@@ -13,7 +13,11 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _ida;
 import 'dart:io' as _idi;
+import 'package:jeniuzkids_server/src/generated/batch_latihan.dart'
+    as _iix7cpch;
 import 'package:jeniuzkids_server/src/generated/hasil_login.dart' as _i3otcdiw;
+import 'package:jeniuzkids_server/src/generated/hasil_sinkron.dart'
+    as _ipkgdifo;
 import 'package:jeniuzkids_server/src/generated/jawaban_sesi.dart' as _iig152yn;
 import 'package:jeniuzkids_server/src/generated/sesi_asesmen_masuk.dart'
     as _i4ov60hc;
@@ -163,6 +167,8 @@ class TestEndpoints {
   late final _RefreshJwtTokensEndpoint refreshJwtTokens;
 
   late final _AsesmenEndpoint asesmen;
+
+  late final _SinkronisasiEndpoint sinkronisasi;
 }
 
 class _InternalTestEndpoints extends TestEndpoints
@@ -181,6 +187,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     asesmen = _AsesmenEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    sinkronisasi = _SinkronisasiEndpoint(
       endpoints,
       serializationManager,
     );
@@ -406,6 +416,48 @@ class _AsesmenEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_i9uo6u2r.TinjauanSesiAsesmen>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _SinkronisasiEndpoint {
+  _SinkronisasiEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_ipkgdifo.HasilSinkron> kirimLatihanBatch(
+    _ist.TestSessionBuilder sessionBuilder,
+    _iix7cpch.BatchLatihan batch,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'sinkronisasi',
+            method: 'kirimLatihanBatch',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'sinkronisasi',
+          methodName: 'kirimLatihanBatch',
+          parameters: _ist.testObjectToJson({'batch': batch}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ipkgdifo.HasilSinkron>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
