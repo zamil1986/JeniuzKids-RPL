@@ -97,7 +97,7 @@ class _DialogKeluarBersandiState extends ConsumerState<_DialogKeluarBersandi> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Keluar dari perangkat kelas'),
+      title: const Text('Keluar dari Perangkat Kelas'),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [

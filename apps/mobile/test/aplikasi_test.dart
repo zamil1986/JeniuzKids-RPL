@@ -270,6 +270,7 @@ void main() {
 
       await tester.tap(find.text('Keluar'));
       await tester.pumpAndSettle();
+      expect(find.text('Keluar dari Perangkat Kelas'), findsOneWidget);
       await tester.enterText(
         find.widgetWithText(TextField, 'Kata sandi'),
         'salah',
