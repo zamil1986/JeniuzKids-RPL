@@ -57,6 +57,10 @@ void main() {
   });
 
   Future<void> buka(WidgetTester tester) async {
+    // Layar 2 makin panjang; uji ini hanya melihat kartu paket di bawahnya.
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(const SizedBox());
     final prefs = await SharedPreferences.getInstance();
     await tester.pumpWidget(

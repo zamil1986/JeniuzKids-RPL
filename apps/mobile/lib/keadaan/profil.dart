@@ -22,6 +22,29 @@ final profilPendampingProvider = StreamProvider<List<BarisProfilAnak>>((ref) {
   return ref.watch(simpananProfilProvider).pantau(id);
 });
 
+/// Id siswa yang dipilih di pemilih anak atau Siswa Binaan Layar 2.
+class PilihanProfil extends Notifier<String?> {
+  @override
+  String? build() {
+    ref.watch(sesiProvider.select((s) => s?.idPengguna));
+    return null;
+  }
+
+  void pilih(String idSiswa) => state = idSiswa;
+}
+
+final pilihanProfilProvider =
+    NotifierProvider<PilihanProfil, String?>(PilihanProfil.new);
+
+/// Profil yang sedang dipilih; profil pertama bila belum ada pilihan atau
+/// pilihannya sudah tidak ada di HP.
+final profilTerpilihProvider = Provider<BarisProfilAnak?>((ref) {
+  final profil = ref.watch(profilPendampingProvider).value ?? const [];
+  final id = ref.watch(pilihanProfilProvider);
+  return profil.where((p) => p.idSiswa == id).firstOrNull ??
+      profil.firstOrNull;
+});
+
 enum KeadaanPembaruan {
   berjalan,
   selesai,

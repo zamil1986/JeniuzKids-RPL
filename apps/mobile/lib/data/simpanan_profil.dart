@@ -88,6 +88,27 @@ class SimpananProfil {
         return baruDicabut;
       });
 
+  /// Menyalin hasil `rombelPdp.simpanPersetujuanWali` ke profil
+  /// [PersetujuanSiswa.idSiswa] milik akun [idPendamping].
+  Future<void> simpanPersetujuan(
+    String idPendamping,
+    PersetujuanSiswa persetujuan,
+  ) =>
+      (_db.update(_db.profilAnak)
+            ..where(
+              (p) =>
+                  p.idPendamping.equals(idPendamping) &
+                  p.idSiswa.equals(persetujuan.idSiswa.toString()),
+            ))
+          .write(
+        ProfilAnakCompanion(
+          statusPersetujuan: Value(
+            StatusPersetujuan.dariKode(persetujuan.statusPersetujuan),
+          ),
+          izinBerbagiTbm: Value(persetujuan.izinBerbagiTbm),
+        ),
+      );
+
   /// Menghapus profil [idSiswa] milik akun [idPendamping] beserta seluruh
   /// antreannya, termasuk yang masih tertunda. Saat sinkron, panggil hanya
   /// setelah jawaban server untuk antrean itu diterapkan (PRD §5.8).
