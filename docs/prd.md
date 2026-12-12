@@ -481,7 +481,8 @@ Contoh di §8.1–§8.2 memakai nama field PRD (snake_case). Di model Serverpod 
 | `asesmen.sahkanAsesmenAwal(idSiswa, …)` | Sekolah | guru | Observasi, jawaban diagnostik, level dipilih, catatan, waktu_mulai |
 | `asesmen.buatToken(idSiswa)` | Sekolah | guru | → `{id_sesi, token, kedaluwarsa_pada}`; 422 bila tidak `SIAP_ASESMEN_ULANG` |
 | `asesmen.masukSesi(token)` | JeniuzKids (Perangkat Kelas) | perangkat kelas | → `{id_sesi, nama_panggilan, soal[]}` tanpa kunci jawaban |
-| `asesmen.kirimJawaban(idSesi, jawaban)` | JeniuzKids (Perangkat Kelas) | perangkat kelas | Status → `DIKIRIM` |
+| `asesmen.audioSoal(idSesi, idSoal)` | JeniuzKids (Perangkat Kelas) | perangkat kelas | Berkas audio satu soal; 403 bila bukan soal sesi itu, soal tanpa audio, atau sesi dibuka perangkat lain; 422 bila sesi tidak `DIKERJAKAN` |
+| `asesmen.kirimJawaban(idSesi, jawaban)` | JeniuzKids (Perangkat Kelas) | perangkat kelas | Status → `DIKIRIM`; kiriman ulang dengan jawaban yang sama diterima tanpa mengubah sesi |
 | `asesmen.tinjauanSesi(idSesi)` | Sekolah | guru | Rincian skor per bab sementara |
 | `asesmen.sahkanAsesmenUlang(idSesi, …)` | Sekolah | guru | Lihat §8.2 |
 | `pelaporan.raporSiswa(idSiswa)` | kedua app | guru, wali, TBM (terbatas) | Wali anak lain → 403 |
@@ -661,7 +662,7 @@ Konten bab dan soal adalah **DRAF buatan AI**. Setiap item ditandai `draf: true`
 | 33 | Palet hangat (krem/terakota) tidak serasi dengan logo dan maskot JeniuzKids | Palet sejuk turunan logo: aksi biru, Bab Tuntas hijau, Bab Siap nila; aturan semantik ADR-0007 tetap | ADR-0009 |
 | 34 | Tidak ada catatan siapa/kapan untuk status keanggotaan dan anonimisasi | Tabel ke-12 `jejak_perubahan` (hanya INSERT); siswa boleh kembali ke `AKTIF` sebelum dianonimkan | K-2, ADR-0011 |
 | 35 | PRD awal: demo G2 lewat satu instance HTTPS | Demo UAS di laptop kelompok dengan `docker compose`, jaringan lokal tanpa internet, HTTP polos dari APK | ADR-0012 |
-| 36 | `url_audio_prompt` dianggap URL berkas audio | Kunci storage `private` server (`konten/audio/tts/<hash>.mp3`); audio sampai ke HP lewat Paket Offline, bukan URL publik | Tiket 26 |
+| 36 | `url_audio_prompt` dianggap URL berkas audio | Kunci storage `private` server (`konten/audio/tts/<hash>.mp3`); audio sampai ke HP lewat Paket Offline (latihan) atau `asesmen.audioSoal` (Perangkat Kelas), bukan URL publik | Tiket 26, 41 |
 
 ## 13. Asumsi yang perlu dikonfirmasi dosen
 1. **Dasar hukum consent:** pemrosesan data belajar oleh sekolah untuk tugas pembelajaran tidak menunggu persetujuan wali. Persetujuan (UU PDP Ps. 25) hanya menjadi gerbang untuk berbagi ke pihak di luar sekolah (Relawan TBM).

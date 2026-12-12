@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:serverpod/serverpod.dart';
 
 import '../generated/protocol.dart';
@@ -16,6 +18,13 @@ class AsesmenEndpoint extends Endpoint {
   /// Perangkat Kelas: tukar token dengan soal, tanpa kunci jawaban.
   Future<SesiAsesmenMasuk> masukSesi(Session session, String token) =>
       sesi.masukSesi(session, token: token, sekarang: _sekarang());
+
+  /// Perangkat Kelas: berkas audio satu soal di sesi yang sedang dikerjakan.
+  Future<ByteData> audioSoal(
+    Session session,
+    UuidValue idSesi,
+    UuidValue idSoal,
+  ) => sesi.audioSoal(session, idSesi: idSesi, idSoal: idSoal);
 
   /// Perangkat Kelas: kirim jawaban; status sesi menjadi `DIKIRIM`.
   Future<void> kirimJawaban(

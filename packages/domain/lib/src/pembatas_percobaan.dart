@@ -66,9 +66,15 @@ final class PembatasPercobaan {
     return List.unmodifiable([...tersisa, sekarang]);
   }
 
-  bool _terkunci(List<DateTime> riwayatGagal, DateTime sekarang) {
-    if (riwayatGagal.length < batasGagal) return false;
+  /// Sisa jeda pada [sekarang] untuk hitung mundur di layar;
+  /// [Duration.zero] bila percobaan berikutnya diizinkan.
+  Duration sisaJeda(List<DateTime> riwayatGagal, DateTime sekarang) {
+    if (riwayatGagal.length < batasGagal) return Duration.zero;
     final terakhir = riwayatGagal.reduce((a, b) => a.isAfter(b) ? a : b);
-    return sekarang.isBefore(terakhir.add(jeda));
+    final sisa = terakhir.add(jeda).difference(sekarang);
+    return sisa.isNegative ? Duration.zero : sisa;
   }
+
+  bool _terkunci(List<DateTime> riwayatGagal, DateTime sekarang) =>
+      sisaJeda(riwayatGagal, sekarang) > Duration.zero;
 }

@@ -5,6 +5,7 @@ refreshJwtTokens:
 asesmen:
   - buatToken:
   - masukSesi:
+  - audioSoal:
   - kirimJawaban:
   - tinjauanSesi:
 materiPaket:

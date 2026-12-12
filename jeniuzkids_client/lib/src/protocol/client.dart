@@ -130,6 +130,19 @@ class EndpointAsesmen extends _isc.EndpointRef {
         {'token': token},
       );
 
+  /// Perangkat Kelas: berkas audio satu soal di sesi yang sedang dikerjakan.
+  _ida.Future<_idt.ByteData> audioSoal(
+    _isc.UuidValue idSesi,
+    _isc.UuidValue idSoal,
+  ) => caller.callServerEndpoint<_idt.ByteData>(
+    'asesmen',
+    'audioSoal',
+    {
+      'idSesi': idSesi,
+      'idSoal': idSoal,
+    },
+  );
+
   /// Perangkat Kelas: kirim jawaban; status sesi menjadi `DIKIRIM`.
   _ida.Future<void> kirimJawaban(
     _isc.UuidValue idSesi,

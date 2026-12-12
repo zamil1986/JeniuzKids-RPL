@@ -62,6 +62,27 @@ void main() {
     });
   });
 
+  group('sisaJeda untuk hitung mundur di layar', () {
+    const p = PembatasPercobaan.tokenPerangkatKelas;
+
+    test('setelah 5 kali salah, sisanya dihitung dari gagal terakhir', () {
+      final riwayat = gagalBerturut(p, List.filled(5, pada()));
+      expect(p.sisaJeda(riwayat, pada()), const Duration(seconds: 60));
+      expect(
+        p.sisaJeda(riwayat, pada(detik: 45)),
+        const Duration(seconds: 15),
+      );
+    });
+
+    test('nol bila tidak sedang dijeda', () {
+      final empatKali = gagalBerturut(p, List.filled(4, pada()));
+      final limaKali = gagalBerturut(p, List.filled(5, pada()));
+      expect(p.sisaJeda(const [], pada()), Duration.zero);
+      expect(p.sisaJeda(empatKali, pada()), Duration.zero);
+      expect(p.sisaJeda(limaKali, pada(detik: 60)), Duration.zero);
+    });
+  });
+
   group('Login server: 5 gagal per 15 menit (PRD §5.14)', () {
     const p = PembatasPercobaan.loginServer;
 

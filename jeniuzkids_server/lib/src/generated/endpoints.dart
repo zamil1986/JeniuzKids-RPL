@@ -175,6 +175,31 @@ class Endpoints extends _is.EndpointDispatch {
                     params['token'],
                   ),
         ),
+        'audioSoal': _is.MethodConnector(
+          name: 'audioSoal',
+          params: {
+            'idSesi': _is.ParameterDescription(
+              name: 'idSesi',
+              type: _is.getType<_is.UuidValue>(),
+              nullable: false,
+            ),
+            'idSoal': _is.ParameterDescription(
+              name: 'idSoal',
+              type: _is.getType<_is.UuidValue>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['asesmen'] as _i4mq37vz.AsesmenEndpoint).audioSoal(
+                    session,
+                    params['idSesi'],
+                    params['idSoal'],
+                  ),
+        ),
         'kirimJawaban': _is.MethodConnector(
           name: 'kirimJawaban',
           params: {

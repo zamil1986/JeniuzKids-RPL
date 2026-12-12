@@ -3,22 +3,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jeniuzkids_tampilan/jeniuzkids_tampilan.dart';
 
 import '../keadaan/sesi.dart';
+import 'isi_perangkat_kelas.dart';
 import 'pesan_galat.dart';
 
 /// Layar 6: Perangkat Kelas, register Anak. Akun `PERANGKAT_KELAS` terkunci
-/// di layar ini; satu-satunya jalan keluar adalah logout bersandi. Numpad
-/// token dan soal dibangun di tiket berikutnya.
+/// di layar ini; satu-satunya jalan keluar adalah logout bersandi. Token dan
+/// soal ada di [IsiPerangkatKelas].
 class LayarPerangkatKelas extends ConsumerWidget {
   const LayarPerangkatKelas({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final teks = Theme.of(context).textTheme;
     return PopScope(
       canPop: false,
       child: Scaffold(
         appBar: AppBar(
           automaticallyImplyLeading: false,
+          // Tombol di bilah atas juga harus setinggi target sentuh anak.
+          toolbarHeight: TargetSentuh.anak + Ruang.r2,
           title: const Text('Perangkat Kelas'),
           actions: [
             TextButton.icon(
@@ -36,23 +38,7 @@ class LayarPerangkatKelas extends ConsumerWidget {
             ),
           ],
         ),
-        body: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(Ruang.r6),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(IkonJeniuzKids.perangkat, size: TargetSentuh.anak),
-                const SizedBox(height: Ruang.r4),
-                Text(
-                  'Tunggu token dari Bu Guru.',
-                  style: teks.headlineMedium,
-                  textAlign: TextAlign.center,
-                ),
-              ],
-            ),
-          ),
-        ),
+        body: const IsiPerangkatKelas(),
       ),
     );
   }
