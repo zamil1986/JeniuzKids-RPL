@@ -115,6 +115,16 @@ abstract final class StatusJeniuzKids {
     warnaTeks: WarnaJeniuzKids.offline,
   );
 
+  /// HP tersambung ke jaringan (indikator Layar 1). Sama netralnya dengan
+  /// [offline]; keduanya dibedakan ikon dan label.
+  static const online = GayaStatus(
+    label: 'Online',
+    ikon: IkonJeniuzKids.online,
+    warna: WarnaJeniuzKids.offline,
+    warnaLatar: WarnaJeniuzKids.offlineLembut,
+    warnaTeks: WarnaJeniuzKids.offline,
+  );
+
   /// Hanya untuk galat sistem (token salah, gagal kirim, istilah klinis ditolak).
   static const galat = GayaStatus(
     label: 'Galat',
@@ -136,6 +146,7 @@ abstract final class StatusJeniuzKids {
     lulusFase,
     tertunda,
     offline,
+    online,
     galat,
   ];
 }

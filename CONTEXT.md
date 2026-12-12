@@ -60,6 +60,12 @@ _Hindari_: skor efektif, skor rata-rata
 **Bab Tuntas**:
 Bab yang skor bab-nya mencapai ambang lulus bab, atau yang skornya ≥80 di asesmen ulang, dan tidak sedang berstatus remedial.
 
+**Bab Disarankan**:
+Bab belum tuntas dengan nomor terendah di level aktif. Peta bab menyorotnya dengan tombol "Mulai", tetapi semua bab tetap boleh dikerjakan tanpa urutan.
+
+**Bintang**:
+Tanda hasil satu percobaan di layar anak: 3 bila percobaan tuntas, 2 bila skornya ≥50, selain itu 1. Bintang hanya tampilan dan tidak mengubah skor atau status bab.
+
 **Progres Level**:
 Persentase bab tuntas terhadap seluruh bab di level aktif siswa.
 _Hindari_: progres latihan, persentase progres (dalam percakapan)

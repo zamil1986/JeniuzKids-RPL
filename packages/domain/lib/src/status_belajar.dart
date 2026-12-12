@@ -128,6 +128,21 @@ double progresPerkiraan({
   required Map<String, StatusBab> statusBabServer,
   required Iterable<PercobaanTertunda> antreanTertunda,
 }) {
+  final statusBab = statusBabPerkiraan(
+    ambangLulusBabLevelAktif: ambangLulusBabLevelAktif,
+    statusBabServer: statusBabServer,
+    antreanTertunda: antreanTertunda,
+  );
+  return _progresDari(statusBab.values, statusBab.length);
+}
+
+/// Status bab perkiraan di HP per id bab level aktif, dengan aturan yang sama
+/// seperti [progresPerkiraan]. Dipakai peta bab Layar 1.
+Map<String, StatusBab> statusBabPerkiraan({
+  required Map<String, double> ambangLulusBabLevelAktif,
+  required Map<String, StatusBab> statusBabServer,
+  required Iterable<PercobaanTertunda> antreanTertunda,
+}) {
   final statusBab = {
     for (final idBab in ambangLulusBabLevelAktif.keys)
       idBab: statusBabServer[idBab] ?? StatusBab.awal,
@@ -142,5 +157,5 @@ double progresPerkiraan({
       ambangLulusBab: ambangLulusBabLevelAktif[p.idBab]!,
     );
   }
-  return _progresDari(statusBab.values, statusBab.length);
+  return statusBab;
 }

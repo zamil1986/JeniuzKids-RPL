@@ -9,6 +9,7 @@ export 'src/asesmen_ulang.dart';
 export 'src/dasbor_sekolah.dart';
 export 'src/hasil_domain.dart';
 export 'src/kode_galat.dart';
+export 'src/latihan.dart';
 export 'src/materi.dart';
 export 'src/observasi_lisan.dart';
 export 'src/otorisasi_sinkron.dart';

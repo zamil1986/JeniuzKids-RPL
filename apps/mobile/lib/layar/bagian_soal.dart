@@ -45,6 +45,7 @@ class BagianSoal extends StatelessWidget {
           Text(pertanyaan, style: Theme.of(context).textTheme.bodyLarge),
           for (final MapEntry(key: huruf, value: teks) in opsi.entries)
             _KartuJawaban(
+              key: ValueKey('jawaban-$huruf'),
               huruf: huruf,
               teks: teks,
               dipilih: huruf == pilihan,
@@ -57,6 +58,7 @@ class BagianSoal extends StatelessWidget {
 /// Pilihan ditandai tepi, latar, dan ikon centang, tidak hanya warna.
 class _KartuJawaban extends StatelessWidget {
   const _KartuJawaban({
+    super.key,
     required this.huruf,
     required this.teks,
     required this.dipilih,
