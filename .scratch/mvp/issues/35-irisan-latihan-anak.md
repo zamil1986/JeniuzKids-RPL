@@ -1,6 +1,6 @@
 # 35 — Irisan: Latihan Anak offline (Layar 1)
 
-Status: ready-for-agent
+Status: done (5f8418d)
 Blocked by: 34, 15
 Fase: F4 · Spec: ../spec.md
 Pemilik (usulan): In Sola Scriptura
