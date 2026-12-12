@@ -35,6 +35,7 @@ import 'dasbor_sekolah.dart' as _ibir10fb;
 import 'data_siswa_baru.dart' as _ij57t0q0;
 import 'galat_jeniuzkids.dart' as _il5xf3vz;
 import 'hasil_asesmen_awal.dart' as _ib841n3s;
+import 'hasil_asesmen_ulang.dart' as _i72uf0pl;
 import 'hasil_login.dart' as _i8ygdml8;
 import 'hasil_pendaftaran_siswa.dart' as _iec2mrn0;
 import 'hasil_sinkron.dart' as _ivvk71di;
@@ -87,6 +88,7 @@ export 'dasbor_sekolah.dart';
 export 'data_siswa_baru.dart';
 export 'galat_jeniuzkids.dart';
 export 'hasil_asesmen_awal.dart';
+export 'hasil_asesmen_ulang.dart';
 export 'hasil_login.dart';
 export 'hasil_pendaftaran_siswa.dart';
 export 'hasil_sinkron.dart';
@@ -153,6 +155,7 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_ij57t0q0.DataSiswaBaru>,
           _is.getType<_il5xf3vz.GalatJeniuzKids>,
           _is.getType<_ib841n3s.HasilAsesmenAwal>,
+          _is.getType<_i72uf0pl.HasilAsesmenUlang>,
           _is.getType<_i8ygdml8.HasilLogin>,
           _is.getType<_iec2mrn0.HasilPendaftaranSiswa>,
           _is.getType<_ivvk71di.HasilSinkron>,
@@ -205,6 +208,7 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_ij57t0q0.DataSiswaBaru?>,
           _is.getType<_il5xf3vz.GalatJeniuzKids?>,
           _is.getType<_ib841n3s.HasilAsesmenAwal?>,
+          _is.getType<_i72uf0pl.HasilAsesmenUlang?>,
           _is.getType<_i8ygdml8.HasilLogin?>,
           _is.getType<_iec2mrn0.HasilPendaftaranSiswa?>,
           _is.getType<_ivvk71di.HasilSinkron?>,
@@ -254,12 +258,12 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<List<_ix2cyj2k.PercobaanKirim>>,
           _is.getType<List<_ifvf4s2h.RombelSekolah>>,
           _is.getType<List<_ig9l0q1s.SiswaKeluar>>,
+          _is.getType<Map<String, double>>,
           _is.getType<List<_is.UuidValue>>,
           _is.getType<List<_i4bqn1uw.PercobaanDitolak>>,
           _is.getType<List<_ij343wox.RingkasanSiswa>>,
           _is.getType<List<_ie5ah0za.BabPaket>>,
           _is.getType<List<_iijpjqfq.StatusBabProfil>>,
-          _is.getType<Map<String, double>>,
           _is.getType<Map<String, double>?>,
           _is.getType<List<_icept1j2.SoalAsesmenUlang>>,
           _is.getType<List<_ik4bshbc.JawabanSesi>>,
@@ -271,6 +275,7 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<List<_iu54sic8.SoalDiagnostik>>,
           _is.getType<Map<String, double>>,
           _is.getType<List<_iig152yn.JawabanSesi>>,
+          _is.getType<Map<String, double>?>,
           _is.getType<List<_igcxhurn.ProfilAnakPerangkat>>,
           _is.getType<List<_i1725rj3.RingkasanBab>>,
           _is.getType<List<_i2nkxq60.IsianSoal>>,
@@ -291,6 +296,7 @@ class Protocol extends _is.DatabaseSerializationManager
           'DataSiswaBaru',
           'GalatJeniuzKids',
           'HasilAsesmenAwal',
+          'HasilAsesmenUlang',
           'HasilLogin',
           'HasilPendaftaranSiswa',
           'HasilSinkron',
@@ -1696,6 +1702,9 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _ib841n3s.HasilAsesmenAwal) {
       return _ib841n3s.HasilAsesmenAwal.fromJson(data) as T;
     }
+    if (t == _i72uf0pl.HasilAsesmenUlang) {
+      return _i72uf0pl.HasilAsesmenUlang.fromJson(data) as T;
+    }
     if (t == _i8ygdml8.HasilLogin) {
       return _i8ygdml8.HasilLogin.fromJson(data) as T;
     }
@@ -1855,6 +1864,10 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == _is.getType<_ib841n3s.HasilAsesmenAwal?>()) {
       return (data != null ? _ib841n3s.HasilAsesmenAwal.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_i72uf0pl.HasilAsesmenUlang?>()) {
+      return (data != null ? _i72uf0pl.HasilAsesmenUlang.fromJson(data) : null)
           as T;
     }
     if (t == _is.getType<_i8ygdml8.HasilLogin?>()) {
@@ -2049,6 +2062,12 @@ class Protocol extends _is.DatabaseSerializationManager
               .toList()
           as T;
     }
+    if (t == Map<String, double>) {
+      return (data as Map).map(
+            (k, v) => MapEntry(deserialize<String>(k), deserialize<double>(v)),
+          )
+          as T;
+    }
     if (t == List<_is.UuidValue>) {
       return (data as List).map((e) => deserialize<_is.UuidValue>(e)).toList()
           as T;
@@ -2075,12 +2094,6 @@ class Protocol extends _is.DatabaseSerializationManager
       return (data as List)
               .map((e) => deserialize<_iijpjqfq.StatusBabProfil>(e))
               .toList()
-          as T;
-    }
-    if (t == Map<String, double>) {
-      return (data as Map).map(
-            (k, v) => MapEntry(deserialize<String>(k), deserialize<double>(v)),
-          )
           as T;
     }
     if (t == _is.getType<Map<String, double>?>()) {
@@ -2151,6 +2164,15 @@ class Protocol extends _is.DatabaseSerializationManager
               .toList()
           as T;
     }
+    if (t == _is.getType<Map<String, double>?>()) {
+      return (data != null
+              ? (data as Map).map(
+                  (k, v) =>
+                      MapEntry(deserialize<String>(k), deserialize<double>(v)),
+                )
+              : null)
+          as T;
+    }
     if (t == List<_igcxhurn.ProfilAnakPerangkat>) {
       return (data as List)
               .map((e) => deserialize<_igcxhurn.ProfilAnakPerangkat>(e))
@@ -2210,6 +2232,7 @@ class Protocol extends _is.DatabaseSerializationManager
       _ij57t0q0.DataSiswaBaru => 'DataSiswaBaru',
       _il5xf3vz.GalatJeniuzKids => 'GalatJeniuzKids',
       _ib841n3s.HasilAsesmenAwal => 'HasilAsesmenAwal',
+      _i72uf0pl.HasilAsesmenUlang => 'HasilAsesmenUlang',
       _i8ygdml8.HasilLogin => 'HasilLogin',
       _iec2mrn0.HasilPendaftaranSiswa => 'HasilPendaftaranSiswa',
       _ivvk71di.HasilSinkron => 'HasilSinkron',
@@ -2284,6 +2307,8 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'GalatJeniuzKids';
       case _ib841n3s.HasilAsesmenAwal():
         return 'HasilAsesmenAwal';
+      case _i72uf0pl.HasilAsesmenUlang():
+        return 'HasilAsesmenUlang';
       case _i8ygdml8.HasilLogin():
         return 'HasilLogin';
       case _iec2mrn0.HasilPendaftaranSiswa():
@@ -2415,6 +2440,9 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (dataClassName == 'HasilAsesmenAwal') {
       return deserialize<_ib841n3s.HasilAsesmenAwal>(data['data']);
+    }
+    if (dataClassName == 'HasilAsesmenUlang') {
+      return deserialize<_i72uf0pl.HasilAsesmenUlang>(data['data']);
     }
     if (dataClassName == 'HasilLogin') {
       return deserialize<_i8ygdml8.HasilLogin>(data['data']);

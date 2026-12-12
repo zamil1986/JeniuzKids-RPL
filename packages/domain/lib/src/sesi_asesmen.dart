@@ -11,6 +11,11 @@ import 'tipe_dasar.dart';
 /// Token Sesi Asesmen berlaku 60 menit sejak dibuat (PRD §5.6 butir 1).
 const masaBerlakuTokenSesi = Duration(minutes: 60);
 
+/// Selang Layar 4 menanyakan status sesi ke server (polling Menunggu →
+/// Dikerjakan → Dikirim). Bukan aturan bisnis; ditaruh di sini agar layar
+/// tidak menulis angka langsung.
+const jedaPeriksaSesi = Duration(seconds: 5);
+
 /// Status sesi pada [sekarang]: sesi `MENUNGGU` yang sudah mencapai
 /// [kedaluwarsaPada] menjadi `KEDALUWARSA`. Batas 60 menit hanya membatasi
 /// penukaran token; sesi yang sudah `DIKERJAKAN` tidak kedaluwarsa, agar
@@ -55,6 +60,13 @@ HasilDomain<StatusSesi> masukSesiAsesmen(
 HasilDomain<StatusSesi> kirimJawabanSesi(StatusSesi tersimpan) =>
     tersimpan == StatusSesi.dikerjakan
     ? const Berhasil(StatusSesi.dikirim)
+    : _prasyarat;
+
+/// Guru mengesahkan asesmen ulang hanya dari sesi `DIKIRIM`; sesi lalu
+/// `DISAHKAN` dan tidak bisa disahkan lagi (PRD §5.6 butir 6).
+HasilDomain<StatusSesi> sahkanSesiAsesmen(StatusSesi tersimpan) =>
+    tersimpan == StatusSesi.dikirim
+    ? const Berhasil(StatusSesi.disahkan)
     : _prasyarat;
 
 /// Pilihan jawaban setiap soal pilihan ganda (PRD §5.3).

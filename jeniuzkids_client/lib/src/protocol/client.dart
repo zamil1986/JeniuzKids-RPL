@@ -21,6 +21,8 @@ import 'package:jeniuzkids_client/src/protocol/data_siswa_baru.dart'
     as _iaot0vyu;
 import 'package:jeniuzkids_client/src/protocol/hasil_asesmen_awal.dart'
     as _ijcihe53;
+import 'package:jeniuzkids_client/src/protocol/hasil_asesmen_ulang.dart'
+    as _iutk6dhw;
 import 'package:jeniuzkids_client/src/protocol/hasil_login.dart' as _ija2pwx8;
 import 'package:jeniuzkids_client/src/protocol/hasil_pendaftaran_siswa.dart'
     as _i2ogh405;
@@ -210,6 +212,22 @@ class EndpointAsesmen extends _isc.EndpointRef {
     'asesmen',
     'tinjauanSesi',
     {'idSesi': idSesi},
+  );
+
+  /// Guru: mengesahkan sesi `DIKIRIM` (PRD §8.2). [skorObservasiLisan]
+  /// berisi kode indikator → skor 0–100 dan wajib untuk Level 1.
+  _ida.Future<_iutk6dhw.HasilAsesmenUlang> sahkanAsesmenUlang(
+    _isc.UuidValue idSesi, {
+    Map<String, double>? skorObservasiLisan,
+    String? catatanPedagogis,
+  }) => caller.callServerEndpoint<_iutk6dhw.HasilAsesmenUlang>(
+    'asesmen',
+    'sahkanAsesmenUlang',
+    {
+      'idSesi': idSesi,
+      'skorObservasiLisan': skorObservasiLisan,
+      'catatanPedagogis': catatanPedagogis,
+    },
   );
 }
 

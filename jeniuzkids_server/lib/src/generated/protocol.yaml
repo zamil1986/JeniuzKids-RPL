@@ -11,6 +11,7 @@ asesmen:
   - audioSoal:
   - kirimJawaban:
   - tinjauanSesi:
+  - sahkanAsesmenUlang:
 materiPaket:
   - profilAnakPerangkat:
   - paketOffline:

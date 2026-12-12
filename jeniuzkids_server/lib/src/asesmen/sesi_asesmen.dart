@@ -195,7 +195,7 @@ Future<SesiAsesmenMasuk> masukSesi(
       sesi.idSiswa,
       transaction: t,
     ))!;
-    final soal = await _soalAsesmenUlang(session, t, sesi.idLevelDiuji);
+    final soal = await soalAsesmenUlang(session, t, sesi.idLevelDiuji);
     return SesiAsesmenMasuk(
       idSesi: sesi.id!,
       namaPanggilan: siswa.namaPanggilan,
@@ -300,7 +300,7 @@ Future<void> kirimJawaban(
         return kode;
       case Berhasil(isi: final status):
         final idSoalSesi = {
-          for (final (_, s) in await _soalAsesmenUlang(
+          for (final (_, s) in await soalAsesmenUlang(
             session,
             t,
             sesi.idLevelDiuji,
@@ -356,27 +356,15 @@ Future<TinjauanSesiAsesmen> tinjauanSesi(
     final jawaban = sesi.jawaban;
     final skorPerBab = <SkorBabSesi>[];
     if (jawaban != null && status.adaJawaban) {
-      final soal = await _soalAsesmenUlang(session, t, sesi.idLevelDiuji);
-      final jawabanPerSoal = {
-        for (final j in jawaban) j.idSoal.uuid: j.jawaban,
-      };
-      final babUrut = <UuidValue, MateriBab>{};
-      final kunciPerBab = <UuidValue, Map<String, String>>{};
-      for (final (bab, s) in soal) {
-        babUrut[bab.id!] = bab;
-        (kunciPerBab[bab.id!] ??= {})[s.id!.uuid] = s.kunciJawaban;
-      }
-      for (final bab in babUrut.values) {
+      final soal = await soalAsesmenUlang(session, t, sesi.idLevelDiuji);
+      for (final (bab, skor) in skorSesiPerBab(soal, jawaban)) {
         skorPerBab.add(
           SkorBabSesi(
             idBab: bab.id!,
             nomorUrutBab: bab.nomorUrutBab,
             kategoriKompetensi: bab.kategoriKompetensi,
             judulBab: bab.judulBab,
-            skor: skorAsesmenBab(
-              jawaban: jawabanPerSoal,
-              kunci: kunciPerBab[bab.id!]!,
-            ),
+            skor: skor,
           ),
         );
       }
@@ -460,9 +448,31 @@ Future<StatusSesi> _simpanBilaKedaluwarsa(
   return status;
 }
 
+/// Skor setiap bab yang punya soal di [soal] (hasil [soalAsesmenUlang]),
+/// berurutan seperti [soal]. Soal tanpa jawaban dinilai salah.
+List<(MateriBab, double)> skorSesiPerBab(
+  List<(MateriBab, Soal)> soal,
+  List<JawabanSesi> jawaban,
+) {
+  final jawabanPerSoal = {for (final j in jawaban) j.idSoal.uuid: j.jawaban};
+  final babUrut = <UuidValue, MateriBab>{};
+  final kunciPerBab = <UuidValue, Map<String, String>>{};
+  for (final (bab, s) in soal) {
+    babUrut[bab.id!] = bab;
+    (kunciPerBab[bab.id!] ??= {})[s.id!.uuid] = s.kunciJawaban;
+  }
+  return [
+    for (final bab in babUrut.values)
+      (
+        bab,
+        skorAsesmenBab(jawaban: jawabanPerSoal, kunci: kunciPerBab[bab.id!]!),
+      ),
+  ];
+}
+
 /// Soal asesmen ulang semua bab di [idLevel], berurutan menurut kompetensi,
 /// nomor urut bab, lalu id soal.
-Future<List<(MateriBab, Soal)>> _soalAsesmenUlang(
+Future<List<(MateriBab, Soal)>> soalAsesmenUlang(
   Session session,
   Transaction t,
   String idLevel,

@@ -4,6 +4,7 @@ import 'package:serverpod/serverpod.dart';
 
 import '../generated/protocol.dart';
 import 'asesmen_awal.dart' as awal;
+import 'pengesahan_ulang.dart' as ulang;
 import 'sesi_asesmen.dart' as sesi;
 
 /// Kelompok endpoint `asesmen` (PRD §8). Peran diperiksa di setiap method
@@ -75,6 +76,21 @@ class AsesmenEndpoint extends Endpoint {
   /// Guru: status sesi dan skor per bab sementara.
   Future<TinjauanSesiAsesmen> tinjauanSesi(Session session, UuidValue idSesi) =>
       sesi.tinjauanSesi(session, idSesi: idSesi, sekarang: _sekarang());
+
+  /// Guru: mengesahkan sesi `DIKIRIM` (PRD §8.2). [skorObservasiLisan]
+  /// berisi kode indikator → skor 0–100 dan wajib untuk Level 1.
+  Future<HasilAsesmenUlang> sahkanAsesmenUlang(
+    Session session,
+    UuidValue idSesi, {
+    Map<String, double>? skorObservasiLisan,
+    String? catatanPedagogis,
+  }) => ulang.sahkan(
+    session,
+    idSesi: idSesi,
+    observasiLisan: skorObservasiLisan,
+    catatanPedagogis: catatanPedagogis,
+    sekarang: _sekarang(),
+  );
 
   DateTime _sekarang() => DateTime.now().toUtc();
 }
