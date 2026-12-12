@@ -21,6 +21,8 @@ import 'package:jeniuzkids_server/src/generated/data_siswa_baru.dart'
     as _igsxulbv;
 import 'package:jeniuzkids_server/src/generated/hasil_asesmen_awal.dart'
     as _i4ox4tuh;
+import 'package:jeniuzkids_server/src/generated/hasil_asesmen_ulang.dart'
+    as _ikfvszsw;
 import 'package:jeniuzkids_server/src/generated/hasil_login.dart' as _i3otcdiw;
 import 'package:jeniuzkids_server/src/generated/hasil_pendaftaran_siswa.dart'
     as _iv2wu0vp;
@@ -588,6 +590,43 @@ class _AsesmenEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_i9uo6u2r.TinjauanSesiAsesmen>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ikfvszsw.HasilAsesmenUlang> sahkanAsesmenUlang(
+    _ist.TestSessionBuilder sessionBuilder,
+    _is.UuidValue idSesi, {
+    Map<String, double>? skorObservasiLisan,
+    String? catatanPedagogis,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'asesmen',
+            method: 'sahkanAsesmenUlang',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'asesmen',
+          methodName: 'sahkanAsesmenUlang',
+          parameters: _ist.testObjectToJson({
+            'idSesi': idSesi,
+            'skorObservasiLisan': skorObservasiLisan,
+            'catatanPedagogis': catatanPedagogis,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ikfvszsw.HasilAsesmenUlang>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

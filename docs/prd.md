@@ -530,7 +530,7 @@ Setiap isi `status_bab` memakai satu bentuk (`StatusBabProfil`), sama dengan sta
   "daftar_bab_remedial": ["b1000000-0000-0000-0000-000000000002"],
   "perlu_pendampingan_khusus": false }
 ```
-Galat (`GalatJeniuzKids`): 403 `ERR_UNAUTHORIZED_ROLE`; 422 `ERR_PREREQUISITE_NOT_MET` (sesi belum `DIKIRIM` atau siswa tidak `SIAP_ASESMEN_ULANG`); 422 `ERR_CLINICAL_TERM_FORBIDDEN`; 422 `ERR_OBSERVASI_WAJIB` (Level 1 tanpa observasi).
+Galat (`GalatJeniuzKids`): 403 `ERR_UNAUTHORIZED_ROLE`; 422 `ERR_PREREQUISITE_NOT_MET` (sesi belum `DIKIRIM` atau sudah `DISAHKAN`, siswa tidak `AKTIF`, atau siswa tidak `SIAP_ASESMEN_ULANG`); 422 `ERR_CLINICAL_TERM_FORBIDDEN`; 422 `ERR_OBSERVASI_WAJIB` (Level 1 tanpa observasi).
 
 ## 9. Layar
 

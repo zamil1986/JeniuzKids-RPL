@@ -322,6 +322,37 @@ class Endpoints extends _is.EndpointDispatch {
                     params['idSesi'],
                   ),
         ),
+        'sahkanAsesmenUlang': _is.MethodConnector(
+          name: 'sahkanAsesmenUlang',
+          params: {
+            'idSesi': _is.ParameterDescription(
+              name: 'idSesi',
+              type: _is.getType<_is.UuidValue>(),
+              nullable: false,
+            ),
+            'skorObservasiLisan': _is.ParameterDescription(
+              name: 'skorObservasiLisan',
+              type: _is.getType<Map<String, double>?>(),
+              nullable: true,
+            ),
+            'catatanPedagogis': _is.ParameterDescription(
+              name: 'catatanPedagogis',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['asesmen'] as _i4mq37vz.AsesmenEndpoint)
+                  .sahkanAsesmenUlang(
+                    session,
+                    params['idSesi'],
+                    skorObservasiLisan: params['skorObservasiLisan'],
+                    catatanPedagogis: params['catatanPedagogis'],
+                  ),
+        ),
       },
     );
     connectors['materiPaket'] = _is.EndpointConnector(

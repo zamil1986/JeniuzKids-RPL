@@ -1,0 +1,15 @@
+# Respons asesmen.sahkanAsesmenUlang (PRD §8.2).
+class: HasilAsesmenUlang
+fields:
+  nilaiTotal: double
+  ### `KeputusanAsesmen.kode`
+  keputusanAsesmen: String
+  ### `Level.kode` sesudah pengesahan; tetap Level 3 bila LULUS_FASE.
+  idLevelAktifBaru: String
+  ### `StatusBelajar.kode`
+  statusBelajarBaru: String
+  ### id bab (UUID string) → skor bab 0–100, semua bab di level yang diuji.
+  rincianSkorPerBab: Map<String, double>
+  ### Bab yang dipasangi penanda Remedial Bab; kosong bila lulus.
+  daftarBabRemedial: List<UuidValue>
+  perluPendampinganKhusus: bool
