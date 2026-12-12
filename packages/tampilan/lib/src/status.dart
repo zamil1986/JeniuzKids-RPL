@@ -107,6 +107,16 @@ abstract final class StatusJeniuzKids {
     warnaTeks: WarnaJeniuzKids.offline,
   );
 
+  /// Percobaan yang sudah diterima server (ack sinkronisasi). Netral seperti
+  /// [tertunda]; keduanya dibedakan ikon dan label.
+  static const diterima = GayaStatus(
+    label: 'Diterima',
+    ikon: IkonJeniuzKids.centang,
+    warna: WarnaJeniuzKids.offline,
+    warnaLatar: WarnaJeniuzKids.offlineLembut,
+    warnaTeks: WarnaJeniuzKids.offline,
+  );
+
   static const offline = GayaStatus(
     label: 'Offline',
     ikon: IkonJeniuzKids.offline,
@@ -145,6 +155,7 @@ abstract final class StatusJeniuzKids {
     ujiAsesmenAwal,
     lulusFase,
     tertunda,
+    diterima,
     offline,
     online,
     galat,

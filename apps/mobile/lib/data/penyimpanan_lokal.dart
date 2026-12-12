@@ -18,6 +18,7 @@ class PenyimpananLokal implements KeyValueStorage {
   static const _kunciSandiPerangkat = 'sandi_perangkat';
   static const _kunciGagalSandi = 'gagal_sandi_perangkat';
   static const _kunciGagalToken = 'gagal_token_perangkat';
+  static const _kunciIdPerangkat = 'id_perangkat';
 
   /// Alamat yang pernah diisi lewat "Ganti alamat server", atau `null`.
   String? get alamatServer => _prefs.getString(_kunciAlamat);
@@ -68,6 +69,13 @@ class PenyimpananLokal implements KeyValueStorage {
       : _prefs.setStringList(kunci, [
           for (final w in waktu) w.toUtc().toIso8601String(),
         ]);
+
+  /// `id_perangkat` HP ini untuk sinkronisasi (PRD §8.1), atau `null` bila
+  /// belum pernah sinkron. Dibuat sekali lalu tetap, juga saat akun berganti.
+  String? get idPerangkat => _prefs.getString(_kunciIdPerangkat);
+
+  Future<void> simpanIdPerangkat(String id) =>
+      _prefs.setString(_kunciIdPerangkat, id);
 
   /// Dipakai `ClientAuthSessionManager` untuk menyimpan token JWT.
   @override

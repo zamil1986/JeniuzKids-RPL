@@ -4,6 +4,8 @@ import 'package:jeniuzkids_tampilan/jeniuzkids_tampilan.dart';
 
 import '../keadaan/profil.dart';
 import '../keadaan/sesi.dart';
+import 'dasbor/banner_sinkron.dart';
+import 'dasbor/daftar_bab.dart';
 import 'dasbor/kartu_paket.dart';
 import 'dasbor/kartu_rapor.dart';
 import 'dasbor/panel_persetujuan.dart';
@@ -20,11 +22,13 @@ class LayarDasborPendamping extends ConsumerWidget {
   /// Urutan bagian mengikuti PRD §9 Layar 2. Tambahkan bagian baru di sini.
   static const _bagian = <Widget>[
     KartuPemberitahuanProfil(),
+    BannerSinkron(),
     _KeadaanProfil(),
     TombolGantiProfil(),
     PemilihProfil(),
     PanelPersetujuan(),
     DaftarKartuPaket(),
+    DaftarBab(),
     KartuRapor(),
   ];
 

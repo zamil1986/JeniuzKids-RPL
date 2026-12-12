@@ -83,7 +83,7 @@ void main() {
   });
 
   Future<void> buka(WidgetTester tester) async {
-    tester.view.physicalSize = const Size(1080, 4000);
+    tester.view.physicalSize = const Size(1080, 5000);
     tester.view.devicePixelRatio = 2.5;
     addTearDown(tester.view.reset);
     final prefs = await SharedPreferences.getInstance();
