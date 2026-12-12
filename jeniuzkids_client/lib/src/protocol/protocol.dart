@@ -56,6 +56,7 @@ import 'rombel.dart' as _iqc9upb4;
 import 'sesi_asesmen_masuk.dart' as _ib61enbf;
 import 'sesi_asesmen_ringkas.dart' as _i5v1adcc;
 import 'sesi_asesmen_ulang.dart' as _isu1c9hn;
+import 'sinkron_perangkat.dart' as _iamy36xm;
 import 'siswa.dart' as _ijkgezli;
 import 'siswa_binaan.dart' as _izsin0o4;
 import 'siswa_rombel.dart' as _ikevhcru;
@@ -99,6 +100,7 @@ export 'rombel.dart';
 export 'sesi_asesmen_masuk.dart';
 export 'sesi_asesmen_ringkas.dart';
 export 'sesi_asesmen_ulang.dart';
+export 'sinkron_perangkat.dart';
 export 'siswa.dart';
 export 'siswa_binaan.dart';
 export 'siswa_rombel.dart';
@@ -157,6 +159,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ib61enbf.SesiAsesmenMasuk>,
           _isc.getType<_i5v1adcc.SesiAsesmenRingkas>,
           _isc.getType<_isu1c9hn.SesiAsesmenUlang>,
+          _isc.getType<_iamy36xm.SinkronPerangkat>,
           _isc.getType<_ijkgezli.Siswa>,
           _isc.getType<_izsin0o4.SiswaBinaan>,
           _isc.getType<_ikevhcru.SiswaRombel>,
@@ -200,6 +203,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ib61enbf.SesiAsesmenMasuk?>,
           _isc.getType<_i5v1adcc.SesiAsesmenRingkas?>,
           _isc.getType<_isu1c9hn.SesiAsesmenUlang?>,
+          _isc.getType<_iamy36xm.SinkronPerangkat?>,
           _isc.getType<_ijkgezli.Siswa?>,
           _isc.getType<_izsin0o4.SiswaBinaan?>,
           _isc.getType<_ikevhcru.SiswaRombel?>,
@@ -226,6 +230,8 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<List<_ik4bshbc.JawabanSesi>>,
           _isc.getType<List<_ik4bshbc.JawabanSesi>?>,
           _isc.getType<List<_ii6k2x8b.BabBelumTuntas>>,
+          _isc.getType<List<int>>,
+          _isc.getType<List<_iamy36xm.SinkronPerangkat>>,
           _isc.getType<List<_in9ap628.SkorBabSesi>>,
           _isc.getType<List<_iemc30zd.SoalDiagnostik>>,
           _isc.getType<Map<String, double>>,
@@ -270,6 +276,7 @@ class Protocol extends _isc.SerializationManager
           'SesiAsesmenMasuk',
           'SesiAsesmenRingkas',
           'SesiAsesmenUlang',
+          'SinkronPerangkat',
           'Siswa',
           'SiswaBinaan',
           'SiswaRombel',
@@ -401,6 +408,9 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _isu1c9hn.SesiAsesmenUlang) {
       return _isu1c9hn.SesiAsesmenUlang.fromJson(data) as T;
+    }
+    if (t == _iamy36xm.SinkronPerangkat) {
+      return _iamy36xm.SinkronPerangkat.fromJson(data) as T;
     }
     if (t == _ijkgezli.Siswa) {
       return _ijkgezli.Siswa.fromJson(data) as T;
@@ -554,6 +564,10 @@ class Protocol extends _isc.SerializationManager
       return (data != null ? _isu1c9hn.SesiAsesmenUlang.fromJson(data) : null)
           as T;
     }
+    if (t == _isc.getType<_iamy36xm.SinkronPerangkat?>()) {
+      return (data != null ? _iamy36xm.SinkronPerangkat.fromJson(data) : null)
+          as T;
+    }
     if (t == _isc.getType<_ijkgezli.Siswa?>()) {
       return (data != null ? _ijkgezli.Siswa.fromJson(data) : null) as T;
     }
@@ -685,6 +699,15 @@ class Protocol extends _isc.SerializationManager
               .toList()
           as T;
     }
+    if (t == List<int>) {
+      return (data as List).map((e) => deserialize<int>(e)).toList() as T;
+    }
+    if (t == List<_iamy36xm.SinkronPerangkat>) {
+      return (data as List)
+              .map((e) => deserialize<_iamy36xm.SinkronPerangkat>(e))
+              .toList()
+          as T;
+    }
     if (t == List<_in9ap628.SkorBabSesi>) {
       return (data as List)
               .map((e) => deserialize<_in9ap628.SkorBabSesi>(e))
@@ -791,6 +814,7 @@ class Protocol extends _isc.SerializationManager
       _ib61enbf.SesiAsesmenMasuk => 'SesiAsesmenMasuk',
       _i5v1adcc.SesiAsesmenRingkas => 'SesiAsesmenRingkas',
       _isu1c9hn.SesiAsesmenUlang => 'SesiAsesmenUlang',
+      _iamy36xm.SinkronPerangkat => 'SinkronPerangkat',
       _ijkgezli.Siswa => 'Siswa',
       _izsin0o4.SiswaBinaan => 'SiswaBinaan',
       _ikevhcru.SiswaRombel => 'SiswaRombel',
@@ -879,6 +903,8 @@ class Protocol extends _isc.SerializationManager
         return 'SesiAsesmenRingkas';
       case _isu1c9hn.SesiAsesmenUlang():
         return 'SesiAsesmenUlang';
+      case _iamy36xm.SinkronPerangkat():
+        return 'SinkronPerangkat';
       case _ijkgezli.Siswa():
         return 'Siswa';
       case _izsin0o4.SiswaBinaan():
@@ -1011,6 +1037,9 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'SesiAsesmenUlang') {
       return deserialize<_isu1c9hn.SesiAsesmenUlang>(data['data']);
+    }
+    if (dataClassName == 'SinkronPerangkat') {
+      return deserialize<_iamy36xm.SinkronPerangkat>(data['data']);
     }
     if (dataClassName == 'Siswa') {
       return deserialize<_ijkgezli.Siswa>(data['data']);

@@ -147,6 +147,16 @@ Future<List<SiswaRombel>> keSiswaRombel(
     ))
       s.idSiswa: s,
   };
+  final remedial = await _nomorBabRemedial(
+    session,
+    siswa,
+    transaction: transaction,
+  );
+  final sinkron = await _sinkronPerangkat(
+    session,
+    siswa,
+    transaction: transaction,
+  );
   return [
     for (final s in siswa)
       SiswaRombel(
@@ -174,8 +184,75 @@ Future<List<SiswaRombel>> keSiswaRombel(
             kedaluwarsaPada: t.kedaluwarsaPada,
           ),
         },
+        nomorBabRemedial: remedial[s.id] ?? const [],
+        sinkronPerangkat: sinkron[s.id] ?? const [],
       ),
   ];
+}
+
+/// Nomor urut bab yang sedang Remedial Bab per siswa, hanya bab level
+/// aktifnya. Siswa tanpa baris `status_bab_siswa` tidak muncul.
+Future<Map<UuidValue, List<int>>> _nomorBabRemedial(
+  Session session,
+  List<Siswa> siswa, {
+  Transaction? transaction,
+}) async {
+  final remedial = await StatusBabSiswa.db.find(
+    session,
+    where: (t) =>
+        t.idSiswa.inSet({for (final s in siswa) s.id!}) &
+        t.wajibUlangRemedial.equals(true),
+    transaction: transaction,
+  );
+  if (remedial.isEmpty) return const {};
+  final bab = {
+    for (final b in await MateriBab.db.find(
+      session,
+      where: (b) => b.id.inSet({for (final r in remedial) r.idBab}),
+      transaction: transaction,
+    ))
+      b.id!: b,
+  };
+  final levelAktif = {for (final s in siswa) s.id!: s.idLevelAktif};
+  final hasil = <UuidValue, List<int>>{};
+  for (final r in remedial) {
+    final b = bab[r.idBab]!;
+    if (b.idLevel != levelAktif[r.idSiswa]) continue;
+    (hasil[r.idSiswa] ??= []).add(b.nomorUrutBab);
+  }
+  for (final nomor in hasil.values) {
+    nomor.sort();
+  }
+  return hasil;
+}
+
+/// "Terakhir sinkron" per perangkat per siswa: MAX `waktu_sinkron_server`
+/// per `id_perangkat` dari `riwayat_latihan`, terbaru dulu.
+Future<Map<UuidValue, List<SinkronPerangkat>>> _sinkronPerangkat(
+  Session session,
+  List<Siswa> siswa, {
+  Transaction? transaction,
+}) async {
+  final baris = await session.db.unsafeQuery(
+    'SELECT id_siswa, id_perangkat, MAX(waktu_sinkron_server) '
+    'FROM riwayat_latihan WHERE id_siswa = ANY(@idSiswa::uuid[]) '
+    'GROUP BY id_siswa, id_perangkat '
+    'ORDER BY 3 DESC, id_perangkat',
+    parameters: QueryParameters.named({
+      'idSiswa': [for (final s in siswa) s.id!.uuid],
+    }),
+    transaction: transaction,
+  );
+  final hasil = <UuidValue, List<SinkronPerangkat>>{};
+  for (final [idSiswa, idPerangkat, waktu] in baris) {
+    (hasil[UuidValue.fromString('$idSiswa')] ??= []).add(
+      SinkronPerangkat(
+        idPerangkat: idPerangkat as String,
+        terakhirSinkron: (waktu as DateTime).toUtc(),
+      ),
+    );
+  }
+  return hasil;
 }
 
 /// Status keanggotaan semua siswa [idRombel], masukan pemeriksaan kuota.
