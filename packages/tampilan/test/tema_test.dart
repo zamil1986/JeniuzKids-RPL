@@ -39,6 +39,14 @@ void main() {
     expect(avatarDenganId('harimau'), isNull);
   });
 
+  test('avatar profil diturunkan tetap dari id siswa', () {
+    const id = 'a1111111-0000-4000-8000-000000000001';
+    expect(avatarUntuk(id), same(avatarUntuk(id)));
+    // Jumlah kode karakter id ini 1785, sisa bagi 12 = 9 (urutan ke-10).
+    expect(avatarUntuk(id).id, 'kura-kura');
+    expect(avatarUntuk('').id, 'ayam');
+  });
+
   test('huruf Nunito TTF tersedia', () {
     expect(File('assets/huruf/Nunito-VariableFont_wght.ttf').existsSync(), isTrue);
   });
