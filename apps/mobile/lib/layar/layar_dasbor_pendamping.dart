@@ -5,6 +5,7 @@ import 'package:jeniuzkids_tampilan/jeniuzkids_tampilan.dart';
 import '../keadaan/profil.dart';
 import '../keadaan/sesi.dart';
 import 'dasbor/kartu_paket.dart';
+import 'dasbor/kartu_rapor.dart';
 import 'dasbor/panel_persetujuan.dart';
 import 'dasbor/pemberitahuan_profil.dart';
 import 'dasbor/pemilih_profil.dart';
@@ -22,6 +23,7 @@ class LayarDasborPendamping extends ConsumerWidget {
     PemilihProfil(),
     PanelPersetujuan(),
     DaftarKartuPaket(),
+    KartuRapor(),
   ];
 
   @override

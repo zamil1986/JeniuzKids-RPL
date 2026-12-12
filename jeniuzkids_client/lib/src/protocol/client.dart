@@ -35,6 +35,7 @@ import 'package:jeniuzkids_client/src/protocol/persetujuan_siswa.dart'
     as _il2p6zxr;
 import 'package:jeniuzkids_client/src/protocol/profil_anak_perangkat.dart'
     as _igiyhrhp;
+import 'package:jeniuzkids_client/src/protocol/rapor_siswa.dart' as _irfwgsor;
 import 'package:jeniuzkids_client/src/protocol/ringkasan_bab.dart' as _ip6e0f7j;
 import 'package:jeniuzkids_client/src/protocol/ringkasan_rombel.dart'
     as _i0kelew3;
@@ -355,6 +356,16 @@ class EndpointPelaporan extends _isc.EndpointRef {
 
   @override
   String get name => 'pelaporan';
+
+  /// Rapor satu siswa: guru untuk rombelnya, wali untuk anaknya, Relawan TBM
+  /// untuk Siswa Binaan dengan atribut minimal. Peran lain dan siswa lain
+  /// → 403.
+  _ida.Future<_irfwgsor.RaporSiswa> raporSiswa(_isc.UuidValue idSiswa) =>
+      caller.callServerEndpoint<_irfwgsor.RaporSiswa>(
+        'pelaporan',
+        'raporSiswa',
+        {'idSiswa': idSiswa},
+      );
 
   /// Agregat semua rombel dan Metrik Dampak, tanpa peringkat siswa.
   _ida.Future<_ivh5dz2m.DasborSekolah> dasborSekolah() =>

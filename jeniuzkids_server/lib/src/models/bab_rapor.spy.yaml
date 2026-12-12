@@ -1,0 +1,13 @@
+# Satu bab level aktif di RaporSiswa.
+class: BabRapor
+fields:
+  idBab: UuidValue
+  ### `Kompetensi.kode`: LITERASI atau NUMERASI.
+  kategoriKompetensi: String
+  nomorUrutBab: int
+  judulBab: String
+  ### Skor Bab terbaik; kosong bila belum pernah dikerjakan, dan selalu
+  ### kosong untuk Relawan TBM.
+  skorBab: double?
+  isTuntas: bool
+  wajibUlangRemedial: bool

@@ -487,7 +487,7 @@ Contoh di §8.1–§8.2 memakai nama field PRD (snake_case). Di model Serverpod 
 | `asesmen.kirimJawaban(idSesi, jawaban)` | JeniuzKids (Perangkat Kelas) | perangkat kelas | Status → `DIKIRIM`; kiriman ulang dengan jawaban yang sama diterima tanpa mengubah sesi |
 | `asesmen.tinjauanSesi(idSesi)` | Sekolah | guru | Rincian skor per bab sementara |
 | `asesmen.sahkanAsesmenUlang(idSesi, …)` | Sekolah | guru | Lihat §8.2 |
-| `pelaporan.raporSiswa(idSiswa)` | kedua app | guru, wali, TBM (terbatas) | Wali anak lain → 403 |
+| `pelaporan.raporSiswa(idSiswa)` | kedua app | guru, wali, TBM (terbatas) | `RaporSiswa`: level aktif, status belajar, progres, bab level aktif (Skor Bab, tuntas, Wajib Ulang), dan riwayat asesmen terbaru dulu (jenis, keputusan, level, Nilai Total, catatan; catatan kosong tidak dikirim). Guru: siswa rombelnya; wali: anaknya, apa pun status keanggotaannya; TBM: Siswa Binaan `AKTIF` dengan `terbatas = true`, hanya bab belum tuntas tanpa Skor Bab dan tanpa riwayat (§5.9). Wali anak lain, siswa lain, atau id tak dikenal → 403 `ERR_TIDAK_BERHAK`; kepsek dan perangkat kelas → 403 `ERR_UNAUTHORIZED_ROLE`. Tanpa peringkat |
 | `pelaporan.dasborSekolah()` | Sekolah | kepsek | `DasborSekolah`: per rombel kuota, persetujuan wali, dan sebaran level siswa aktif; Metrik Dampak MVP (MD-02: percobaan diterima, jumlah HP, sinkron terakhir; MD-04: siswa Siap Asesmen Ulang); siswa Lulus/Pindah dengan Jejak Perubahan terakhir. Tanpa skor atau urutan per siswa |
 | `demo.resetDataDemo()` | kedua app | semua (hanya bila `DEMO_MODE`) | Pulihkan seed |
 
