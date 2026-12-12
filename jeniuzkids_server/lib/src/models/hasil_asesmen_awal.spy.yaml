@@ -1,0 +1,11 @@
+# Respons asesmen.sahkanAsesmenAwal (PRD §5.2, §8).
+class: HasilAsesmenAwal
+fields:
+  skorDiagnostik: double
+  skorAwal: double
+  ### `Level.kode` menurut sistem.
+  idLevelRekomendasi: String
+  ### `Level.kode` yang disahkan guru.
+  idLevelAktif: String
+  ### `StatusBelajar.kode`
+  statusBelajar: String

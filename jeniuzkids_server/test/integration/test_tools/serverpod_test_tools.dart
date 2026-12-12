@@ -19,6 +19,8 @@ import 'package:jeniuzkids_server/src/generated/batch_latihan.dart'
     as _iix7cpch;
 import 'package:jeniuzkids_server/src/generated/data_siswa_baru.dart'
     as _igsxulbv;
+import 'package:jeniuzkids_server/src/generated/hasil_asesmen_awal.dart'
+    as _i4ox4tuh;
 import 'package:jeniuzkids_server/src/generated/hasil_login.dart' as _i3otcdiw;
 import 'package:jeniuzkids_server/src/generated/hasil_pendaftaran_siswa.dart'
     as _iv2wu0vp;
@@ -38,6 +40,8 @@ import 'package:jeniuzkids_server/src/generated/ringkasan_rombel.dart'
 import 'package:jeniuzkids_server/src/generated/sesi_asesmen_masuk.dart'
     as _i4ov60hc;
 import 'package:jeniuzkids_server/src/generated/siswa_rombel.dart' as _i5h7cg4o;
+import 'package:jeniuzkids_server/src/generated/soal_diagnostik.dart'
+    as _iu54sic8;
 import 'package:jeniuzkids_server/src/generated/tinjauan_sesi_asesmen.dart'
     as _i9uo6u2r;
 import 'package:jeniuzkids_server/src/generated/token_sesi_asesmen.dart'
@@ -323,6 +327,110 @@ class _AsesmenEndpoint {
   final _is.EndpointDispatch _endpointDispatch;
 
   final _is.SerializationManager _serializationManager;
+
+  _ida.Future<List<_iu54sic8.SoalDiagnostik>> soalDiagnostik(
+    _ist.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'asesmen',
+            method: 'soalDiagnostik',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'asesmen',
+          methodName: 'soalDiagnostik',
+          parameters: _ist.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_iu54sic8.SoalDiagnostik>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_idt.ByteData> audioDiagnostik(
+    _ist.TestSessionBuilder sessionBuilder,
+    _is.UuidValue idSoal,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'asesmen',
+            method: 'audioDiagnostik',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'asesmen',
+          methodName: 'audioDiagnostik',
+          parameters: _ist.testObjectToJson({'idSoal': idSoal}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_idt.ByteData>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i4ox4tuh.HasilAsesmenAwal> sahkanAsesmenAwal(
+    _ist.TestSessionBuilder sessionBuilder, {
+    required _is.UuidValue idSiswa,
+    required Map<String, double> skorObservasiLisan,
+    required List<_iig152yn.JawabanSesi> jawabanDiagnostik,
+    required String idLevelDipilih,
+    String? catatanPedagogis,
+    required DateTime waktuMulai,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'asesmen',
+            method: 'sahkanAsesmenAwal',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'asesmen',
+          methodName: 'sahkanAsesmenAwal',
+          parameters: _ist.testObjectToJson({
+            'idSiswa': idSiswa,
+            'skorObservasiLisan': skorObservasiLisan,
+            'jawabanDiagnostik': jawabanDiagnostik,
+            'idLevelDipilih': idLevelDipilih,
+            'catatanPedagogis': catatanPedagogis,
+            'waktuMulai': waktuMulai,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i4ox4tuh.HasilAsesmenAwal>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
 
   _ida.Future<_i390wxtl.TokenSesiAsesmen> buatToken(
     _ist.TestSessionBuilder sessionBuilder,

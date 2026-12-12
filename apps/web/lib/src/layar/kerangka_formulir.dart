@@ -15,6 +15,7 @@ class KerangkaFormulir extends StatefulWidget {
     required this.isian,
     required this.labelKirim,
     required this.kirim,
+    this.bisaKirim = true,
   });
 
   final String judul;
@@ -24,6 +25,9 @@ class KerangkaFormulir extends StatefulWidget {
   /// Dipanggil bila semua isian sah. Galatnya ditampilkan di sini; bila
   /// berhasil, pemanggil menutup layar.
   final Future<void> Function() kirim;
+
+  /// `false` mematikan tombol kirim; isiannya sendiri menjelaskan sebabnya.
+  final bool bisaKirim;
 
   @override
   State<KerangkaFormulir> createState() => _KerangkaFormulirState();
@@ -77,7 +81,7 @@ class _KerangkaFormulirState extends State<KerangkaFormulir> {
                   ],
                   const SizedBox(height: Ruang.r6),
                   FilledButton(
-                    onPressed: _memproses ? null : _kirim,
+                    onPressed: _memproses || !widget.bisaKirim ? null : _kirim,
                     child: Text(_memproses ? 'Menyimpan…' : widget.labelKirim),
                   ),
                 ],
@@ -111,6 +115,28 @@ FormFieldValidator<String> validatorDomain(
   String pesan,
 ) =>
     (isian) => periksa(isian ?? '') is Gagal ? pesan : null;
+
+/// Menanyakan apakah formulir boleh ditutup walau isinya belum disimpan.
+/// [isi] menyebut apa yang akan hilang.
+Future<bool> konfirmasiTutup(BuildContext context, String isi) async =>
+    await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Tutup tanpa menyimpan?'),
+        content: Text(isi),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Tutup'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Lanjut Mengisi'),
+          ),
+        ],
+      ),
+    ) ??
+    false;
 
 /// Kabar hasil yang perlu dibaca sampai selesai, ditutup dengan "Mengerti".
 Future<void> tampilkanKabar(

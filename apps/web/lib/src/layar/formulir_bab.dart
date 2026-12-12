@@ -151,26 +151,10 @@ class _FormulirBabState extends ConsumerState<FormulirBab> {
     final berubah = _soalBerubah || '${_isian().toJson()}' != _babAwal;
     final tutup =
         !berubah ||
-        await showDialog<bool>(
-              context: context,
-              builder: (context) => AlertDialog(
-                title: const Text('Tutup tanpa menyimpan?'),
-                content: const Text(
-                  'Perubahan bab ini belum disimpan dan akan hilang.',
-                ),
-                actions: [
-                  TextButton(
-                    onPressed: () => Navigator.pop(context, true),
-                    child: const Text('Tutup'),
-                  ),
-                  FilledButton(
-                    onPressed: () => Navigator.pop(context, false),
-                    child: const Text('Lanjut Mengisi'),
-                  ),
-                ],
-              ),
-            ) ==
-            true;
+        await konfirmasiTutup(
+          context,
+          'Perubahan bab ini belum disimpan dan akan hilang.',
+        );
     if (tutup && mounted) Navigator.pop(context);
   }
 

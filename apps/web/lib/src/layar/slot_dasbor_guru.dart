@@ -8,6 +8,7 @@ library;
 import 'package:flutter/widgets.dart';
 import 'package:jeniuzkids_client/jeniuzkids_client.dart';
 
+import 'asesmen/asesmen_awal.dart';
 import 'formulir_perangkat_kelas.dart';
 import 'kelola_bab.dart';
 import 'keterangan_level.dart';
@@ -38,6 +39,7 @@ const List<BagianSiswa> slotKeteranganSiswa = [
 
 /// Di sisi kanan baris siswa (di bawahnya pada HP).
 const List<BagianSiswa> slotTombolSiswa = [
-  // Tiket 31: asesmen awal. Tiket 42: Buat Token dan pengesahan.
+  tombolAsesmenAwal,
+  // Tiket 42: Buat Token dan pengesahan (asesmen/asesmen_ulang.dart).
   TombolStatusKeanggotaan.new,
 ];
