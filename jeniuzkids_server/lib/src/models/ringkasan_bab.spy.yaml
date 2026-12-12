@@ -1,0 +1,11 @@
+### Satu bab di daftar Kelola Bab & Soal (JeniuzKids Sekolah).
+class: RingkasanBab
+fields:
+  id: UuidValue
+  ### `Level.kode`.
+  idLevel: String
+  ### `Kompetensi.kode`.
+  kategoriKompetensi: String
+  nomorUrutBab: int
+  judulBab: String
+  ukuranPaketKb: int

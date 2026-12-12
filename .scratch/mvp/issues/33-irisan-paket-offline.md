@@ -1,6 +1,6 @@
 # 33 — Irisan: profil perangkat dan unduh Paket Offline ke HP
 
-Status: ready-for-agent
+Status: done (ba857ac)
 Blocked by: 29, 24, 26
 Fase: F3+F4 · Spec: ../spec.md
 Pemilik (usulan): Muhammad Zamil
@@ -32,3 +32,5 @@ Rujukan: PRD §4.1, §5.2 (blokir), §5.3 (403), §8 `materiPaket.profilAnakPera
 - (gelombang-2) Keputusan koordinator K6: status antrean `DITOLAK` dan kolom `kode_tolak` sudah ada di drift versi 2. Pemakaiannya di tiket 37.
 - Profil di HP terpisah per akun (`id_pendamping`), agar Relawan TBM tidak melihat profil milik wali di HP yang sama. `Sesi` kini memuat `idPengguna`; sesi lama tanpa field itu diminta masuk sekali lagi.
 - Profil yang tidak lagi dikembalikan server dihapus. Bila masih punya Antrean Tertunda, profil disembunyikan (`dicabut_pada`) dan percobaannya menunggu dikirim oleh tiket 37.
+- (gelombang-2) Perbaikan saat penggabungan (fa06acc): `audioSoal`/`ilustrasiSoal` menjawab 403, bukan 500, bila berkasnya hilang dari storage.
+- (gelombang-2) Keputusan koordinator: `ukuran_paket_kb` tetap menghitung soal asesmen ulang (sama dengan validasi §5.13 di tiket 32 dan seed), jadi angka di HP adalah batas atas ukuran unduhan, bukan ukuran persisnya.

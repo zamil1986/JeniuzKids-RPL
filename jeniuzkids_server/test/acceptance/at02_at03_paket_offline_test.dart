@@ -172,6 +172,38 @@ void main() {
           );
         }
       });
+
+      test(
+        'berkas yang hilang dari storage → 403, bukan galat server',
+        () async {
+          final budi = await siswaSeed(db, 'Budi');
+          final latihan = await soal('LEVEL_1', 'LATIHAN_BAB');
+          await Soal.db.updateRow(
+            db,
+            latihan.copyWith(
+              urlAudioPrompt: 'materi/audio/tidak-ada.mp3',
+              urlIlustrasi: 'materi/ilustrasi/tidak-ada.webp',
+            ),
+          );
+
+          await expectLater(
+            endpoints.materiPaket.audioSoal(
+              await bantuan.wali(),
+              budi.id!,
+              latihan.id!,
+            ),
+            melemparGalat('ERR_TIDAK_BERHAK', 403),
+          );
+          await expectLater(
+            endpoints.materiPaket.ilustrasiSoal(
+              await bantuan.wali(),
+              budi.id!,
+              latihan.id!,
+            ),
+            melemparGalat('ERR_TIDAK_BERHAK', 403),
+          );
+        },
+      );
     });
 
     group('profilAnakPerangkat', () {
@@ -210,28 +242,30 @@ void main() {
         expect(await nama(await bantuan.relawan()), ['Budi', 'Citra']);
       });
 
-      test('profil hilang setelah izin TBM dicabut atau siswa pindah',
-          () async {
-        final relawan = await bantuan.relawan();
-        final wali = await bantuan.wali();
-        final budi = await siswaSeed(db, 'Budi');
-        final izin = (await PersetujuanWali.db.findFirstRow(
-          db,
-          where: (p) => p.idSiswa.equals(budi.id),
-        ))!;
-        await PersetujuanWali.db.updateRow(
-          db,
-          izin.copyWith(izinBerbagiTbm: false),
-        );
-        expect(await nama(relawan), ['Citra']);
-        expect(await nama(wali), ['Budi', 'Siti']);
+      test(
+        'profil hilang setelah izin TBM dicabut atau siswa pindah',
+        () async {
+          final relawan = await bantuan.relawan();
+          final wali = await bantuan.wali();
+          final budi = await siswaSeed(db, 'Budi');
+          final izin = (await PersetujuanWali.db.findFirstRow(
+            db,
+            where: (p) => p.idSiswa.equals(budi.id),
+          ))!;
+          await PersetujuanWali.db.updateRow(
+            db,
+            izin.copyWith(izinBerbagiTbm: false),
+          );
+          expect(await nama(relawan), ['Citra']);
+          expect(await nama(wali), ['Budi', 'Siti']);
 
-        await Siswa.db.updateRow(
-          db,
-          budi.copyWith(statusKeanggotaan: 'PINDAH'),
-        );
-        expect(await nama(wali), ['Siti']);
-      });
+          await Siswa.db.updateRow(
+            db,
+            budi.copyWith(statusKeanggotaan: 'PINDAH'),
+          );
+          expect(await nama(wali), ['Siti']);
+        },
+      );
 
       test('peran selain pendamping → 403', () async {
         await expectLater(

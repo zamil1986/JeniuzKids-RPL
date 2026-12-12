@@ -5,14 +5,13 @@ import 'package:jeniuzkids_domain/jeniuzkids_domain.dart';
 import 'package:jeniuzkids_tampilan/jeniuzkids_tampilan.dart';
 
 import '../akun/sesi.dart';
-import '../pesan_galat.dart';
 import '../rombel/layanan_rombel.dart';
 import 'formulir_rombel.dart';
 import 'formulir_siswa.dart';
+import 'isi_asinkron.dart';
 import 'kerangka_dasbor.dart';
 import 'kerangka_formulir.dart';
 import 'keterangan_level.dart';
-import 'pesan_galat.dart';
 import 'slot_dasbor_guru.dart';
 import 'status_keanggotaan.dart';
 
@@ -49,7 +48,7 @@ class _DasborGuruState extends ConsumerState<DasborGuru> {
     judul: 'Dasbor Guru',
     sesi: widget.sesi,
     isi: SingleChildScrollView(
-      child: _IsiAsinkron(
+      child: IsiAsinkron(
         nilai: ref.watch(daftarRombelProvider),
         cobaLagi: () => ref.invalidate(daftarRombelProvider),
         isi: _isi,
@@ -232,7 +231,7 @@ class _PanelRombelState extends ConsumerState<_PanelRombel> {
               ),
           ],
         ),
-        _IsiAsinkron(
+        IsiAsinkron(
           nilai: nilaiSiswa,
           cobaLagi: () => ref.invalidate(daftarSiswaProvider(_rombel.id)),
           isi: _daftarSiswa,
@@ -352,41 +351,4 @@ class _BarisSiswa extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Isi dari server: memuat, pesan galat dengan "Coba lagi", atau data. Data
-/// lama tetap tampil selama dimuat ulang, juga bila muat ulangnya gagal.
-class _IsiAsinkron<T> extends StatelessWidget {
-  const _IsiAsinkron({
-    required this.nilai,
-    required this.cobaLagi,
-    required this.isi,
-  });
-
-  final AsyncValue<T> nilai;
-  final VoidCallback cobaLagi;
-  final Widget Function(T data) isi;
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    spacing: Ruang.r4,
-    children: [
-      if (nilai.hasError && !nilai.isLoading) ...[
-        PesanGalat(pesanGalat(nilai.error!)),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: OutlinedButton.icon(
-            onPressed: cobaLagi,
-            icon: const Icon(IkonJeniuzKids.sinkronkan),
-            label: const Text('Coba lagi'),
-          ),
-        ),
-      ],
-      if (nilai.hasValue)
-        isi(nilai.requireValue)
-      else if (nilai.isLoading)
-        const Center(child: CircularProgressIndicator()),
-    ],
-  );
 }
