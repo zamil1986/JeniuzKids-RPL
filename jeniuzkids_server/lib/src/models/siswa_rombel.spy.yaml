@@ -20,3 +20,8 @@ fields:
   namaWali: String?
   ### Null bila siswa belum pernah punya sesi asesmen ulang.
   sesiAsesmenTerakhir: SesiAsesmenRingkas?
+  ### Nomor urut bab level aktif yang sedang Remedial Bab, urut naik.
+  nomorBabRemedial: List<int>
+  ### Satu baris per perangkat yang pernah menyinkronkan latihan siswa ini,
+  ### terbaru dulu. Kosong bila belum pernah sinkron.
+  sinkronPerangkat: List<SinkronPerangkat>

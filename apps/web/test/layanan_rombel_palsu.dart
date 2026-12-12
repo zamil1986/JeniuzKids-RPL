@@ -25,6 +25,9 @@ SiswaRombel siswaUji(
   double progres = 0,
   StatusKeanggotaan keanggotaan = StatusKeanggotaan.aktif,
   bool dianonimkan = false,
+  bool perluPendampinganKhusus = false,
+  List<int> nomorBabRemedial = const [],
+  List<SinkronPerangkat> sinkronPerangkat = const [],
 }) => SiswaRombel(
   id: idUji(nomor),
   idRombel: rombel.id,
@@ -39,9 +42,11 @@ SiswaRombel siswaUji(
                   : StatusBelajar.berlatih))
           .kode,
   persentaseProgres: progres,
-  perluPendampinganKhusus: false,
+  perluPendampinganKhusus: perluPendampinganKhusus,
   statusKeanggotaan: keanggotaan.kode,
   sudahDianonimkan: dianonimkan,
+  nomorBabRemedial: nomorBabRemedial,
+  sinkronPerangkat: sinkronPerangkat,
 );
 
 /// Server palsu di memori. [galat] dilempar sekali oleh panggilan berikutnya.

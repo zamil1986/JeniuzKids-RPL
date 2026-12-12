@@ -464,7 +464,7 @@ Contoh di §8.1–§8.2 memakai nama field PRD (snake_case). Di model Serverpod 
 | `akun.login(username, kataSandi)` | kedua app | semua akun | IdP custom → token JWT + peran; 5 gagal/15 menit → 429 (§5.14) |
 | `rombelPdp.buatRombel`, `rombelPdp.daftarkanSiswa`, `rombelPdp.ubahStatusKeanggotaan` | Sekolah | guru | Kuota 28 → 422 (termasuk kembali ke `AKTIF`); status keanggotaan → 422 bila sudah dianonimkan; catat Jejak Perubahan |
 | `rombelPdp.daftarRombel()` | Sekolah | guru | Rombel yang diampunya beserta jumlah siswa aktif |
-| `rombelPdp.daftarSiswa(idRombel)` | Sekolah | guru | Semua siswa rombel itu (termasuk lulus/pindah) tanpa data PIN; memuat id, status, dan waktu kedaluwarsa sesi asesmen ulang terakhir, tanpa token |
+| `rombelPdp.daftarSiswa(idRombel)` | Sekolah | guru | Semua siswa rombel itu (termasuk lulus/pindah) tanpa data PIN; memuat id, status, dan waktu kedaluwarsa sesi asesmen ulang terakhir, tanpa token; nomor bab level aktif yang sedang Remedial Bab; dan "terakhir sinkron" per perangkat (MAX `waktu_sinkron_server` per `id_perangkat` dari `riwayat_latihan`, terbaru dulu) |
 | `rombelPdp.buatPerangkatKelas(idRombel, username, kataSandi)` | Sekolah | guru | Buat akun perangkat kelas |
 | `rombelPdp.simpanPersetujuanWali(idSiswa, status, izinBerbagiTbm)` | JeniuzKids | wali | Persetujuan & izin TBM |
 | `rombelPdp.unggahFormFisik(idSiswa)` | Sekolah | guru | Unggahan file Serverpod, JPG/PNG/PDF ≤ 2 MB |
