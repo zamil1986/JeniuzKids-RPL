@@ -1,0 +1,15 @@
+# Satu soal diagnostik asesmen awal untuk Guru Kelas (asesmen.soalDiagnostik).
+# Kuncinya ikut dikirim agar rekomendasi level tampil langsung di layar guru;
+# server tetap menilai ulang saat pengesahan.
+class: SoalDiagnostik
+fields:
+  id: UuidValue
+  ### `JenisKompetensiSoal.kode`
+  jenisKompetensiSoal: String
+  pertanyaanTeks: String
+  ### Rekaman suaranya diambil lewat `asesmen.audioDiagnostik`.
+  adaAudio: bool
+  opsiA: String
+  opsiB: String
+  opsiC: String
+  kunciJawaban: String

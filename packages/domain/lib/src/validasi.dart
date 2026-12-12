@@ -157,6 +157,13 @@ HasilDomain<void> periksaUbahStatusKeanggotaan({
   return const Berhasil(null);
 }
 
+/// Asesmen awal, Token Sesi Asesmen, dan pengesahan asesmen ulang hanya untuk
+/// siswa `AKTIF`; siswa lulus atau pindah → `ERR_PREREQUISITE_NOT_MET`.
+HasilDomain<void> periksaSiswaAktif(StatusKeanggotaan status) =>
+    status == StatusKeanggotaan.aktif
+    ? const Berhasil(null)
+    : const Gagal(KodeGalat.prerequisiteNotMet);
+
 /// Panjang minimal kata sandi akun dewasa dan Perangkat Kelas (PRD §5.14).
 const panjangMinKataSandi = 8;
 

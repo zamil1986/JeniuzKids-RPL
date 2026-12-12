@@ -20,6 +20,8 @@ import 'package:jeniuzkids_client/src/protocol/ringkasan_rombel.dart'
     as _i0kelew3;
 import 'package:jeniuzkids_client/src/protocol/siswa_binaan.dart' as _i36h336f;
 import 'package:jeniuzkids_client/src/protocol/siswa_rombel.dart' as _ibdd9txc;
+import 'package:jeniuzkids_client/src/protocol/soal_diagnostik.dart'
+    as _iemc30zd;
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
     as _iacc;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
@@ -29,6 +31,7 @@ import 'bab_paket.dart' as _ie5ah0za;
 import 'batch_latihan.dart' as _i5sii672;
 import 'data_siswa_baru.dart' as _ij57t0q0;
 import 'galat_jeniuzkids.dart' as _il5xf3vz;
+import 'hasil_asesmen_awal.dart' as _ib841n3s;
 import 'hasil_login.dart' as _i8ygdml8;
 import 'hasil_pendaftaran_siswa.dart' as _iec2mrn0;
 import 'hasil_sinkron.dart' as _ivvk71di;
@@ -59,6 +62,7 @@ import 'siswa_rombel.dart' as _ikevhcru;
 import 'skor_bab_sesi.dart' as _in9ap628;
 import 'soal.dart' as _icz042aj;
 import 'soal_asesmen_ulang.dart' as _icept1j2;
+import 'soal_diagnostik.dart' as _ispwv8as;
 import 'soal_paket.dart' as _ij5uctl8;
 import 'status_bab_profil.dart' as _iijpjqfq;
 import 'status_bab_siswa.dart' as _icdt435a;
@@ -70,6 +74,7 @@ export 'bab_paket.dart';
 export 'batch_latihan.dart';
 export 'data_siswa_baru.dart';
 export 'galat_jeniuzkids.dart';
+export 'hasil_asesmen_awal.dart';
 export 'hasil_login.dart';
 export 'hasil_pendaftaran_siswa.dart';
 export 'hasil_sinkron.dart';
@@ -100,6 +105,7 @@ export 'siswa_rombel.dart';
 export 'skor_bab_sesi.dart';
 export 'soal.dart';
 export 'soal_asesmen_ulang.dart';
+export 'soal_diagnostik.dart';
 export 'soal_paket.dart';
 export 'status_bab_profil.dart';
 export 'status_bab_siswa.dart';
@@ -126,6 +132,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_i5sii672.BatchLatihan>,
           _isc.getType<_ij57t0q0.DataSiswaBaru>,
           _isc.getType<_il5xf3vz.GalatJeniuzKids>,
+          _isc.getType<_ib841n3s.HasilAsesmenAwal>,
           _isc.getType<_i8ygdml8.HasilLogin>,
           _isc.getType<_iec2mrn0.HasilPendaftaranSiswa>,
           _isc.getType<_ivvk71di.HasilSinkron>,
@@ -156,6 +163,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_in9ap628.SkorBabSesi>,
           _isc.getType<_icz042aj.Soal>,
           _isc.getType<_icept1j2.SoalAsesmenUlang>,
+          _isc.getType<_ispwv8as.SoalDiagnostik>,
           _isc.getType<_ij5uctl8.SoalPaket>,
           _isc.getType<_iijpjqfq.StatusBabProfil>,
           _isc.getType<_icdt435a.StatusBabSiswa>,
@@ -167,6 +175,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_i5sii672.BatchLatihan?>,
           _isc.getType<_ij57t0q0.DataSiswaBaru?>,
           _isc.getType<_il5xf3vz.GalatJeniuzKids?>,
+          _isc.getType<_ib841n3s.HasilAsesmenAwal?>,
           _isc.getType<_i8ygdml8.HasilLogin?>,
           _isc.getType<_iec2mrn0.HasilPendaftaranSiswa?>,
           _isc.getType<_ivvk71di.HasilSinkron?>,
@@ -197,6 +206,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_in9ap628.SkorBabSesi?>,
           _isc.getType<_icz042aj.Soal?>,
           _isc.getType<_icept1j2.SoalAsesmenUlang?>,
+          _isc.getType<_ispwv8as.SoalDiagnostik?>,
           _isc.getType<_ij5uctl8.SoalPaket?>,
           _isc.getType<_iijpjqfq.StatusBabProfil?>,
           _isc.getType<_icdt435a.StatusBabSiswa?>,
@@ -217,6 +227,8 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<List<_ik4bshbc.JawabanSesi>?>,
           _isc.getType<List<_ii6k2x8b.BabBelumTuntas>>,
           _isc.getType<List<_in9ap628.SkorBabSesi>>,
+          _isc.getType<List<_iemc30zd.SoalDiagnostik>>,
+          _isc.getType<Map<String, double>>,
           _isc.getType<List<_ihakhsw2.JawabanSesi>>,
           _isc.getType<List<_igiyhrhp.ProfilAnakPerangkat>>,
           _isc.getType<List<_ip6e0f7j.RingkasanBab>>,
@@ -233,6 +245,7 @@ class Protocol extends _isc.SerializationManager
           'BatchLatihan',
           'DataSiswaBaru',
           'GalatJeniuzKids',
+          'HasilAsesmenAwal',
           'HasilLogin',
           'HasilPendaftaranSiswa',
           'HasilSinkron',
@@ -263,6 +276,7 @@ class Protocol extends _isc.SerializationManager
           'SkorBabSesi',
           'Soal',
           'SoalAsesmenUlang',
+          'SoalDiagnostik',
           'SoalPaket',
           'StatusBabProfil',
           'StatusBabSiswa',
@@ -312,6 +326,9 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _il5xf3vz.GalatJeniuzKids) {
       return _il5xf3vz.GalatJeniuzKids.fromJson(data) as T;
+    }
+    if (t == _ib841n3s.HasilAsesmenAwal) {
+      return _ib841n3s.HasilAsesmenAwal.fromJson(data) as T;
     }
     if (t == _i8ygdml8.HasilLogin) {
       return _i8ygdml8.HasilLogin.fromJson(data) as T;
@@ -403,6 +420,9 @@ class Protocol extends _isc.SerializationManager
     if (t == _icept1j2.SoalAsesmenUlang) {
       return _icept1j2.SoalAsesmenUlang.fromJson(data) as T;
     }
+    if (t == _ispwv8as.SoalDiagnostik) {
+      return _ispwv8as.SoalDiagnostik.fromJson(data) as T;
+    }
     if (t == _ij5uctl8.SoalPaket) {
       return _ij5uctl8.SoalPaket.fromJson(data) as T;
     }
@@ -437,6 +457,10 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _isc.getType<_il5xf3vz.GalatJeniuzKids?>()) {
       return (data != null ? _il5xf3vz.GalatJeniuzKids.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_ib841n3s.HasilAsesmenAwal?>()) {
+      return (data != null ? _ib841n3s.HasilAsesmenAwal.fromJson(data) : null)
           as T;
     }
     if (t == _isc.getType<_i8ygdml8.HasilLogin?>()) {
@@ -547,6 +571,10 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _isc.getType<_icept1j2.SoalAsesmenUlang?>()) {
       return (data != null ? _icept1j2.SoalAsesmenUlang.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_ispwv8as.SoalDiagnostik?>()) {
+      return (data != null ? _ispwv8as.SoalDiagnostik.fromJson(data) : null)
           as T;
     }
     if (t == _isc.getType<_ij5uctl8.SoalPaket?>()) {
@@ -663,6 +691,18 @@ class Protocol extends _isc.SerializationManager
               .toList()
           as T;
     }
+    if (t == List<_iemc30zd.SoalDiagnostik>) {
+      return (data as List)
+              .map((e) => deserialize<_iemc30zd.SoalDiagnostik>(e))
+              .toList()
+          as T;
+    }
+    if (t == Map<String, double>) {
+      return (data as Map).map(
+            (k, v) => MapEntry(deserialize<String>(k), deserialize<double>(v)),
+          )
+          as T;
+    }
     if (t == List<_ihakhsw2.JawabanSesi>) {
       return (data as List)
               .map((e) => deserialize<_ihakhsw2.JawabanSesi>(e))
@@ -726,6 +766,7 @@ class Protocol extends _isc.SerializationManager
       _i5sii672.BatchLatihan => 'BatchLatihan',
       _ij57t0q0.DataSiswaBaru => 'DataSiswaBaru',
       _il5xf3vz.GalatJeniuzKids => 'GalatJeniuzKids',
+      _ib841n3s.HasilAsesmenAwal => 'HasilAsesmenAwal',
       _i8ygdml8.HasilLogin => 'HasilLogin',
       _iec2mrn0.HasilPendaftaranSiswa => 'HasilPendaftaranSiswa',
       _ivvk71di.HasilSinkron => 'HasilSinkron',
@@ -756,6 +797,7 @@ class Protocol extends _isc.SerializationManager
       _in9ap628.SkorBabSesi => 'SkorBabSesi',
       _icz042aj.Soal => 'Soal',
       _icept1j2.SoalAsesmenUlang => 'SoalAsesmenUlang',
+      _ispwv8as.SoalDiagnostik => 'SoalDiagnostik',
       _ij5uctl8.SoalPaket => 'SoalPaket',
       _iijpjqfq.StatusBabProfil => 'StatusBabProfil',
       _icdt435a.StatusBabSiswa => 'StatusBabSiswa',
@@ -787,6 +829,8 @@ class Protocol extends _isc.SerializationManager
         return 'DataSiswaBaru';
       case _il5xf3vz.GalatJeniuzKids():
         return 'GalatJeniuzKids';
+      case _ib841n3s.HasilAsesmenAwal():
+        return 'HasilAsesmenAwal';
       case _i8ygdml8.HasilLogin():
         return 'HasilLogin';
       case _iec2mrn0.HasilPendaftaranSiswa():
@@ -847,6 +891,8 @@ class Protocol extends _isc.SerializationManager
         return 'Soal';
       case _icept1j2.SoalAsesmenUlang():
         return 'SoalAsesmenUlang';
+      case _ispwv8as.SoalDiagnostik():
+        return 'SoalDiagnostik';
       case _ij5uctl8.SoalPaket():
         return 'SoalPaket';
       case _iijpjqfq.StatusBabProfil():
@@ -890,6 +936,9 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'GalatJeniuzKids') {
       return deserialize<_il5xf3vz.GalatJeniuzKids>(data['data']);
+    }
+    if (dataClassName == 'HasilAsesmenAwal') {
+      return deserialize<_ib841n3s.HasilAsesmenAwal>(data['data']);
     }
     if (dataClassName == 'HasilLogin') {
       return deserialize<_i8ygdml8.HasilLogin>(data['data']);
@@ -980,6 +1029,9 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'SoalAsesmenUlang') {
       return deserialize<_icept1j2.SoalAsesmenUlang>(data['data']);
+    }
+    if (dataClassName == 'SoalDiagnostik') {
+      return deserialize<_ispwv8as.SoalDiagnostik>(data['data']);
     }
     if (dataClassName == 'SoalPaket') {
       return deserialize<_ij5uctl8.SoalPaket>(data['data']);

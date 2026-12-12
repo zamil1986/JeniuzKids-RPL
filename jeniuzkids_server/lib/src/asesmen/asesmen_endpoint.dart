@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:serverpod/serverpod.dart';
 
 import '../generated/protocol.dart';
+import 'asesmen_awal.dart' as awal;
 import 'sesi_asesmen.dart' as sesi;
 
 /// Kelompok endpoint `asesmen` (PRD §8). Peran diperiksa di setiap method
@@ -10,6 +11,39 @@ import 'sesi_asesmen.dart' as sesi;
 class AsesmenEndpoint extends Endpoint {
   @override
   bool get requireLogin => true;
+
+  // --- Guru Kelas: asesmen awal (asesmen_awal.dart) ---
+
+  /// Guru: semua soal diagnostik asesmen awal, termasuk kuncinya.
+  Future<List<SoalDiagnostik>> soalDiagnostik(Session session) =>
+      awal.soalDiagnostik(session);
+
+  /// Guru: rekaman suara satu soal diagnostik.
+  Future<ByteData> audioDiagnostik(Session session, UuidValue idSoal) =>
+      awal.audioDiagnostik(session, idSoal: idSoal);
+
+  /// Guru: menetapkan level awal siswa; status menjadi `BERLATIH`.
+  /// [skorObservasiLisan] berisi kode indikator → skor 0–100.
+  Future<HasilAsesmenAwal> sahkanAsesmenAwal(
+    Session session, {
+    required UuidValue idSiswa,
+    required Map<String, double> skorObservasiLisan,
+    required List<JawabanSesi> jawabanDiagnostik,
+    required String idLevelDipilih,
+    String? catatanPedagogis,
+    required DateTime waktuMulai,
+  }) => awal.sahkan(
+    session,
+    idSiswa: idSiswa,
+    observasiLisan: skorObservasiLisan,
+    jawabanDiagnostik: jawabanDiagnostik,
+    levelDipilih: idLevelDipilih,
+    catatanPedagogis: catatanPedagogis,
+    waktuMulai: waktuMulai,
+    sekarang: _sekarang(),
+  );
+
+  // --- Asesmen ulang (sesi_asesmen.dart) ---
 
   /// Guru: Token Sesi Asesmen untuk siswa `SIAP_ASESMEN_ULANG`.
   Future<TokenSesiAsesmen> buatToken(Session session, UuidValue idSiswa) =>

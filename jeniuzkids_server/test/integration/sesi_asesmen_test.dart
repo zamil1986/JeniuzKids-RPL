@@ -70,6 +70,21 @@ void main() {
         );
       });
 
+      test('siswa Lulus atau Pindah → 422 dan token tidak dibuat', () async {
+        final g = await bantuan.guru();
+        for (final status in ['LULUS', 'PINDAH']) {
+          await Siswa.db.updateRow(
+            db,
+            siti.copyWith(statusKeanggotaan: status),
+          );
+          await expectLater(
+            () => endpoints.asesmen.buatToken(g, siti.id!),
+            melemparGalat('ERR_PREREQUISITE_NOT_MET', 422),
+          );
+        }
+        expect(await SesiAsesmenUlang.db.count(db), 0);
+      });
+
       test('token aktif di satu rombel selalu unik', () async {
         final g = await bantuan.guru();
         final rombel = await Siswa.db.find(

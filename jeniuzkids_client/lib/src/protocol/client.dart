@@ -17,6 +17,8 @@ import 'package:jeniuzkids_client/src/protocol/bab_lengkap.dart' as _i0vgcvup;
 import 'package:jeniuzkids_client/src/protocol/batch_latihan.dart' as _i5i82n1e;
 import 'package:jeniuzkids_client/src/protocol/data_siswa_baru.dart'
     as _iaot0vyu;
+import 'package:jeniuzkids_client/src/protocol/hasil_asesmen_awal.dart'
+    as _ijcihe53;
 import 'package:jeniuzkids_client/src/protocol/hasil_login.dart' as _ija2pwx8;
 import 'package:jeniuzkids_client/src/protocol/hasil_pendaftaran_siswa.dart'
     as _i2ogh405;
@@ -36,6 +38,8 @@ import 'package:jeniuzkids_client/src/protocol/sesi_asesmen_masuk.dart'
     as _i696a66a;
 import 'package:jeniuzkids_client/src/protocol/siswa_binaan.dart' as _i36h336f;
 import 'package:jeniuzkids_client/src/protocol/siswa_rombel.dart' as _ibdd9txc;
+import 'package:jeniuzkids_client/src/protocol/soal_diagnostik.dart'
+    as _iemc30zd;
 import 'package:jeniuzkids_client/src/protocol/tinjauan_sesi_asesmen.dart'
     as _i3kmy2ey;
 import 'package:jeniuzkids_client/src/protocol/token_sesi_asesmen.dart'
@@ -116,6 +120,44 @@ class EndpointAsesmen extends _isc.EndpointRef {
 
   @override
   String get name => 'asesmen';
+
+  /// Guru: semua soal diagnostik asesmen awal, termasuk kuncinya.
+  _ida.Future<List<_iemc30zd.SoalDiagnostik>> soalDiagnostik() =>
+      caller.callServerEndpoint<List<_iemc30zd.SoalDiagnostik>>(
+        'asesmen',
+        'soalDiagnostik',
+        {},
+      );
+
+  /// Guru: rekaman suara satu soal diagnostik.
+  _ida.Future<_idt.ByteData> audioDiagnostik(_isc.UuidValue idSoal) =>
+      caller.callServerEndpoint<_idt.ByteData>(
+        'asesmen',
+        'audioDiagnostik',
+        {'idSoal': idSoal},
+      );
+
+  /// Guru: menetapkan level awal siswa; status menjadi `BERLATIH`.
+  /// [skorObservasiLisan] berisi kode indikator → skor 0–100.
+  _ida.Future<_ijcihe53.HasilAsesmenAwal> sahkanAsesmenAwal({
+    required _isc.UuidValue idSiswa,
+    required Map<String, double> skorObservasiLisan,
+    required List<_ihakhsw2.JawabanSesi> jawabanDiagnostik,
+    required String idLevelDipilih,
+    String? catatanPedagogis,
+    required DateTime waktuMulai,
+  }) => caller.callServerEndpoint<_ijcihe53.HasilAsesmenAwal>(
+    'asesmen',
+    'sahkanAsesmenAwal',
+    {
+      'idSiswa': idSiswa,
+      'skorObservasiLisan': skorObservasiLisan,
+      'jawabanDiagnostik': jawabanDiagnostik,
+      'idLevelDipilih': idLevelDipilih,
+      'catatanPedagogis': catatanPedagogis,
+      'waktuMulai': waktuMulai,
+    },
+  );
 
   /// Guru: Token Sesi Asesmen untuk siswa `SIAP_ASESMEN_ULANG`.
   _ida.Future<_iif53l1v.TokenSesiAsesmen> buatToken(_isc.UuidValue idSiswa) =>

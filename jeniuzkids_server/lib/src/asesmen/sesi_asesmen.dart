@@ -24,8 +24,8 @@ const _soalAsesmen = 'ASESMEN_ULANG';
 final _acak = Random.secure();
 
 /// `asesmen.buatToken`: guru wali rombel membuat token 4 digit untuk siswa
-/// `SIAP_ASESMEN_ULANG` (selain itu 422). Token unik di antara token aktif
-/// rombel itu, berlaku 60 menit, dan dipakai sekali. Token `MENUNGGU` lama
+/// `SIAP_ASESMEN_ULANG` yang `AKTIF` (selain itu 422). Token unik di antara
+/// token aktif rombel itu, berlaku 60 menit, dan dipakai sekali. Token `MENUNGGU` lama
 /// milik siswa yang sama ditandai `KEDALUWARSA`, sehingga satu siswa paling
 /// banyak punya satu token yang belum dipakai.
 Future<TokenSesiAsesmen> buatToken(
@@ -37,6 +37,9 @@ Future<TokenSesiAsesmen> buatToken(
   final siswa = await Siswa.db.findById(session, idSiswa);
   if (siswa == null) throw galatDari(KodeGalat.tidakBerhak);
   await pastikanGuruRombel(session, guru, siswa.idRombel);
+  isiAtauLempar(
+    periksaSiswaAktif(StatusKeanggotaan.dariKode(siswa.statusKeanggotaan)),
+  );
   final kedaluwarsaPada = isiAtauLempar(
     periksaBuatTokenSesi(
       StatusBelajar.dariKode(siswa.statusBelajar),

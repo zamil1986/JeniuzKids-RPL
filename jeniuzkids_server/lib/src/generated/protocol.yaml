@@ -3,6 +3,9 @@ akun:
 refreshJwtTokens:
   - refreshAccessToken:
 asesmen:
+  - soalDiagnostik:
+  - audioDiagnostik:
+  - sahkanAsesmenAwal:
   - buatToken:
   - masukSesi:
   - audioSoal:

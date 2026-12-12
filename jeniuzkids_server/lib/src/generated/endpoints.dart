@@ -137,6 +137,84 @@ class Endpoints extends _is.EndpointDispatch {
       name: 'asesmen',
       endpoint: endpoints['asesmen']!,
       methodConnectors: {
+        'soalDiagnostik': _is.MethodConnector(
+          name: 'soalDiagnostik',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['asesmen'] as _i4mq37vz.AsesmenEndpoint)
+                  .soalDiagnostik(session),
+        ),
+        'audioDiagnostik': _is.MethodConnector(
+          name: 'audioDiagnostik',
+          params: {
+            'idSoal': _is.ParameterDescription(
+              name: 'idSoal',
+              type: _is.getType<_is.UuidValue>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['asesmen'] as _i4mq37vz.AsesmenEndpoint)
+                  .audioDiagnostik(
+                    session,
+                    params['idSoal'],
+                  ),
+        ),
+        'sahkanAsesmenAwal': _is.MethodConnector(
+          name: 'sahkanAsesmenAwal',
+          params: {
+            'idSiswa': _is.ParameterDescription(
+              name: 'idSiswa',
+              type: _is.getType<_is.UuidValue>(),
+              nullable: false,
+            ),
+            'skorObservasiLisan': _is.ParameterDescription(
+              name: 'skorObservasiLisan',
+              type: _is.getType<Map<String, double>>(),
+              nullable: false,
+            ),
+            'jawabanDiagnostik': _is.ParameterDescription(
+              name: 'jawabanDiagnostik',
+              type: _is.getType<List<_iig152yn.JawabanSesi>>(),
+              nullable: false,
+            ),
+            'idLevelDipilih': _is.ParameterDescription(
+              name: 'idLevelDipilih',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'catatanPedagogis': _is.ParameterDescription(
+              name: 'catatanPedagogis',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'waktuMulai': _is.ParameterDescription(
+              name: 'waktuMulai',
+              type: _is.getType<DateTime>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['asesmen'] as _i4mq37vz.AsesmenEndpoint)
+                  .sahkanAsesmenAwal(
+                    session,
+                    idSiswa: params['idSiswa'],
+                    skorObservasiLisan: params['skorObservasiLisan'],
+                    jawabanDiagnostik: params['jawabanDiagnostik'],
+                    idLevelDipilih: params['idLevelDipilih'],
+                    catatanPedagogis: params['catatanPedagogis'],
+                    waktuMulai: params['waktuMulai'],
+                  ),
+        ),
         'buatToken': _is.MethodConnector(
           name: 'buatToken',
           params: {
