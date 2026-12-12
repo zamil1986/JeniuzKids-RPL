@@ -1,6 +1,6 @@
 # 42 — Irisan: pengesahan asesmen ulang (Layar 4 bagian ulang)
 
-Status: ready-for-agent
+Status: done (9dc7bb5)
 Blocked by: 40, 17, 31
 Fase: F3+F5 · Spec: ../spec.md
 Pemilik (usulan): Naylla Aura Prastica
