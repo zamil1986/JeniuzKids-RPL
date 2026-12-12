@@ -184,5 +184,5 @@ Catatan siapa dan kapan sebuah status penting diubah, yaitu perubahan status kea
 _Hindari_: log, audit trail
 
 **Anonimisasi**:
-Penggantian identitas pribadi siswa yang sudah lulus atau pindah dengan pseudonim. Riwayat skor dipertahankan untuk statistik sekolah. Anonimisasi tidak dapat dibatalkan.
+Penggantian identitas pribadi siswa yang sudah lulus atau pindah dengan pseudonim (mis. `Siswa-7F3A`), dijalankan Kepala Sekolah. Catatan pedagogis siswa itu ikut dikosongkan karena bisa memuat namanya. Riwayat skor dipertahankan untuk statistik sekolah. Anonimisasi tidak dapat dibatalkan.
 _Hindari_: hapus siswa, arsip (bila maksudnya anonimisasi)

@@ -1,0 +1,12 @@
+# Satu siswa Lulus/Pindah di panel anonimisasi Dasbor Kepala Sekolah.
+class: SiswaKeluar
+fields:
+  idSiswa: UuidValue
+  ### Pseudonim bila sudah dianonimkan.
+  namaLengkap: String
+  namaRombel: String
+  ### `StatusKeanggotaan.kode`: `LULUS` atau `PINDAH`.
+  statusKeanggotaan: String
+  sudahDianonimkan: bool
+  ### Jejak Perubahan terbaru; null bila tidak ada.
+  jejakTerakhir: JejakRingkas?

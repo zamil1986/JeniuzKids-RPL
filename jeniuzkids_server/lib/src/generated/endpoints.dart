@@ -25,6 +25,7 @@ import '../akun/akun_endpoint.dart' as _inn83cfx;
 import '../akun/refresh_jwt_tokens_endpoint.dart' as _i61cw6r9;
 import '../asesmen/asesmen_endpoint.dart' as _i4mq37vz;
 import '../materi/materi_paket_endpoint.dart' as _i8peyuwi;
+import '../pelaporan/pelaporan_endpoint.dart' as _igye7err;
 import '../rombel/rombel_pdp_endpoint.dart' as _imqqha0g;
 import '../sinkronisasi/sinkronisasi_endpoint.dart' as _ix6zm6pb;
 
@@ -61,6 +62,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'materiPaket',
+          null,
+        ),
+      'pelaporan': _igye7err.PelaporanEndpoint()
+        ..initialize(
+          server,
+          'pelaporan',
           null,
         ),
       'rombelPdp': _imqqha0g.RombelPdpEndpoint()
@@ -542,6 +549,22 @@ class Endpoints extends _is.EndpointDispatch {
         ),
       },
     );
+    connectors['pelaporan'] = _is.EndpointConnector(
+      name: 'pelaporan',
+      endpoint: endpoints['pelaporan']!,
+      methodConnectors: {
+        'dasborSekolah': _is.MethodConnector(
+          name: 'dasborSekolah',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['pelaporan'] as _igye7err.PelaporanEndpoint)
+                  .dasborSekolah(session),
+        ),
+      },
+    );
     connectors['rombelPdp'] = _is.EndpointConnector(
       name: 'rombelPdp',
       endpoint: endpoints['rombelPdp']!,
@@ -727,6 +750,31 @@ class Endpoints extends _is.EndpointDispatch {
                 Map<String, dynamic> params,
               ) async => (endpoints['rombelPdp'] as _imqqha0g.RombelPdpEndpoint)
                   .siswaBinaanTbm(session),
+        ),
+        'anonimkanSiswa': _is.MethodConnector(
+          name: 'anonimkanSiswa',
+          params: {
+            'idSiswa': _is.ParameterDescription(
+              name: 'idSiswa',
+              type: _is.getType<_is.UuidValue>(),
+              nullable: false,
+            ),
+            'konfirmasiNama': _is.ParameterDescription(
+              name: 'konfirmasiNama',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['rombelPdp'] as _imqqha0g.RombelPdpEndpoint)
+                  .anonimkanSiswa(
+                    session,
+                    params['idSiswa'],
+                    params['konfirmasiNama'],
+                  ),
         ),
       },
     );

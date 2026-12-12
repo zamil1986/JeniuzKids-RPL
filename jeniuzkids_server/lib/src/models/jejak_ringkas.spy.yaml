@@ -1,0 +1,7 @@
+# Satu baris Jejak Perubahan untuk ditampilkan: "Ditandai Pindah oleh ...".
+class: JejakRingkas
+fields:
+  ### `JenisPerubahan.kode`
+  jenisPerubahan: String
+  namaPelaku: String
+  waktu: DateTime
