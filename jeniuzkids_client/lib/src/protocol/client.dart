@@ -15,6 +15,8 @@ import 'dart:typed_data' as _idt;
 import 'package:http/http.dart' as _i85jenna;
 import 'package:jeniuzkids_client/src/protocol/bab_lengkap.dart' as _i0vgcvup;
 import 'package:jeniuzkids_client/src/protocol/batch_latihan.dart' as _i5i82n1e;
+import 'package:jeniuzkids_client/src/protocol/dasbor_sekolah.dart'
+    as _ivh5dz2m;
 import 'package:jeniuzkids_client/src/protocol/data_siswa_baru.dart'
     as _iaot0vyu;
 import 'package:jeniuzkids_client/src/protocol/hasil_asesmen_awal.dart'
@@ -324,6 +326,24 @@ class EndpointMateriPaket extends _isc.EndpointRef {
       );
 }
 
+/// Kelompok endpoint `pelaporan` (PRD §8): rapor siswa dan dasbor sekolah.
+/// Setiap method hanya meneruskan ke satu berkas di folder ini.
+/// {@category Endpoint}
+class EndpointPelaporan extends _isc.EndpointRef {
+  EndpointPelaporan(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'pelaporan';
+
+  /// Agregat semua rombel dan Metrik Dampak, tanpa peringkat siswa.
+  _ida.Future<_ivh5dz2m.DasborSekolah> dasborSekolah() =>
+      caller.callServerEndpoint<_ivh5dz2m.DasborSekolah>(
+        'pelaporan',
+        'dasborSekolah',
+        {},
+      );
+}
+
 /// Kelompok endpoint `rombelPdp` (PRD §8): rombel, pendaftaran, dan
 /// perlindungan data pribadi. Setiap method hanya meneruskan ke satu berkas
 /// di folder ini, yang memeriksa peran dan kepemilikannya sendiri; waktu
@@ -406,6 +426,19 @@ class EndpointRombelPdp extends _isc.EndpointRef {
       'status': status,
     },
   );
+
+  /// Tidak bisa dibatalkan; mengembalikan pseudonim siswa, mis. `Siswa-7F3A`.
+  _ida.Future<String> anonimkanSiswa(
+    _isc.UuidValue idSiswa,
+    String konfirmasiNama,
+  ) => caller.callServerEndpoint<String>(
+    'rombelPdp',
+    'anonimkanSiswa',
+    {
+      'idSiswa': idSiswa,
+      'konfirmasiNama': konfirmasiNama,
+    },
+  );
 }
 
 /// Kelompok endpoint `sinkronisasi` (PRD §5.8, §8.1). Waktu adalah jam server.
@@ -471,6 +504,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointMateriPaket materiPaket = EndpointMateriPaket(this);
 
+  late final EndpointPelaporan pelaporan = EndpointPelaporan(this);
+
   late final EndpointRombelPdp rombelPdp = EndpointRombelPdp(this);
 
   late final EndpointSinkronisasi sinkronisasi = EndpointSinkronisasi(this);
@@ -483,6 +518,7 @@ class Client extends _isc.ServerpodClientShared {
     'refreshJwtTokens': refreshJwtTokens,
     'asesmen': asesmen,
     'materiPaket': materiPaket,
+    'pelaporan': pelaporan,
     'rombelPdp': rombelPdp,
     'sinkronisasi': sinkronisasi,
   };

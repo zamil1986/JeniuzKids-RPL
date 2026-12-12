@@ -17,6 +17,8 @@ import 'dart:typed_data' as _idt;
 import 'package:jeniuzkids_server/src/generated/bab_lengkap.dart' as _iz6y6e1r;
 import 'package:jeniuzkids_server/src/generated/batch_latihan.dart'
     as _iix7cpch;
+import 'package:jeniuzkids_server/src/generated/dasbor_sekolah.dart'
+    as _idomoaf7;
 import 'package:jeniuzkids_server/src/generated/data_siswa_baru.dart'
     as _igsxulbv;
 import 'package:jeniuzkids_server/src/generated/hasil_asesmen_awal.dart'
@@ -191,6 +193,8 @@ class TestEndpoints {
 
   late final _MateriPaketEndpoint materiPaket;
 
+  late final _PelaporanEndpoint pelaporan;
+
   late final _RombelPdpEndpoint rombelPdp;
 
   late final _SinkronisasiEndpoint sinkronisasi;
@@ -216,6 +220,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     materiPaket = _MateriPaketEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    pelaporan = _PelaporanEndpoint(
       endpoints,
       serializationManager,
     );
@@ -935,6 +943,47 @@ class _MateriPaketEndpoint {
   }
 }
 
+class _PelaporanEndpoint {
+  _PelaporanEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_idomoaf7.DasborSekolah> dasborSekolah(
+    _ist.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'pelaporan',
+            method: 'dasborSekolah',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'pelaporan',
+          methodName: 'dasborSekolah',
+          parameters: _ist.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_idomoaf7.DasborSekolah>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
 class _RombelPdpEndpoint {
   _RombelPdpEndpoint(
     this._endpointDispatch,
@@ -1143,6 +1192,41 @@ class _RombelPdpEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_i5h7cg4o.SiswaRombel>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<String> anonimkanSiswa(
+    _ist.TestSessionBuilder sessionBuilder,
+    _is.UuidValue idSiswa,
+    String konfirmasiNama,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'rombelPdp',
+            method: 'anonimkanSiswa',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'rombelPdp',
+          methodName: 'anonimkanSiswa',
+          parameters: _ist.testObjectToJson({
+            'idSiswa': idSiswa,
+            'konfirmasiNama': konfirmasiNama,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<String>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

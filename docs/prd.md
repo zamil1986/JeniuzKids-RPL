@@ -197,8 +197,9 @@ Jika asesmen ulang gagal:
 - Kepala Sekolah menjalankan **Anonimisasi** untuk siswa lulus/pindah:
   - Nama lengkap dan nama panggilan diganti pseudonim (mis. `Siswa-7F3A`).
   - Tanggal lahir dikosongkan, NISN diganti pseudonim, PIN dihapus.
-  - Persetujuan wali dan berkas form fisik dihapus.
-  - Riwayat skor dipertahankan untuk statistik.
+  - Persetujuan wali dan berkas form fisik dihapus. Wali siswa dilepas (`id_wali` NULL).
+  - Catatan pedagogis guru di riwayat asesmen siswa itu dikosongkan, karena bisa memuat nama anak.
+  - Riwayat skor (latihan dan asesmen) dipertahankan untuk statistik.
 - Anonimisasi **tidak dapat dibatalkan**, sehingga butuh konfirmasi dengan mengetik nama siswa.
 
 ### 5.12 Larangan istilah klinis (REQ-D07)
@@ -469,7 +470,7 @@ Contoh di §8.1–§8.2 memakai nama field PRD (snake_case). Di model Serverpod 
 | `rombelPdp.simpanPersetujuanWali(idSiswa, status, izinBerbagiTbm)` | JeniuzKids | wali | Persetujuan & izin TBM |
 | `rombelPdp.unggahFormFisik(idSiswa)` | Sekolah | guru | Unggahan file Serverpod, JPG/PNG/PDF ≤ 2 MB |
 | `rombelPdp.siswaBinaanTbm()` | JeniuzKids | TBM | Atribut minimal (§5.9) |
-| `rombelPdp.anonimkanSiswa(idSiswa, konfirmasiNama)` | Sekolah | kepsek | Tidak bisa dibatalkan; catat Jejak Perubahan `ANONIMISASI` |
+| `rombelPdp.anonimkanSiswa(idSiswa, konfirmasiNama)` | Sekolah | kepsek | Tidak bisa dibatalkan; urutan galat: bukan kepsek 403, sudah dianonimkan 422, masih `AKTIF` 422, nama tidak cocok 422 (huruf besar dan spasi berlebih diabaikan); catat Jejak Perubahan `ANONIMISASI`; mengembalikan pseudonim |
 | `materiPaket.daftarBab()`, `materiPaket.detailBab(idBab)` | Sekolah | guru | Daftar semua bab; satu bab dengan semua soal dan kuncinya |
 | `materiPaket.simpanBab(bab, soal)` | Sekolah | guru | Membuat atau mengganti satu bab bersama semua soalnya dalam satu transaksi; validasi §5.13; ukuran paket dihitung server |
 | `materiPaket.simpanSoal(soal)` | Sekolah | guru | Mengubah satu soal yang sudah ada, lalu memvalidasi ulang seluruh bab dan menghitung ulang ukuran paket |
@@ -487,7 +488,7 @@ Contoh di §8.1–§8.2 memakai nama field PRD (snake_case). Di model Serverpod 
 | `asesmen.tinjauanSesi(idSesi)` | Sekolah | guru | Rincian skor per bab sementara |
 | `asesmen.sahkanAsesmenUlang(idSesi, …)` | Sekolah | guru | Lihat §8.2 |
 | `pelaporan.raporSiswa(idSiswa)` | kedua app | guru, wali, TBM (terbatas) | Wali anak lain → 403 |
-| `pelaporan.dasborSekolah()` | Sekolah | kepsek | Agregat + Metrik Dampak |
+| `pelaporan.dasborSekolah()` | Sekolah | kepsek | `DasborSekolah`: per rombel kuota, persetujuan wali, dan sebaran level siswa aktif; Metrik Dampak MVP (MD-02: percobaan diterima, jumlah HP, sinkron terakhir; MD-04: siswa Siap Asesmen Ulang); siswa Lulus/Pindah dengan Jejak Perubahan terakhir. Tanpa skor atau urutan per siswa |
 | `demo.resetDataDemo()` | kedua app | semua (hanya bila `DEMO_MODE`) | Pulihkan seed |
 
 ### 8.1 `sinkronisasi.kirimLatihanBatch`

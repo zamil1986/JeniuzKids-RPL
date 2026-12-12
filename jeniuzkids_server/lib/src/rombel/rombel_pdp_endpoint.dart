@@ -1,6 +1,7 @@
 import 'package:serverpod/serverpod.dart';
 
 import '../generated/protocol.dart';
+import 'anonimisasi.dart' as anonimisasi;
 import 'pendaftaran.dart' as pendaftaran;
 import 'rombel.dart' as rombel;
 import 'status_keanggotaan.dart' as keanggotaan;
@@ -77,6 +78,18 @@ class RombelPdpEndpoint extends Endpoint {
   // --- Wali dan Relawan TBM: persetujuan (tiket 38, persetujuan.dart) ---
 
   // --- Kepala Sekolah: anonimisasi (tiket 44, anonimisasi.dart) ---
+
+  /// Tidak bisa dibatalkan; mengembalikan pseudonim siswa, mis. `Siswa-7F3A`.
+  Future<String> anonimkanSiswa(
+    Session session,
+    UuidValue idSiswa,
+    String konfirmasiNama,
+  ) => anonimisasi.anonimkanSiswa(
+    session,
+    idSiswa: idSiswa,
+    konfirmasiNama: konfirmasiNama,
+    sekarang: _sekarang(),
+  );
 
   DateTime _sekarang() => DateTime.now().toUtc();
 }

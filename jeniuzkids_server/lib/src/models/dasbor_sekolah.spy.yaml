@@ -1,0 +1,10 @@
+# Isi Layar 5 (pelaporan.dasborSekolah, PRD §9): agregat per rombel, Metrik
+# Dampak, dan siswa Lulus/Pindah. Tidak ada skor atau urutan per siswa
+# (PRD §1: tanpa peringkat).
+class: DasborSekolah
+fields:
+  rombel: List<RombelSekolah>
+  metrik: MetrikDampak
+  ### Siswa `LULUS` dan `PINDAH`, termasuk yang sudah dianonimkan; urut
+  ### rombel lalu nama.
+  siswaKeluar: List<SiswaKeluar>

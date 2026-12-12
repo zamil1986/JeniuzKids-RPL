@@ -22,6 +22,8 @@ materiPaket:
   - simpanSoal:
   - unggahBerkasSoal:
   - berkasSoal:
+pelaporan:
+  - dasborSekolah:
 rombelPdp:
   - daftarRombel:
   - buatRombel:
@@ -29,5 +31,6 @@ rombelPdp:
   - daftarSiswa:
   - daftarkanSiswa:
   - ubahStatusKeanggotaan:
+  - anonimkanSiswa:
 sinkronisasi:
   - kirimLatihanBatch:
