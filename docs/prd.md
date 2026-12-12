@@ -478,7 +478,8 @@ Contoh di §8.1–§8.2 memakai nama field PRD (snake_case). Di model Serverpod 
 | `materiPaket.paketOffline(idLevel, idSiswa)` | JeniuzKids | wali, TBM | Bab dan soal latihan (dengan kunci, tanpa soal asesmen ulang) serta nama berkasnya; 422 bila belum asesmen awal; 403 bila level di atas level aktif |
 | `materiPaket.audioSoal(idSiswa, idSoal)`, `materiPaket.ilustrasiSoal(idSiswa, idSoal)` | JeniuzKids | wali, TBM | Isi satu berkas paket. Syaratnya sama dengan `paketOffline`; soal selain soal latihan → 403 |
 | `sinkronisasi.kirimLatihanBatch(batch)` | JeniuzKids | wali, TBM | Lihat §8.1 |
-| `asesmen.sahkanAsesmenAwal(idSiswa, …)` | Sekolah | guru | Observasi, jawaban diagnostik, level dipilih, catatan, waktu_mulai |
+| `asesmen.soalDiagnostik()`, `asesmen.audioDiagnostik(idSoal)` | Sekolah | guru | Semua soal `ASESMEN_AWAL` beserta kuncinya (rekomendasi tampil langsung di layar); rekaman suara satu soal diagnostik |
+| `asesmen.sahkanAsesmenAwal(idSiswa, …)` | Sekolah | guru pengampu | Observasi (3 indikator §8.2), jawaban diagnostik (tanpa jawaban = salah), level dipilih, catatan, waktu_mulai; 422 bila siswa tidak `AKTIF` atau tidak `BELUM_ASESMEN_AWAL`. Menulis `riwayat_asesmen` `PENETAPAN_LEVEL_AWAL`, `status_bab_siswa` semua bab level itu, lalu `BERLATIH` |
 | `asesmen.buatToken(idSiswa)` | Sekolah | guru | → `{id_sesi, token, kedaluwarsa_pada}`; 422 bila tidak `SIAP_ASESMEN_ULANG` |
 | `asesmen.masukSesi(token)` | JeniuzKids (Perangkat Kelas) | perangkat kelas | → `{id_sesi, nama_panggilan, soal[]}` tanpa kunci jawaban |
 | `asesmen.audioSoal(idSesi, idSoal)` | JeniuzKids (Perangkat Kelas) | perangkat kelas | Berkas audio satu soal; 403 bila bukan soal sesi itu, soal tanpa audio, atau sesi dibuka perangkat lain; 422 bila sesi tidak `DIKERJAKAN` |
