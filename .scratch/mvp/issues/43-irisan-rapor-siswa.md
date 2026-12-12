@@ -1,6 +1,6 @@
 # 43 — Irisan: rapor siswa (tabel) untuk wali, guru, dan TBM
 
-Status: ready-for-agent
+Status: done (056f600)
 Blocked by: 38, 36
 Fase: F3+F4 · Spec: ../spec.md
 Pemilik (usulan): Nadine Berliana Haty Imany
