@@ -235,7 +235,16 @@ void _pastikanAksesLevel(Siswa siswa, Level level) => isiAtauLempar(
   ),
 );
 
+/// Soal tanpa berkas atau berkas yang hilang dari storage → 403, sama dengan
+/// `materiPaket.berkasSoal`.
 Future<ByteData> _berkas(Session session, String? kunci) async {
   if (kunci == null) throw galatDari(KodeGalat.tidakBerhak);
-  return session.storage.retrieveFile(storageId: storageAudio, path: kunci);
+  try {
+    return await session.storage.retrieveFile(
+      storageId: storageAudio,
+      path: kunci,
+    );
+  } on CloudStorageFileNotFoundException {
+    throw galatDari(KodeGalat.tidakBerhak);
+  }
 }
