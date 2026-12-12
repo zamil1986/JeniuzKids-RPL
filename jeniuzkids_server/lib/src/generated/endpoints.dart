@@ -584,6 +584,25 @@ class Endpoints extends _is.EndpointDispatch {
       name: 'pelaporan',
       endpoint: endpoints['pelaporan']!,
       methodConnectors: {
+        'raporSiswa': _is.MethodConnector(
+          name: 'raporSiswa',
+          params: {
+            'idSiswa': _is.ParameterDescription(
+              name: 'idSiswa',
+              type: _is.getType<_is.UuidValue>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['pelaporan'] as _igye7err.PelaporanEndpoint)
+                  .raporSiswa(
+                    session,
+                    params['idSiswa'],
+                  ),
+        ),
         'dasborSekolah': _is.MethodConnector(
           name: 'dasborSekolah',
           params: {},

@@ -173,6 +173,10 @@ Siswa yang walinya sudah memberi persetujuan dan mengizinkan berbagi ke TBM.
 **Kepala Sekolah**:
 Pimpinan sekolah yang melihat data agregat dan menjalankan anonimisasi.
 
+**Rapor**:
+Tabel kemajuan satu siswa: level, status belajar, progres level, skor bab dan status tiap bab level aktif, serta riwayat asesmen dengan nilai total dan catatan pedagogis. Dibuka guru (rombelnya) dan wali (anaknya); relawan TBM hanya mendapat atribut siswa binaan. Rapor tidak memuat peringkat atau perbandingan dengan siswa lain.
+_Hindari_: nilai rapor, ranking
+
 ## Privasi dan retensi
 
 **Persetujuan Wali**:

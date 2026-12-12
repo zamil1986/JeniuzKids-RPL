@@ -85,7 +85,10 @@ void main() {
   SwitchListTile izin(WidgetTester t) => t.widget<SwitchListTile>(tombolIzin());
 
   Future<void> ketuk(WidgetTester tester, Finder f) async {
-    await tester.ensureVisible(f);
+    // Ke tengah layar: di tepi bawah, ketukan bisa meleset karena Layar 2
+    // panjang (tab rapor di bawah panel ini).
+    await Scrollable.ensureVisible(tester.element(f), alignment: 0.5);
+    await tester.pumpAndSettle();
     await tester.tap(f);
     await tester.pumpAndSettle();
   }

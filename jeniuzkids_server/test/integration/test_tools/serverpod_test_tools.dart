@@ -39,6 +39,7 @@ import 'package:jeniuzkids_server/src/generated/persetujuan_siswa.dart'
     as _iosou3rs;
 import 'package:jeniuzkids_server/src/generated/profil_anak_perangkat.dart'
     as _igcxhurn;
+import 'package:jeniuzkids_server/src/generated/rapor_siswa.dart' as _ifvg3yc5;
 import 'package:jeniuzkids_server/src/generated/ringkasan_bab.dart'
     as _i1725rj3;
 import 'package:jeniuzkids_server/src/generated/ringkasan_rombel.dart'
@@ -994,6 +995,37 @@ class _PelaporanEndpoint {
   final _is.EndpointDispatch _endpointDispatch;
 
   final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_ifvg3yc5.RaporSiswa> raporSiswa(
+    _ist.TestSessionBuilder sessionBuilder,
+    _is.UuidValue idSiswa,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'pelaporan',
+            method: 'raporSiswa',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'pelaporan',
+          methodName: 'raporSiswa',
+          parameters: _ist.testObjectToJson({'idSiswa': idSiswa}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ifvg3yc5.RaporSiswa>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
 
   _ida.Future<_idomoaf7.DasborSekolah> dasborSekolah(
     _ist.TestSessionBuilder sessionBuilder,

@@ -1,0 +1,15 @@
+# Satu baris riwayat_asesmen di RaporSiswa.
+class: AsesmenRapor
+fields:
+  ### ASESMEN_AWAL atau ASESMEN_ULANG.
+  jenisAsesmen: String
+  ### `KeputusanAsesmen.kode`.
+  keputusanAsesmen: String
+  ### Level yang diuji (asesmen ulang); kosong untuk asesmen awal.
+  idLevelDiuji: String?
+  ### Level sesudah asesmen; kosong bila Lulus Fase.
+  idLevelHasil: String?
+  nilaiTotal: double
+  ### Kosong bila guru tidak menulis catatan, atau sesudah anonimisasi.
+  catatanPedagogis: String?
+  waktuPengesahan: DateTime

@@ -24,6 +24,7 @@ materiPaket:
   - unggahBerkasSoal:
   - berkasSoal:
 pelaporan:
+  - raporSiswa:
   - dasborSekolah:
 rombelPdp:
   - daftarRombel:

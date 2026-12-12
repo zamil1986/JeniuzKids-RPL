@@ -1,0 +1,19 @@
+# Rapor satu siswa, hasil pelaporan.raporSiswa (PRD §8, §9 Layar 2; REQ-F10
+# minimal). Hanya data siswa itu: tanpa peringkat, rata-rata, atau
+# perbandingan dengan siswa lain (PRD §1).
+class: RaporSiswa
+fields:
+  idSiswa: UuidValue
+  namaPanggilan: String
+  namaRombel: String
+  ### `Level.kode`; kosong sampai asesmen awal disahkan.
+  idLevelAktif: String?
+  statusBelajar: String
+  persentaseProgres: double
+  ### `true` untuk Relawan TBM: hanya atribut minimal PRD §5.9, yaitu bab
+  ### belum tuntas tanpa Skor Bab, dan tanpa riwayat asesmen.
+  terbatas: bool
+  ### Bab level aktif, urut kompetensi lalu nomor bab.
+  bab: List<BabRapor>
+  ### Asesmen yang sudah disahkan, terbaru dulu. Kosong untuk Relawan TBM.
+  riwayatAsesmen: List<AsesmenRapor>
