@@ -25,6 +25,8 @@ import 'package:jeniuzkids_client/src/protocol/isian_bab.dart' as _ida9sbwq;
 import 'package:jeniuzkids_client/src/protocol/isian_soal.dart' as _ibzgl2lz;
 import 'package:jeniuzkids_client/src/protocol/jawaban_sesi.dart' as _ihakhsw2;
 import 'package:jeniuzkids_client/src/protocol/paket_offline.dart' as _i1vzivv8;
+import 'package:jeniuzkids_client/src/protocol/persetujuan_siswa.dart'
+    as _il2p6zxr;
 import 'package:jeniuzkids_client/src/protocol/profil_anak_perangkat.dart'
     as _igiyhrhp;
 import 'package:jeniuzkids_client/src/protocol/ringkasan_bab.dart' as _ip6e0f7j;
@@ -32,6 +34,7 @@ import 'package:jeniuzkids_client/src/protocol/ringkasan_rombel.dart'
     as _i0kelew3;
 import 'package:jeniuzkids_client/src/protocol/sesi_asesmen_masuk.dart'
     as _i696a66a;
+import 'package:jeniuzkids_client/src/protocol/siswa_binaan.dart' as _i36h336f;
 import 'package:jeniuzkids_client/src/protocol/siswa_rombel.dart' as _ibdd9txc;
 import 'package:jeniuzkids_client/src/protocol/tinjauan_sesi_asesmen.dart'
     as _i3kmy2ey;
@@ -364,6 +367,30 @@ class EndpointRombelPdp extends _isc.EndpointRef {
       'status': status,
     },
   );
+
+  /// Wali anak itu; [status] adalah `StatusPersetujuan.kode` (`DISETUJUI`
+  /// atau `DICABUT`).
+  _ida.Future<_il2p6zxr.PersetujuanSiswa> simpanPersetujuanWali(
+    _isc.UuidValue idSiswa,
+    String status,
+    bool izinBerbagiTbm,
+  ) => caller.callServerEndpoint<_il2p6zxr.PersetujuanSiswa>(
+    'rombelPdp',
+    'simpanPersetujuanWali',
+    {
+      'idSiswa': idSiswa,
+      'status': status,
+      'izinBerbagiTbm': izinBerbagiTbm,
+    },
+  );
+
+  /// Siswa Binaan Relawan TBM dengan atribut minimal PRD §5.9.
+  _ida.Future<List<_i36h336f.SiswaBinaan>> siswaBinaanTbm() =>
+      caller.callServerEndpoint<List<_i36h336f.SiswaBinaan>>(
+        'rombelPdp',
+        'siswaBinaanTbm',
+        {},
+      );
 }
 
 /// Kelompok endpoint `sinkronisasi` (PRD §5.8, §8.1). Waktu adalah jam server.

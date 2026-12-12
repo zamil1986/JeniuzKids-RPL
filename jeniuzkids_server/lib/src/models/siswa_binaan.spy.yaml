@@ -1,0 +1,14 @@
+# Satu Siswa Binaan untuk Relawan TBM, hasil rombelPdp.siswaBinaanTbm. Hanya
+# atribut minimal PRD §5.9: tanpa nama lengkap, NISN, tanggal lahir, PIN,
+# catatan, dan data wali.
+class: SiswaBinaan
+fields:
+  idSiswa: UuidValue
+  namaPanggilan: String
+  namaRombel: String
+  ### `Level.kode`; kosong sampai asesmen awal disahkan.
+  idLevelAktif: String?
+  statusBelajar: String
+  persentaseProgres: double
+  ### Bab level aktif yang belum tuntas, urut nomor bab.
+  babBelumTuntas: List<BabBelumTuntas>

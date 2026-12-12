@@ -1,0 +1,9 @@
+# Satu bab level aktif yang belum tuntas, bagian dari SiswaBinaan.
+class: BabBelumTuntas
+fields:
+  idBab: UuidValue
+  ### `Kompetensi.kode`: LITERASI atau NUMERASI.
+  kategoriKompetensi: String
+  nomorUrutBab: int
+  judulBab: String
+  wajibUlangRemedial: bool

@@ -1,0 +1,9 @@
+# Persetujuan Wali satu siswa setelah diubah wali, hasil
+# rombelPdp.simpanPersetujuanWali (PRD §5.9, §8).
+class: PersetujuanSiswa
+fields:
+  idSiswa: UuidValue
+  ### `StatusPersetujuan.kode`.
+  statusPersetujuan: String
+  izinBerbagiTbm: bool
+  waktuPersetujuan: DateTime?

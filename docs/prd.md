@@ -466,9 +466,9 @@ Contoh di §8.1–§8.2 memakai nama field PRD (snake_case). Di model Serverpod 
 | `rombelPdp.daftarRombel()` | Sekolah | guru | Rombel yang diampunya beserta jumlah siswa aktif |
 | `rombelPdp.daftarSiswa(idRombel)` | Sekolah | guru | Semua siswa rombel itu (termasuk lulus/pindah) tanpa data PIN; memuat id, status, dan waktu kedaluwarsa sesi asesmen ulang terakhir, tanpa token |
 | `rombelPdp.buatPerangkatKelas(idRombel, username, kataSandi)` | Sekolah | guru | Buat akun perangkat kelas |
-| `rombelPdp.simpanPersetujuanWali(idSiswa, status, izinBerbagiTbm)` | JeniuzKids | wali | Persetujuan & izin TBM |
+| `rombelPdp.simpanPersetujuanWali(idSiswa, status, izinBerbagiTbm)` | JeniuzKids | wali | Persetujuan & izin TBM anaknya sendiri (anak lain → 403). `status` `DISETUJUI` atau `DICABUT`; `MENUNGGU`, atau izin TBM tanpa `DISETUJUI` → 422. Status yang berubah mencatat `waktu_persetujuan`; setiap kali siswa berhenti menjadi Siswa Binaan, `waktu_izin_tbm_dicabut` diisi |
 | `rombelPdp.unggahFormFisik(idSiswa)` | Sekolah | guru | Unggahan file Serverpod, JPG/PNG/PDF ≤ 2 MB |
-| `rombelPdp.siswaBinaanTbm()` | JeniuzKids | TBM | Atribut minimal (§5.9) |
+| `rombelPdp.siswaBinaanTbm()` | JeniuzKids | TBM | Siswa Binaan `AKTIF` dengan atribut minimal (§5.9); bab belum tuntas berisi id, kompetensi, nomor, judul, dan penanda Wajib Ulang |
 | `rombelPdp.anonimkanSiswa(idSiswa, konfirmasiNama)` | Sekolah | kepsek | Tidak bisa dibatalkan; catat Jejak Perubahan `ANONIMISASI` |
 | `materiPaket.daftarBab()`, `materiPaket.detailBab(idBab)` | Sekolah | guru | Daftar semua bab; satu bab dengan semua soal dan kuncinya |
 | `materiPaket.simpanBab(bab, soal)` | Sekolah | guru | Membuat atau mengganti satu bab bersama semua soalnya dalam satu transaksi; validasi §5.13; ukuran paket dihitung server |

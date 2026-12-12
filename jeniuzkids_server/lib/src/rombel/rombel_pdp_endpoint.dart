@@ -2,6 +2,7 @@ import 'package:serverpod/serverpod.dart';
 
 import '../generated/protocol.dart';
 import 'pendaftaran.dart' as pendaftaran;
+import 'persetujuan.dart' as persetujuan;
 import 'rombel.dart' as rombel;
 import 'status_keanggotaan.dart' as keanggotaan;
 
@@ -75,6 +76,25 @@ class RombelPdpEndpoint extends Endpoint {
   );
 
   // --- Wali dan Relawan TBM: persetujuan (tiket 38, persetujuan.dart) ---
+
+  /// Wali anak itu; [status] adalah `StatusPersetujuan.kode` (`DISETUJUI`
+  /// atau `DICABUT`).
+  Future<PersetujuanSiswa> simpanPersetujuanWali(
+    Session session,
+    UuidValue idSiswa,
+    String status,
+    bool izinBerbagiTbm,
+  ) => persetujuan.simpanPersetujuanWali(
+    session,
+    idSiswa: idSiswa,
+    status: status,
+    izinBerbagiTbm: izinBerbagiTbm,
+    sekarang: _sekarang(),
+  );
+
+  /// Siswa Binaan Relawan TBM dengan atribut minimal PRD §5.9.
+  Future<List<SiswaBinaan>> siswaBinaanTbm(Session session) =>
+      persetujuan.siswaBinaanTbm(session);
 
   // --- Kepala Sekolah: anonimisasi (tiket 44, anonimisasi.dart) ---
 

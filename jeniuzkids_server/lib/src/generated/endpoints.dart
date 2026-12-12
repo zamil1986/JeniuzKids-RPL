@@ -609,6 +609,47 @@ class Endpoints extends _is.EndpointDispatch {
                     params['status'],
                   ),
         ),
+        'simpanPersetujuanWali': _is.MethodConnector(
+          name: 'simpanPersetujuanWali',
+          params: {
+            'idSiswa': _is.ParameterDescription(
+              name: 'idSiswa',
+              type: _is.getType<_is.UuidValue>(),
+              nullable: false,
+            ),
+            'status': _is.ParameterDescription(
+              name: 'status',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'izinBerbagiTbm': _is.ParameterDescription(
+              name: 'izinBerbagiTbm',
+              type: _is.getType<bool>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['rombelPdp'] as _imqqha0g.RombelPdpEndpoint)
+                  .simpanPersetujuanWali(
+                    session,
+                    params['idSiswa'],
+                    params['status'],
+                    params['izinBerbagiTbm'],
+                  ),
+        ),
+        'siswaBinaanTbm': _is.MethodConnector(
+          name: 'siswaBinaanTbm',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['rombelPdp'] as _imqqha0g.RombelPdpEndpoint)
+                  .siswaBinaanTbm(session),
+        ),
       },
     );
     connectors['sinkronisasi'] = _is.EndpointConnector(

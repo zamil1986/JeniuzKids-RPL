@@ -174,7 +174,7 @@ Persetujuan wali atas pemrosesan data belajar anak, dengan status Menunggu, Dise
 _Hindari_: consent (dalam teks UI)
 
 **Izin Berbagi TBM**:
-Izin terpisah dari wali agar relawan TBM boleh melihat level dan bab belum tuntas milik anak.
+Izin terpisah dari wali agar relawan TBM boleh melihat level dan bab belum tuntas milik anak. Hanya bisa menyala selama persetujuan Disetujui; mencabut persetujuan ikut mematikannya.
 
 **Status Keanggotaan**:
 Keadaan siswa terhadap sekolah: Aktif, Lulus, atau Pindah. Hanya siswa aktif yang dihitung dalam kuota rombel. Guru boleh mengembalikan siswa ke Aktif selama siswa itu belum dianonimkan.
