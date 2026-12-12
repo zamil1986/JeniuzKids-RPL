@@ -1,0 +1,12 @@
+### Isian formulir bab (`materiPaket.simpanBab`).
+class: IsianBab
+fields:
+  ### `null` = bab baru.
+  id: UuidValue?
+  ### `Level.kode`.
+  idLevel: String
+  ### `Kompetensi.kode`.
+  kategoriKompetensi: String
+  nomorUrutBab: int
+  judulBab: String
+  teksBacaan: String?

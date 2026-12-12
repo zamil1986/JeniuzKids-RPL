@@ -13,6 +13,7 @@
 import 'dart:async' as _ida;
 import 'dart:typed_data' as _idt;
 import 'package:http/http.dart' as _i85jenna;
+import 'package:jeniuzkids_client/src/protocol/bab_lengkap.dart' as _i0vgcvup;
 import 'package:jeniuzkids_client/src/protocol/batch_latihan.dart' as _i5i82n1e;
 import 'package:jeniuzkids_client/src/protocol/data_siswa_baru.dart'
     as _iaot0vyu;
@@ -20,10 +21,13 @@ import 'package:jeniuzkids_client/src/protocol/hasil_login.dart' as _ija2pwx8;
 import 'package:jeniuzkids_client/src/protocol/hasil_pendaftaran_siswa.dart'
     as _i2ogh405;
 import 'package:jeniuzkids_client/src/protocol/hasil_sinkron.dart' as _i454n8gv;
+import 'package:jeniuzkids_client/src/protocol/isian_bab.dart' as _ida9sbwq;
+import 'package:jeniuzkids_client/src/protocol/isian_soal.dart' as _ibzgl2lz;
 import 'package:jeniuzkids_client/src/protocol/jawaban_sesi.dart' as _ihakhsw2;
 import 'package:jeniuzkids_client/src/protocol/paket_offline.dart' as _i1vzivv8;
 import 'package:jeniuzkids_client/src/protocol/profil_anak_perangkat.dart'
     as _igiyhrhp;
+import 'package:jeniuzkids_client/src/protocol/ringkasan_bab.dart' as _ip6e0f7j;
 import 'package:jeniuzkids_client/src/protocol/ringkasan_rombel.dart'
     as _i0kelew3;
 import 'package:jeniuzkids_client/src/protocol/sesi_asesmen_masuk.dart'
@@ -204,6 +208,65 @@ class EndpointMateriPaket extends _isc.EndpointRef {
       'idSoal': idSoal,
     },
   );
+
+  /// Guru Kelas: semua bab di semua level.
+  _ida.Future<List<_ip6e0f7j.RingkasanBab>> daftarBab() =>
+      caller.callServerEndpoint<List<_ip6e0f7j.RingkasanBab>>(
+        'materiPaket',
+        'daftarBab',
+        {},
+      );
+
+  /// Guru Kelas: satu bab dengan semua soal dan kuncinya.
+  _ida.Future<_i0vgcvup.BabLengkap> detailBab(_isc.UuidValue idBab) =>
+      caller.callServerEndpoint<_i0vgcvup.BabLengkap>(
+        'materiPaket',
+        'detailBab',
+        {'idBab': idBab},
+      );
+
+  /// Guru Kelas: membuat atau mengganti bab bersama semua soalnya.
+  _ida.Future<_i0vgcvup.BabLengkap> simpanBab(
+    _ida9sbwq.IsianBab bab,
+    List<_ibzgl2lz.IsianSoal> soal,
+  ) => caller.callServerEndpoint<_i0vgcvup.BabLengkap>(
+    'materiPaket',
+    'simpanBab',
+    {
+      'bab': bab,
+      'soal': soal,
+    },
+  );
+
+  /// Guru Kelas: mengubah satu soal yang sudah ada.
+  _ida.Future<_i0vgcvup.BabLengkap> simpanSoal(_ibzgl2lz.IsianSoal soal) =>
+      caller.callServerEndpoint<_i0vgcvup.BabLengkap>(
+        'materiPaket',
+        'simpanSoal',
+        {'soal': soal},
+      );
+
+  /// Guru Kelas: mengunggah satu berkas; mengembalikan kunci storage-nya.
+  /// [jenis] adalah `JenisBerkasSoal.kode`.
+  _ida.Future<String> unggahBerkasSoal(
+    String jenis,
+    _idt.ByteData isi,
+  ) => caller.callServerEndpoint<String>(
+    'materiPaket',
+    'unggahBerkasSoal',
+    {
+      'jenis': jenis,
+      'isi': isi,
+    },
+  );
+
+  /// Guru Kelas: isi satu berkas materi menurut kunci storage-nya.
+  _ida.Future<_idt.ByteData> berkasSoal(String kunci) =>
+      caller.callServerEndpoint<_idt.ByteData>(
+        'materiPaket',
+        'berkasSoal',
+        {'kunci': kunci},
+      );
 }
 
 /// Kelompok endpoint `rombelPdp` (PRD §8): rombel, pendaftaran, dan

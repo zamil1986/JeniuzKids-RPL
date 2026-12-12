@@ -7,6 +7,7 @@ export 'src/asesmen_awal.dart';
 export 'src/asesmen_ulang.dart';
 export 'src/hasil_domain.dart';
 export 'src/kode_galat.dart';
+export 'src/materi.dart';
 export 'src/otorisasi_sinkron.dart';
 export 'src/paket_offline.dart';
 export 'src/pembatas_percobaan.dart';

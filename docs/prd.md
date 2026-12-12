@@ -209,6 +209,7 @@ Jika asesmen ulang gagal:
 - Bab Literasi: minimal 40% soal latihannya berjenis `PEMAHAMAN_ISI`.
 - Soal Level 1 wajib punya **file audio** prompt (Opus/MP3 ≤ 50 KB), dibuat lebih dulu dari teks audio (TTS saat seed atau rekaman). Seed v1 memakai MP3 mono 32 kbps dari MMS-TTS `facebook/mms-tts-ind` (CC-BY-NC-4.0), karena MP3 pasti bisa diputar di Android 8. JeniuzKids memutar file ini offline dan tidak memakai TTS bawaan HP ([ADR-0008](adr/0008-flutter-serverpod-semua-dart.md)).
 - Ukuran paket per bab **dihitung server** saat pengemasan (JSON + WebP ≤ 30 KB/gambar + audio). Paket di atas 1.536 KB ditolak.
+- Bab yang sudah dikerjakan siswa tidak bisa dipindah ke level lain (`ERR_MASUKAN_TIDAK_SAH`), karena status bab dan Progres Level siswa terikat ke level itu. Bab tidak bisa dihapus lewat aplikasi.
 
 ### 5.14 Kata sandi & pembatasan login (REQ-N02)
 - Kata sandi akun dewasa dan Perangkat Kelas minimal 8 karakter, di-hash bcrypt cost 12.
@@ -469,7 +470,10 @@ Contoh di §8.1–§8.2 memakai nama field PRD (snake_case). Di model Serverpod 
 | `rombelPdp.unggahFormFisik(idSiswa)` | Sekolah | guru | Unggahan file Serverpod, JPG/PNG/PDF ≤ 2 MB |
 | `rombelPdp.siswaBinaanTbm()` | JeniuzKids | TBM | Atribut minimal (§5.9) |
 | `rombelPdp.anonimkanSiswa(idSiswa, konfirmasiNama)` | Sekolah | kepsek | Tidak bisa dibatalkan; catat Jejak Perubahan `ANONIMISASI` |
-| `materiPaket.simpanBab`, `materiPaket.simpanSoal` | Sekolah | guru | Validasi §5.13; ukuran paket dihitung server |
+| `materiPaket.daftarBab()`, `materiPaket.detailBab(idBab)` | Sekolah | guru | Daftar semua bab; satu bab dengan semua soal dan kuncinya |
+| `materiPaket.simpanBab(bab, soal)` | Sekolah | guru | Membuat atau mengganti satu bab bersama semua soalnya dalam satu transaksi; validasi §5.13; ukuran paket dihitung server |
+| `materiPaket.simpanSoal(soal)` | Sekolah | guru | Mengubah satu soal yang sudah ada, lalu memvalidasi ulang seluruh bab dan menghitung ulang ukuran paket |
+| `materiPaket.unggahBerkasSoal(jenis, isi)`, `materiPaket.berkasSoal(kunci)` | Sekolah | guru | Unggah satu audio (MP3/Opus ≤ 50 KB) atau gambar (WebP ≤ 30 KB) → kunci storage untuk dipasang di soal; baca lagi isinya |
 | `materiPaket.profilAnakPerangkat()` | JeniuzKids | wali, TBM | Profil siswa `AKTIF` yang berhak di HP ini (termasuk `pin_hash`, `pin_salt`, status persetujuan, progres, status bab level aktif, dan perkiraan ukuran paket) |
 | `materiPaket.paketOffline(idLevel, idSiswa)` | JeniuzKids | wali, TBM | Bab dan soal latihan (dengan kunci, tanpa soal asesmen ulang) serta nama berkasnya; 422 bila belum asesmen awal; 403 bila level di atas level aktif |
 | `materiPaket.audioSoal(idSiswa, idSoal)`, `materiPaket.ilustrasiSoal(idSiswa, idSoal)` | JeniuzKids | wali, TBM | Isi satu berkas paket. Syaratnya sama dengan `paketOffline`; soal selain soal latihan → 403 |

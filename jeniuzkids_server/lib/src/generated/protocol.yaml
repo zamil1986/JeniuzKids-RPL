@@ -12,6 +12,12 @@ materiPaket:
   - paketOffline:
   - audioSoal:
   - ilustrasiSoal:
+  - daftarBab:
+  - detailBab:
+  - simpanBab:
+  - simpanSoal:
+  - unggahBerkasSoal:
+  - berkasSoal:
 rombelPdp:
   - daftarRombel:
   - buatRombel:

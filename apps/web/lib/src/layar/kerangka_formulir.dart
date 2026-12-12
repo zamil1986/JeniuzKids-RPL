@@ -51,18 +51,7 @@ class _KerangkaFormulirState extends State<KerangkaFormulir> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      backgroundColor: WarnaJeniuzKids.permukaan,
-      foregroundColor: WarnaJeniuzKids.tinta,
-      surfaceTintColor: WarnaJeniuzKids.permukaan,
-      shape: const Border(bottom: BorderSide(color: WarnaJeniuzKids.garis)),
-      leading: IconButton(
-        onPressed: () => Navigator.maybePop(context),
-        icon: const Icon(IkonJeniuzKids.kembali),
-        tooltip: 'Kembali',
-      ),
-      title: Text(widget.judul, style: Theme.of(context).textTheme.titleLarge),
-    ),
+    appBar: bilahKembali(context, widget.judul),
     body: SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(Ruang.r4),
@@ -100,6 +89,20 @@ class _KerangkaFormulirState extends State<KerangkaFormulir> {
     ),
   );
 }
+
+/// Bilah atas layar yang dibuka dari dasbor: tombol kembali dan [judul].
+AppBar bilahKembali(BuildContext context, String judul) => AppBar(
+  backgroundColor: WarnaJeniuzKids.permukaan,
+  foregroundColor: WarnaJeniuzKids.tinta,
+  surfaceTintColor: WarnaJeniuzKids.permukaan,
+  shape: const Border(bottom: BorderSide(color: WarnaJeniuzKids.garis)),
+  leading: IconButton(
+    onPressed: () => Navigator.maybePop(context),
+    icon: const Icon(IkonJeniuzKids.kembali),
+    tooltip: 'Kembali',
+  ),
+  title: Text(judul, style: Theme.of(context).textTheme.titleLarge),
+);
 
 /// Validator `TextFormField` dari fungsi domain: [pesan] bila [periksa]
 /// menolak isiannya.
