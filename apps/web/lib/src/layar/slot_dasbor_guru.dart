@@ -13,6 +13,7 @@ import 'formulir_perangkat_kelas.dart';
 import 'kelola_bab.dart';
 import 'keterangan_level.dart';
 import 'status_keanggotaan.dart';
+import 'status_siswa.dart';
 
 /// Tombol di header rombel, di sebelah Daftarkan Siswa. Pakai
 /// `OutlinedButton.icon`: hanya Daftarkan Siswa yang memakai warna aksi.
@@ -32,7 +33,8 @@ const List<TombolRombel> slotTombolRombel = [
 /// Di bawah nama siswa: teks dan `Lencana`.
 const List<BagianSiswa> slotKeteranganSiswa = [
   KeteranganLevel.new,
-  // Tiket 39: lencana status dan "terakhir sinkron".
+  LencanaStatusSiswa.baru,
+  KeteranganSinkron.new,
 ];
 
 /// Di sisi kanan baris siswa (di bawahnya pada HP).

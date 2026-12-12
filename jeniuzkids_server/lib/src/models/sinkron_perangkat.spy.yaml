@@ -1,0 +1,6 @@
+# "Terakhir sinkron" satu perangkat pendamping untuk seorang siswa di Dasbor
+# Guru: waktu sinkron server paling akhir dari riwayat_latihan perangkat itu.
+class: SinkronPerangkat
+fields:
+  idPerangkat: String
+  terakhirSinkron: DateTime
