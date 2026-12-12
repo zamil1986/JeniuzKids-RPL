@@ -52,6 +52,16 @@ AvatarHewan? avatarDenganId(String id) {
   return null;
 }
 
+/// Avatar tetap untuk [kunci] (id siswa), karena pilihan avatar tidak disimpan
+/// di skema. Hasilnya sama di setiap HP dan setiap versi aplikasi.
+AvatarHewan avatarUntuk(String kunci) {
+  var jumlah = 0;
+  for (final k in kunci.codeUnits) {
+    jumlah += k;
+  }
+  return daftarAvatar[jumlah % daftarAvatar.length];
+}
+
 /// Lingkaran avatar hewan dengan inisial nama panggilan di pojok kanan bawah.
 class AvatarProfil extends StatelessWidget {
   const AvatarProfil({

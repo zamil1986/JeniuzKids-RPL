@@ -8,6 +8,7 @@ import 'dasbor/kartu_paket.dart';
 import 'dasbor/panel_persetujuan.dart';
 import 'dasbor/pemberitahuan_profil.dart';
 import 'dasbor/pemilih_profil.dart';
+import 'dasbor/tombol_ganti_profil.dart';
 
 /// Layar 2: Dasbor Wali & Relawan TBM, berupa daftar kartu. Setiap bagian
 /// adalah widget sendiri di `layar/dasbor/` yang membaca provider-nya
@@ -19,6 +20,7 @@ class LayarDasborPendamping extends ConsumerWidget {
   static const _bagian = <Widget>[
     KartuPemberitahuanProfil(),
     _KeadaanProfil(),
+    TombolGantiProfil(),
     PemilihProfil(),
     PanelPersetujuan(),
     DaftarKartuPaket(),
