@@ -122,12 +122,14 @@ class Sinkronisasi extends Notifier<KeadaanSinkron> {
             idPerangkat: ref.read(idPerangkatProvider),
             kirimBatch: klien.sinkronisasi.kirimLatihanBatch,
             sekarang: ref.read(jamProvider)(),
+            onProfilDihapus: (nama) {
+              if (masihAkunIni()) {
+                ref.read(pemberitahuanProfilProvider.notifier).umumkan(nama);
+              }
+            },
           );
       if (!masihAkunIni()) return;
       ditolak = hasil.ditolak;
-      ref
-          .read(pemberitahuanProfilProvider.notifier)
-          .umumkan(hasil.profilDihapus);
     } on GalatJeniuzKids catch (g) {
       galat = '${g.pesan} Percobaan tetap tersimpan di HP.';
     } on Exception {

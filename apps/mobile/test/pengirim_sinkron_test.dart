@@ -94,6 +94,7 @@ void main() {
     String idSiswa = idBudi,
     String akun = _wali,
     double skor = 90,
+    DateTime? waktu,
   }) async {
     nomor++;
     final id = '7c9e6679-7425-40de-944b-${nomor.toString().padLeft(12, '0')}';
@@ -106,7 +107,7 @@ void main() {
             idBab: _idBab,
             idPendamping: akun,
             skor: skor,
-            waktuKerjaAsli: DateTime.utc(2026, 12, 11, 12, 45),
+            waktuKerjaAsli: waktu ?? DateTime.utc(2026, 12, 11, 12, 45),
           ),
         );
     return id;
@@ -117,12 +118,31 @@ void main() {
       a.idPercobaanLokal: a.status,
   };
 
-  Future<HasilKirimSinkron> kirim() => pengirim.kirim(
+  /// Nama profil yang diumumkan lewat `onProfilDihapus`.
+  final diumumkan = <String>[];
+  setUp(diumumkan.clear);
+
+  Future<HasilKirimSinkron> kirim([KirimBatch? kirimBatch]) => pengirim.kirim(
     idPendamping: _wali,
     idPerangkat: _idPerangkat,
-    kirimBatch: server.kirim,
+    kirimBatch: kirimBatch ?? server.kirim,
     sekarang: sekarang,
+    onProfilDihapus: diumumkan.addAll,
   );
+
+  /// Panggilan ke-[ke] putus sebelum sampai ke server.
+  KirimBatch putusDiPanggilan(int ke) {
+    var panggilan = 0;
+    return (b) {
+      panggilan++;
+      if (panggilan == ke) server.putusSebelumSampai = 1;
+      return server.kirim(b);
+    };
+  }
+
+  Future<List<String>> namaProfil() async => [
+    for (final p in await db.select(db.profilAnak).get()) p.namaPanggilan,
+  ];
 
   test('jaringan putus di tengah batch, lalu dikirim ulang: 0 percobaan '
       'hilang dan 0 duplikat', () async {
@@ -143,6 +163,7 @@ void main() {
         idPerangkat: _idPerangkat,
         kirimBatch: putusDiBatchKedua,
         sekarang: sekarang,
+        onProfilDihapus: diumumkan.addAll,
       ),
       throwsA(isA<SocketException>()),
     );
@@ -269,9 +290,9 @@ void main() {
       statusBab: const [],
     );
 
-    final hasil = await kirim();
+    await kirim();
 
-    expect(hasil.profilDihapus, ['Budi']);
+    expect(diumumkan, ['Budi']);
     expect(server.riwayat, hasLength(3));
     expect(
       [for (final p in await db.select(db.profilAnak).get()) p.namaPanggilan],
@@ -296,13 +317,73 @@ void main() {
       );
       server.dicabut.add(idBudi);
 
-      final hasil = await kirim();
+      await kirim();
 
-      expect(hasil.profilDihapus, isEmpty);
+      expect(diumumkan, isEmpty);
       expect(await db.select(db.profilAnak).get(), isEmpty);
       expect(await db.select(db.antreanLatihan).get(), isEmpty);
     },
   );
+
+  test('jaringan putus di batch kedua: profil yang dicabut di batch pertama '
+      'tetap dihapus dan diumumkan', () async {
+    await SimpananProfil(db).terapkanDariServer(
+      idPendamping: _wali,
+      profil: [profilBudi(), profilSiti()],
+      sekarang: sekarang,
+    );
+    final pagi = DateTime.utc(2026, 12, 11, 8);
+    for (var i = 0; i < 3; i++) {
+      await percobaan(waktu: pagi);
+    }
+    final milikSiti = [
+      for (var i = 0; i < 2; i++)
+        await percobaan(idSiswa: idSiti, waktu: pagi.add(Duration(hours: 1))),
+    ];
+    server.dicabut.add(idBudi);
+
+    await expectLater(
+      kirim(putusDiPanggilan(2)),
+      throwsA(isA<SocketException>()),
+    );
+
+    expect(await namaProfil(), ['Siti']);
+    expect(diumumkan, ['Budi']);
+    expect(await statusAntrean(), {
+      for (final id in milikSiti) id: StatusAntrean.tertunda,
+    });
+  });
+
+  test('jaringan putus saat antrean profil yang dicabut belum habis: sisa '
+      'antreannya tetap dikirim ulang sebelum profil dihapus', () async {
+    await SimpananProfil(db).terapkanDariServer(
+      idPendamping: _wali,
+      profil: [profilBudi()],
+      sekarang: sekarang,
+    );
+    final pagi = DateTime.utc(2026, 12, 11, 8);
+    final id = [
+      for (var i = 0; i < 4; i++)
+        await percobaan(waktu: pagi.add(Duration(minutes: i))),
+    ];
+    server.dicabut.add(idBudi);
+
+    await expectLater(
+      kirim(putusDiPanggilan(2)),
+      throwsA(isA<SocketException>()),
+    );
+
+    expect(await namaProfil(), ['Budi']);
+    expect(diumumkan, isEmpty);
+    expect((await statusAntrean())[id.last], StatusAntrean.tertunda);
+
+    await kirim();
+
+    expect(server.riwayat, hasLength(4));
+    expect(await namaProfil(), isEmpty);
+    expect(await db.select(db.antreanLatihan).get(), isEmpty);
+    expect(diumumkan, ['Budi']);
+  });
 
   test('dua permintaan sinkron serentak hanya mengirim sekali', () async {
     await percobaan();
@@ -317,6 +398,7 @@ void main() {
       idPerangkat: _idPerangkat,
       kirimBatch: lambat,
       sekarang: sekarang,
+      onProfilDihapus: diumumkan.addAll,
     );
     final pertama = mulai();
     final kedua = mulai();

@@ -15,22 +15,18 @@ typedef KirimBatch = Future<HasilSinkron> Function(BatchLatihan batch);
 
 /// Ringkasan satu sinkronisasi yang selesai.
 class HasilKirimSinkron {
-  const HasilKirimSinkron({
-    required this.diterima,
-    required this.ditolak,
-    required this.profilDihapus,
-  });
+  const HasilKirimSinkron({required this.diterima, required this.ditolak});
 
   /// Percobaan yang di-ack server pada sinkronisasi ini.
   final int diterima;
 
   /// Percobaan yang ditolak server; tidak akan dikirim lagi (K6).
   final int ditolak;
-
-  /// Nama panggilan profil yang dihapus karena `profil_dicabut` dan belum
-  /// pernah diumumkan.
-  final List<String> profilDihapus;
 }
+
+/// Menerima nama panggilan profil yang dihapus karena `profil_dicabut` dan
+/// belum pernah diumumkan.
+typedef UmumkanProfilDihapus = void Function(List<String> nama);
 
 /// Mengirim Antrean Tertunda milik satu akun per batch, lalu menerapkan
 /// jawabannya ke HP.
@@ -55,16 +51,25 @@ class PengirimSinkron {
   /// profil yang sudah disembunyikan karena dicabut. Panggilan saat
   /// sinkronisasi lain masih berjalan mendapat hasil yang sama, sehingga
   /// tidak ada dua sinkronisasi serentak. Galat jaringan dilempar ulang
-  /// setelah batch yang sudah dijawab diterapkan.
+  /// setelah batch yang sudah dijawab diterapkan. Nama profil yang dihapus
+  /// karena `profil_dicabut` diberikan ke [onProfilDihapus], juga saat
+  /// sinkronisasi gagal di tengah jalan.
   Future<HasilKirimSinkron> kirim({
     required String idPendamping,
     required String idPerangkat,
     required KirimBatch kirimBatch,
     required DateTime sekarang,
+    required UmumkanProfilDihapus onProfilDihapus,
   }) {
     final berjalan = _berjalan;
     if (berjalan != null) return berjalan;
-    final baru = _kirim(idPendamping, idPerangkat, kirimBatch, sekarang);
+    final baru = _kirim(
+      idPendamping,
+      idPerangkat,
+      kirimBatch,
+      sekarang,
+      onProfilDihapus,
+    );
     _berjalan = baru;
     return baru.whenComplete(() => _berjalan = null);
   }
@@ -74,59 +79,96 @@ class PengirimSinkron {
     String idPerangkat,
     KirimBatch kirimBatch,
     DateTime sekarang,
+    UmumkanProfilDihapus onProfilDihapus,
   ) async {
     var diterima = 0;
     var ditolak = 0;
     final dicabut = <String>{};
     final sudahDikirim = <String>{};
-    while (true) {
-      final batch =
-          await (_db.select(_db.antreanLatihan)
-                ..where(
-                  (a) =>
-                      a.idPendamping.equals(idPendamping) &
-                      a.status.equalsValue(StatusAntrean.tertunda) &
-                      a.idPercobaanLokal.isNotIn(sudahDikirim),
-                )
-                ..orderBy([(a) => OrderingTerm(expression: a.waktuKerjaAsli)])
-                ..limit(ukuranBatch))
-              .get();
-      if (batch.isEmpty) break;
-      sudahDikirim.addAll(batch.map((a) => a.idPercobaanLokal));
+    try {
+      while (true) {
+        final batch =
+            await (_db.select(_db.antreanLatihan)
+                  ..where(
+                    (a) =>
+                        a.idPendamping.equals(idPendamping) &
+                        a.status.equalsValue(StatusAntrean.tertunda) &
+                        a.idPercobaanLokal.isNotIn(sudahDikirim),
+                  )
+                  ..orderBy([(a) => OrderingTerm(expression: a.waktuKerjaAsli)])
+                  ..limit(ukuranBatch))
+                .get();
+        if (batch.isEmpty) break;
+        sudahDikirim.addAll(batch.map((a) => a.idPercobaanLokal));
 
-      final hasil = await kirimBatch(
-        BatchLatihan(
-          idPerangkat: idPerangkat,
-          antreanPercobaan: [
-            for (final a in batch)
-              PercobaanKirim(
-                idPercobaanLokal: UuidValue.fromString(a.idPercobaanLokal),
-                idSiswa: UuidValue.fromString(a.idSiswa),
-                idBab: UuidValue.fromString(a.idBab),
-                skorLatihan: a.skor,
-                // Drift membaca waktu sebagai waktu lokal.
-                waktuKerjaAsli: a.waktuKerjaAsli.toUtc(),
-              ),
-          ],
-        ),
+        final hasil = await kirimBatch(
+          BatchLatihan(
+            idPerangkat: idPerangkat,
+            antreanPercobaan: [
+              for (final a in batch)
+                PercobaanKirim(
+                  idPercobaanLokal: UuidValue.fromString(a.idPercobaanLokal),
+                  idSiswa: UuidValue.fromString(a.idSiswa),
+                  idBab: UuidValue.fromString(a.idBab),
+                  skorLatihan: a.skor,
+                  // Drift membaca waktu sebagai waktu lokal.
+                  waktuKerjaAsli: a.waktuKerjaAsli.toUtc(),
+                ),
+            ],
+          ),
+        );
+        final (ack, tolak) = await _terapkan(idPendamping, hasil, sekarang);
+        diterima += ack;
+        ditolak += tolak;
+        dicabut.addAll(hasil.profilDicabut.map((s) => s.toString()));
+      }
+    } on Object {
+      // Kirim ulang tidak melaporkan lagi pencabutan dari batch yang sudah
+      // dijawab, karena itemnya sudah di-ack. Profil tanpa Antrean Tertunda
+      // dihapus sekarang; yang masih punya dilaporkan lagi saat kirim ulang.
+      await _hapusProfil(
+        idPendamping,
+        dicabut,
+        onProfilDihapus,
+        hanyaTanpaTertunda: true,
       );
-      final (ack, tolak) = await _terapkan(idPendamping, hasil, sekarang);
-      diterima += ack;
-      ditolak += tolak;
-      dicabut.addAll(hasil.profilDicabut.map((s) => s.toString()));
+      rethrow;
     }
 
     // Profil dan antreannya dihapus hanya setelah semua jawaban diterapkan.
+    await _hapusProfil(idPendamping, dicabut, onProfilDihapus);
+    return HasilKirimSinkron(diterima: diterima, ditolak: ditolak);
+  }
+
+  Future<void> _hapusProfil(
+    String idPendamping,
+    Set<String> dicabut,
+    UmumkanProfilDihapus onProfilDihapus, {
+    bool hanyaTanpaTertunda = false,
+  }) async {
     final profilDihapus = <String>[];
     for (final idSiswa in dicabut) {
+      if (hanyaTanpaTertunda && await _adaTertunda(idPendamping, idSiswa)) {
+        continue;
+      }
       final nama = await _profil.hapus(idPendamping, idSiswa);
       if (nama != null) profilDihapus.add(nama);
     }
-    return HasilKirimSinkron(
-      diterima: diterima,
-      ditolak: ditolak,
-      profilDihapus: profilDihapus,
-    );
+    if (profilDihapus.isNotEmpty) onProfilDihapus(profilDihapus);
+  }
+
+  Future<bool> _adaTertunda(String idPendamping, String idSiswa) async {
+    final baris =
+        await (_db.select(_db.antreanLatihan)
+              ..where(
+                (a) =>
+                    a.idPendamping.equals(idPendamping) &
+                    a.idSiswa.equals(idSiswa) &
+                    a.status.equalsValue(StatusAntrean.tertunda),
+              )
+              ..limit(1))
+            .get();
+    return baris.isNotEmpty;
   }
 
   /// Menandai ack dan penolakan, lalu menyalin ringkasan siswa ke profil.
