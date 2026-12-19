@@ -8,6 +8,7 @@ import 'package:jeniuzkids_domain/jeniuzkids_domain.dart';
 
 import '../data/sandi_lokal.dart';
 import 'data_hp.dart';
+import 'jam.dart';
 import 'klien.dart';
 
 class Sesi {
@@ -129,7 +130,7 @@ class SesiNotifier extends Notifier<Sesi?> {
       await ref.read(manajerTokenProvider).updateSignedInUser(hasil.token);
       return;
     }
-    final sekarang = DateTime.now().toUtc();
+    final sekarang = ref.read(jamProvider)();
     final riwayat = penyimpanan.gagalSandi;
     if (_pembatasSandiKeluar.periksa(riwayat, sekarang) is Gagal) {
       throw const GagalMasuk(

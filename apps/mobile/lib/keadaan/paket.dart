@@ -10,6 +10,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../data/basis_data.dart';
 import '../data/simpanan_paket.dart';
+import 'jam.dart';
 import 'klien.dart';
 
 final simpananPaketProvider = Provider<SimpananPaket>(
@@ -58,7 +59,7 @@ class UnduhanPaket extends Notifier<Map<Level, KeadaanUnduh>> {
             ref.read(klienProvider).materiPaket,
             level: level,
             idSiswa: idSiswa,
-            sekarang: DateTime.now().toUtc(),
+            sekarang: ref.read(jamProvider)(),
             onKemajuan: (selesai, total) =>
                 _atur(level, SedangMengunduh(selesai: selesai, total: total)),
           );

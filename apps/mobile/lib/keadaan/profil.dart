@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/basis_data.dart';
 import '../data/simpanan_profil.dart';
+import 'jam.dart';
 import 'klien.dart';
 import 'sesi.dart';
 
@@ -89,7 +90,7 @@ class PembaruanProfil extends Notifier<KeadaanPembaruan> {
           .terapkanDariServer(
             idPendamping: id,
             profil: profil,
-            sekarang: DateTime.now().toUtc(),
+            sekarang: ref.read(jamProvider)(),
           );
       if (!masihAkunIni()) return;
       ref.read(pemberitahuanProfilProvider.notifier).umumkan(dicabut);

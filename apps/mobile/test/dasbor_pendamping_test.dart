@@ -11,6 +11,7 @@ import 'package:jeniuzkids_mobile/aplikasi.dart';
 import 'package:jeniuzkids_mobile/data/basis_data.dart';
 import 'package:jeniuzkids_mobile/data/penyimpanan_lokal.dart';
 import 'package:jeniuzkids_mobile/data/simpanan_paket.dart';
+import 'package:jeniuzkids_mobile/keadaan/jam.dart';
 import 'package:jeniuzkids_mobile/keadaan/klien.dart';
 import 'package:jeniuzkids_mobile/keadaan/paket.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -56,7 +57,7 @@ void main() {
     });
   });
 
-  Future<void> buka(WidgetTester tester) async {
+  Future<void> buka(WidgetTester tester, {DateTime? jam}) async {
     // Layar 2 makin panjang; uji ini hanya melihat kartu paket di bawahnya.
     tester.view.physicalSize = const Size(800, 2400);
     tester.view.devicePixelRatio = 1;
@@ -74,12 +75,23 @@ void main() {
           simpananPaketProvider.overrideWithValue(
             SimpananPaket(db, () async => folder),
           ),
+          if (jam != null) jamProvider.overrideWithValue(() => jam),
         ],
         child: const JeniuzKidsApp(),
       ),
     );
     await tester.pumpAndSettle();
   }
+
+  testWidgets('waktu sinkron terakhir profil diambil dari jam aplikasi',
+      (tester) async {
+    final jam = DateTime.utc(2026, 12, 12, 8, 30);
+    profil = [profilBudi()];
+    await buka(tester, jam: jam);
+
+    final p = await db.select(db.profilAnak).getSingle();
+    expect(p.lastSyncedAt?.toUtc(), jam);
+  });
 
   testWidgets('satu kartu paket per level dengan ukuran dan status unduh',
       (tester) async {
