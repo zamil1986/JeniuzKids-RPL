@@ -216,10 +216,7 @@ class PengirimSinkron {
           ))
           .write(
             ProfilAnakCompanion(
-              levelAktif: Value(switch (r.idLevelAktif) {
-                null => null,
-                final kode => Level.dariKode(kode),
-              }),
+              levelAktif: Value(Level.dariKodeOpsional(r.idLevelAktif)),
               statusBelajar: Value(StatusBelajar.dariKode(r.statusBelajar)),
               persentaseProgres: Value(r.persentaseProgres),
               statusBab: Value(r.statusBab),

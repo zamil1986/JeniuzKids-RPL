@@ -120,10 +120,7 @@ Future<KodeGalat?> _terapkan(
   final bab = await MateriBab.db.findById(session, item.idBab, transaction: t);
   if (bab == null) return KodeGalat.tidakBerhak;
   final pemeriksaan = periksaPercobaanSinkron(
-    levelAktif: switch (siswa.idLevelAktif) {
-      null => null,
-      final kode => Level.dariKode(kode),
-    },
+    levelAktif: Level.dariKodeOpsional(siswa.idLevelAktif),
     levelBab: Level.dariKode(bab.idLevel),
     skor: item.skorLatihan,
   );

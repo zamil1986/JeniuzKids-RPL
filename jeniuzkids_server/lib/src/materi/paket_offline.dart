@@ -227,10 +227,7 @@ Future<Soal> _soalPaket(
 void _pastikanAksesLevel(Siswa siswa, Level level) => isiAtauLempar(
   periksaAksesPaket(
     statusBelajar: StatusBelajar.dariKode(siswa.statusBelajar),
-    levelAktif: switch (siswa.idLevelAktif) {
-      null => null,
-      final kode => Level.dariKode(kode),
-    },
+    levelAktif: Level.dariKodeOpsional(siswa.idLevelAktif),
     levelDiminta: level,
   ),
 );

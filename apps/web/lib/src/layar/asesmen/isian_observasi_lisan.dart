@@ -27,10 +27,7 @@ class IsianObservasiLisan extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     spacing: Ruang.r4,
     children: [
-      Text(
-        'Membaca lisan',
-        style: Theme.of(context).textTheme.titleLarge,
-      ),
+      Text('Membaca lisan', style: Theme.of(context).textTheme.titleLarge),
       const Text(
         'Minta anak membaca nyaring, lalu geser penanda sesuai kemampuannya '
         '(0 sampai 100).',
@@ -40,7 +37,7 @@ class IsianObservasiLisan extends StatelessWidget {
   );
 
   Widget _slider(IndikatorObservasiLisan indikator) {
-    final nilai = skor[indikator];
+    final skorIndikator = skor[indikator];
     void ubah(double baru) => onBerubah(indikator, baru);
     return MergeSemantics(
       child: Column(
@@ -50,18 +47,22 @@ class IsianObservasiLisan extends StatelessWidget {
             spacing: Ruang.r2,
             children: [
               Expanded(child: Text(labelIndikator(indikator))),
-              Text(nilai == null ? 'Belum dinilai' : '${nilai.round()}'),
+              Text(
+                skorIndikator == null
+                    ? 'Belum dinilai'
+                    : '${skorIndikator.round()}',
+              ),
             ],
           ),
           Slider(
             key: ValueKey(indikator),
-            value: nilai ?? 0,
+            value: skorIndikator ?? 0,
             max: skorObservasiMaks,
             divisions: skorObservasiMaks ~/ langkahSkorObservasi,
             semanticFormatterCallback: (v) => '${v.round()}',
             onChanged: ubah,
             // onChanged tidak dipanggil bila skornya tetap 0.
-            onChangeEnd: nilai == null ? ubah : null,
+            onChangeEnd: skorIndikator == null ? ubah : null,
           ),
         ],
       ),

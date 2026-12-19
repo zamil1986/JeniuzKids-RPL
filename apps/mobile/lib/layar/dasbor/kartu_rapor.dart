@@ -107,7 +107,7 @@ class _KartuRaporState extends ConsumerState<KartuRapor> {
         rapor.idLevelAktif == null
             ? 'Belum ada level: menunggu asesmen awal guru.'
             : '${labelLevel(rapor.idLevelAktif!)}, Progres Level '
-                  '${tulisAngka(rapor.persentaseProgres)}%',
+                  '${tulisSkor(rapor.persentaseProgres)}%',
         style: teks.bodyLarge,
       ),
       Text(
@@ -140,7 +140,7 @@ class _KartuRaporState extends ConsumerState<KartuRapor> {
                       ),
                     ),
                     DataCell(
-                      Text(b.skorBab == null ? '-' : tulisAngka(b.skorBab!)),
+                      Text(b.skorBab == null ? '-' : tulisSkor(b.skorBab!)),
                     ),
                     DataCell(_lencanaBab(b)),
                   ],
@@ -174,7 +174,7 @@ class _KartuRaporState extends ConsumerState<KartuRapor> {
                       ),
                     ),
                     DataCell(Text(labelHasilAsesmen(a))),
-                    DataCell(Text(tulisAngka(a.nilaiTotal))),
+                    DataCell(Text(tulisSkor(a.nilaiTotal))),
                   ],
                 ),
             ],
@@ -233,17 +233,6 @@ String labelHasilAsesmen(AsesmenRapor a) {
     KeputusanAsesmen.tetapPadaLevelRemedial =>
       'Tetap di $hasil, ${StatusJeniuzKids.remedialBab.label}',
   };
-}
-
-/// Angka gaya Indonesia tanpa nol berlebih: 80 → "80", 42.5 → "42,5".
-String tulisAngka(double nilai) {
-  final dibulatkan = bulatkanDuaDesimal(nilai);
-  if (dibulatkan == dibulatkan.truncateToDouble()) {
-    return '${dibulatkan.toInt()}';
-  }
-  var teks = dibulatkan.toStringAsFixed(2);
-  if (teks.endsWith('0')) teks = teks.substring(0, teks.length - 1);
-  return teks.replaceAll('.', ',');
 }
 
 const _bulan = [

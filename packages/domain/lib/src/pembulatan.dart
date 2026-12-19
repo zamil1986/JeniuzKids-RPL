@@ -16,3 +16,17 @@ double bulatkanDuaDesimal(double nilai) {
       : kaliSeratus + toleransi;
   return bergeser.round() / 100;
 }
+
+/// Skor, Nilai Total, atau persentase untuk ditampilkan: dibulatkan dengan
+/// [bulatkanDuaDesimal], koma desimal, tanpa nol berlebih. Contoh: 80 →
+/// "80", 42,5 → "42,5", 56,666 → "56,67". Dipakai JeniuzKids dan JeniuzKids
+/// Sekolah agar angka yang sama tampil sama.
+String tulisSkor(double skor) {
+  final dibulatkan = bulatkanDuaDesimal(skor);
+  if (dibulatkan == dibulatkan.truncateToDouble()) {
+    return '${dibulatkan.toInt()}';
+  }
+  var teks = dibulatkan.toStringAsFixed(2);
+  if (teks.endsWith('0')) teks = teks.substring(0, teks.length - 1);
+  return teks.replaceAll('.', ',');
+}

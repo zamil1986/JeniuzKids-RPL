@@ -22,6 +22,11 @@ void main() {
       expect(() => Level.dariKode('LEVEL_4'), throwsArgumentError);
     });
 
+    test('kode kosong (belum asesmen awal) dibaca sebagai null', () {
+      expect(Level.dariKodeOpsional(null), isNull);
+      expect(Level.dariKodeOpsional('LEVEL_3'), Level.level3);
+    });
+
     test('level berikutnya; Level 3 tidak punya', () {
       expect(Level.level1.berikutnya, Level.level2);
       expect(Level.level2.berikutnya, Level.level3);

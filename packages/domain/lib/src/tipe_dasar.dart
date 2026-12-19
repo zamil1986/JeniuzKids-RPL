@@ -41,6 +41,11 @@ enum Level {
 
   static Level dariKode(String kode) =>
       _dariKode(values, (e) => e.kode, kode, 'Level');
+
+  /// Seperti [dariKode], tetapi kode `null` (siswa belum asesmen awal)
+  /// menjadi `null`.
+  static Level? dariKodeOpsional(String? kode) =>
+      kode == null ? null : dariKode(kode);
 }
 
 /// Ranah latihan. Setiap bab termasuk tepat satu kompetensi.

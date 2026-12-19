@@ -65,10 +65,7 @@ Future<DasborSekolah> dasborSekolah(Session session) async {
               if (s.idRombel == r.id)
                 FaktaSiswaSekolah(
                   keanggotaan: StatusKeanggotaan.dariKode(s.statusKeanggotaan),
-                  levelAktif: switch (s.idLevelAktif) {
-                    null => null,
-                    final kode => Level.dariKode(kode),
-                  },
+                  levelAktif: Level.dariKodeOpsional(s.idLevelAktif),
                   persetujuan: persetujuan[s.id],
                 ),
           ], kuotaMaksimal: r.kuotaMaksimal),

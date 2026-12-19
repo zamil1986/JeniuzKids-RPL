@@ -459,14 +459,15 @@ class _FormulirPengesahan extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final teks = Theme.of(context).textTheme;
-    final nilai = _nilaiTotal;
-    final lulus = nilai != null && isLulusAsesmenUlang(nilaiTotal: nilai);
+    final nilaiTotal = _nilaiTotal;
+    final lulus =
+        nilaiTotal != null && isLulusAsesmenUlang(nilaiTotal: nilaiTotal);
     final remedial = [
       for (final b in tinjauan.skorPerBab)
         if (isBabRemedialAsesmenUlang(skor: b.skor)) b,
     ];
     final berikutnya = _level.berikutnya;
-    final labelKirim = switch (nilai) {
+    final labelKirim = switch (nilaiTotal) {
       null => 'Sahkan',
       _ when lulus && berikutnya != null =>
         'Sahkan Naik ke ${labelLevel(berikutnya)}',
@@ -477,7 +478,8 @@ class _FormulirPengesahan extends ConsumerWidget {
     return KerangkaFormulir(
       judul: judul,
       labelKirim: labelKirim,
-      bisaKirim: nilai != null && periksaIstilahKlinis(catatan.text) is! Gagal,
+      bisaKirim:
+          nilaiTotal != null && periksaIstilahKlinis(catatan.text) is! Gagal,
       kirim: () => _sahkan(context, ref),
       isian: [
         const _LangkahSesi(StatusSesi.dikirim),
@@ -509,11 +511,11 @@ class _FormulirPengesahan extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: Ruang.r1,
             children: [
-              if (nilai == null)
+              if (nilaiTotal == null)
                 const Text('Isi ketiga penilaian membaca lisan dulu.')
               else ...[
                 Text(
-                  'Nilai Total ${tulisSkor(nilai)}',
+                  'Nilai Total ${tulisSkor(nilaiTotal)}',
                   style: teks.headlineMedium,
                 ),
                 Text(

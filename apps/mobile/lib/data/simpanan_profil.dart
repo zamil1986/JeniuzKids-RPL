@@ -65,12 +65,7 @@ class SimpananProfil {
                   idSiswa: p.idSiswa.toString(),
                   namaPanggilan: p.namaPanggilan,
                   namaRombel: p.namaRombel,
-                  levelAktif: Value(
-                    switch (p.idLevelAktif) {
-                      null => null,
-                      final kode => Level.dariKode(kode),
-                    },
-                  ),
+                  levelAktif: Value(Level.dariKodeOpsional(p.idLevelAktif)),
                   statusBelajar: StatusBelajar.dariKode(p.statusBelajar),
                   persentaseProgres: p.persentaseProgres,
                   pinHash: p.pinHash,

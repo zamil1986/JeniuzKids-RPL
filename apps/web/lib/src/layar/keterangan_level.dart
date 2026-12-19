@@ -6,16 +6,9 @@ import 'package:jeniuzkids_domain/jeniuzkids_domain.dart';
 String labelLevel(Level? level) =>
     level == null ? 'Belum Asesmen Awal' : 'Level ${level.urutan}';
 
-/// Skor atau persentase dengan koma desimal, mis. "80" dan "56,67".
-String tulisSkor(double skor) => skor == skor.roundToDouble()
-    ? '${skor.round()}'
-    : '$skor'.replaceAll('.', ',');
-
 /// Level aktif siswa, `null` selama belum asesmen awal.
-Level? levelSiswa(SiswaRombel siswa) => switch (siswa.idLevelAktif) {
-  null => null,
-  final kode => Level.dariKode(kode),
-};
+Level? levelSiswa(SiswaRombel siswa) =>
+    Level.dariKodeOpsional(siswa.idLevelAktif);
 
 /// "Level 1, Progres Level 80%". Level tidak diberi warna.
 class KeteranganLevel extends StatelessWidget {
