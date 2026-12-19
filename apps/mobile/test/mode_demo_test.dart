@@ -4,11 +4,14 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:jeniuzkids_client/jeniuzkids_client.dart';
+import 'package:jeniuzkids_domain/jeniuzkids_domain.dart' show Level;
 import 'package:jeniuzkids_mobile/aplikasi.dart';
 import 'package:jeniuzkids_mobile/data/basis_data.dart';
 import 'package:jeniuzkids_mobile/data/penyimpanan_lokal.dart';
+import 'package:jeniuzkids_mobile/data/sandi_lokal.dart';
 import 'package:jeniuzkids_mobile/data/simpanan_paket.dart';
 import 'package:jeniuzkids_mobile/data/simpanan_profil.dart';
 import 'package:jeniuzkids_mobile/keadaan/jaringan.dart';
@@ -98,12 +101,21 @@ void main() {
     WidgetTester tester, {
     required bool modeDemo,
     bool masuk = true,
+    bool sesiPerangkat = false,
   }) async {
     tester.view.physicalSize = const Size(800, 3200);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({
-      if (masuk)
+      if (sesiPerangkat)
+        'sesi': jsonEncode({
+          'idPengguna': _idWaliLama,
+          'peran': 'PERANGKAT_KELAS',
+          'namaLengkap': 'Perangkat III-A',
+          'username': 'perangkat_3a',
+          'idRombelPerangkat': 'e1000000-0000-4000-8000-000000000001',
+        })
+      else if (masuk)
         'sesi': jsonEncode({
           'idPengguna': _idWaliLama,
           'peran': 'ORANG_TUA',
@@ -125,6 +137,9 @@ void main() {
           simpananPaketProvider.overrideWithValue(
             SimpananPaket(db, () async => folder),
           ),
+          penyandiLokalProvider.overrideWithValue(
+            const PenyandiLokal(iterasi: 1000, diIsolate: false),
+          ),
           jaringanPerangkatProvider.overrideWith(
             (ref) => Stream.value(true),
           ),
@@ -139,12 +154,16 @@ void main() {
     tester.element(find.byType(JeniuzKidsApp)),
   );
 
-  Future<void> latihanBab9(WidgetTester tester, String idPendamping) =>
+  Future<void> latihanBab9(
+    WidgetTester tester,
+    String idPendamping, {
+    String idSiswa = idBudi,
+  }) =>
       tester.runAsync(
         () => wadah(tester)
             .read(simpananLatihanProvider)
             .simpan(
-              idSiswa: idBudi,
+              idSiswa: idSiswa,
               idPendamping: idPendamping,
               idBab: _idBab9,
               jawaban: List.filled(10, 'A'),
@@ -167,6 +186,10 @@ void main() {
       expect(find.text('Mode Demo'), findsNothing);
       expect(find.textContaining('Offline (simulasi'), findsNothing);
       expect(find.text('Reset Data Demo'), findsNothing);
+
+      await buka(tester, modeDemo: false, sesiPerangkat: true);
+      expect(find.text('Perangkat Kelas'), findsOneWidget);
+      expect(find.text('Mode Demo'), findsNothing);
     });
   });
 
@@ -191,7 +214,22 @@ void main() {
         'username': 'perangkat_3a',
         'kataSandi': 'Kelas3A!',
       });
-      expect(find.text('Dasbor Pendamping'), findsNothing);
+      expect(find.text('Perangkat Kelas'), findsOneWidget);
+
+      // Layar 6 terkunci sandi, tetapi penguji bisa berganti peran lewat
+      // tombol Mode Demo di bilah atas.
+      await tester.tap(find.text('Mode Demo'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Masuk sebagai Wali'));
+      await tester.pumpAndSettle();
+      expect(login.last, {'username': 'wali_slamet', 'kataSandi': 'Wali123!'});
+      expect(find.text('Dasbor Pendamping'), findsOneWidget);
+      expect(find.byType(BottomSheet), findsNothing);
+      expect(
+        wadah(tester).read(penyimpananProvider).sandiPerangkat,
+        isNull,
+        reason: 'sisa sandi Perangkat Kelas dibersihkan saat berganti peran',
+      );
     });
 
     testWidgets('toggle Offline: latihan tetap masuk antrean, sinkronisasi '
@@ -235,6 +273,16 @@ void main() {
         profil: [profilBudi()],
         sekarang: DateTime.utc(2026, 12, 12),
       );
+      await db.into(db.paketLevel).insert(
+        PaketLevelCompanion.insert(
+          idLevel: Level.level1,
+          isi: '{}',
+          folderBerkas: 'LEVEL_1-lama',
+          ukuranByte: 1,
+          diunduhPada: DateTime.utc(2026, 12, 12),
+        ),
+      );
+      Directory('${folder.path}/LEVEL_1-lama').createSync();
       await buka(tester, modeDemo: true);
       await latihanBab9(tester, _idWaliLama);
       await tester.pumpAndSettle();
@@ -259,6 +307,7 @@ void main() {
       expect(sisa!.$1, isEmpty);
       expect(sisa.$2, isEmpty);
       expect(sisa.$3, isEmpty);
+      expect(folder.listSync(), isEmpty, reason: 'berkas paket lama dihapus');
 
       // Seed baru: id akun dan siswa berganti.
       idWaliServer = _idWaliBaru;
@@ -270,12 +319,59 @@ void main() {
       expect(find.text('Dasbor Pendamping'), findsOneWidget);
       await tester.tap(find.textContaining('Offline (simulasi'));
       await tester.pumpAndSettle();
-      await latihanBab9(tester, _idWaliBaru);
+      await latihanBab9(tester, _idWaliBaru, idSiswa: _idBudiBaru);
       await tester.pumpAndSettle();
       expect(
         find.text('1 percobaan latihan belum terkirim ke server.'),
         findsOneWidget,
       );
+    });
+
+    testWidgets('Reset dari perangkat lain: saat masuk lagi dan id akun '
+        'berganti, data lama HP dikosongkan', (tester) async {
+      await buka(tester, modeDemo: true, masuk: false);
+      await tester.tap(find.text('Masuk sebagai Wali'));
+      await tester.pumpAndSettle();
+      await db.into(db.paketLevel).insert(
+        PaketLevelCompanion.insert(
+          idLevel: Level.level1,
+          isi: '{}',
+          folderBerkas: 'LEVEL_1-lama',
+          ukuranByte: 1,
+          diunduhPada: DateTime.utc(2026, 12, 12),
+        ),
+      );
+      Directory('${folder.path}/LEVEL_1-lama').createSync();
+      await tester.tap(find.textContaining('Offline (simulasi'));
+      await tester.pumpAndSettle();
+      await latihanBab9(tester, _idWaliLama);
+      await tester.tap(find.textContaining('Offline (simulasi'));
+      await tester.pumpAndSettle();
+
+      Future<int> jumlahPaket() async =>
+          (await tester.runAsync(() => db.select(db.paketLevel).get()))!
+              .length;
+
+      // Keluar lalu masuk lagi ke akun yang sama: data HP tetap.
+      await tester.tap(find.text('Keluar'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Masuk sebagai Wali'));
+      await tester.pumpAndSettle();
+      expect(await jumlahPaket(), 1);
+
+      // Laptop me-reset: id akun berganti → data lama tidak berlaku lagi.
+      await tester.tap(find.text('Keluar'));
+      await tester.pumpAndSettle();
+      idWaliServer = _idWaliBaru;
+      await tester.tap(find.text('Masuk sebagai Wali'));
+      await tester.pumpAndSettle();
+      expect(find.text('Dasbor Pendamping'), findsOneWidget);
+      expect(await jumlahPaket(), 0);
+      final antrean = await tester.runAsync(
+        () => db.select(db.antreanLatihan).get(),
+      );
+      expect(antrean, isEmpty);
+      expect(folder.listSync(), isEmpty);
     });
 
     testWidgets('Reset saat Offline gagal dengan pesan, data HP tetap', (
@@ -284,6 +380,7 @@ void main() {
       await buka(tester, modeDemo: true);
       await tester.tap(find.textContaining('Offline (simulasi'));
       await tester.pumpAndSettle();
+      panggilan.clear();
       await latihanBab9(tester, _idWaliLama);
       await tester.pumpAndSettle();
 
@@ -300,5 +397,46 @@ void main() {
       );
       expect(antrean, hasLength(1));
     });
+
+    test('Ganti alamat server tetap bisa memanggil server di build demo', () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      final dalam = _KlienTercatat(server);
+      final wadah = ProviderContainer(
+        overrides: [
+          modeDemoProvider.overrideWithValue(true),
+          penyimpananProvider.overrideWithValue(PenyimpananLokal(prefs)),
+          alamatBawaanProvider.overrideWithValue('http://uji/'),
+          httpKlienProvider.overrideWithValue(dalam),
+        ],
+      );
+      addTearDown(wadah.dispose);
+
+      wadah.read(klienProvider);
+      await wadah.read(alamatServerProvider.notifier).ganti('192.168.43.10');
+      await wadah.read(klienProvider).akun.login('wali_slamet', 'Wali123!');
+
+      expect(dalam.ditutup, isFalse);
+      expect(login.last, {'username': 'wali_slamet', 'kataSandi': 'Wali123!'});
+    });
   });
+}
+
+/// Klien HTTP yang mencatat apakah ia ditutup oleh klien Serverpod lama.
+class _KlienTercatat extends http.BaseClient {
+  _KlienTercatat(this._dalam);
+
+  final http.Client _dalam;
+  bool ditutup = false;
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) {
+    if (ditutup) {
+      throw http.ClientException('klien sudah ditutup', request.url);
+    }
+    return _dalam.send(request);
+  }
+
+  @override
+  void close() => ditutup = true;
 }

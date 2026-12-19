@@ -2,7 +2,6 @@
 library;
 
 import 'package:jeniuzkids_server/src/demo/reset_demo.dart';
-import 'package:jeniuzkids_server/src/generated/protocol.dart';
 import 'package:jeniuzkids_server/src/seed/seed_jlarem.dart';
 import 'package:serverpod/serverpod.dart';
 import 'package:test/test.dart';

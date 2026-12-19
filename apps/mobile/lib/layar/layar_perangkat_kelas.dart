@@ -4,6 +4,7 @@ import 'package:jeniuzkids_tampilan/jeniuzkids_tampilan.dart';
 
 import '../keadaan/sesi.dart';
 import 'isi_perangkat_kelas.dart';
+import 'panel_mode_demo.dart';
 import 'pesan_galat.dart';
 
 /// Layar 6: Perangkat Kelas, register Anak. Akun `PERANGKAT_KELAS` terkunci
@@ -23,6 +24,7 @@ class LayarPerangkatKelas extends ConsumerWidget {
           toolbarHeight: TargetSentuh.anak + Ruang.r2,
           title: const Text('Perangkat Kelas'),
           actions: [
+            const TombolModeDemo(),
             TextButton.icon(
               onPressed: () async {
                 final keluar = await showDialog<bool>(

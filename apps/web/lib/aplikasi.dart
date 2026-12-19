@@ -16,6 +16,7 @@ export 'src/akun/penyimpanan_sesi.dart';
 export 'src/akun/sesi.dart';
 export 'src/asesmen/layanan_asesmen_awal.dart';
 export 'src/asesmen/layanan_asesmen_ulang.dart';
+export 'src/demo/mode_demo.dart';
 export 'src/klien.dart';
 export 'src/materi/layanan_materi.dart';
 export 'src/materi/pemilih_berkas.dart';

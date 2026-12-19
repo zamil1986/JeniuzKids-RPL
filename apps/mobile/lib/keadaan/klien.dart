@@ -35,12 +35,16 @@ final httpKlienProvider = Provider<http.Client?>((ref) => null);
 
 /// Klien HTTP yang benar-benar dipakai ke server: [httpKlienProvider],
 /// dibungkus [KlienPemutus] saat Mode Demo hidup agar toggle Offline bisa
-/// memutus semua panggilan.
+/// memutus semua panggilan. Pembungkus ini hidup lebih lama daripada
+/// [klienProvider] (dibuat ulang saat alamat server diganti), jadi klien
+/// Serverpod tidak boleh menutupnya; klien bawaan ditutup di sini.
 final httpServerProvider = Provider<http.Client?>((ref) {
   final dalam = ref.watch(httpKlienProvider);
   if (!ref.watch(modeDemoProvider)) return dalam;
+  final bawaan = dalam == null ? http.Client() : null;
+  if (bawaan != null) ref.onDispose(bawaan.close);
   return KlienPemutus(
-    dalam ?? http.Client(),
+    dalam ?? bawaan!,
     () => ref.read(offlineDemoProvider),
   );
 });

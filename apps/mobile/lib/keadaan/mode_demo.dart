@@ -47,8 +47,11 @@ class KlienPemutus extends http.BaseClient {
     return _dalam.send(request);
   }
 
+  /// Tidak menutup klien di dalamnya: pemiliknya `httpServerProvider`, dan
+  /// klien Serverpod lama menutup klien HTTP-nya setiap kali alamat server
+  /// diganti.
   @override
-  void close() => _dalam.close();
+  void close() {}
 }
 
 /// Akun seed SD Negeri Jlarem 1 untuk pengalih peran (PRD §10). Pengalih

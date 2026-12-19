@@ -19,6 +19,20 @@ class PenyimpananLokal implements KeyValueStorage {
   static const _kunciGagalSandi = 'gagal_sandi_perangkat';
   static const _kunciGagalToken = 'gagal_token_perangkat';
   static const _kunciIdPerangkat = 'id_perangkat';
+  static const _kunciIdAkun = 'id_akun';
+
+  /// Id akun server terakhir per username (huruf kecil) yang pernah masuk di
+  /// HP ini. Id yang berubah berarti seed server sudah dipulihkan.
+  Map<String, String> get idAkun {
+    final teks = _prefs.getString(_kunciIdAkun);
+    if (teks == null) return const {};
+    return (jsonDecode(teks) as Map<String, dynamic>).cast<String, String>();
+  }
+
+  Future<void> simpanIdAkun(String username, String id) => _prefs.setString(
+    _kunciIdAkun,
+    jsonEncode({...idAkun, username: id}),
+  );
 
   /// Alamat yang pernah diisi lewat "Ganti alamat server", atau `null`.
   String? get alamatServer => _prefs.getString(_kunciAlamat);

@@ -108,6 +108,27 @@ class SimpananPaket {
     await _bersihkan(akar, level, kecuali: namaFolder);
   }
 
+  /// Menghapus semua paket dan berkasnya (Reset Data Demo: id bab berganti).
+  Future<void> hapusSemua() async {
+    await _db.delete(_db.paketLevel).go();
+    final akar = await _ambilAkar();
+    // Sinkron: hanya beberapa folder kecil, sekali per reset, dan langkahnya
+    // selesai sebelum sesi dilupakan.
+    if (!akar.existsSync()) return;
+    for (final isi in akar.listSync()) {
+      final nama = isi.uri.pathSegments.lastWhere((s) => s.isNotEmpty);
+      final folderPaket =
+          Level.values.any((l) => nama.startsWith('${l.kode}-'));
+      if (isi is Directory && folderPaket) {
+        try {
+          isi.deleteSync(recursive: true);
+        } on FileSystemException {
+          // Sisa folder dibersihkan pada unduhan berikutnya.
+        }
+      }
+    }
+  }
+
   /// Menghapus folder lama [level], termasuk sisa unduhan yang terputus
   /// karena aplikasi ditutup.
   Future<void> _bersihkan(

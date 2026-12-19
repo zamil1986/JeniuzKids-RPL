@@ -7,6 +7,7 @@ import 'package:jeniuzkids_client/jeniuzkids_client.dart';
 import 'package:jeniuzkids_domain/jeniuzkids_domain.dart';
 
 import '../data/sandi_lokal.dart';
+import 'data_hp.dart';
 import 'klien.dart';
 
 class Sesi {
@@ -88,9 +89,23 @@ class SesiNotifier extends Notifier<Sesi?> {
       final hash = await ref.read(penyandiLokalProvider).buat(kataSandi);
       await penyimpanan.simpanSandiPerangkat(hashSandiKeJson(hash));
       await penyimpanan.simpanGagalSandi(const []);
+    } else if (penyimpanan.sandiPerangkat != null) {
+      // Pengalih peran Mode Demo bisa berpindah langsung dari Perangkat Kelas.
+      await penyimpanan.simpanSandiPerangkat(null);
+      await penyimpanan.simpanGagalSandi(const []);
     }
+    final idPengguna = hasil.token.authUserId.toString();
+    final kunciAkun = username.trim().toLowerCase();
+    final idLama = penyimpanan.idAkun[kunciAkun];
+    if (idLama != null && idLama != idPengguna) {
+      // Username yang sama dengan id baru: seed server sudah dipulihkan
+      // (Reset Data Demo dari perangkat lain atau `bin/seed.dart`). Id siswa
+      // dan bab di HP tidak berlaku lagi.
+      await kosongkanDataHp(ref);
+    }
+    await penyimpanan.simpanIdAkun(kunciAkun, idPengguna);
     final sesi = Sesi(
-      idPengguna: hasil.token.authUserId.toString(),
+      idPengguna: idPengguna,
       peran: peran,
       namaLengkap: hasil.namaLengkap,
       username: username.trim(),
@@ -134,6 +149,13 @@ class SesiNotifier extends Notifier<Sesi?> {
   Future<void> keluar() async {
     // Mencabut token di server bila terjangkau; token lokal tetap dihapus.
     await ref.read(manajerTokenProvider).signOutDevice();
+    await lupakan();
+  }
+
+  /// Menghapus sesi dan token di HP tanpa menghubungi server, mis. sesudah
+  /// Reset Data Demo mematikan semua token.
+  Future<void> lupakan() async {
+    await ref.read(manajerTokenProvider).updateSignedInUser(null);
     final penyimpanan = ref.read(penyimpananProvider);
     await penyimpanan.simpanSandiPerangkat(null);
     await penyimpanan.simpanGagalSandi(const []);

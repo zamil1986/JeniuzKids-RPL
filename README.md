@@ -111,8 +111,10 @@ Login dengan akun Wali, Relawan TBM, atau Perangkat Kelas. Akun Guru Kelas dan K
 
 ```sh
 cd apps/mobile
-flutter build apk --release
+flutter build apk --release --dart-define=DEMO_MODE=true
 ```
+
+`--dart-define=DEMO_MODE=true` menampilkan kontrol [Mode Demo](#mode-demo); tanpa itu kontrolnya tidak ada sama sekali. APK dari GitHub Actions sudah dibangun dengan flag ini.
 
 APK-nya ada di `build/app/outputs/flutter-apk/app-release.apk`. Pasang ke HP dengan `adb install build/app/outputs/flutter-apk/app-release.apk`, atau salin berkasnya ke HP lalu buka (izinkan "pasang dari sumber tidak dikenal"). APK rilis ditandatangani dengan kunci debug: cukup untuk dipasang langsung, tidak untuk Play Store. Tanpa Java dan Android SDK, unduh APK yang sama dari artefak `jeniuzkids-apk` di job `apk` GitHub Actions.
 
@@ -129,8 +131,8 @@ Demo UAS berjalan di jaringan lokal tanpa internet ([ADR-0012](docs/adr/0012-dem
 ```sh
 # Di laptop demo, dari folder root repo.
 dart pub get
-cp .env.example .env                          # bila belum ada
-(cd apps/web && flutter build web --release --no-web-resources-cdn)
+cp .env.example .env                          # bila belum ada, lalu ubah DEMO_MODE=false menjadi DEMO_MODE=true
+(cd apps/web && flutter build web --release --no-web-resources-cdn --dart-define=DEMO_MODE=true)
 docker compose --profile web pull --ignore-buildable   # image PostgreSQL dan nginx
 docker compose --profile web build                     # image server
 ```
@@ -150,7 +152,7 @@ Pasang APK (lihat [Membangun APK](#membangun-apk)) di setiap HP demo. Saat demo,
    ```
 
    Perintah ini menyalakan PostgreSQL, server (port 8080), dan JeniuzKids Sekolah (port 8000). Semua port terbuka untuk seluruh jaringan. Bila berkata `apps/web/build/web` tidak ada, ulangi langkah `flutter build web` di atas.
-4. Bila data demo perlu dikembalikan ke awal, isi ulang (ini **mengosongkan seluruh data**):
+4. Bila data demo perlu dikembalikan ke awal, ketuk **Reset Data Demo** di panel Mode Demo (JeniuzKids atau JeniuzKids Sekolah). Cara lain dari laptop (keduanya **mengosongkan seluruh data**):
 
    ```sh
    . ./jeniuzkids_server/env-lokal.sh
@@ -169,6 +171,15 @@ Bila HP tidak bisa tersambung, buka `http://<IP laptop>:8080/readyz` di peramban
 Untuk mematikan: `docker compose --profile web down`.
 
 Sambungan ini memakai HTTP biasa tanpa enkripsi, termasuk saat mengirim sandi. Ini sengaja, hanya untuk demo di jaringan tertutup. Sebelum dipakai di luar demo, izin cleartext di APK wajib dihapus dan server dipasang di balik HTTPS.
+
+## Mode Demo
+
+Bila server dinyalakan dengan `DEMO_MODE=true` di `.env` dan aplikasinya dibangun dengan `--dart-define=DEMO_MODE=true`, setiap aplikasi menampilkan panel **Mode Demo** untuk penguji:
+
+- **JeniuzKids** (layar login dan Dasbor Pendamping; di Perangkat Kelas lewat tombol "Mode Demo" di bilah atas): tombol "Masuk sebagai Wali / Relawan TBM / Perangkat Kelas", toggle **Offline (simulasi mode pesawat)** yang memutus semua panggilan ke server, dan **Reset Data Demo**.
+- **JeniuzKids Sekolah** (layar login dan kedua dasbor): tombol "Masuk sebagai Guru Kelas / Kepala Sekolah" dan **Reset Data Demo**.
+
+Tombol "Masuk sebagai" selalu login sungguhan ke akun demo, jadi aturan peran di server tetap diuji. Reset memulihkan data contoh SD Negeri Jlarem 1 di server, dan semua id serta token lama ikut berganti: HP yang menekan Reset dikosongkan (termasuk latihan yang belum terkirim) dan kembali ke login, sedangkan HP dan laptop lain perlu keluar lalu masuk lagi. Saat masuk lagi, HP lain mengenali bahwa data server sudah dipulihkan dan mengosongkan data lamanya (profil, latihan yang belum terkirim, dan paket), lalu paket perlu diunduh ulang. Ini juga berlaku sesudah `bin/seed.dart`. Tanpa `DEMO_MODE=true` di server, Reset ditolak walau tombolnya tampil.
 
 ## Akun demo
 
