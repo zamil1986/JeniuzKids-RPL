@@ -1,6 +1,6 @@
 # 45 — Mode Demo di server, JeniuzKids, dan JeniuzKids Sekolah
 
-Status: ready-for-agent
+Status: done (f75f26d)
 Blocked by: 37, 42, 44
 Fase: F7 · Spec: ../spec.md
 Pemilik (usulan): Muhammad Zamil
