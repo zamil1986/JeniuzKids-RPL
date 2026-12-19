@@ -1,6 +1,6 @@
 # 46 — APK rilis dan jalur jaringan lokal untuk UAS
 
-Status: ready-for-agent
+Status: ready-for-human (kode 3f663c1; tinggal uji asap hotspot dan uji README oleh anggota lain)
 Blocked by: 10, 37, 41
 Fase: F7 · Spec: ../spec.md
 Pemilik (usulan): Muhammad Zamil
