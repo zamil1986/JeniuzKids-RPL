@@ -277,16 +277,11 @@ class _KartuSiswa extends StatelessWidget {
   final List<SiswaRombel> siswa;
 
   @override
-  Widget build(BuildContext context) => Card(
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final (i, s) in siswa.indexed) ...[
-          if (i > 0) const Divider(height: 1),
-          _BarisSiswa(key: ValueKey(s.id), rombel: rombel, siswa: s),
-        ],
-      ],
-    ),
+  Widget build(BuildContext context) => KartuDaftar(
+    children: [
+      for (final s in siswa)
+        _BarisSiswa(key: ValueKey(s.id), rombel: rombel, siswa: s),
+    ],
   );
 }
 

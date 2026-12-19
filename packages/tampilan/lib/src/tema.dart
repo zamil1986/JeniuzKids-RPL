@@ -167,7 +167,10 @@ ThemeData temaJeniuzKids(Register register) {
         side: BorderSide(color: WarnaJeniuzKids.garis),
       ),
     ),
-    dividerTheme: const DividerThemeData(color: WarnaJeniuzKids.garis, thickness: 1),
+    dividerTheme: const DividerThemeData(
+      color: WarnaJeniuzKids.garis,
+      thickness: TebalGaris.tipis,
+    ),
     inputDecorationTheme: const InputDecorationTheme(
       filled: true,
       fillColor: WarnaJeniuzKids.permukaan,

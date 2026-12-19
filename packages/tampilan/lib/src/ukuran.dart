@@ -12,6 +12,11 @@ abstract final class Ruang {
   static const double r8 = 32;
 }
 
+/// Tebal garis pemisah dan garis tepi tipis.
+abstract final class TebalGaris {
+  static const double tipis = 1;
+}
+
 /// Radius sudut.
 abstract final class RadiusJeniuzKids {
   static const kecil = Radius.circular(8);

@@ -163,21 +163,16 @@ class _KelompokBab extends StatelessWidget {
         if (bab.isEmpty)
           IsiBelumTersedia('Belum ada bab $nama di level ini.')
         else
-          Card(
-            clipBehavior: Clip.antiAlias,
-            child: Column(
-              children: [
-                for (final (i, b) in bab.indexed) ...[
-                  if (i > 0) const Divider(height: 1),
-                  ListTile(
-                    onTap: () => buka(b),
-                    title: Text('Bab ${b.nomorUrutBab}: ${b.judulBab}'),
-                    subtitle: Text('Ukuran paket ${b.ukuranPaketKb} KB'),
-                    trailing: const Icon(IkonJeniuzKids.lanjut),
-                  ),
-                ],
-              ],
-            ),
+          KartuDaftar(
+            children: [
+              for (final b in bab)
+                ListTile(
+                  onTap: () => buka(b),
+                  title: Text('Bab ${b.nomorUrutBab}: ${b.judulBab}'),
+                  subtitle: Text('Ukuran paket ${b.ukuranPaketKb} KB'),
+                  trailing: const Icon(IkonJeniuzKids.lanjut),
+                ),
+            ],
           ),
       ],
     );

@@ -245,39 +245,34 @@ class _FormulirBabState extends ConsumerState<FormulirBab> {
             'Pemahaman Isi. Sekarang ada $pemahamanIsi.',
           ),
         if (daftar.isNotEmpty)
-          Card(
-            clipBehavior: Clip.antiAlias,
-            child: Column(
-              children: [
-                for (final (i, s) in daftar.indexed) ...[
-                  if (i > 0) const Divider(height: 1),
-                  ListTile(
-                    onTap: () => _bukaSoal(untuk, i),
-                    title: Text(
-                      '${i + 1}. ${s.pertanyaanTeks}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    subtitle: Text(
-                      [
-                        labelJenisSoal(
-                          JenisKompetensiSoal.dariKode(s.jenisKompetensiSoal),
-                        ),
-                        if (_level == Level.level1 && s.kunciAudio == null)
-                          'belum ada rekaman suara',
-                      ].join(', '),
-                    ),
-                    trailing: IconButton(
-                      onPressed: () => _hapusSoal(untuk, i),
-                      icon: const Icon(IkonJeniuzKids.hapus),
-                      tooltip: latihan
-                          ? 'Hapus soal latihan ${i + 1}'
-                          : 'Hapus soal asesmen ulang ${i + 1}',
-                    ),
+          KartuDaftar(
+            children: [
+              for (final (i, s) in daftar.indexed)
+                ListTile(
+                  onTap: () => _bukaSoal(untuk, i),
+                  title: Text(
+                    '${i + 1}. ${s.pertanyaanTeks}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                ],
-              ],
-            ),
+                  subtitle: Text(
+                    [
+                      labelJenisSoal(
+                        JenisKompetensiSoal.dariKode(s.jenisKompetensiSoal),
+                      ),
+                      if (_level == Level.level1 && s.kunciAudio == null)
+                        'belum ada rekaman suara',
+                    ].join(', '),
+                  ),
+                  trailing: IconButton(
+                    onPressed: () => _hapusSoal(untuk, i),
+                    icon: const Icon(IkonJeniuzKids.hapus),
+                    tooltip: latihan
+                        ? 'Hapus soal latihan ${i + 1}'
+                        : 'Hapus soal asesmen ulang ${i + 1}',
+                  ),
+                ),
+            ],
           ),
         if (daftar.length < maks)
           Align(
