@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jeniuzkids_tampilan/jeniuzkids_tampilan.dart';
 
-import '../pesan_galat.dart';
+import '../teks_galat.dart';
 import 'pesan_galat.dart';
 
 /// Isi dari server: memuat, pesan galat dengan "Coba lagi", atau data. Data

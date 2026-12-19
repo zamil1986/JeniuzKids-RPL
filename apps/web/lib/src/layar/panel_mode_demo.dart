@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jeniuzkids_tampilan/jeniuzkids_tampilan.dart';
 
-import '../akun/pesan_galat.dart';
+import '../akun/teks_galat_login.dart';
 import '../akun/sesi.dart';
 import '../demo/mode_demo.dart';
-import '../pesan_galat.dart';
+import '../teks_galat.dart';
 import 'pesan_galat.dart';
 
 /// Kontrol Mode Demo untuk penguji (PRD §4): pengalih Guru Kelas / Kepala

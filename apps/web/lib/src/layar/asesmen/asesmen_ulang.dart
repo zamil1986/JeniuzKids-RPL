@@ -7,7 +7,7 @@ import 'package:jeniuzkids_domain/jeniuzkids_domain.dart';
 import 'package:jeniuzkids_tampilan/jeniuzkids_tampilan.dart';
 
 import '../../asesmen/layanan_asesmen_ulang.dart';
-import '../../pesan_galat.dart';
+import '../../teks_galat.dart';
 import '../../rombel/layanan_rombel.dart';
 import '../kelola_bab.dart';
 import '../kerangka_formulir.dart';

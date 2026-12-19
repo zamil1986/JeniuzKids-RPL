@@ -1,6 +1,6 @@
 import 'package:jeniuzkids_client/jeniuzkids_client.dart';
 
-import '../pesan_galat.dart';
+import '../teks_galat.dart';
 import 'sesi.dart';
 
 /// Pesan untuk akun Wali, Relawan TBM, atau Perangkat Kelas yang mencoba

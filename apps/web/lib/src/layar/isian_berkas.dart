@@ -6,7 +6,7 @@ import 'package:jeniuzkids_tampilan/jeniuzkids_tampilan.dart';
 import '../materi/layanan_materi.dart';
 import '../materi/pemilih_berkas.dart';
 import '../pemutar_suara.dart';
-import '../pesan_galat.dart';
+import '../teks_galat.dart';
 import 'pesan_galat.dart';
 
 /// Isian rekaman suara atau gambar satu soal di dalam `Form`. Berkas diperiksa

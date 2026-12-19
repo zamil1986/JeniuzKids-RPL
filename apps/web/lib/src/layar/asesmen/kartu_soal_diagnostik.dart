@@ -8,7 +8,7 @@ import 'package:jeniuzkids_tampilan/jeniuzkids_tampilan.dart';
 
 import '../../asesmen/layanan_asesmen_awal.dart';
 import '../../pemutar_suara.dart';
-import '../../pesan_galat.dart';
+import '../../teks_galat.dart';
 import '../pesan_galat.dart';
 
 /// Satu soal diagnostik: rekaman suara dan tiga pilihan. Jawaban benar tidak

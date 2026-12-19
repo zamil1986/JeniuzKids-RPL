@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jeniuzkids_client/jeniuzkids_client.dart';
 import 'package:jeniuzkids_tampilan/jeniuzkids_tampilan.dart';
 import 'package:jeniuzkids_web/src/layar/pesan_galat.dart';
-import 'package:jeniuzkids_web/src/pesan_galat.dart';
+import 'package:jeniuzkids_web/src/teks_galat.dart';
 
 void main() {
   group('pesanGalat', () {

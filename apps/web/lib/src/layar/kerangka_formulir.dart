@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:jeniuzkids_domain/jeniuzkids_domain.dart';
 import 'package:jeniuzkids_tampilan/jeniuzkids_tampilan.dart';
 
-import '../pesan_galat.dart';
+import '../teks_galat.dart';
 import 'pesan_galat.dart';
 
 /// Layar formulir satu kolom: judul dengan tombol kembali, isian, pesan galat

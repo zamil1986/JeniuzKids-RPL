@@ -5,7 +5,7 @@ import 'package:jeniuzkids_domain/jeniuzkids_domain.dart';
 import 'package:jeniuzkids_tampilan/jeniuzkids_tampilan.dart';
 
 import '../akun/sesi.dart';
-import '../pesan_galat.dart';
+import '../teks_galat.dart';
 import '../sekolah/layanan_sekolah.dart';
 import 'isi_asinkron.dart';
 import 'kerangka_dasbor.dart';

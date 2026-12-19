@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jeniuzkids_tampilan/jeniuzkids_tampilan.dart';
 
-import '../akun/pesan_galat.dart';
+import '../akun/teks_galat_login.dart';
 import '../akun/sesi.dart';
 import 'panel_mode_demo.dart';
 import 'pesan_galat.dart';

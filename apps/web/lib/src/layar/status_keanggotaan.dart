@@ -4,7 +4,7 @@ import 'package:jeniuzkids_client/jeniuzkids_client.dart';
 import 'package:jeniuzkids_domain/jeniuzkids_domain.dart';
 import 'package:jeniuzkids_tampilan/jeniuzkids_tampilan.dart';
 
-import '../pesan_galat.dart';
+import '../teks_galat.dart';
 import '../rombel/layanan_rombel.dart';
 import 'kerangka_formulir.dart';
 
