@@ -6,6 +6,7 @@ import 'package:jeniuzkids_domain/jeniuzkids_domain.dart';
 import 'package:jeniuzkids_tampilan/jeniuzkids_tampilan.dart';
 
 import '../../data/basis_data.dart';
+import '../../keadaan/hitung_mundur.dart';
 import '../../keadaan/jam.dart';
 import '../../keadaan/profil.dart';
 import '../../keadaan/profil_anak_aktif.dart';
@@ -130,20 +131,17 @@ class _LembarGantiProfilState extends ConsumerState<LembarGantiProfil> {
     _sisaDetik = _hitungSisaDetik();
     if (_sisaDetik == 0) return;
     setState(() {});
-    _hitungMundur = Timer.periodic(const Duration(seconds: 1), (t) {
-      final sisa = _hitungSisaDetik();
-      if (sisa == 0) t.cancel();
-      setState(() {
+    _hitungMundur = mulaiHitungMundur(
+      _hitungSisaDetik,
+      (sisa) => setState(() {
         _sisaDetik = sisa;
         if (sisa == 0) _salah = false;
-      });
-    });
+      }),
+    );
   }
 
-  int _hitungSisaDetik() {
-    final sisa = _pembatas.sisaJeda(_riwayatGagal, ref.read(jamProvider)());
-    return (sisa.inMilliseconds / Duration.millisecondsPerSecond).ceil();
-  }
+  int _hitungSisaDetik() =>
+      _pembatas.sisaJedaDetik(_riwayatGagal, ref.read(jamProvider)());
 
   @override
   Widget build(BuildContext context) {

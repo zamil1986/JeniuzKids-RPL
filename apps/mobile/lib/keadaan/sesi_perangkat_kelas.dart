@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jeniuzkids_client/jeniuzkids_client.dart';
 import 'package:jeniuzkids_domain/jeniuzkids_domain.dart';
 
+import 'hitung_mundur.dart';
 import 'jam.dart';
 import 'klien.dart';
 import 'pemutar_audio.dart';
@@ -272,21 +273,17 @@ class SesiPerangkatKelas extends Notifier<KeadaanPerangkat> {
     final sisa = _sisaDetik();
     if (sisa == 0) return MenungguToken(pesan: pesan);
     _hitungMundur?.cancel();
-    _hitungMundur = Timer.periodic(const Duration(seconds: 1), (t) {
-      final sisa = _sisaDetik();
-      if (sisa == 0) t.cancel();
-      state = MenungguToken(sisaDetik: sisa);
-    });
+    _hitungMundur = mulaiHitungMundur(
+      _sisaDetik,
+      (sisa) => state = MenungguToken(sisaDetik: sisa),
+    );
     return MenungguToken(sisaDetik: sisa);
   }
 
-  int _sisaDetik() {
-    final sisa = _pembatas.sisaJeda(
-      ref.read(penyimpananProvider).gagalToken,
-      ref.read(jamProvider)(),
-    );
-    return (sisa.inMilliseconds / Duration.millisecondsPerSecond).ceil();
-  }
+  int _sisaDetik() => _pembatas.sisaJedaDetik(
+    ref.read(penyimpananProvider).gagalToken,
+    ref.read(jamProvider)(),
+  );
 }
 
 /// `null` untuk kode yang belum dikenal aplikasi ini.

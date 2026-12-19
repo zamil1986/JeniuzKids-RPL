@@ -75,6 +75,13 @@ final class PembatasPercobaan {
     return sisa.isNegative ? Duration.zero : sisa;
   }
 
+  /// [sisaJeda] dalam detik, dibulatkan ke atas, untuk teks hitung mundur;
+  /// 0 bila percobaan berikutnya diizinkan.
+  int sisaJedaDetik(List<DateTime> riwayatGagal, DateTime sekarang) =>
+      (sisaJeda(riwayatGagal, sekarang).inMilliseconds /
+              Duration.millisecondsPerSecond)
+          .ceil();
+
   bool _terkunci(List<DateTime> riwayatGagal, DateTime sekarang) =>
       sisaJeda(riwayatGagal, sekarang) > Duration.zero;
 }
