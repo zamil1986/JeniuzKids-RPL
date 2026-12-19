@@ -10,6 +10,7 @@ import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart';
 
 import '../data/basis_data.dart';
 import '../data/penyimpanan_lokal.dart';
+import 'mode_demo.dart';
 
 /// Diisi di `main()` setelah `SharedPreferences.getInstance()`.
 final penyimpananProvider = Provider<PenyimpananLokal>(
@@ -31,6 +32,18 @@ final alamatBawaanProvider = Provider<String>(
 /// Klien HTTP untuk Serverpod; `null` berarti klien bawaan. Uji menggantinya
 /// dengan server palsu.
 final httpKlienProvider = Provider<http.Client?>((ref) => null);
+
+/// Klien HTTP yang benar-benar dipakai ke server: [httpKlienProvider],
+/// dibungkus [KlienPemutus] saat Mode Demo hidup agar toggle Offline bisa
+/// memutus semua panggilan.
+final httpServerProvider = Provider<http.Client?>((ref) {
+  final dalam = ref.watch(httpKlienProvider);
+  if (!ref.watch(modeDemoProvider)) return dalam;
+  return KlienPemutus(
+    dalam ?? http.Client(),
+    () => ref.read(offlineDemoProvider),
+  );
+});
 
 /// Mengubah isian pengguna menjadi alamat server, mis. `192.168.43.10:8080`
 /// menjadi `http://192.168.43.10:8080/`. `null` bila bukan alamat.
@@ -74,7 +87,7 @@ final alamatServerProvider =
 final klienProvider = Provider<Client>((ref) {
   final klien = Client(
     ref.watch(alamatServerProvider),
-    httpClientOverride: ref.watch(httpKlienProvider),
+    httpClientOverride: ref.watch(httpServerProvider),
     connectionTimeout: const Duration(seconds: 10),
   );
   final manajer = ClientAuthSessionManager(

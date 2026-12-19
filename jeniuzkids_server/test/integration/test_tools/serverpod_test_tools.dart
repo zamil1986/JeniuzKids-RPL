@@ -197,6 +197,8 @@ class TestEndpoints {
 
   late final _AsesmenEndpoint asesmen;
 
+  late final _DemoEndpoint demo;
+
   late final _MateriPaketEndpoint materiPaket;
 
   late final _PelaporanEndpoint pelaporan;
@@ -222,6 +224,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     asesmen = _AsesmenEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    demo = _DemoEndpoint(
       endpoints,
       serializationManager,
     );
@@ -639,6 +645,47 @@ class _AsesmenEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_ikfvszsw.HasilAsesmenUlang>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _DemoEndpoint {
+  _DemoEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<void> resetDataDemo(
+    _ist.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'demo',
+            method: 'resetDataDemo',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'demo',
+          methodName: 'resetDataDemo',
+          parameters: _ist.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<void>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

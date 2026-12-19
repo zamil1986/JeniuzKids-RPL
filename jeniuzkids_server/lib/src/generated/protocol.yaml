@@ -12,6 +12,8 @@ asesmen:
   - kirimJawaban:
   - tinjauanSesi:
   - sahkanAsesmenUlang:
+demo:
+  - resetDataDemo:
 materiPaket:
   - profilAnakPerangkat:
   - paketOffline:

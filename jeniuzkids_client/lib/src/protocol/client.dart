@@ -232,6 +232,23 @@ class EndpointAsesmen extends _isc.EndpointRef {
   );
 }
 
+/// Kelompok endpoint `demo` (PRD §4, §8). Selalu terdaftar, tetapi menolak
+/// dengan `ERR_MODE_DEMO_MATI` bila `DEMO_MODE` bukan `true`.
+/// {@category Endpoint}
+class EndpointDemo extends _isc.EndpointRef {
+  EndpointDemo(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'demo';
+
+  /// Pulihkan seed SD Negeri Jlarem 1. Semua token lama mati.
+  _ida.Future<void> resetDataDemo() => caller.callServerEndpoint<void>(
+    'demo',
+    'resetDataDemo',
+    {},
+  );
+}
+
 /// Kelompok endpoint `materiPaket` (PRD §8). Peran diperiksa di setiap method
 /// lewat `identitasPengguna`.
 /// {@category Endpoint}
@@ -558,6 +575,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointAsesmen asesmen = EndpointAsesmen(this);
 
+  late final EndpointDemo demo = EndpointDemo(this);
+
   late final EndpointMateriPaket materiPaket = EndpointMateriPaket(this);
 
   late final EndpointPelaporan pelaporan = EndpointPelaporan(this);
@@ -573,6 +592,7 @@ class Client extends _isc.ServerpodClientShared {
     'akun': akun,
     'refreshJwtTokens': refreshJwtTokens,
     'asesmen': asesmen,
+    'demo': demo,
     'materiPaket': materiPaket,
     'pelaporan': pelaporan,
     'rombelPdp': rombelPdp,

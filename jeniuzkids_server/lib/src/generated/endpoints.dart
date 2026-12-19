@@ -24,6 +24,7 @@ import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
 import '../akun/akun_endpoint.dart' as _inn83cfx;
 import '../akun/refresh_jwt_tokens_endpoint.dart' as _i61cw6r9;
 import '../asesmen/asesmen_endpoint.dart' as _i4mq37vz;
+import '../demo/demo_endpoint.dart' as _i46mxkwc;
 import '../materi/materi_paket_endpoint.dart' as _i8peyuwi;
 import '../pelaporan/pelaporan_endpoint.dart' as _igye7err;
 import '../rombel/rombel_pdp_endpoint.dart' as _imqqha0g;
@@ -56,6 +57,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'asesmen',
+          null,
+        ),
+      'demo': _i46mxkwc.DemoEndpoint()
+        ..initialize(
+          server,
+          'demo',
           null,
         ),
       'materiPaket': _i8peyuwi.MateriPaketEndpoint()
@@ -359,6 +366,22 @@ class Endpoints extends _is.EndpointDispatch {
                     skorObservasiLisan: params['skorObservasiLisan'],
                     catatanPedagogis: params['catatanPedagogis'],
                   ),
+        ),
+      },
+    );
+    connectors['demo'] = _is.EndpointConnector(
+      name: 'demo',
+      endpoint: endpoints['demo']!,
+      methodConnectors: {
+        'resetDataDemo': _is.MethodConnector(
+          name: 'resetDataDemo',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['demo'] as _i46mxkwc.DemoEndpoint)
+                  .resetDataDemo(session),
         ),
       },
     );
