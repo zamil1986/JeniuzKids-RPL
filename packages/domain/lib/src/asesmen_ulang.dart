@@ -26,7 +26,7 @@ StatusBab terapkanSkorAsesmenUlangGagal(
     throw ArgumentError.value(skor, 'skor', 'harus di antara 0 dan 100');
   }
   final skorAsesmen = bulatkanDuaDesimal(skor);
-  final remedial = skorAsesmen < ambangTuntasAsesmen;
+  final remedial = isBabRemedialAsesmenUlang(skor: skorAsesmen);
   final sumber = sumberKetuntasan(
     skorBab: lama.skorBab,
     skorAsesmenTerakhir: skorAsesmen,
@@ -72,6 +72,17 @@ double skorAsesmenBab({
 
 /// Nilai Total minimal agar asesmen ulang lulus (PRD §5.6).
 const double ambangLulusAsesmenUlang = 80;
+
+/// Apakah asesmen ulang dengan [nilaiTotal] lulus: ≥ 80,00 setelah
+/// dibulatkan 2 desimal (PRD §5.6). Dipakai juga untuk perkiraan keputusan
+/// di layar sebelum guru mengesahkan.
+bool isLulusAsesmenUlang({required double nilaiTotal}) =>
+    bulatkanDuaDesimal(nilaiTotal) >= ambangLulusAsesmenUlang;
+
+/// Apakah bab dengan [skor] asesmen ulang menjadi Remedial Bab bila
+/// asesmennya gagal: < 80,00 setelah dibulatkan 2 desimal (PRD §5.7).
+bool isBabRemedialAsesmenUlang({required double skor}) =>
+    bulatkanDuaDesimal(skor) < ambangTuntasAsesmen;
 
 /// Nilai Total asesmen ulang (PRD §5.6 butir 5), dibulatkan 2 desimal
 /// half-up:
@@ -161,7 +172,7 @@ HasilDomain<HasilEvaluasiAsesmenUlang> evaluasiAsesmenUlang({
     case final Gagal galat:
       return galat;
   }
-  if (nilaiTotal >= ambangLulusAsesmenUlang) {
+  if (isLulusAsesmenUlang(nilaiTotal: nilaiTotal)) {
     return _lulus(nilaiTotal, statusBelajar, level);
   }
   if (!skorPerBab.keys.every(ambangLulusBab.containsKey)) {

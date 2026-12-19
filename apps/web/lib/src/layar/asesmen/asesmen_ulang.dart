@@ -460,10 +460,10 @@ class _FormulirPengesahan extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final teks = Theme.of(context).textTheme;
     final nilai = _nilaiTotal;
-    final lulus = nilai != null && nilai >= ambangLulusAsesmenUlang;
+    final lulus = nilai != null && isLulusAsesmenUlang(nilaiTotal: nilai);
     final remedial = [
       for (final b in tinjauan.skorPerBab)
-        if (b.skor < ambangTuntasAsesmen) b,
+        if (isBabRemedialAsesmenUlang(skor: b.skor)) b,
     ];
     final berikutnya = _level.berikutnya;
     final labelKirim = switch (nilai) {
