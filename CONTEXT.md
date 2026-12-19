@@ -173,6 +173,10 @@ Siswa yang walinya sudah memberi persetujuan dan mengizinkan berbagi ke TBM.
 **Kepala Sekolah**:
 Pimpinan sekolah yang melihat data agregat dan menjalankan anonimisasi.
 
+**Metrik Dampak**:
+Ukuran keberhasilan JeniuzKids MD-01 sampai MD-05 (PRD §2), diturunkan dari data yang sudah tersimpan tanpa tabel event terpisah. Tampil sebagai panel agregat di dasbor Kepala Sekolah, tanpa skor atau urutan per siswa. MVP hanya menampilkan MD-02 (hasil latihan tidak hilang: percobaan diterima server, jumlah HP, sinkron terakhir) dan MD-04 (jumlah siswa Siap Asesmen Ulang), dari data yang benar-benar ada di server.
+_Hindari_: KPI, statistik (bila maksudnya metrik dampak)
+
 **Rapor**:
 Tabel kemajuan satu siswa: level, status belajar, progres level, skor bab dan status tiap bab level aktif, serta riwayat asesmen dengan nilai total dan catatan pedagogis. Dibuka guru (rombelnya) dan wali (anaknya); relawan TBM hanya mendapat atribut siswa binaan. Rapor tidak memuat peringkat atau perbandingan dengan siswa lain.
 _Hindari_: nilai rapor, ranking
