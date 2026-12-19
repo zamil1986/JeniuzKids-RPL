@@ -180,7 +180,8 @@ Future<KodeGalat?> _terapkan(
 
 /// Keadaan siswa setelah batch, atau `null` bila profilnya dicabut dari HP
 /// pengirim. Siswa yang dicabut tidak punya ringkasan, agar pengirim yang
-/// tidak lagi berhak tidak menerima datanya. Kunci baca mencegah progres dan
+/// tidak lagi berhak tidak menerima datanya. Status bab hanya untuk bab
+/// level aktif, sama dengan `profilAnakPerangkat`. Kunci baca mencegah progres dan
 /// status bab diambil dari dua keadaan yang berbeda.
 Future<RingkasanSiswa?> _ringkasan(
   Session session,
@@ -201,9 +202,18 @@ Future<RingkasanSiswa?> _ringkasan(
     siswa: await _keadaan(session, t, siswa),
   );
   if (dicabut) return null;
+  // Satu bentuk dengan `materiPaket.profilAnakPerangkat`: hanya bab level
+  // aktif (PRD §8.1). Bab level lama tetap tersimpan di server.
+  final babLevelAktif = await MateriBab.db.find(
+    session,
+    where: (b) => b.idLevel.equals(siswa.idLevelAktif),
+    transaction: t,
+  );
   final statusBab = await StatusBabSiswa.db.find(
     session,
-    where: (s) => s.idSiswa.equals(idSiswa),
+    where: (s) =>
+        s.idSiswa.equals(idSiswa) &
+        s.idBab.inSet({for (final b in babLevelAktif) b.id!}),
     orderBy: (s) => s.idBab,
     transaction: t,
   );

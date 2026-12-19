@@ -74,8 +74,8 @@ void main() {
       expect(await RiwayatLatihan.db.count(db), jumlahAwal + 1);
     });
 
-    test('bab level lama tetap tersimpan, tetapi progres dan status hanya '
-        'dari level aktif', () async {
+    test('bab level lama tetap tersimpan, tetapi progres, status, dan status '
+        'bab di ringkasan hanya dari level aktif', () async {
       await Siswa.db.updateRow(
         db,
         budi.copyWith(idLevelAktif: 'LEVEL_2', persentaseProgres: 0),
@@ -87,12 +87,18 @@ void main() {
       );
 
       expect(hasil.ackIds, hasLength(1));
-      expect(hasil.statusBab(budi, bab9).skorBab, 90);
+      final tersimpan = await StatusBabSiswa.db.findFirstRow(
+        db,
+        where: (s) => s.idSiswa.equals(budi.id!) & s.idBab.equals(bab9.id!),
+      );
+      expect(tersimpan?.skorBab, 90);
       final r = hasil.ringkasan(budi);
       expect(
         (r.idLevelAktif, r.persentaseProgres, r.statusBelajar),
         ('LEVEL_2', 0.0, 'BERLATIH'),
       );
+      // Satu bentuk dengan profilAnakPerangkat: hanya bab level aktif.
+      expect(r.statusBab.where((s) => s.idBab == bab9.id), isEmpty);
     });
 
     test(

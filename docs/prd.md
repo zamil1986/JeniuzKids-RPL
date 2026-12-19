@@ -515,7 +515,7 @@ Contoh di §8.1–§8.2 memakai nama field PRD (snake_case). Di model Serverpod 
 ```
 `ringkasan_siswa` dan `profil_dicabut` hanya menyangkut siswa di batch itu, dan setiap siswa muncul di tepat satu dari keduanya: siswa yang profilnya dicabut tidak punya ringkasan, agar datanya tidak terkirim ke pendamping yang tidak lagi berhak. `id_perangkat` kosong atau lebih dari 64 karakter → 422 `ERR_MASUKAN_TIDAK_SAH` untuk seluruh batch.
 
-Setiap isi `status_bab` memakai satu bentuk (`StatusBabProfil`), sama dengan status bab di `materiPaket.profilAnakPerangkat()`. Bentuk ini memuat semua field `StatusBab` di `packages/domain`, sehingga HP menghitung progres perkiraan dengan fungsi yang sama seperti server. Bab yang tidak ada di daftar berarti belum pernah dilatih maupun diases.
+Setiap isi `status_bab` memakai satu bentuk (`StatusBabProfil`) dan hanya memuat bab di level aktif siswa, sama dengan status bab di `materiPaket.profilAnakPerangkat()`. Bentuk ini memuat semua field `StatusBab` di `packages/domain`, sehingga HP menghitung progres perkiraan dengan fungsi yang sama seperti server. Bab yang tidak ada di daftar berarti belum pernah dilatih maupun diases.
 
 ### 8.2 `asesmen.sahkanAsesmenUlang`
 ```json
