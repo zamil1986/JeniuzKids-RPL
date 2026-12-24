@@ -7,16 +7,22 @@ import 'package:jeniuzkids_client/jeniuzkids_client.dart';
 import 'package:jeniuzkids_domain/jeniuzkids_domain.dart';
 
 import '../data/sandi_lokal.dart';
+import 'data_hp.dart';
+import 'jam.dart';
 import 'klien.dart';
 
 class Sesi {
   const Sesi({
+    required this.idPengguna,
     required this.peran,
     required this.namaLengkap,
     required this.username,
     this.idRombelPerangkat,
   });
 
+  /// Id akun di server. Untuk wali dan Relawan TBM, inilah `id_pendamping` di
+  /// `profil_anak` dan `antrean_latihan`.
+  final String idPengguna;
   final Peran peran;
   final String namaLengkap;
 
@@ -27,18 +33,26 @@ class Sesi {
   final String? idRombelPerangkat;
 
   Map<String, dynamic> keJson() => {
+        'idPengguna': idPengguna,
         'peran': peran.kode,
         'namaLengkap': namaLengkap,
         'username': username,
         'idRombelPerangkat': idRombelPerangkat,
       };
 
-  static Sesi dariJson(Map<String, dynamic> json) => Sesi(
-        peran: Peran.dariKode(json['peran'] as String),
-        namaLengkap: json['namaLengkap'] as String,
-        username: json['username'] as String,
-        idRombelPerangkat: json['idRombelPerangkat'] as String?,
-      );
+  /// `null` untuk sesi yang disimpan sebelum id akun dicatat; pengguna masuk
+  /// sekali lagi.
+  static Sesi? dariJson(Map<String, dynamic> json) {
+    final idPengguna = json['idPengguna'] as String?;
+    if (idPengguna == null) return null;
+    return Sesi(
+      idPengguna: idPengguna,
+      peran: Peran.dariKode(json['peran'] as String),
+      namaLengkap: json['namaLengkap'] as String,
+      username: json['username'] as String,
+      idRombelPerangkat: json['idRombelPerangkat'] as String?,
+    );
+  }
 }
 
 /// Login gagal; [pesan] siap ditampilkan ke pengguna.
@@ -76,8 +90,23 @@ class SesiNotifier extends Notifier<Sesi?> {
       final hash = await ref.read(penyandiLokalProvider).buat(kataSandi);
       await penyimpanan.simpanSandiPerangkat(hashSandiKeJson(hash));
       await penyimpanan.simpanGagalSandi(const []);
+    } else if (penyimpanan.sandiPerangkat != null) {
+      // Pengalih peran Mode Demo bisa berpindah langsung dari Perangkat Kelas.
+      await penyimpanan.simpanSandiPerangkat(null);
+      await penyimpanan.simpanGagalSandi(const []);
     }
+    final idPengguna = hasil.token.authUserId.toString();
+    final kunciAkun = username.trim().toLowerCase();
+    final idLama = penyimpanan.idAkun[kunciAkun];
+    if (idLama != null && idLama != idPengguna) {
+      // Username yang sama dengan id baru: seed server sudah dipulihkan
+      // (Reset Data Demo dari perangkat lain atau `bin/seed.dart`). Id siswa
+      // dan bab di HP tidak berlaku lagi.
+      await kosongkanDataHp(ref);
+    }
+    await penyimpanan.simpanIdAkun(kunciAkun, idPengguna);
     final sesi = Sesi(
+      idPengguna: idPengguna,
       peran: peran,
       namaLengkap: hasil.namaLengkap,
       username: username.trim(),
@@ -101,7 +130,7 @@ class SesiNotifier extends Notifier<Sesi?> {
       await ref.read(manajerTokenProvider).updateSignedInUser(hasil.token);
       return;
     }
-    final sekarang = DateTime.now().toUtc();
+    final sekarang = ref.read(jamProvider)();
     final riwayat = penyimpanan.gagalSandi;
     if (_pembatasSandiKeluar.periksa(riwayat, sekarang) is Gagal) {
       throw const GagalMasuk(
@@ -121,6 +150,13 @@ class SesiNotifier extends Notifier<Sesi?> {
   Future<void> keluar() async {
     // Mencabut token di server bila terjangkau; token lokal tetap dihapus.
     await ref.read(manajerTokenProvider).signOutDevice();
+    await lupakan();
+  }
+
+  /// Menghapus sesi dan token di HP tanpa menghubungi server, mis. sesudah
+  /// Reset Data Demo mematikan semua token.
+  Future<void> lupakan() async {
+    await ref.read(manajerTokenProvider).updateSignedInUser(null);
     final penyimpanan = ref.read(penyimpananProvider);
     await penyimpanan.simpanSandiPerangkat(null);
     await penyimpanan.simpanGagalSandi(const []);

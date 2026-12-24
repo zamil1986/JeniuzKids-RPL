@@ -15,6 +15,8 @@ import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
     show AuthSuccess;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'bantuan_offline.dart';
+
 const _alamatBawaan = 'http://10.0.2.2:8080/';
 
 /// Server palsu: mencatat setiap permintaan dan menjawab `akun.login`.
@@ -70,6 +72,8 @@ Future<void> _bukaAplikasi(
   // dibuat baru di atas penyimpanan HP yang sama.
   await tester.pumpWidget(const SizedBox());
   final prefs = await SharedPreferences.getInstance();
+  final db = basisDataUji();
+  addTearDown(db.close);
   await tester.pumpWidget(
     ProviderScope(
       key: UniqueKey(),
@@ -77,6 +81,7 @@ Future<void> _bukaAplikasi(
         penyimpananProvider.overrideWithValue(PenyimpananLokal(prefs)),
         alamatBawaanProvider.overrideWithValue(_alamatBawaan),
         httpKlienProvider.overrideWithValue(server.klien),
+        basisDataProvider.overrideWithValue(db),
         // Iterasi kecil agar uji cepat; aplikasi memakai iterasiSandiLokal.
         penyandiLokalProvider.overrideWithValue(
           const PenyandiLokal(iterasi: 1000, diIsolate: false),
@@ -180,6 +185,17 @@ void main() {
       await _bukaAplikasi(tester, server: server);
       expect(find.text('Dasbor Pendamping'), findsOneWidget);
       expect(find.text('Masuk'), findsNothing);
+    });
+
+    testWidgets('sesi lama tanpa id akun diminta masuk sekali lagi',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'sesi': '{"peran":"ORANG_TUA","namaLengkap":"Ibu Wati",'
+            '"username":"wati","idRombelPerangkat":null}',
+      });
+      await _bukaAplikasi(tester, server: _ServerPalsu());
+
+      expect(find.widgetWithText(FilledButton, 'Masuk'), findsOneWidget);
     });
 
     testWidgets('Relawan TBM masuk ke Dasbor Pendamping', (tester) async {

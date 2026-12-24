@@ -1,0 +1,16 @@
+# Satu soal latihan di Paket Offline. Kunci jawaban ikut karena HP menilai
+# latihan tanpa internet.
+class: SoalPaket
+fields:
+  id: UuidValue
+  jenisKompetensiSoal: String
+  pertanyaanTeks: String
+  teksAudioPrompt: String?
+  ### Nama berkas di folder paket; kosong bila soal tidak punya audio.
+  berkasAudio: String?
+  ### Nama berkas di folder paket; kosong bila soal tidak punya ilustrasi.
+  berkasIlustrasi: String?
+  opsiA: String
+  opsiB: String
+  opsiC: String
+  kunciJawaban: String

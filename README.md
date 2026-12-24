@@ -71,11 +71,11 @@ cd apps/web
 flutter run -d chrome
 ```
 
-Flutter membuka Chrome dengan JeniuzKids Sekolah. Aplikasi mencari server di `http://localhost:8080/`, yaitu server dari `docker compose`. Bila server ada di laptop lain, sebutkan alamatnya saat menjalankan atau membangun:
+Flutter membuka Chrome dengan JeniuzKids Sekolah. Aplikasi mencari server di host yang sama dengan halaman, port 8080. Dibuka dari `http://localhost:...`, servernya `http://localhost:8080/`, yaitu server dari `docker compose`. Bila server ada di tempat lain atau port-nya bukan 8080, sebutkan alamatnya saat menjalankan atau membangun:
 
 ```sh
 flutter run -d chrome --dart-define=ALAMAT_SERVER=http://192.168.43.10:8080/
-flutter build web --dart-define=ALAMAT_SERVER=http://192.168.43.10:8080/   # hasilnya di build/web
+flutter build web --no-web-resources-cdn --dart-define=ALAMAT_SERVER=http://192.168.43.10:8080/   # hasilnya di build/web
 ```
 
 Tidak punya Chrome? Pakai `flutter run -d web-server --web-port 5050`, lalu buka `http://localhost:5050` di peramban apa saja.
@@ -107,31 +107,79 @@ Ganti `192.168.43.10` dengan IP laptop. Di macOS: `ipconfig getifaddr en0`. Di L
 
 Login dengan akun Wali, Relawan TBM, atau Perangkat Kelas. Akun Guru Kelas dan Kepala Sekolah ditolak dengan pesan untuk memakai JeniuzKids Sekolah. Setelah pernah login, aplikasi tetap terbuka walau tanpa sambungan. Perangkat Kelas hanya bisa keluar dengan mengetik ulang sandinya, dan itu butuh sambungan ke server.
 
-### Tanpa internet: hotspot HP
-
-Demo dijalankan di jaringan lokal tanpa internet ([ADR-0012](docs/adr/0012-demo-uas-jaringan-lokal-tanpa-internet.md)):
-
-1. Satu HP anggota menyalakan hotspot, dengan data seluler **dimatikan**.
-2. Laptop dan semua HP demo tersambung ke hotspot itu.
-3. Di laptop, nyalakan server (`docker compose up -d --wait`). Port server terbuka untuk seluruh jaringan, jadi HP lain bisa menjangkaunya.
-4. Baca IP laptop (lihat perintah di atas). IP ini bisa berubah setiap kali tersambung ke hotspot.
-5. Di setiap HP, buka JeniuzKids, ketuk "Ganti alamat server", lalu isi `http://<IP laptop>:8080`.
-6. JeniuzKids Sekolah dibuka dari peramban laptop. Bila ingin membukanya dari perangkat lain, bangun web dengan `ALAMAT_SERVER` berisi IP laptop.
-
-Bila HP tidak bisa tersambung, buka `http://<IP laptop>:8080/readyz` di peramban HP. Halaman putih kosong berarti server terjangkau. Bila peramban berkata situs tidak dapat dijangkau, periksa apakah HP dan laptop ada di hotspot yang sama dan firewall laptop mengizinkan port 8080.
-
-Sambungan ini memakai HTTP biasa tanpa enkripsi, termasuk saat mengirim sandi. Ini sengaja, hanya untuk demo di jaringan tertutup. Sebelum dipakai di luar demo, server wajib dipasang di balik HTTPS.
-
 ### Membangun APK
 
 ```sh
 cd apps/mobile
-flutter build apk --debug --dart-define=ALAMAT_SERVER=http://192.168.43.10:8080
+flutter build apk --release --dart-define=DEMO_MODE=true
 ```
 
-APK-nya ada di `build/app/outputs/flutter-apk/app-debug.apk`. Pasang ke HP dengan `adb install build/app/outputs/flutter-apk/app-debug.apk`, atau salin berkasnya ke HP lalu buka. `--dart-define` hanya menentukan alamat bawaan; alamatnya tetap bisa diganti lewat "Ganti alamat server".
+`--dart-define=DEMO_MODE=true` menampilkan kontrol [Mode Demo](#mode-demo); tanpa itu kontrolnya tidak ada sama sekali. APK dari GitHub Actions sudah dibangun dengan flag ini.
+
+APK-nya ada di `build/app/outputs/flutter-apk/app-release.apk`. Pasang ke HP dengan `adb install build/app/outputs/flutter-apk/app-release.apk`, atau salin berkasnya ke HP lalu buka (izinkan "pasang dari sumber tidak dikenal"). APK rilis ditandatangani dengan kunci debug: cukup untuk dipasang langsung, tidak untuk Play Store. Tanpa Java dan Android SDK, unduh APK yang sama dari artefak `jeniuzkids-apk` di job `apk` GitHub Actions.
+
+Tanpa `--dart-define`, alamat bawaan APK adalah `http://10.0.2.2:8080/` (emulator). Di HP sungguhan, alamatnya diisi lewat "Ganti alamat server", jadi satu APK bisa dipakai di jaringan mana pun. `--dart-define=ALAMAT_SERVER=http://<IP laptop>:8080` hanya mengganti alamat bawaan.
 
 Membangun APK butuh **Java (JDK 17 atau lebih baru)** dan **Android SDK** (paling mudah lewat Android Studio). Cek dengan `flutter doctor`: baris "Android toolchain" harus bercentang hijau.
+
+## Menjalankan demo UAS tanpa internet
+
+Demo UAS berjalan di jaringan lokal tanpa internet ([ADR-0012](docs/adr/0012-demo-uas-jaringan-lokal-tanpa-internet.md)). Satu HP anggota menjadi hotspot, laptop menjalankan server dan JeniuzKids Sekolah lewat `docker compose`, dan semua HP demo menjangkau laptop lewat HTTP biasa.
+
+**Siapkan selagi masih ada internet** (sekali saja, sebelum gladi):
+
+```sh
+# Di laptop demo, dari folder root repo.
+dart pub get
+cp .env.example .env                          # bila belum ada, lalu ubah DEMO_MODE=false menjadi DEMO_MODE=true
+(cd apps/web && flutter build web --release --no-web-resources-cdn --dart-define=DEMO_MODE=true)
+docker compose --profile web pull --ignore-buildable   # image PostgreSQL dan nginx
+docker compose --profile web build                     # image server
+```
+
+`--no-web-resources-cdn` wajib: tanpa itu JeniuzKids Sekolah mengambil mesin gambarnya dari internet dan halaman kosong saat offline. Jangan isi `ALAMAT_SERVER` saat membangun web; halaman akan mencari server di IP yang dipakai untuk membukanya, sehingga tetap jalan walau IP laptop berganti.
+
+Pasang APK (lihat [Membangun APK](#membangun-apk)) di setiap HP demo. Saat demo, `docker compose` dijalankan tanpa `--build`, karena membangun image server butuh internet.
+
+**Saat demo:**
+
+1. Di HP hotspot, **matikan data seluler**, lalu nyalakan hotspot.
+2. Sambungkan laptop dan semua HP demo ke hotspot itu. HP hotspot sendiri juga bisa dipakai untuk demo.
+3. Di laptop, dari folder root repo, nyalakan semuanya:
+
+   ```sh
+   docker compose --profile web up -d --wait
+   ```
+
+   Perintah ini menyalakan PostgreSQL, server (port 8080), dan JeniuzKids Sekolah (port 8000). Semua port terbuka untuk seluruh jaringan. Bila berkata `apps/web/build/web` tidak ada, ulangi langkah `flutter build web` di atas.
+4. Bila data demo perlu dikembalikan ke awal, ketuk **Reset Data Demo** di panel Mode Demo (JeniuzKids atau JeniuzKids Sekolah). Cara lain dari laptop (keduanya **mengosongkan seluruh data**):
+
+   ```sh
+   . ./jeniuzkids_server/env-lokal.sh
+   (cd jeniuzkids_server && dart run bin/seed.dart)
+   ```
+
+5. Baca IP laptop di jaringan hotspot. macOS: `ipconfig getifaddr en0`. Linux: `hostname -I`. Windows: `ipconfig` (lihat "IPv4 Address" di adaptor Wi-Fi). IP ini bisa berubah setiap kali tersambung, jadi baca ulang setiap demo.
+6. Di setiap HP, buka JeniuzKids, ketuk **"Ganti alamat server"** di layar login, isi `<IP laptop>:8080` (mis. `192.168.43.10:8080`), lalu Simpan.
+7. Login dengan akun demo (lihat [Akun demo](#akun-demo)): Wali, Relawan TBM, atau Perangkat Kelas di JeniuzKids.
+8. Buka JeniuzKids Sekolah di peramban laptop (`http://localhost:8000`) atau di peramban HP (`http://<IP laptop>:8000`), lalu login sebagai Guru Kelas atau Kepala Sekolah.
+
+**Uji asap** sebelum dosen mencoba: login wali di HP, kerjakan satu latihan, tunggu banner sinkron selesai, lalu buka Dasbor Guru di peramban HP dan pastikan hasilnya muncul.
+
+Bila HP tidak bisa tersambung, buka `http://<IP laptop>:8080/readyz` di peramban HP. Halaman putih kosong berarti server terjangkau. Bila peramban berkata situs tidak dapat dijangkau, periksa apakah HP dan laptop ada di hotspot yang sama dan firewall laptop mengizinkan port 8080 dan 8000 (macOS: Pengaturan Sistem > Jaringan > Firewall; izinkan Docker). Bila JeniuzKids Sekolah terbuka tetapi login berkata periksa jaringan, port 8080 yang terhalang.
+
+Untuk mematikan: `docker compose --profile web down`.
+
+Sambungan ini memakai HTTP biasa tanpa enkripsi, termasuk saat mengirim sandi. Ini sengaja, hanya untuk demo di jaringan tertutup. Sebelum dipakai di luar demo, izin cleartext di APK wajib dihapus dan server dipasang di balik HTTPS.
+
+## Mode Demo
+
+Bila server dinyalakan dengan `DEMO_MODE=true` di `.env` dan aplikasinya dibangun dengan `--dart-define=DEMO_MODE=true`, setiap aplikasi menampilkan panel **Mode Demo** untuk penguji:
+
+- **JeniuzKids** (layar login dan Dasbor Pendamping; di Perangkat Kelas lewat tombol "Mode Demo" di bilah atas): tombol "Masuk sebagai Wali / Relawan TBM / Perangkat Kelas", toggle **Offline (simulasi mode pesawat)** yang memutus semua panggilan ke server, dan **Reset Data Demo**.
+- **JeniuzKids Sekolah** (layar login dan kedua dasbor): tombol "Masuk sebagai Guru Kelas / Kepala Sekolah" dan **Reset Data Demo**.
+
+Tombol "Masuk sebagai" selalu login sungguhan ke akun demo, jadi aturan peran di server tetap diuji. Reset memulihkan data contoh SD Negeri Jlarem 1 di server, dan semua id serta token lama ikut berganti: HP yang menekan Reset dikosongkan (termasuk latihan yang belum terkirim) dan kembali ke login, sedangkan HP dan laptop lain perlu keluar lalu masuk lagi. Saat masuk lagi, HP lain mengenali bahwa data server sudah dipulihkan dan mengosongkan data lamanya (profil, latihan yang belum terkirim, dan paket), lalu paket perlu diunduh ulang. Ini juga berlaku sesudah `bin/seed.dart`. Tanpa `DEMO_MODE=true` di server, Reset ditolak walau tombolnya tampil.
 
 ## Akun demo
 

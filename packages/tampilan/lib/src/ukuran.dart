@@ -12,6 +12,11 @@ abstract final class Ruang {
   static const double r8 = 32;
 }
 
+/// Tebal garis pemisah dan garis tepi tipis.
+abstract final class TebalGaris {
+  static const double tipis = 1;
+}
+
 /// Radius sudut.
 abstract final class RadiusJeniuzKids {
   static const kecil = Radius.circular(8);
@@ -27,6 +32,19 @@ abstract final class TargetSentuh {
 
   /// Layar pendamping, guru, dan kepala sekolah: ≥ 48 dp.
   static const double pendamping = 48;
+}
+
+/// Ukuran `Numpad` (dp). Tiga tombol dan selanya muat di HP selebar 320 dp.
+abstract final class UkuranNumpad {
+  static const double lebarTombol = 88;
+  static const double tinggiTombol = TargetSentuh.anak;
+
+  /// Kotak isian di atas tombol, satu per angka.
+  static const double lebarKotak = 48;
+  static const double tinggiKotak = 56;
+
+  /// Titik pengganti angka saat isian disembunyikan (PIN Profil).
+  static const double titik = 16;
 }
 
 /// Lebar maksimum isi layar pendamping di layar lebar (dp). Di HP isi

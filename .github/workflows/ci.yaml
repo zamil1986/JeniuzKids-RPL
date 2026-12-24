@@ -72,9 +72,11 @@ jobs:
         if: failure()
         run: docker compose logs postgres
 
-  # APK debug JeniuzKids (kriteria tiket 29). Job terpisah, bukan status
-  # wajib proteksi branch. Runner ubuntu-latest sudah memuat Android SDK;
-  # Gradle butuh JDK 17 (lihat apps/mobile/android/app/build.gradle.kts).
+  # APK rilis JeniuzKids untuk demo UAS (tiket 29, 46). Job terpisah, bukan
+  # status wajib proteksi branch. Rilis ditandatangani kunci debug (cukup untuk
+  # dipasang langsung, bukan untuk Play Store). Runner ubuntu-latest sudah
+  # memuat Android SDK; Gradle butuh JDK 17 (lihat
+  # apps/mobile/android/app/build.gradle.kts).
   apk:
     name: apk
     runs-on: ubuntu-latest
@@ -97,14 +99,17 @@ jobs:
       - name: dart pub get
         run: dart pub get
 
-      - name: Bangun APK debug
+      # APK ini dipakai untuk demo UAS (laptop demo tidak punya Android SDK),
+      # jadi kontrol Mode Demo ikut dibangun. Kontrol itu tetap tidak bisa
+      # me-reset server kecuali server juga dinyalakan dengan DEMO_MODE=true.
+      - name: Bangun APK rilis
         working-directory: apps/mobile
-        run: flutter build apk --debug
+        run: flutter build apk --release --dart-define=DEMO_MODE=true
 
       - name: Unggah APK
         uses: actions/upload-artifact@v7
         with:
-          name: jeniuzkids-debug-apk
-          path: apps/mobile/build/app/outputs/flutter-apk/app-debug.apk
+          name: jeniuzkids-apk
+          path: apps/mobile/build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 14

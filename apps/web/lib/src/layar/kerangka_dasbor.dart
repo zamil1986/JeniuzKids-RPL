@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jeniuzkids_tampilan/jeniuzkids_tampilan.dart';
 
 import '../akun/sesi.dart';
+import '../demo/mode_demo.dart';
+import 'panel_mode_demo.dart';
 
 /// Kerangka bersama Layar 3 dan Layar 5: bilah atas berisi judul layar,
 /// nama akun, dan tombol Keluar; isi dibatasi [LebarIsi.dasbor] dan memakai
@@ -59,7 +61,19 @@ class KerangkaDasbor extends ConsumerWidget {
           alignment: Alignment.topCenter,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: LebarIsi.dasbor),
-            child: Padding(padding: const EdgeInsets.all(Ruang.r4), child: isi),
+            child: Padding(
+              padding: const EdgeInsets.all(Ruang.r4),
+              child: ref.watch(modeDemoProvider)
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: Ruang.r4,
+                      children: [
+                        const PanelModeDemo(),
+                        Expanded(child: isi),
+                      ],
+                    )
+                  : isi,
+            ),
           ),
         ),
       ),

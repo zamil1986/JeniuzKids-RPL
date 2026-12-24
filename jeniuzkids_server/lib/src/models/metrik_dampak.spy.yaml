@@ -1,0 +1,14 @@
+# Panel Metrik Dampak (PRD §2) dalam lingkup MVP: hanya MD-02 dan MD-04, dari
+# data yang benar-benar ada di server (keputusan K8), tanpa angka ukur palsu.
+class: MetrikDampak
+fields:
+  ### MD-02: baris `riwayat_latihan`, yaitu percobaan yang diterima server
+  ### (ack), termasuk milik siswa yang sudah dianonimkan.
+  jumlahPercobaanDiterima: int
+  ### MD-02: HP berbeda yang pernah mengirim percobaan.
+  jumlahPerangkat: int
+  ### MD-02: `waktu_sinkron_server` terbaru; null bila belum ada sinkron.
+  sinkronTerakhir: DateTime?
+  ### MD-04: siswa aktif yang saat ini Siap Asesmen Ulang; statusnya dihitung
+  ### dalam transaksi sinkron yang sama.
+  jumlahSiapAsesmenUlang: int

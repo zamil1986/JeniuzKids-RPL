@@ -1,0 +1,27 @@
+# Satu siswa di Dasbor Guru (rombelPdp.daftarSiswa), apa pun status
+# keanggotaannya. Tidak memuat PIN, hash, maupun salt.
+class: SiswaRombel
+fields:
+  id: UuidValue
+  idRombel: UuidValue
+  nisnLokal: String
+  namaLengkap: String
+  namaPanggilan: String
+  ### `Level.kode`; null selama BELUM_ASESMEN_AWAL.
+  idLevelAktif: String?
+  ### `StatusBelajar.kode`
+  statusBelajar: String
+  persentaseProgres: double
+  perluPendampinganKhusus: bool
+  ### `StatusKeanggotaan.kode`
+  statusKeanggotaan: String
+  sudahDianonimkan: bool
+  ### Null bila siswa belum punya akun wali.
+  namaWali: String?
+  ### Null bila siswa belum pernah punya sesi asesmen ulang.
+  sesiAsesmenTerakhir: SesiAsesmenRingkas?
+  ### Nomor urut bab level aktif yang sedang Remedial Bab, urut naik.
+  nomorBabRemedial: List<int>
+  ### Satu baris per perangkat yang pernah menyinkronkan latihan siswa ini,
+  ### terbaru dulu. Kosong bila belum pernah sinkron.
+  sinkronPerangkat: List<SinkronPerangkat>

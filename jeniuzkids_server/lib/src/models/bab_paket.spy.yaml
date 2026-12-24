@@ -1,0 +1,11 @@
+# Satu bab di Paket Offline.
+class: BabPaket
+fields:
+  id: UuidValue
+  kategoriKompetensi: String
+  nomorUrutBab: int
+  judulBab: String
+  teksBacaan: String?
+  ambangLulusBab: double
+  ### Soal `LATIHAN_BAB` saja; soal asesmen ulang tidak pernah dikirim ke HP.
+  soal: List<SoalPaket>

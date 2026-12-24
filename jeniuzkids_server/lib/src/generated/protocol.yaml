@@ -3,7 +3,40 @@ akun:
 refreshJwtTokens:
   - refreshAccessToken:
 asesmen:
+  - soalDiagnostik:
+  - audioDiagnostik:
+  - sahkanAsesmenAwal:
   - buatToken:
   - masukSesi:
+  - audioSoal:
   - kirimJawaban:
   - tinjauanSesi:
+  - sahkanAsesmenUlang:
+demo:
+  - resetDataDemo:
+materiPaket:
+  - profilAnakPerangkat:
+  - paketOffline:
+  - audioSoal:
+  - ilustrasiSoal:
+  - daftarBab:
+  - detailBab:
+  - simpanBab:
+  - simpanSoal:
+  - unggahBerkasSoal:
+  - berkasSoal:
+pelaporan:
+  - raporSiswa:
+  - dasborSekolah:
+rombelPdp:
+  - daftarRombel:
+  - buatRombel:
+  - buatPerangkatKelas:
+  - daftarSiswa:
+  - daftarkanSiswa:
+  - ubahStatusKeanggotaan:
+  - simpanPersetujuanWali:
+  - siswaBinaanTbm:
+  - anonimkanSiswa:
+sinkronisasi:
+  - kirimLatihanBatch:

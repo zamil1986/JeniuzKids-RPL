@@ -1,0 +1,8 @@
+# Sesi asesmen ulang terakhir seorang siswa, agar Layar 4 bisa menemukannya
+# lagi setelah halaman dimuat ulang. Token sengaja tidak ikut.
+class: SesiAsesmenRingkas
+fields:
+  idSesi: UuidValue
+  ### `StatusSesi.kode` menurut jam server saat daftar diminta.
+  statusSesi: String
+  kedaluwarsaPada: DateTime

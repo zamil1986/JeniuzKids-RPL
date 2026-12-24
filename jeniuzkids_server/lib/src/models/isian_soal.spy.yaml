@@ -1,0 +1,20 @@
+### Isian formulir satu soal bab (`materiPaket.simpanBab`, `simpanSoal`).
+### Memuat kunci jawaban, jadi hanya untuk Guru Kelas.
+class: IsianSoal
+fields:
+  ### `null` = soal baru.
+  id: UuidValue?
+  ### `PeruntukanSoal.kode`: `LATIHAN_BAB` atau `ASESMEN_ULANG`.
+  peruntukanSoal: String
+  ### `JenisKompetensiSoal.kode`.
+  jenisKompetensiSoal: String
+  pertanyaanTeks: String
+  teksAudioPrompt: String?
+  ### Kunci storage dari `materiPaket.unggahBerkasSoal`.
+  kunciAudio: String?
+  kunciIlustrasi: String?
+  opsiA: String
+  opsiB: String
+  opsiC: String
+  ### `A`, `B`, atau `C`.
+  kunciJawaban: String

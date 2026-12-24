@@ -6,22 +6,26 @@
 library;
 
 import 'dart:math';
+import 'dart:typed_data';
 
 import 'package:jeniuzkids_domain/jeniuzkids_domain.dart';
 import 'package:serverpod/serverpod.dart';
 
+import '../akun/kepemilikan.dart';
 import '../akun/peran.dart';
 import '../galat.dart';
 import '../generated/protocol.dart';
+import '../seed/seed_jlarem.dart' show storageAudio;
 
 const _peranGuru = {Peran.guruKelas};
 const _peranPerangkat = {Peran.perangkatKelas};
+const _soalAsesmen = 'ASESMEN_ULANG';
 
 final _acak = Random.secure();
 
 /// `asesmen.buatToken`: guru wali rombel membuat token 4 digit untuk siswa
-/// `SIAP_ASESMEN_ULANG` (selain itu 422). Token unik di antara token aktif
-/// rombel itu, berlaku 60 menit, dan dipakai sekali. Token `MENUNGGU` lama
+/// `SIAP_ASESMEN_ULANG` yang `AKTIF` (selain itu 422). Token unik di antara
+/// token aktif rombel itu, berlaku 60 menit, dan dipakai sekali. Token `MENUNGGU` lama
 /// milik siswa yang sama ditandai `KEDALUWARSA`, sehingga satu siswa paling
 /// banyak punya satu token yang belum dipakai.
 Future<TokenSesiAsesmen> buatToken(
@@ -32,7 +36,10 @@ Future<TokenSesiAsesmen> buatToken(
   final guru = await identitasPengguna(session, _peranGuru);
   final siswa = await Siswa.db.findById(session, idSiswa);
   if (siswa == null) throw galatDari(KodeGalat.tidakBerhak);
-  await _pastikanGuruRombel(session, guru, siswa.idRombel);
+  await pastikanGuruRombel(session, guru, siswa.idRombel);
+  isiAtauLempar(
+    periksaSiswaAktif(StatusKeanggotaan.dariKode(siswa.statusKeanggotaan)),
+  );
   final kedaluwarsaPada = isiAtauLempar(
     periksaBuatTokenSesi(
       StatusBelajar.dariKode(siswa.statusBelajar),
@@ -188,7 +195,7 @@ Future<SesiAsesmenMasuk> masukSesi(
       sesi.idSiswa,
       transaction: t,
     ))!;
-    final soal = await _soalAsesmenUlang(session, t, sesi.idLevelDiuji);
+    final soal = await soalAsesmenUlang(session, t, sesi.idLevelDiuji);
     return SesiAsesmenMasuk(
       idSesi: sesi.id!,
       namaPanggilan: siswa.namaPanggilan,
@@ -220,12 +227,45 @@ Future<SesiAsesmenMasuk> masukSesi(
   };
 }
 
+/// `asesmen.audioSoal`: berkas audio soal [idSoal] untuk Perangkat Kelas yang
+/// membuka sesi [idSesi]. Sesi harus `DIKERJAKAN` (422). Soal di luar sesi itu
+/// dan soal tanpa audio → 403.
+Future<ByteData> audioSoal(
+  Session session, {
+  required UuidValue idSesi,
+  required UuidValue idSoal,
+}) async {
+  final perangkat = await identitasPengguna(session, _peranPerangkat);
+  final sesi = await SesiAsesmenUlang.db.findById(session, idSesi);
+  if (sesi == null || !_milikPerangkat(sesi, perangkat)) {
+    throw galatDari(KodeGalat.tidakBerhak);
+  }
+  if (StatusSesi.dariKode(sesi.statusSesi) != StatusSesi.dikerjakan) {
+    throw galatDari(KodeGalat.prerequisiteNotMet);
+  }
+  final soal = await Soal.db.findById(session, idSoal);
+  final idBab = soal?.idBab;
+  final kunci = soal?.urlAudioPrompt;
+  if (soal == null ||
+      idBab == null ||
+      kunci == null ||
+      soal.peruntukanSoal != _soalAsesmen ||
+      (await MateriBab.db.findById(session, idBab))?.idLevel !=
+          sesi.idLevelDiuji) {
+    throw galatDari(KodeGalat.tidakBerhak);
+  }
+  return session.storage.retrieveFile(storageId: storageAudio, path: kunci);
+}
+
 /// `asesmen.kirimJawaban`: hanya Perangkat Kelas yang membuka sesi itu yang
 /// boleh mengirim (selain itu 403). Sesi harus `DIKERJAKAN` (422); jawaban
 /// yang dikirim sesudah `kedaluwarsa_pada` token tetap diterima, karena batas
 /// token hanya membatasi `masukSesi`. Setiap jawaban harus untuk soal sesi itu, paling banyak
 /// satu per soal, dan berisi A, B, atau C (422). Soal tanpa jawaban dinilai
 /// salah. Status sesi menjadi `DIKIRIM`.
+///
+/// Kiriman ulang dengan jawaban yang sama diterima tanpa mengubah apa pun:
+/// bila balasan pertama hilang di jaringan, perangkat boleh mengirim lagi.
 Future<void> kirimJawaban(
   Session session, {
   required UuidValue idSesi,
@@ -240,13 +280,13 @@ Future<void> kirimJawaban(
       transaction: t,
       lockMode: LockMode.forUpdate,
     );
-    if (sesi == null ||
-        sesi.idRombel != perangkat.idRombelPerangkat ||
-        (sesi.idPerangkatPengguna != null &&
-            sesi.idPerangkatPengguna != perangkat.idPengguna)) {
+    if (sesi == null || !_milikPerangkat(sesi, perangkat)) {
       return KodeGalat.tidakBerhak;
     }
     final tersimpan = StatusSesi.dariKode(sesi.statusSesi);
+    if (tersimpan.adaJawaban && _jawabanSama(sesi.jawaban, jawaban)) {
+      return null;
+    }
     final statusBaru = kirimJawabanSesi(
       statusSesiPada(
         tersimpan,
@@ -260,7 +300,7 @@ Future<void> kirimJawaban(
         return kode;
       case Berhasil(isi: final status):
         final idSoalSesi = {
-          for (final (_, s) in await _soalAsesmenUlang(
+          for (final (_, s) in await soalAsesmenUlang(
             session,
             t,
             sesi.idLevelDiuji,
@@ -304,7 +344,7 @@ Future<TinjauanSesiAsesmen> tinjauanSesi(
   final guru = await identitasPengguna(session, _peranGuru);
   final sesi = await SesiAsesmenUlang.db.findById(session, idSesi);
   if (sesi == null) throw galatDari(KodeGalat.tidakBerhak);
-  await _pastikanGuruRombel(session, guru, sesi.idRombel);
+  await pastikanGuruRombel(session, guru, sesi.idRombel);
 
   return session.db.transaction((t) async {
     final status = await _simpanBilaKedaluwarsa(session, t, sesi, sekarang);
@@ -316,27 +356,15 @@ Future<TinjauanSesiAsesmen> tinjauanSesi(
     final jawaban = sesi.jawaban;
     final skorPerBab = <SkorBabSesi>[];
     if (jawaban != null && status.adaJawaban) {
-      final soal = await _soalAsesmenUlang(session, t, sesi.idLevelDiuji);
-      final jawabanPerSoal = {
-        for (final j in jawaban) j.idSoal.uuid: j.jawaban,
-      };
-      final babUrut = <UuidValue, MateriBab>{};
-      final kunciPerBab = <UuidValue, Map<String, String>>{};
-      for (final (bab, s) in soal) {
-        babUrut[bab.id!] = bab;
-        (kunciPerBab[bab.id!] ??= {})[s.id!.uuid] = s.kunciJawaban;
-      }
-      for (final bab in babUrut.values) {
+      final soal = await soalAsesmenUlang(session, t, sesi.idLevelDiuji);
+      for (final (bab, skor) in skorSesiPerBab(soal, jawaban)) {
         skorPerBab.add(
           SkorBabSesi(
             idBab: bab.id!,
             nomorUrutBab: bab.nomorUrutBab,
             kategoriKompetensi: bab.kategoriKompetensi,
             judulBab: bab.judulBab,
-            skor: skorAsesmenBab(
-              jawaban: jawabanPerSoal,
-              kunci: kunciPerBab[bab.id!]!,
-            ),
+            skor: skor,
           ),
         );
       }
@@ -354,22 +382,22 @@ Future<TinjauanSesiAsesmen> tinjauanSesi(
   });
 }
 
+/// Sesi di rombel perangkat ini yang tidak dibuka oleh perangkat lain.
+bool _milikPerangkat(SesiAsesmenUlang sesi, IdentitasPengguna perangkat) =>
+    sesi.idRombel == perangkat.idRombelPerangkat &&
+    (sesi.idPerangkatPengguna == null ||
+        sesi.idPerangkatPengguna == perangkat.idPengguna);
+
+bool _jawabanSama(List<JawabanSesi>? tersimpan, List<JawabanSesi> dikirim) {
+  if (tersimpan == null || tersimpan.length != dikirim.length) return false;
+  final perSoal = {for (final j in tersimpan) j.idSoal: j.jawaban};
+  return dikirim.every((j) => perSoal[j.idSoal] == j.jawaban);
+}
+
 Expression<dynamic> _aktif(SesiAsesmenUlangTable s) => s.statusSesi.inSet({
   for (final st in StatusSesi.values)
     if (st.aktif) st.kode,
 });
-
-/// Guru hanya mengurus sesi siswa di rombel yang ia pegang (403).
-Future<void> _pastikanGuruRombel(
-  Session session,
-  IdentitasPengguna guru,
-  UuidValue idRombel,
-) async {
-  final rombel = await Rombel.db.findById(session, idRombel);
-  if (rombel?.idGuruWali != guru.idPengguna) {
-    throw galatDari(KodeGalat.tidakBerhak);
-  }
-}
 
 Future<void> _kunciAdvisory(Session session, Transaction t, String kunci) =>
     session.db.unsafeExecute(
@@ -420,9 +448,31 @@ Future<StatusSesi> _simpanBilaKedaluwarsa(
   return status;
 }
 
+/// Skor setiap bab yang punya soal di [soal] (hasil [soalAsesmenUlang]),
+/// berurutan seperti [soal]. Soal tanpa jawaban dinilai salah.
+List<(MateriBab, double)> skorSesiPerBab(
+  List<(MateriBab, Soal)> soal,
+  List<JawabanSesi> jawaban,
+) {
+  final jawabanPerSoal = {for (final j in jawaban) j.idSoal.uuid: j.jawaban};
+  final babUrut = <UuidValue, MateriBab>{};
+  final kunciPerBab = <UuidValue, Map<String, String>>{};
+  for (final (bab, s) in soal) {
+    babUrut[bab.id!] = bab;
+    (kunciPerBab[bab.id!] ??= {})[s.id!.uuid] = s.kunciJawaban;
+  }
+  return [
+    for (final bab in babUrut.values)
+      (
+        bab,
+        skorAsesmenBab(jawaban: jawabanPerSoal, kunci: kunciPerBab[bab.id!]!),
+      ),
+  ];
+}
+
 /// Soal asesmen ulang semua bab di [idLevel], berurutan menurut kompetensi,
 /// nomor urut bab, lalu id soal.
-Future<List<(MateriBab, Soal)>> _soalAsesmenUlang(
+Future<List<(MateriBab, Soal)>> soalAsesmenUlang(
   Session session,
   Transaction t,
   String idLevel,
@@ -441,7 +491,7 @@ Future<List<(MateriBab, Soal)>> _soalAsesmenUlang(
     session,
     where: (s) =>
         s.idBab.inSet(babById.keys.toSet()) &
-        s.peruntukanSoal.equals('ASESMEN_ULANG'),
+        s.peruntukanSoal.equals(_soalAsesmen),
     orderBy: (s) => s.id,
     transaction: t,
   );

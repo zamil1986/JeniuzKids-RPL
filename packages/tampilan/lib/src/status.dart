@@ -71,9 +71,65 @@ abstract final class StatusJeniuzKids {
     warnaTeks: WarnaJeniuzKids.pendampingan,
   );
 
+  /// Siswa berstatus `SIAP_ASESMEN_ULANG`.
+  static const siapAsesmenUlang = GayaStatus(
+    label: 'Siap Asesmen Ulang',
+    ikon: IkonJeniuzKids.siapAsesmenUlang,
+    warna: WarnaJeniuzKids.babSiap,
+    warnaLatar: WarnaJeniuzKids.babSiapLembut,
+    warnaTeks: WarnaJeniuzKids.babSiap,
+  );
+
+  /// Siswa berstatus `BELUM_ASESMEN_AWAL`; labelnya menurut Layar 3 (PRD §9).
+  static const ujiAsesmenAwal = GayaStatus(
+    label: 'Uji Asesmen Awal',
+    ikon: IkonJeniuzKids.ujiAsesmenAwal,
+    warna: WarnaJeniuzKids.tintaLembut,
+    warnaLatar: WarnaJeniuzKids.permukaanRedup,
+    warnaTeks: WarnaJeniuzKids.tintaLembut,
+  );
+
+  static const lulusFase = GayaStatus(
+    label: 'Lulus Fase',
+    ikon: IkonJeniuzKids.lulusFase,
+    warna: WarnaJeniuzKids.babTuntas,
+    warnaLatar: WarnaJeniuzKids.babTuntasLembut,
+    warnaTeks: WarnaJeniuzKids.babTuntas,
+  );
+
+  /// Percobaan di Antrean Tertunda: sudah tersimpan di HP, belum diterima
+  /// server. Keadaan normal, jadi warnanya sama dengan [offline].
+  static const tertunda = GayaStatus(
+    label: 'Tertunda',
+    ikon: IkonJeniuzKids.waktu,
+    warna: WarnaJeniuzKids.offline,
+    warnaLatar: WarnaJeniuzKids.offlineLembut,
+    warnaTeks: WarnaJeniuzKids.offline,
+  );
+
+  /// Percobaan yang sudah diterima server (ack sinkronisasi). Netral seperti
+  /// [tertunda]; keduanya dibedakan ikon dan label.
+  static const diterima = GayaStatus(
+    label: 'Diterima',
+    ikon: IkonJeniuzKids.centang,
+    warna: WarnaJeniuzKids.offline,
+    warnaLatar: WarnaJeniuzKids.offlineLembut,
+    warnaTeks: WarnaJeniuzKids.offline,
+  );
+
   static const offline = GayaStatus(
     label: 'Offline',
     ikon: IkonJeniuzKids.offline,
+    warna: WarnaJeniuzKids.offline,
+    warnaLatar: WarnaJeniuzKids.offlineLembut,
+    warnaTeks: WarnaJeniuzKids.offline,
+  );
+
+  /// HP tersambung ke jaringan (indikator Layar 1). Sama netralnya dengan
+  /// [offline]; keduanya dibedakan ikon dan label.
+  static const online = GayaStatus(
+    label: 'Online',
+    ikon: IkonJeniuzKids.online,
     warna: WarnaJeniuzKids.offline,
     warnaLatar: WarnaJeniuzKids.offlineLembut,
     warnaTeks: WarnaJeniuzKids.offline,
@@ -87,4 +143,21 @@ abstract final class StatusJeniuzKids {
     warnaLatar: WarnaJeniuzKids.galatLembut,
     warnaTeks: WarnaJeniuzKids.galat,
   );
+
+  /// Semua gaya status, untuk galeri dan uji.
+  static const semua = [
+    babTuntas,
+    babWajibUlang,
+    remedialBab,
+    babSiap,
+    perluPendampinganKhusus,
+    siapAsesmenUlang,
+    ujiAsesmenAwal,
+    lulusFase,
+    tertunda,
+    diterima,
+    offline,
+    online,
+    galat,
+  ];
 }

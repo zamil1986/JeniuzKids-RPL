@@ -1,0 +1,11 @@
+# Keadaan belajar satu siswa di server setelah sinkron (PRD §8.1).
+class: RingkasanSiswa
+fields:
+  idSiswa: UuidValue
+  ### `Level.kode`; null bila asesmen awal belum disahkan.
+  idLevelAktif: String?
+  persentaseProgres: double
+  ### `StatusBelajar.kode`.
+  statusBelajar: String
+  ### Semua bab yang pernah dilatih atau diases, dari semua level.
+  statusBab: List<StatusBabProfil>

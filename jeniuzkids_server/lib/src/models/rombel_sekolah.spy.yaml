@@ -1,0 +1,20 @@
+# Satu baris tabel agregat Dasbor Kepala Sekolah. Semua hitungan hanya untuk
+# siswa `AKTIF`.
+class: RombelSekolah
+fields:
+  idRombel: UuidValue
+  namaRombel: String
+  tingkatKelas: int
+  tahunAjaran: String
+  namaGuru: String
+  kuotaMaksimal: int
+  jumlahSiswaAktif: int
+  kuotaDipatuhi: bool
+  ### Siswa aktif yang persetujuan walinya `DISETUJUI`.
+  jumlahDisetujui: int
+  ### Persen dua desimal; 0 bila rombel tanpa siswa aktif.
+  persentasePersetujuan: double
+  belumAsesmenAwal: int
+  jumlahLevel1: int
+  jumlahLevel2: int
+  jumlahLevel3: int

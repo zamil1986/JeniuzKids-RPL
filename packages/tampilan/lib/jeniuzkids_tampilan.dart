@@ -5,6 +5,9 @@ library;
 
 export 'src/avatar.dart';
 export 'src/ikon.dart';
+export 'src/kartu_daftar.dart';
+export 'src/lencana.dart';
+export 'src/numpad.dart';
 export 'src/status.dart';
 export 'src/tema.dart';
 export 'src/teks.dart';

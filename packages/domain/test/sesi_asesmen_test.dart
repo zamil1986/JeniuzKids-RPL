@@ -132,6 +132,26 @@ void main() {
     });
   });
 
+  group('sahkanSesiAsesmen: hanya jawaban yang sudah dikirim', () {
+    test('DIKIRIM → DISAHKAN', () {
+      expect(
+        sahkanSesiAsesmen(StatusSesi.dikirim),
+        const Berhasil(StatusSesi.disahkan),
+      );
+    });
+
+    test('belum dikirim, sudah disahkan, atau kedaluwarsa → 422', () {
+      for (final st in [
+        StatusSesi.menunggu,
+        StatusSesi.dikerjakan,
+        StatusSesi.disahkan,
+        StatusSesi.kedaluwarsa,
+      ]) {
+        expect(sahkanSesiAsesmen(st), prasyarat, reason: st.kode);
+      }
+    });
+  });
+
   group('buatTokenSesi: hanya untuk siswa SIAP_ASESMEN_ULANG', () {
     test('SIAP_ASESMEN_ULANG → kedaluwarsa 60 menit dari sekarang', () {
       expect(

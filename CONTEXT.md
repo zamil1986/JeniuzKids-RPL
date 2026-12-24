@@ -60,6 +60,12 @@ _Hindari_: skor efektif, skor rata-rata
 **Bab Tuntas**:
 Bab yang skor bab-nya mencapai ambang lulus bab, atau yang skornya ≥80 di asesmen ulang, dan tidak sedang berstatus remedial.
 
+**Bab Disarankan**:
+Bab belum tuntas dengan nomor terendah di level aktif. Peta bab menyorotnya dengan tombol "Mulai", tetapi semua bab tetap boleh dikerjakan tanpa urutan.
+
+**Bintang**:
+Tanda hasil satu percobaan di layar anak: 3 bila percobaan tuntas, 2 bila skornya ≥50, selain itu 1. Bintang hanya tampilan dan tidak mengubah skor atau status bab.
+
 **Progres Level**:
 Persentase bab tuntas terhadap seluruh bab di level aktif siswa.
 _Hindari_: progres latihan, persentase progres (dalam percakapan)
@@ -149,7 +155,7 @@ Identitas login di server milik orang dewasa (guru kelas, wali, relawan TBM, kep
 _Hindari_: user, pengguna (dalam teks UI; `pengguna` hanya nama tabel)
 
 **Guru Kelas**:
-Guru yang mengampu satu rombel, mendaftarkan siswa, dan memegang satu-satunya wewenang pengesahan.
+Guru yang mengampu satu rombel atau lebih, mendaftarkan siswa, dan memegang satu-satunya wewenang pengesahan. Setiap rombel diampu tepat satu guru kelas.
 
 **Siswa**:
 Anak SD usia 6–12 tahun. Siswa tidak punya akun sendiri dan hanya muncul sebagai profil anak di bawah pendamping atau di perangkat kelas.
@@ -167,6 +173,14 @@ Siswa yang walinya sudah memberi persetujuan dan mengizinkan berbagi ke TBM.
 **Kepala Sekolah**:
 Pimpinan sekolah yang melihat data agregat dan menjalankan anonimisasi.
 
+**Metrik Dampak**:
+Ukuran keberhasilan JeniuzKids MD-01 sampai MD-05 (PRD §2), diturunkan dari data yang sudah tersimpan tanpa tabel event terpisah. Tampil sebagai panel agregat di dasbor Kepala Sekolah, tanpa skor atau urutan per siswa. MVP hanya menampilkan MD-02 (hasil latihan tidak hilang: percobaan diterima server, jumlah HP, sinkron terakhir) dan MD-04 (jumlah siswa Siap Asesmen Ulang), dari data yang benar-benar ada di server.
+_Hindari_: KPI, statistik (bila maksudnya metrik dampak)
+
+**Rapor**:
+Tabel kemajuan satu siswa: level, status belajar, progres level, skor bab dan status tiap bab level aktif, serta riwayat asesmen dengan nilai total dan catatan pedagogis. Dibuka guru (rombelnya) dan wali (anaknya); relawan TBM hanya mendapat atribut siswa binaan. Rapor tidak memuat peringkat atau perbandingan dengan siswa lain.
+_Hindari_: nilai rapor, ranking
+
 ## Privasi dan retensi
 
 **Persetujuan Wali**:
@@ -174,7 +188,7 @@ Persetujuan wali atas pemrosesan data belajar anak, dengan status Menunggu, Dise
 _Hindari_: consent (dalam teks UI)
 
 **Izin Berbagi TBM**:
-Izin terpisah dari wali agar relawan TBM boleh melihat level dan bab belum tuntas milik anak.
+Izin terpisah dari wali agar relawan TBM boleh melihat level dan bab belum tuntas milik anak. Hanya bisa menyala selama persetujuan Disetujui; mencabut persetujuan ikut mematikannya.
 
 **Status Keanggotaan**:
 Keadaan siswa terhadap sekolah: Aktif, Lulus, atau Pindah. Hanya siswa aktif yang dihitung dalam kuota rombel. Guru boleh mengembalikan siswa ke Aktif selama siswa itu belum dianonimkan.
@@ -184,5 +198,5 @@ Catatan siapa dan kapan sebuah status penting diubah, yaitu perubahan status kea
 _Hindari_: log, audit trail
 
 **Anonimisasi**:
-Penggantian identitas pribadi siswa yang sudah lulus atau pindah dengan pseudonim. Riwayat skor dipertahankan untuk statistik sekolah. Anonimisasi tidak dapat dibatalkan.
+Penggantian identitas pribadi siswa yang sudah lulus atau pindah dengan pseudonim (mis. `Siswa-7F3A`), dijalankan Kepala Sekolah. Catatan pedagogis siswa itu ikut dikosongkan karena bisa memuat namanya. Riwayat skor dipertahankan untuk statistik sekolah. Anonimisasi tidak dapat dibatalkan.
 _Hindari_: hapus siswa, arsip (bila maksudnya anonimisasi)

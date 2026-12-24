@@ -74,14 +74,16 @@ Detailnya ada di [ADR-0008](adr/0008-flutter-serverpod-semua-dart.md). Prinsip r
   - `packages/tampilan`: design system sebagai paket Dart (ThemeData + ThemeExtension register Anak/Pendamping, ikon Phosphor dengan nama domain (huruf dibundel, [ADR-0010](adr/0010-ikon-phosphor-dibundel-tanpa-phosphor-flutter.md)), huruf Nunito, avatar profil anak). Satu-satunya sumber nilai visual untuk kedua app ([ADR-0007](adr/0007-design-system-dan-packages-tampilan.md), [ADR-0008](adr/0008-flutter-serverpod-semua-dart.md)).
   - Semua antarmuka berbahasa Indonesia.
 - **Lingkungan:** `docker compose` (Postgres + Serverpod + JeniuzKids Sekolah) untuk pengembangan dan demo UAS ([ADR-0012](adr/0012-demo-uas-jaringan-lokal-tanpa-internet.md)). Saat demo, compose berjalan di laptop kelompok, dan laptop serta HP Android tersambung ke hotspot HP tanpa data seluler. APK menjangkau server lewat HTTP polos. Alamat bawaannya dari `--dart-define=ALAMAT_SERVER`, dan bisa diganti lewat tautan "Ganti alamat server" di layar login. Tidak ada hosting publik.
-- **Mode Demo** (`DEMO_MODE=true`), ada di tiap app sesuai perannya. Pengalih peran selalu **login sungguhan** ke akun seed, sehingga RBAC server tetap teruji. Semua kontrol ini tidak tampil bila flag mati.
+- **Mode Demo** (`DEMO_MODE=true`), ada di tiap app sesuai perannya. Server membaca `DEMO_MODE` dari lingkungannya dan menolak `demo.resetDataDemo` (`ERR_MODE_DEMO_MATI`) bila bukan `true`. Kedua app menampilkan kontrolnya hanya bila dibangun dengan `--dart-define=DEMO_MODE=true` (tiket 45; APK CI dan build web demo memakainya, lihat README). Pengalih peran selalu **login sungguhan** ke akun seed, sehingga RBAC server tetap teruji. Semua kontrol ini tidak tampil bila flag mati. Reset memulihkan seed: semua id dan token berganti, HP yang me-reset dikosongkan lalu kembali ke login, dan perangkat lain perlu masuk lagi.
   - **JeniuzKids:** pengalih Wali / Relawan TBM / Perangkat Kelas, toggle **Offline** yang memutus semua panggilan server dari aplikasi untuk menyimulasikan Airplane Mode, dan tombol **Reset Data Demo**.
   - **JeniuzKids Sekolah:** pengalih Guru Kelas / Kepala Sekolah dan tombol **Reset Data Demo**.
 
 ### 4.1 Penyimpanan lokal (drift `jeniuzkids_offline_db`)
-- `profil_anak`: id_siswa, nama_panggilan, nama_rombel, level_aktif, status_belajar, pin_hash, pin_salt, izin_berbagi_tbm, status_bab[] (salinan dari server), last_synced_at.
-- `paket_level`: per level, berisi bab, soal, ilustrasi, dan file audio soal. Dipakai bersama oleh semua profil di level yang sama.
-- `antrean_latihan`: id_percobaan_lokal (UUID v4), id_siswa, id_bab, id_pendamping, skor, waktu_kerja_asli, status (`TERTUNDA` | `DITERIMA`).
+- `profil_anak`: id_pendamping, id_siswa, nama_panggilan, nama_rombel, level_aktif, status_belajar, persentase_progres, pin_hash, pin_salt, status_persetujuan, izin_berbagi_tbm, status_bab[] (salinan dari server), ukuran_paket_kb, last_synced_at, dicabut_pada. Profil terpisah per akun pendamping, karena satu HP Bersama bisa dipakai akun wali dan akun TBM.
+  - Saat HP memperbarui profil, profil yang tidak lagi dikembalikan server dihapus beserta antreannya. Bila masih ada antrean tertunda, profil itu hanya disembunyikan (`dicabut_pada` terisi), lalu dihapus setelah antreannya dikirim (§5.8).
+- `paket_level`: per level, berisi bab, soal, ilustrasi, dan file audio soal. Dipakai bersama oleh semua profil di level yang sama. Paket baru menggantikan paket lama hanya setelah semua berkasnya lengkap.
+- `antrean_latihan`: id_percobaan_lokal (UUID v4), id_siswa, id_bab, id_pendamping, skor, waktu_kerja_asli, status (`TERTUNDA` | `DITERIMA` | `DITOLAK`), kode_tolak. Item `DITOLAK` (dari `ditolak[]`, §8.1) tetap disimpan, tetapi tidak dikirim ulang dan tidak dihitung di banner.
+- `pin_gagal`: id_siswa, waktu. Menjaga jeda PIN (§5.10) tetap berlaku setelah aplikasi ditutup.
 - Progres yang tampil di HP dihitung oleh `packages/domain` dari salinan status bab ditambah antrean tertunda. Angka di HP adalah **perkiraan**, sedangkan angka resmi berasal dari server.
 
 ## 5. Aturan Bisnis
@@ -92,6 +94,8 @@ Semua ambang dibandingkan setelah dibulatkan ke 2 desimal (half-up).
 - Rombel memuat paling banyak **28 siswa berstatus keanggotaan `AKTIF`** (Permendikbudristek 47/2023 Ps. 8 ayat (2) huruf d). Pendaftaran siswa aktif ke-29 ditolak `422`. Pengecualian Ps. 8 ayat (4) untuk wilayah dengan akses atau jumlah pendidik terbatas belum didukung v1 (§13).
 - Data siswa: nama lengkap, nama panggilan, NISN lokal (unik), tanggal lahir, wali, PIN Profil. **Tidak ada** email atau no. HP siswa.
 - Siswa baru berstatus `BELUM_ASESMEN_AWAL`, tanpa level, dengan persetujuan wali `MENUNGGU`.
+- Satu guru kelas boleh mengampu beberapa rombel; setiap rombel diampu tepat satu guru.
+- **Akun wali** ikut dibuat saat pendaftaran. Guru mengisi username/no. HP wali, nama wali, dan kata sandi awal (§5.14). Bila username itu sudah milik akun wali, siswa ditautkan ke akun tersebut dan kata sandinya tidak berubah; bila milik peran lain → 422. Kata sandi awal akun Perangkat Kelas juga diketik guru.
 
 ### 5.2 Asesmen Awal (REQ-F02, REQ-D02)
 - `skor_awal = 0,4 × rata-rata(3 indikator Observasi Lisan) + 0,6 × skor soal diagnostik`.
@@ -168,8 +172,9 @@ Jika asesmen ulang gagal:
      - Wali hanya boleh mengirim percobaan anaknya sendiri.
      - Relawan TBM hanya boleh mengirim percobaan siswa binaan, **atau** percobaan dengan `waktu_kerja_asli` sebelum waktu izin TBM dicabut.
      - Item yang tidak berhak ditolak per item, tanpa menggagalkan satu batch.
-  2. **Idempoten:** `id_percobaan_lokal` yang sudah ada tidak disisipkan ulang, tetapi tetap di-ack.
-  3. Riwayat disisipkan (append-only) beserta `id_perangkat`, lalu status bab dan status belajar siswa dihitung ulang dalam **transaksi yang sama**.
+     - Juga ditolak per item: siswa atau bab tidak dikenal, dan bab di atas level aktif (`ERR_TIDAK_BERHAK`); siswa belum asesmen awal (`ERR_PREREQUISITE_NOT_MET`); skor di luar 0–100 (`ERR_MASUKAN_TIDAK_SAH`). Bab level yang sudah dilewati tetap diterima, tetapi progres dan status belajar hanya dihitung dari bab level aktif.
+  2. **Idempoten:** `id_percobaan_lokal` yang sudah ada tidak disisipkan ulang, tetapi tetap di-ack. Kiriman ulang dari pendamping yang sama di-ack sebelum otorisasi, karena haknya bisa dicabut setelah respons pertama hilang. UUID yang sudah dipakai siswa lain ditolak (`ERR_TIDAK_BERHAK`).
+  3. Riwayat disisipkan (append-only) beserta `id_perangkat`, lalu status bab dan status belajar siswa dihitung ulang dalam **transaksi yang sama**. Setiap item punya transaksinya sendiri dengan baris siswa dikunci, sehingga batch serentak dari beberapa HP tidak saling menimpa.
 - Respons berisi `ack_ids`, ringkasan status per siswa, dan `profil_dicabut[]`. HP **menghapus** profil dan antrean milik siswa di `profil_dicabut` setelah item yang di-ack selesai, lalu menampilkan pemberitahuan netral ("Profil Budi tidak lagi tersedia di perangkat ini").
 - HP menampilkan banner selama ada antrean tertunda.
 
@@ -192,8 +197,9 @@ Jika asesmen ulang gagal:
 - Kepala Sekolah menjalankan **Anonimisasi** untuk siswa lulus/pindah:
   - Nama lengkap dan nama panggilan diganti pseudonim (mis. `Siswa-7F3A`).
   - Tanggal lahir dikosongkan, NISN diganti pseudonim, PIN dihapus.
-  - Persetujuan wali dan berkas form fisik dihapus.
-  - Riwayat skor dipertahankan untuk statistik.
+  - Persetujuan wali dan berkas form fisik dihapus. Wali siswa dilepas (`id_wali` NULL).
+  - Catatan pedagogis guru di riwayat asesmen siswa itu dikosongkan, karena bisa memuat nama anak.
+  - Riwayat skor (latihan dan asesmen) dipertahankan untuk statistik.
 - Anonimisasi **tidak dapat dibatalkan**, sehingga butuh konfirmasi dengan mengetik nama siswa.
 
 ### 5.12 Larangan istilah klinis (REQ-D07)
@@ -204,6 +210,7 @@ Jika asesmen ulang gagal:
 - Bab Literasi: minimal 40% soal latihannya berjenis `PEMAHAMAN_ISI`.
 - Soal Level 1 wajib punya **file audio** prompt (Opus/MP3 ≤ 50 KB), dibuat lebih dulu dari teks audio (TTS saat seed atau rekaman). Seed v1 memakai MP3 mono 32 kbps dari MMS-TTS `facebook/mms-tts-ind` (CC-BY-NC-4.0), karena MP3 pasti bisa diputar di Android 8. JeniuzKids memutar file ini offline dan tidak memakai TTS bawaan HP ([ADR-0008](adr/0008-flutter-serverpod-semua-dart.md)).
 - Ukuran paket per bab **dihitung server** saat pengemasan (JSON + WebP ≤ 30 KB/gambar + audio). Paket di atas 1.536 KB ditolak.
+- Bab yang sudah dikerjakan siswa tidak bisa dipindah ke level lain (`ERR_MASUKAN_TIDAK_SAH`), karena status bab dan Progres Level siswa terikat ke level itu. Bab tidak bisa dihapus lewat aplikasi.
 
 ### 5.14 Kata sandi & pembatasan login (REQ-N02)
 - Kata sandi akun dewasa dan Perangkat Kelas minimal 8 karakter, di-hash bcrypt cost 12.
@@ -449,7 +456,7 @@ CREATE TABLE jejak_perubahan (                                                  
 
 API berbentuk **endpoint Serverpod** (RPC), dipanggil lewat `jeniuzkids_client` hasil generate ([ADR-0008](adr/0008-flutter-serverpod-semua-dart.md)). Setiap baris di bawah adalah `endpoint.method`. Peran diperiksa lewat `Scope` endpoint, ditambah pemeriksaan kepemilikan dan consent di dalam method.
 
-**Galat.** Semua galat bisnis dilempar sebagai exception terserialisasi `GalatJeniuzKids { kode, kategori, pesan }`. `kategori` memakai angka yang sama dengan PRD: `403` (tidak berhak), `422` (aturan bisnis/prasyarat), `429` (terlalu banyak percobaan). Jadi setiap "→ 403/422/429" di PRD ini berarti exception dengan kategori itu. Kode `ERR_*` (mis. `ERR_UNAUTHORIZED_ROLE`, `ERR_PREREQUISITE_NOT_MET`, `ERR_CLINICAL_TERM_FORBIDDEN`, `ERR_OBSERVASI_WAJIB`, `ERR_CATATAN_PEDAGOGIS_WAJIB`, `ERR_TIDAK_BERHAK`) tetap dipakai. Kategori `429` memakai `ERR_TERLALU_BANYAK_PERCOBAAN`. Login gagal (username/no. HP atau kata sandi salah, atau akun nonaktif) memakai `ERR_LOGIN_GAGAL` (403) tanpa membedakan penyebabnya. Daftar kode dan kategorinya ada di `KodeGalat` (`packages/domain`).
+**Galat.** Semua galat bisnis dilempar sebagai exception terserialisasi `GalatJeniuzKids { kode, kategori, pesan }`. `kategori` memakai angka yang sama dengan PRD: `403` (tidak berhak), `422` (aturan bisnis/prasyarat), `429` (terlalu banyak percobaan). Jadi setiap "→ 403/422/429" di PRD ini berarti exception dengan kategori itu. Kode `ERR_*` (mis. `ERR_UNAUTHORIZED_ROLE`, `ERR_PREREQUISITE_NOT_MET`, `ERR_CLINICAL_TERM_FORBIDDEN`, `ERR_OBSERVASI_WAJIB`, `ERR_CATATAN_PEDAGOGIS_WAJIB`, `ERR_TIDAK_BERHAK`) tetap dipakai. Kategori `429` memakai `ERR_TERLALU_BANYAK_PERCOBAAN`. Login gagal (username/no. HP atau kata sandi salah, atau akun nonaktif) memakai `ERR_LOGIN_GAGAL` (403) tanpa membedakan penyebabnya. Penolakan data pendaftaran memakai `ERR_USERNAME_TERPAKAI` dan `ERR_NISN_GANDA` (422); konfirmasi nama yang salah saat anonimisasi `ERR_KONFIRMASI_NAMA_TIDAK_COCOK` (422); isian lain yang kosong, terlalu panjang, atau salah bentuk `ERR_MASUKAN_TIDAK_SAH` (422); endpoint Mode Demo saat `DEMO_MODE` mati `ERR_MODE_DEMO_MATI` (403). Daftar kode dan kategorinya ada di `KodeGalat` (`packages/domain`).
 
 Contoh di §8.1–§8.2 memakai nama field PRD (snake_case). Di model Serverpod nama yang sama ditulis camelCase (mis. `idPercobaanLokal`).
 
@@ -457,23 +464,31 @@ Contoh di §8.1–§8.2 memakai nama field PRD (snake_case). Di model Serverpod 
 | :--- | :--- | :--- | :--- |
 | `akun.login(username, kataSandi)` | kedua app | semua akun | IdP custom → token JWT + peran; 5 gagal/15 menit → 429 (§5.14) |
 | `rombelPdp.buatRombel`, `rombelPdp.daftarkanSiswa`, `rombelPdp.ubahStatusKeanggotaan` | Sekolah | guru | Kuota 28 → 422 (termasuk kembali ke `AKTIF`); status keanggotaan → 422 bila sudah dianonimkan; catat Jejak Perubahan |
-| `rombelPdp.buatPerangkatKelas(idRombel)` | Sekolah | guru | Buat akun perangkat kelas |
-| `rombelPdp.simpanPersetujuanWali(idSiswa, status, izinBerbagiTbm)` | JeniuzKids | wali | Persetujuan & izin TBM |
+| `rombelPdp.daftarRombel()` | Sekolah | guru | Rombel yang diampunya beserta jumlah siswa aktif |
+| `rombelPdp.daftarSiswa(idRombel)` | Sekolah | guru | Semua siswa rombel itu (termasuk lulus/pindah) tanpa data PIN; memuat id, status, dan waktu kedaluwarsa sesi asesmen ulang terakhir, tanpa token; nomor bab level aktif yang sedang Remedial Bab; dan "terakhir sinkron" per perangkat (MAX `waktu_sinkron_server` per `id_perangkat` dari `riwayat_latihan`, terbaru dulu) |
+| `rombelPdp.buatPerangkatKelas(idRombel, username, kataSandi)` | Sekolah | guru | Buat akun perangkat kelas |
+| `rombelPdp.simpanPersetujuanWali(idSiswa, status, izinBerbagiTbm)` | JeniuzKids | wali | Persetujuan & izin TBM anaknya sendiri (anak lain → 403). `status` `DISETUJUI` atau `DICABUT`; `MENUNGGU`, atau izin TBM tanpa `DISETUJUI` → 422. Status yang berubah mencatat `waktu_persetujuan`; setiap kali siswa berhenti menjadi Siswa Binaan, `waktu_izin_tbm_dicabut` diisi |
 | `rombelPdp.unggahFormFisik(idSiswa)` | Sekolah | guru | Unggahan file Serverpod, JPG/PNG/PDF ≤ 2 MB |
-| `rombelPdp.siswaBinaanTbm()` | JeniuzKids | TBM | Atribut minimal (§5.9) |
-| `rombelPdp.anonimkanSiswa(idSiswa, konfirmasiNama)` | Sekolah | kepsek | Tidak bisa dibatalkan; catat Jejak Perubahan `ANONIMISASI` |
-| `materiPaket.simpanBab`, `materiPaket.simpanSoal` | Sekolah | guru | Validasi §5.13; ukuran paket dihitung server |
-| `materiPaket.profilAnakPerangkat()` | JeniuzKids | wali, TBM | Profil yang berhak di HP ini (termasuk `pin_hash`, `pin_salt`, status bab) |
-| `materiPaket.paketOffline(idLevel, idSiswa)` | JeniuzKids | wali, TBM | Paket + file audio; 422 bila belum asesmen awal; 403 bila level di atas level aktif |
+| `rombelPdp.siswaBinaanTbm()` | JeniuzKids | TBM | Siswa Binaan `AKTIF` dengan atribut minimal (§5.9); bab belum tuntas berisi id, kompetensi, nomor, judul, dan penanda Wajib Ulang |
+| `rombelPdp.anonimkanSiswa(idSiswa, konfirmasiNama)` | Sekolah | kepsek | Tidak bisa dibatalkan; urutan galat: bukan kepsek 403, sudah dianonimkan 422, masih `AKTIF` 422, nama tidak cocok 422 (huruf besar dan spasi berlebih diabaikan); catat Jejak Perubahan `ANONIMISASI`; mengembalikan pseudonim |
+| `materiPaket.daftarBab()`, `materiPaket.detailBab(idBab)` | Sekolah | guru | Daftar semua bab; satu bab dengan semua soal dan kuncinya |
+| `materiPaket.simpanBab(bab, soal)` | Sekolah | guru | Membuat atau mengganti satu bab bersama semua soalnya dalam satu transaksi; validasi §5.13; ukuran paket dihitung server |
+| `materiPaket.simpanSoal(soal)` | Sekolah | guru | Mengubah satu soal yang sudah ada, lalu memvalidasi ulang seluruh bab dan menghitung ulang ukuran paket |
+| `materiPaket.unggahBerkasSoal(jenis, isi)`, `materiPaket.berkasSoal(kunci)` | Sekolah | guru | Unggah satu audio (MP3/Opus ≤ 50 KB) atau gambar (WebP ≤ 30 KB) → kunci storage untuk dipasang di soal; baca lagi isinya |
+| `materiPaket.profilAnakPerangkat()` | JeniuzKids | wali, TBM | Profil siswa `AKTIF` yang berhak di HP ini (termasuk `pin_hash`, `pin_salt`, status persetujuan, progres, status bab level aktif, dan perkiraan ukuran paket) |
+| `materiPaket.paketOffline(idLevel, idSiswa)` | JeniuzKids | wali, TBM | Bab dan soal latihan (dengan kunci, tanpa soal asesmen ulang) serta nama berkasnya; 422 bila belum asesmen awal; 403 bila level di atas level aktif |
+| `materiPaket.audioSoal(idSiswa, idSoal)`, `materiPaket.ilustrasiSoal(idSiswa, idSoal)` | JeniuzKids | wali, TBM | Isi satu berkas paket. Syaratnya sama dengan `paketOffline`; soal selain soal latihan → 403 |
 | `sinkronisasi.kirimLatihanBatch(batch)` | JeniuzKids | wali, TBM | Lihat §8.1 |
-| `asesmen.sahkanAsesmenAwal(idSiswa, …)` | Sekolah | guru | Observasi, jawaban diagnostik, level dipilih, catatan, waktu_mulai |
+| `asesmen.soalDiagnostik()`, `asesmen.audioDiagnostik(idSoal)` | Sekolah | guru | Semua soal `ASESMEN_AWAL` beserta kuncinya (rekomendasi tampil langsung di layar); rekaman suara satu soal diagnostik |
+| `asesmen.sahkanAsesmenAwal(idSiswa, …)` | Sekolah | guru pengampu | Observasi (3 indikator §8.2), jawaban diagnostik (tanpa jawaban = salah), level dipilih, catatan, waktu_mulai; 422 bila siswa tidak `AKTIF` atau tidak `BELUM_ASESMEN_AWAL`. Menulis `riwayat_asesmen` `PENETAPAN_LEVEL_AWAL`, `status_bab_siswa` semua bab level itu, lalu `BERLATIH` |
 | `asesmen.buatToken(idSiswa)` | Sekolah | guru | → `{id_sesi, token, kedaluwarsa_pada}`; 422 bila tidak `SIAP_ASESMEN_ULANG` |
 | `asesmen.masukSesi(token)` | JeniuzKids (Perangkat Kelas) | perangkat kelas | → `{id_sesi, nama_panggilan, soal[]}` tanpa kunci jawaban |
-| `asesmen.kirimJawaban(idSesi, jawaban)` | JeniuzKids (Perangkat Kelas) | perangkat kelas | Status → `DIKIRIM` |
+| `asesmen.audioSoal(idSesi, idSoal)` | JeniuzKids (Perangkat Kelas) | perangkat kelas | Berkas audio satu soal; 403 bila bukan soal sesi itu, soal tanpa audio, atau sesi dibuka perangkat lain; 422 bila sesi tidak `DIKERJAKAN` |
+| `asesmen.kirimJawaban(idSesi, jawaban)` | JeniuzKids (Perangkat Kelas) | perangkat kelas | Status → `DIKIRIM`; kiriman ulang dengan jawaban yang sama diterima tanpa mengubah sesi |
 | `asesmen.tinjauanSesi(idSesi)` | Sekolah | guru | Rincian skor per bab sementara |
 | `asesmen.sahkanAsesmenUlang(idSesi, …)` | Sekolah | guru | Lihat §8.2 |
-| `pelaporan.raporSiswa(idSiswa)` | kedua app | guru, wali, TBM (terbatas) | Wali anak lain → 403 |
-| `pelaporan.dasborSekolah()` | Sekolah | kepsek | Agregat + Metrik Dampak |
+| `pelaporan.raporSiswa(idSiswa)` | kedua app | guru, wali, TBM (terbatas) | `RaporSiswa`: level aktif, status belajar, progres, bab level aktif (Skor Bab, tuntas, Wajib Ulang), dan riwayat asesmen terbaru dulu (jenis, keputusan, level, Nilai Total, catatan; catatan kosong tidak dikirim). Guru: siswa rombelnya; wali: anaknya, apa pun status keanggotaannya; TBM: Siswa Binaan `AKTIF` dengan `terbatas = true`, hanya bab belum tuntas tanpa Skor Bab dan tanpa riwayat (§5.9). Wali anak lain, siswa lain, atau id tak dikenal → 403 `ERR_TIDAK_BERHAK`; kepsek dan perangkat kelas → 403 `ERR_UNAUTHORIZED_ROLE`. Tanpa peringkat |
+| `pelaporan.dasborSekolah()` | Sekolah | kepsek | `DasborSekolah`: per rombel kuota, persetujuan wali, dan sebaran level siswa aktif; Metrik Dampak MVP (MD-02: percobaan diterima, jumlah HP, sinkron terakhir; MD-04: siswa Siap Asesmen Ulang); siswa Lulus/Pindah dengan Jejak Perubahan terakhir. Tanpa skor atau urutan per siswa |
 | `demo.resetDataDemo()` | kedua app | semua (hanya bila `DEMO_MODE`) | Pulihkan seed |
 
 ### 8.1 `sinkronisasi.kirimLatihanBatch`
@@ -491,10 +506,16 @@ Contoh di §8.1–§8.2 memakai nama field PRD (snake_case). Di model Serverpod 
   "ditolak": [],                                   // [{id_percobaan_lokal, kode: "ERR_TIDAK_BERHAK"}]
   "ringkasan_siswa": [
     { "id_siswa": "a1111111-2222-3333-4444-555555555555",
+      "id_level_aktif": "LEVEL_1",
       "persentase_progres": 90.0, "status_belajar": "SIAP_ASESMEN_ULANG",
-      "status_bab": [ { "id_bab": "b1000000-0000-0000-0000-000000000009", "skor_bab": 90.0, "is_tuntas": true, "wajib_ulang_remedial": false } ] } ],
-  "profil_dicabut": [] }
+      "status_bab": [ { "id_bab": "b1000000-0000-0000-0000-000000000009", "skor_bab": 90.0, "skor_asesmen_terakhir": null,
+                        "is_tuntas": true, "sumber_tuntas": "LATIHAN",
+                        "wajib_ulang_remedial": false, "waktu_remedial_ditetapkan": null } ] } ],
+  "profil_dicabut": [] }                           // [id_siswa]
 ```
+`ringkasan_siswa` dan `profil_dicabut` hanya menyangkut siswa di batch itu, dan setiap siswa muncul di tepat satu dari keduanya: siswa yang profilnya dicabut tidak punya ringkasan, agar datanya tidak terkirim ke pendamping yang tidak lagi berhak. `id_perangkat` kosong atau lebih dari 64 karakter → 422 `ERR_MASUKAN_TIDAK_SAH` untuk seluruh batch.
+
+Setiap isi `status_bab` memakai satu bentuk (`StatusBabProfil`) dan hanya memuat bab di level aktif siswa, sama dengan status bab di `materiPaket.profilAnakPerangkat()`. Bentuk ini memuat semua field `StatusBab` di `packages/domain`, sehingga HP menghitung progres perkiraan dengan fungsi yang sama seperti server. Bab level aktif yang tidak ada di daftar berarti belum pernah dilatih maupun diases.
 
 ### 8.2 `asesmen.sahkanAsesmenUlang`
 ```json
@@ -510,7 +531,7 @@ Contoh di §8.1–§8.2 memakai nama field PRD (snake_case). Di model Serverpod 
   "daftar_bab_remedial": ["b1000000-0000-0000-0000-000000000002"],
   "perlu_pendampingan_khusus": false }
 ```
-Galat (`GalatJeniuzKids`): 403 `ERR_UNAUTHORIZED_ROLE`; 422 `ERR_PREREQUISITE_NOT_MET` (sesi belum `DIKIRIM` atau siswa tidak `SIAP_ASESMEN_ULANG`); 422 `ERR_CLINICAL_TERM_FORBIDDEN`; 422 `ERR_OBSERVASI_WAJIB` (Level 1 tanpa observasi).
+Galat (`GalatJeniuzKids`): 403 `ERR_UNAUTHORIZED_ROLE`; 422 `ERR_PREREQUISITE_NOT_MET` (sesi belum `DIKIRIM` atau sudah `DISAHKAN`, siswa tidak `AKTIF`, atau siswa tidak `SIAP_ASESMEN_ULANG`); 422 `ERR_CLINICAL_TERM_FORBIDDEN`; 422 `ERR_OBSERVASI_WAJIB` (Level 1 tanpa observasi).
 
 ## 9. Layar
 
@@ -643,7 +664,7 @@ Konten bab dan soal adalah **DRAF buatan AI**. Setiap item ditandai `draf: true`
 | 33 | Palet hangat (krem/terakota) tidak serasi dengan logo dan maskot JeniuzKids | Palet sejuk turunan logo: aksi biru, Bab Tuntas hijau, Bab Siap nila; aturan semantik ADR-0007 tetap | ADR-0009 |
 | 34 | Tidak ada catatan siapa/kapan untuk status keanggotaan dan anonimisasi | Tabel ke-12 `jejak_perubahan` (hanya INSERT); siswa boleh kembali ke `AKTIF` sebelum dianonimkan | K-2, ADR-0011 |
 | 35 | PRD awal: demo G2 lewat satu instance HTTPS | Demo UAS di laptop kelompok dengan `docker compose`, jaringan lokal tanpa internet, HTTP polos dari APK | ADR-0012 |
-| 36 | `url_audio_prompt` dianggap URL berkas audio | Kunci storage `private` server (`konten/audio/tts/<hash>.mp3`); audio sampai ke HP lewat Paket Offline, bukan URL publik | Tiket 26 |
+| 36 | `url_audio_prompt` dianggap URL berkas audio | Kunci storage `private` server (`konten/audio/tts/<hash>.mp3`); audio sampai ke HP lewat Paket Offline (latihan) atau `asesmen.audioSoal` (Perangkat Kelas), bukan URL publik | Tiket 26, 41 |
 
 ## 13. Asumsi yang perlu dikonfirmasi dosen
 1. **Dasar hukum consent:** pemrosesan data belajar oleh sekolah untuk tugas pembelajaran tidak menunggu persetujuan wali. Persetujuan (UU PDP Ps. 25) hanya menjadi gerbang untuk berbagi ke pihak di luar sekolah (Relawan TBM).

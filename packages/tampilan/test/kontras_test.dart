@@ -42,15 +42,7 @@ void main() {
   });
 
   test('label setiap GayaStatus terbaca di latarnya (≥ 4,5:1)', () {
-    for (final s in [
-      StatusJeniuzKids.babTuntas,
-      StatusJeniuzKids.babWajibUlang,
-      StatusJeniuzKids.remedialBab,
-      StatusJeniuzKids.babSiap,
-      StatusJeniuzKids.perluPendampinganKhusus,
-      StatusJeniuzKids.offline,
-      StatusJeniuzKids.galat,
-    ]) {
+    for (final s in StatusJeniuzKids.semua) {
       expect(kontras(s.warnaTeks, s.warnaLatar), greaterThanOrEqualTo(4.5), reason: s.label);
     }
   });
@@ -67,14 +59,8 @@ void main() {
   });
 
   test('status siswa tidak pernah memakai merah galat', () {
-    for (final s in [
-      StatusJeniuzKids.babTuntas,
-      StatusJeniuzKids.babWajibUlang,
-      StatusJeniuzKids.remedialBab,
-      StatusJeniuzKids.babSiap,
-      StatusJeniuzKids.perluPendampinganKhusus,
-      StatusJeniuzKids.offline,
-    ]) {
+    for (final s in StatusJeniuzKids.semua) {
+      if (s == StatusJeniuzKids.galat) continue;
       expect(s.warna, isNot(W.galat), reason: s.label);
       expect(s.warnaTeks, isNot(W.galat), reason: s.label);
     }

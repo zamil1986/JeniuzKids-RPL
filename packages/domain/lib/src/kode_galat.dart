@@ -60,6 +60,26 @@ enum KodeGalat {
     KategoriGalat.aturanBisnis,
   ),
 
+  /// Username atau no. HP sudah dipakai akun lain (PRD §5.14).
+  usernameTerpakai('ERR_USERNAME_TERPAKAI', KategoriGalat.aturanBisnis),
+
+  /// NISN atau nomor lokal sudah dipakai siswa lain (PRD §5.1).
+  nisnGanda('ERR_NISN_GANDA', KategoriGalat.aturanBisnis),
+
+  /// Nama yang diketik kepala sekolah untuk mengonfirmasi anonimisasi tidak
+  /// sama dengan nama siswa (PRD §5.11).
+  konfirmasiNamaTidakCocok(
+    'ERR_KONFIRMASI_NAMA_TIDAK_COCOK',
+    KategoriGalat.aturanBisnis,
+  ),
+
+  /// Isian kosong, terlalu panjang, atau salah bentuk (mis. PIN bukan 4
+  /// angka) yang tidak punya kode sendiri.
+  masukanTidakSah('ERR_MASUKAN_TIDAK_SAH', KategoriGalat.aturanBisnis),
+
+  /// Fitur Mode Demo dipanggil saat `DEMO_MODE` bukan `true` (PRD §4).
+  modeDemoMati('ERR_MODE_DEMO_MATI', KategoriGalat.tidakBerhak),
+
   /// Login 5 kali gagal per 15 menit (PRD §5.14).
   terlaluBanyakPercobaan(
     'ERR_TERLALU_BANYAK_PERCOBAAN',

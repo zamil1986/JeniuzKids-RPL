@@ -14,6 +14,15 @@ import 'src/layar/layar_login.dart';
 export 'src/akun/layanan_akun.dart';
 export 'src/akun/penyimpanan_sesi.dart';
 export 'src/akun/sesi.dart';
+export 'src/asesmen/layanan_asesmen_awal.dart';
+export 'src/asesmen/layanan_asesmen_ulang.dart';
+export 'src/demo/mode_demo.dart';
+export 'src/klien.dart';
+export 'src/materi/layanan_materi.dart';
+export 'src/materi/pemilih_berkas.dart';
+export 'src/pemutar_suara.dart';
+export 'src/rombel/layanan_rombel.dart';
+export 'src/sekolah/layanan_sekolah.dart';
 
 /// Akar aplikasi: tema register Pendamping, lalu layar menurut sesi.
 /// Sesi tersimpan sedang dipulihkan → layar memuat; tanpa sesi → Layar 0

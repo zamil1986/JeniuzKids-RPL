@@ -9,17 +9,20 @@ Paket ini satu-satunya sumber warna, ukuran, huruf, ikon, dan avatar. Jangan men
 | Berkas | Isi |
 |---|---|
 | `lib/src/warna.dart` | `WarnaJeniuzKids`: warna tema Terang (kertas, permukaan, tinta, aksi, status bab, galat, …). |
-| `lib/src/ukuran.dart` | `Ruang`, `RadiusJeniuzKids`, `TargetSentuh` (anak 64, pendamping 48), `LebarIsi` (formulir, dasbor). |
+| `lib/src/ukuran.dart` | `Ruang`, `TebalGaris`, `RadiusJeniuzKids`, `TargetSentuh` (anak 64, pendamping 48), `LebarIsi` (formulir, dasbor), `UkuranNumpad`. |
 | `lib/src/teks.dart` | `TeksAnak` dan `TeksPendamping`: gaya teks Nunito per register. |
 | `lib/src/tema.dart` | `temaJeniuzKids(Register)` dan `ThemeExtension` `RegisterTampilan` untuk register Anak/Pendamping. |
 | `lib/src/ikon.dart` | `IkonJeniuzKids`: ikon Phosphor dengan nama domain (`tuntas`, `wajibUlang`, `audio`, …). Daftar lengkapnya di `IkonJeniuzKids.semua`. |
-| `lib/src/status.dart` | `StatusJeniuzKids`: pasangan warna + ikon + label untuk setiap status. |
+| `lib/src/status.dart` | `StatusJeniuzKids`: pasangan warna + ikon + label untuk setiap status. Daftar lengkapnya di `StatusJeniuzKids.semua`. |
+| `lib/src/lencana.dart` | `Lencana(gaya, label)`: status siswa atau bab sebagai ikon + label berlatar lembut. |
+| `lib/src/kartu_daftar.dart` | `KartuDaftar(children)`: kartu berisi baris-baris yang dipisah garis tipis. |
+| `lib/src/numpad.dart` | `Numpad`: isian 4 angka untuk PIN Profil dan Token Sesi Asesmen, tombol ≥ 64 dp. |
 | `lib/src/avatar.dart` | Daftar 12 `AvatarHewan` dan widget `AvatarProfil`. |
 | `assets/avatar/` | 12 SVG hewan desa. Semuanya draf sampai disetujui tim. |
 | `assets/huruf/` | `Nunito-VariableFont_wght.ttf`: Nunito variable (sumbu `wght`) versi 3.602, dari `ofl/nunito/Nunito[wght].ttf` di repositori [google/fonts](https://github.com/google/fonts/tree/604936664fd62c14271209b51f98e7f495dd1a3e/ofl/nunito) commit `6049366`. Lisensi SIL OFL 1.1 (`OFL.txt`). |
 | `assets/ikon/` | `Phosphor-Bold.ttf` dan `Phosphor-Fill.ttf` dari `phosphor_flutter` 2.1.0 (pub.dev), lisensi MIT (`LICENSE.txt`). Dibundel sendiri karena paketnya tidak kompatibel dengan Flutter 3.44+ ([ADR-0010](../../docs/adr/0010-ikon-phosphor-dibundel-tanpa-phosphor-flutter.md)). |
 | `assets/maskot/` | Rujukan maskot kapibara dan logo JeniuzKids. Semuanya `draf: true`, belum ada aset final. Baca `assets/maskot/README.md`. |
-| `test/` | Uji kontras warna, tema, dan ikon. |
+| `test/` | Uji kontras warna, tema, ikon, lencana, kartu daftar, dan numpad. |
 
 ## Pemakaian
 

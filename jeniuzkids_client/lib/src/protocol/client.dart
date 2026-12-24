@@ -11,11 +11,40 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _ida;
+import 'dart:typed_data' as _idt;
 import 'package:http/http.dart' as _i85jenna;
+import 'package:jeniuzkids_client/src/protocol/bab_lengkap.dart' as _i0vgcvup;
+import 'package:jeniuzkids_client/src/protocol/batch_latihan.dart' as _i5i82n1e;
+import 'package:jeniuzkids_client/src/protocol/dasbor_sekolah.dart'
+    as _ivh5dz2m;
+import 'package:jeniuzkids_client/src/protocol/data_siswa_baru.dart'
+    as _iaot0vyu;
+import 'package:jeniuzkids_client/src/protocol/hasil_asesmen_awal.dart'
+    as _ijcihe53;
+import 'package:jeniuzkids_client/src/protocol/hasil_asesmen_ulang.dart'
+    as _iutk6dhw;
 import 'package:jeniuzkids_client/src/protocol/hasil_login.dart' as _ija2pwx8;
+import 'package:jeniuzkids_client/src/protocol/hasil_pendaftaran_siswa.dart'
+    as _i2ogh405;
+import 'package:jeniuzkids_client/src/protocol/hasil_sinkron.dart' as _i454n8gv;
+import 'package:jeniuzkids_client/src/protocol/isian_bab.dart' as _ida9sbwq;
+import 'package:jeniuzkids_client/src/protocol/isian_soal.dart' as _ibzgl2lz;
 import 'package:jeniuzkids_client/src/protocol/jawaban_sesi.dart' as _ihakhsw2;
+import 'package:jeniuzkids_client/src/protocol/paket_offline.dart' as _i1vzivv8;
+import 'package:jeniuzkids_client/src/protocol/persetujuan_siswa.dart'
+    as _il2p6zxr;
+import 'package:jeniuzkids_client/src/protocol/profil_anak_perangkat.dart'
+    as _igiyhrhp;
+import 'package:jeniuzkids_client/src/protocol/rapor_siswa.dart' as _irfwgsor;
+import 'package:jeniuzkids_client/src/protocol/ringkasan_bab.dart' as _ip6e0f7j;
+import 'package:jeniuzkids_client/src/protocol/ringkasan_rombel.dart'
+    as _i0kelew3;
 import 'package:jeniuzkids_client/src/protocol/sesi_asesmen_masuk.dart'
     as _i696a66a;
+import 'package:jeniuzkids_client/src/protocol/siswa_binaan.dart' as _i36h336f;
+import 'package:jeniuzkids_client/src/protocol/siswa_rombel.dart' as _ibdd9txc;
+import 'package:jeniuzkids_client/src/protocol/soal_diagnostik.dart'
+    as _iemc30zd;
 import 'package:jeniuzkids_client/src/protocol/tinjauan_sesi_asesmen.dart'
     as _i3kmy2ey;
 import 'package:jeniuzkids_client/src/protocol/token_sesi_asesmen.dart'
@@ -97,6 +126,44 @@ class EndpointAsesmen extends _isc.EndpointRef {
   @override
   String get name => 'asesmen';
 
+  /// Guru: semua soal diagnostik asesmen awal, termasuk kuncinya.
+  _ida.Future<List<_iemc30zd.SoalDiagnostik>> soalDiagnostik() =>
+      caller.callServerEndpoint<List<_iemc30zd.SoalDiagnostik>>(
+        'asesmen',
+        'soalDiagnostik',
+        {},
+      );
+
+  /// Guru: rekaman suara satu soal diagnostik.
+  _ida.Future<_idt.ByteData> audioDiagnostik(_isc.UuidValue idSoal) =>
+      caller.callServerEndpoint<_idt.ByteData>(
+        'asesmen',
+        'audioDiagnostik',
+        {'idSoal': idSoal},
+      );
+
+  /// Guru: menetapkan level awal siswa; status menjadi `BERLATIH`.
+  /// [skorObservasiLisan] berisi kode indikator → skor 0–100.
+  _ida.Future<_ijcihe53.HasilAsesmenAwal> sahkanAsesmenAwal({
+    required _isc.UuidValue idSiswa,
+    required Map<String, double> skorObservasiLisan,
+    required List<_ihakhsw2.JawabanSesi> jawabanDiagnostik,
+    required String idLevelDipilih,
+    String? catatanPedagogis,
+    required DateTime waktuMulai,
+  }) => caller.callServerEndpoint<_ijcihe53.HasilAsesmenAwal>(
+    'asesmen',
+    'sahkanAsesmenAwal',
+    {
+      'idSiswa': idSiswa,
+      'skorObservasiLisan': skorObservasiLisan,
+      'jawabanDiagnostik': jawabanDiagnostik,
+      'idLevelDipilih': idLevelDipilih,
+      'catatanPedagogis': catatanPedagogis,
+      'waktuMulai': waktuMulai,
+    },
+  );
+
   /// Guru: Token Sesi Asesmen untuk siswa `SIAP_ASESMEN_ULANG`.
   _ida.Future<_iif53l1v.TokenSesiAsesmen> buatToken(_isc.UuidValue idSiswa) =>
       caller.callServerEndpoint<_iif53l1v.TokenSesiAsesmen>(
@@ -112,6 +179,19 @@ class EndpointAsesmen extends _isc.EndpointRef {
         'masukSesi',
         {'token': token},
       );
+
+  /// Perangkat Kelas: berkas audio satu soal di sesi yang sedang dikerjakan.
+  _ida.Future<_idt.ByteData> audioSoal(
+    _isc.UuidValue idSesi,
+    _isc.UuidValue idSoal,
+  ) => caller.callServerEndpoint<_idt.ByteData>(
+    'asesmen',
+    'audioSoal',
+    {
+      'idSesi': idSesi,
+      'idSoal': idSoal,
+    },
+  );
 
   /// Perangkat Kelas: kirim jawaban; status sesi menjadi `DIKIRIM`.
   _ida.Future<void> kirimJawaban(
@@ -133,6 +213,322 @@ class EndpointAsesmen extends _isc.EndpointRef {
     'asesmen',
     'tinjauanSesi',
     {'idSesi': idSesi},
+  );
+
+  /// Guru: mengesahkan sesi `DIKIRIM` (PRD §8.2). [skorObservasiLisan]
+  /// berisi kode indikator → skor 0–100 dan wajib untuk Level 1.
+  _ida.Future<_iutk6dhw.HasilAsesmenUlang> sahkanAsesmenUlang(
+    _isc.UuidValue idSesi, {
+    Map<String, double>? skorObservasiLisan,
+    String? catatanPedagogis,
+  }) => caller.callServerEndpoint<_iutk6dhw.HasilAsesmenUlang>(
+    'asesmen',
+    'sahkanAsesmenUlang',
+    {
+      'idSesi': idSesi,
+      'skorObservasiLisan': skorObservasiLisan,
+      'catatanPedagogis': catatanPedagogis,
+    },
+  );
+}
+
+/// Kelompok endpoint `demo` (PRD §4, §8). Selalu terdaftar, tetapi menolak
+/// dengan `ERR_MODE_DEMO_MATI` bila `DEMO_MODE` bukan `true`.
+/// {@category Endpoint}
+class EndpointDemo extends _isc.EndpointRef {
+  EndpointDemo(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'demo';
+
+  /// Pulihkan seed SD Negeri Jlarem 1. Semua token lama mati.
+  _ida.Future<void> resetDataDemo() => caller.callServerEndpoint<void>(
+    'demo',
+    'resetDataDemo',
+    {},
+  );
+}
+
+/// Kelompok endpoint `materiPaket` (PRD §8). Peran diperiksa di setiap method
+/// lewat `identitasPengguna`.
+/// {@category Endpoint}
+class EndpointMateriPaket extends _isc.EndpointRef {
+  EndpointMateriPaket(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'materiPaket';
+
+  /// Wali, Relawan TBM: Profil Anak yang berhak di HP ini.
+  _ida.Future<List<_igiyhrhp.ProfilAnakPerangkat>> profilAnakPerangkat() =>
+      caller.callServerEndpoint<List<_igiyhrhp.ProfilAnakPerangkat>>(
+        'materiPaket',
+        'profilAnakPerangkat',
+        {},
+      );
+
+  /// Wali, Relawan TBM: bab dan soal latihan satu level.
+  _ida.Future<_i1vzivv8.PaketOffline> paketOffline(
+    String idLevel,
+    _isc.UuidValue idSiswa,
+  ) => caller.callServerEndpoint<_i1vzivv8.PaketOffline>(
+    'materiPaket',
+    'paketOffline',
+    {
+      'idLevel': idLevel,
+      'idSiswa': idSiswa,
+    },
+  );
+
+  /// Wali, Relawan TBM: berkas audio satu soal latihan.
+  _ida.Future<_idt.ByteData> audioSoal(
+    _isc.UuidValue idSiswa,
+    _isc.UuidValue idSoal,
+  ) => caller.callServerEndpoint<_idt.ByteData>(
+    'materiPaket',
+    'audioSoal',
+    {
+      'idSiswa': idSiswa,
+      'idSoal': idSoal,
+    },
+  );
+
+  /// Wali, Relawan TBM: berkas ilustrasi satu soal latihan.
+  _ida.Future<_idt.ByteData> ilustrasiSoal(
+    _isc.UuidValue idSiswa,
+    _isc.UuidValue idSoal,
+  ) => caller.callServerEndpoint<_idt.ByteData>(
+    'materiPaket',
+    'ilustrasiSoal',
+    {
+      'idSiswa': idSiswa,
+      'idSoal': idSoal,
+    },
+  );
+
+  /// Guru Kelas: semua bab di semua level.
+  _ida.Future<List<_ip6e0f7j.RingkasanBab>> daftarBab() =>
+      caller.callServerEndpoint<List<_ip6e0f7j.RingkasanBab>>(
+        'materiPaket',
+        'daftarBab',
+        {},
+      );
+
+  /// Guru Kelas: satu bab dengan semua soal dan kuncinya.
+  _ida.Future<_i0vgcvup.BabLengkap> detailBab(_isc.UuidValue idBab) =>
+      caller.callServerEndpoint<_i0vgcvup.BabLengkap>(
+        'materiPaket',
+        'detailBab',
+        {'idBab': idBab},
+      );
+
+  /// Guru Kelas: membuat atau mengganti bab bersama semua soalnya.
+  _ida.Future<_i0vgcvup.BabLengkap> simpanBab(
+    _ida9sbwq.IsianBab bab,
+    List<_ibzgl2lz.IsianSoal> soal,
+  ) => caller.callServerEndpoint<_i0vgcvup.BabLengkap>(
+    'materiPaket',
+    'simpanBab',
+    {
+      'bab': bab,
+      'soal': soal,
+    },
+  );
+
+  /// Guru Kelas: mengubah satu soal yang sudah ada.
+  _ida.Future<_i0vgcvup.BabLengkap> simpanSoal(_ibzgl2lz.IsianSoal soal) =>
+      caller.callServerEndpoint<_i0vgcvup.BabLengkap>(
+        'materiPaket',
+        'simpanSoal',
+        {'soal': soal},
+      );
+
+  /// Guru Kelas: mengunggah satu berkas; mengembalikan kunci storage-nya.
+  /// [jenis] adalah `JenisBerkasSoal.kode`.
+  _ida.Future<String> unggahBerkasSoal(
+    String jenis,
+    _idt.ByteData isi,
+  ) => caller.callServerEndpoint<String>(
+    'materiPaket',
+    'unggahBerkasSoal',
+    {
+      'jenis': jenis,
+      'isi': isi,
+    },
+  );
+
+  /// Guru Kelas: isi satu berkas materi menurut kunci storage-nya.
+  _ida.Future<_idt.ByteData> berkasSoal(String kunci) =>
+      caller.callServerEndpoint<_idt.ByteData>(
+        'materiPaket',
+        'berkasSoal',
+        {'kunci': kunci},
+      );
+}
+
+/// Kelompok endpoint `pelaporan` (PRD §8): rapor siswa dan dasbor sekolah.
+/// Setiap method hanya meneruskan ke satu berkas di folder ini.
+/// {@category Endpoint}
+class EndpointPelaporan extends _isc.EndpointRef {
+  EndpointPelaporan(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'pelaporan';
+
+  /// Rapor satu siswa: guru untuk rombelnya, wali untuk anaknya, Relawan TBM
+  /// untuk Siswa Binaan dengan atribut minimal. Peran lain dan siswa lain
+  /// → 403.
+  _ida.Future<_irfwgsor.RaporSiswa> raporSiswa(_isc.UuidValue idSiswa) =>
+      caller.callServerEndpoint<_irfwgsor.RaporSiswa>(
+        'pelaporan',
+        'raporSiswa',
+        {'idSiswa': idSiswa},
+      );
+
+  /// Agregat semua rombel dan Metrik Dampak, tanpa peringkat siswa.
+  _ida.Future<_ivh5dz2m.DasborSekolah> dasborSekolah() =>
+      caller.callServerEndpoint<_ivh5dz2m.DasborSekolah>(
+        'pelaporan',
+        'dasborSekolah',
+        {},
+      );
+}
+
+/// Kelompok endpoint `rombelPdp` (PRD §8): rombel, pendaftaran, dan
+/// perlindungan data pribadi. Setiap method hanya meneruskan ke satu berkas
+/// di folder ini, yang memeriksa peran dan kepemilikannya sendiri; waktu
+/// adalah jam server.
+/// {@category Endpoint}
+class EndpointRombelPdp extends _isc.EndpointRef {
+  EndpointRombelPdp(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'rombelPdp';
+
+  /// Semua rombel yang diampu guru pemanggil.
+  _ida.Future<List<_i0kelew3.RingkasanRombel>> daftarRombel() =>
+      caller.callServerEndpoint<List<_i0kelew3.RingkasanRombel>>(
+        'rombelPdp',
+        'daftarRombel',
+        {},
+      );
+
+  _ida.Future<_i0kelew3.RingkasanRombel> buatRombel(
+    String namaRombel,
+    int tingkatKelas,
+    String tahunAjaran,
+  ) => caller.callServerEndpoint<_i0kelew3.RingkasanRombel>(
+    'rombelPdp',
+    'buatRombel',
+    {
+      'namaRombel': namaRombel,
+      'tingkatKelas': tingkatKelas,
+      'tahunAjaran': tahunAjaran,
+    },
+  );
+
+  /// Membuat akun Perangkat Kelas untuk rombel itu; mengembalikan username
+  /// yang tersimpan.
+  _ida.Future<String> buatPerangkatKelas(
+    _isc.UuidValue idRombel,
+    String username,
+    String kataSandi,
+  ) => caller.callServerEndpoint<String>(
+    'rombelPdp',
+    'buatPerangkatKelas',
+    {
+      'idRombel': idRombel,
+      'username': username,
+      'kataSandi': kataSandi,
+    },
+  );
+
+  /// Semua siswa rombel itu, termasuk yang `LULUS` dan `PINDAH`.
+  _ida.Future<List<_ibdd9txc.SiswaRombel>> daftarSiswa(
+    _isc.UuidValue idRombel,
+  ) => caller.callServerEndpoint<List<_ibdd9txc.SiswaRombel>>(
+    'rombelPdp',
+    'daftarSiswa',
+    {'idRombel': idRombel},
+  );
+
+  _ida.Future<_i2ogh405.HasilPendaftaranSiswa> daftarkanSiswa(
+    _isc.UuidValue idRombel,
+    _iaot0vyu.DataSiswaBaru data,
+  ) => caller.callServerEndpoint<_i2ogh405.HasilPendaftaranSiswa>(
+    'rombelPdp',
+    'daftarkanSiswa',
+    {
+      'idRombel': idRombel,
+      'data': data,
+    },
+  );
+
+  /// [status] adalah `StatusKeanggotaan.kode`.
+  _ida.Future<_ibdd9txc.SiswaRombel> ubahStatusKeanggotaan(
+    _isc.UuidValue idSiswa,
+    String status,
+  ) => caller.callServerEndpoint<_ibdd9txc.SiswaRombel>(
+    'rombelPdp',
+    'ubahStatusKeanggotaan',
+    {
+      'idSiswa': idSiswa,
+      'status': status,
+    },
+  );
+
+  /// Wali anak itu; [status] adalah `StatusPersetujuan.kode` (`DISETUJUI`
+  /// atau `DICABUT`).
+  _ida.Future<_il2p6zxr.PersetujuanSiswa> simpanPersetujuanWali(
+    _isc.UuidValue idSiswa,
+    String status,
+    bool izinBerbagiTbm,
+  ) => caller.callServerEndpoint<_il2p6zxr.PersetujuanSiswa>(
+    'rombelPdp',
+    'simpanPersetujuanWali',
+    {
+      'idSiswa': idSiswa,
+      'status': status,
+      'izinBerbagiTbm': izinBerbagiTbm,
+    },
+  );
+
+  /// Siswa Binaan Relawan TBM dengan atribut minimal PRD §5.9.
+  _ida.Future<List<_i36h336f.SiswaBinaan>> siswaBinaanTbm() =>
+      caller.callServerEndpoint<List<_i36h336f.SiswaBinaan>>(
+        'rombelPdp',
+        'siswaBinaanTbm',
+        {},
+      );
+
+  /// Tidak bisa dibatalkan; mengembalikan pseudonim siswa, mis. `Siswa-7F3A`.
+  _ida.Future<String> anonimkanSiswa(
+    _isc.UuidValue idSiswa,
+    String konfirmasiNama,
+  ) => caller.callServerEndpoint<String>(
+    'rombelPdp',
+    'anonimkanSiswa',
+    {
+      'idSiswa': idSiswa,
+      'konfirmasiNama': konfirmasiNama,
+    },
+  );
+}
+
+/// Kelompok endpoint `sinkronisasi` (PRD §5.8, §8.1). Waktu adalah jam server.
+/// {@category Endpoint}
+class EndpointSinkronisasi extends _isc.EndpointRef {
+  EndpointSinkronisasi(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'sinkronisasi';
+
+  /// Wali dan Relawan TBM: kirim Antrean Tertunda. Aman dikirim ulang.
+  _ida.Future<_i454n8gv.HasilSinkron> kirimLatihanBatch(
+    _i5i82n1e.BatchLatihan batch,
+  ) => caller.callServerEndpoint<_i454n8gv.HasilSinkron>(
+    'sinkronisasi',
+    'kirimLatihanBatch',
+    {'batch': batch},
   );
 }
 
@@ -179,6 +575,16 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointAsesmen asesmen = EndpointAsesmen(this);
 
+  late final EndpointDemo demo = EndpointDemo(this);
+
+  late final EndpointMateriPaket materiPaket = EndpointMateriPaket(this);
+
+  late final EndpointPelaporan pelaporan = EndpointPelaporan(this);
+
+  late final EndpointRombelPdp rombelPdp = EndpointRombelPdp(this);
+
+  late final EndpointSinkronisasi sinkronisasi = EndpointSinkronisasi(this);
+
   late final Modules modules = Modules(this);
 
   @override
@@ -186,6 +592,11 @@ class Client extends _isc.ServerpodClientShared {
     'akun': akun,
     'refreshJwtTokens': refreshJwtTokens,
     'asesmen': asesmen,
+    'demo': demo,
+    'materiPaket': materiPaket,
+    'pelaporan': pelaporan,
+    'rombelPdp': rombelPdp,
+    'sinkronisasi': sinkronisasi,
   };
 
   @override

@@ -54,6 +54,18 @@ void main() {
     expect(penyimpanan.isi[kunciToken], isNotNull);
   });
 
+  test('klien untuk endpoint lain membawa token hasil login', () async {
+    await layanan.klien.asesmen.kirimJawaban(
+      UuidValue.fromString('22222222-2222-4333-8444-555555555555'),
+      const [],
+    );
+
+    expect(
+      server.permintaan.last.headers['authorization'],
+      contains('token-akses'),
+    );
+  });
+
   test('keluar mencabut token di server lalu menghapusnya', () async {
     await layanan.keluar();
 

@@ -1,0 +1,8 @@
+# Paket Offline satu level, hasil materiPaket.paketOffline (PRD §8). Berkas
+# audio dan ilustrasi diambil satu per satu lewat materiPaket.audioSoal dan
+# materiPaket.ilustrasiSoal.
+class: PaketOffline
+fields:
+  idLevel: String
+  ### Urut menurut nomor bab.
+  bab: List<BabPaket>

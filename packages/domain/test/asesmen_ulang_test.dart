@@ -73,6 +73,21 @@ void main() {
     });
   });
 
+  group('perkiraan keputusan sebelum disahkan (PRD §5.6, §5.7)', () {
+    test('Nilai Total lulus mulai 80,00 setelah dibulatkan', () {
+      expect(isLulusAsesmenUlang(nilaiTotal: 80), isTrue);
+      expect(isLulusAsesmenUlang(nilaiTotal: 79.995), isTrue);
+      expect(isLulusAsesmenUlang(nilaiTotal: 79.99), isFalse);
+    });
+
+    test('bab remedial bila skor asesmennya di bawah 80,00 setelah '
+        'dibulatkan', () {
+      expect(isBabRemedialAsesmenUlang(skor: 79.99), isTrue);
+      expect(isBabRemedialAsesmenUlang(skor: 79.995), isFalse);
+      expect(isBabRemedialAsesmenUlang(skor: 80), isFalse);
+    });
+  });
+
   group('perluPendampinganKhusus (PRD §5.7)', () {
     test('gagal beruntun 2 → tidak; 3 atau lebih → ya', () {
       expect(perluPendampinganKhusus(gagalBeruntun: 2), isFalse);

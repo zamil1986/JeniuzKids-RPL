@@ -4,6 +4,7 @@ import 'package:jeniuzkids_tampilan/jeniuzkids_tampilan.dart';
 
 import '../keadaan/klien.dart';
 import '../keadaan/sesi.dart';
+import 'panel_mode_demo.dart';
 import 'pesan_galat.dart';
 
 /// Layar 0: login dewasa (username/no. HP + kata sandi), register Pendamping.
@@ -96,6 +97,8 @@ class _LayarLoginState extends ConsumerState<LayarLogin> {
                 child: const Text('Ganti alamat server'),
               ),
             ),
+            const SizedBox(height: Ruang.r4),
+            const PanelModeDemo(),
           ],
         ),
       ),
