@@ -1,5 +1,5 @@
 name: jeniuzkids_workspace
-description: Pub workspace JeniuzKids. Anggota lain (apps/mobile, apps/web) didaftarkan oleh F4 dan F5 saat paketnya dibuat.
+description: Pub workspace JeniuzKids. Anggota lain (apps/mobile, apps/web) didaftarkan oleh F4 dan F5 saat paketnya dibuat (lihat docs/roadmap.md).
 publish_to: none
 
 environment:
