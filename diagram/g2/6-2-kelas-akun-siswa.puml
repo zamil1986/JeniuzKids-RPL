@@ -117,7 +117,7 @@ GuruKelas "1" -- "1..*" Rombel : mengampu
 Rombel "1" o-- "0..*" Siswa : ≤ 28 AKTIF
 Rombel "1" -- "0..*" PerangkatKelas : terikat
 Wali "0..1" -- "1..*" Siswa : wali dari
-Siswa "1" *-- "1" PersetujuanWali
+Siswa "1" *-- "0..1" PersetujuanWali
 Siswa "1" *-- "0..1" PinProfil
 Siswa --> StatusBelajar
 Siswa --> StatusKeanggotaan

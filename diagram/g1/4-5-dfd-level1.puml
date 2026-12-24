@@ -43,6 +43,7 @@ rectangle "D6 | Riwayat Latihan" <<store>> as D6
 rectangle "D7 | Status Bab Siswa" <<store>> as D7
 rectangle "D8 | Sesi Asesmen Ulang" <<store>> as D8
 rectangle "D9 | Riwayat Asesmen" <<store>> as D9
+rectangle "D10 | Jejak Perubahan" <<store>> as D10
 GURU --> P_1 : A01\nA02
 WALI --> P_1 : A03
 P_1 --> TBM : A04
@@ -62,14 +63,16 @@ P_6 --> WALI : A19
 KEPSEK --> P_6 : A20
 P_6 --> KEPSEK : A21
 P_3 --> P_4 : paket offline level aktif
-D1 --> P_1
+P_1 <--> D1
 P_1 --> D2
 P_1 <--> D3
 P_1 <--> D4
 D7 --> P_1
+P_1 --> D10
 P_2 <--> D3
 D5 --> P_2
 P_2 --> D9
+P_2 --> D7
 P_3 <--> D5
 P_4 <--> D3
 D4 --> P_4
@@ -83,9 +86,12 @@ P_5 --> D7
 D2 --> P_6
 P_6 <--> D3
 D6 --> P_6
-D9 --> P_6
-P_6 --> D4
+P_6 <--> D9
+P_6 <--> D4
+D5 --> P_6
+D7 --> P_6
+P_6 <--> D10
 legend bottom
-A01–A21 = aliran ke/dari entitas luar (Tabel F.1). Panah ke/dari D1–D9 = baca/tulis rekaman utuh (Tabel F.2).
+A01–A21 = aliran ke/dari entitas luar (Tabel F.1). Panah ke/dari D1–D10 = baca/tulis rekaman utuh (Tabel F.2).
 endlegend
 @enduml

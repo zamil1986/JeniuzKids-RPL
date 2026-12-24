@@ -29,6 +29,15 @@
         ],
         "createdAt": "2026-11-21T09:17:04.004Z",
         "reason": "Claude: 11px is SVG diagram annotation (lane subtitles, arrow labels) at full drawn size, not body text"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "output/diagram-sistem/index.html"
+        ],
+        "createdAt": "2026-12-16T12:26:54.965Z",
+        "reason": "Claude: img#gb ada di dialog tertutup; src diisi skrip sebelum showModal(), terverifikasi di peramban"
       }
     ]
   }

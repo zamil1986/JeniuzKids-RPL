@@ -29,6 +29,7 @@ export const store = [
   { id: 'D7', nama: 'Status Bab Siswa', entitas: ['E-09'] },
   { id: 'D8', nama: 'Sesi Asesmen Ulang', entitas: ['E-10'] },
   { id: 'D9', nama: 'Riwayat Asesmen', entitas: ['E-11'] },
+  { id: 'D10', nama: 'Jejak Perubahan', entitas: ['E-12'] },
 ];
 
 // Aliran yang melintasi batas sistem (konteks). `proses` = proses level 1 yang menanganinya.
@@ -59,16 +60,19 @@ export const aliranLuar = [
 // Aliran internal level 1: proses ↔ store, proses ↔ proses. arah 'baca' = store → proses.
 export const aliranDalam = [
   { proses: 'P-1', store: 'D1', arah: 'baca', nama: 'akun wali' },
+  { proses: 'P-1', store: 'D1', arah: 'tulis', nama: 'akun wali & perangkat kelas' },
   { proses: 'P-1', store: 'D2', arah: 'tulis', nama: 'rombel' },
   { proses: 'P-1', store: 'D3', arah: 'tulis', nama: 'siswa baru' },
   { proses: 'P-1', store: 'D3', arah: 'baca', nama: 'jumlah siswa aktif' },
   { proses: 'P-1', store: 'D4', arah: 'tulis', nama: 'status persetujuan' },
   { proses: 'P-1', store: 'D4', arah: 'baca', nama: 'izin TBM' },
   { proses: 'P-1', store: 'D7', arah: 'baca', nama: 'bab belum tuntas' },
+  { proses: 'P-1', store: 'D10', arah: 'tulis', nama: 'perubahan status keanggotaan' },
   { proses: 'P-2', store: 'D3', arah: 'baca', nama: 'siswa belum asesmen' },
   { proses: 'P-2', store: 'D5', arah: 'baca', nama: 'soal diagnostik' },
   { proses: 'P-2', store: 'D3', arah: 'tulis', nama: 'level aktif & status' },
   { proses: 'P-2', store: 'D9', arah: 'tulis', nama: 'asesmen awal' },
+  { proses: 'P-2', store: 'D7', arah: 'tulis', nama: 'status bab level awal' },
   { proses: 'P-3', store: 'D5', arah: 'tulis', nama: 'bab & soal tervalidasi' },
   { proses: 'P-3', store: 'D5', arah: 'baca', nama: 'isi bab per level' },
   { proses: 'P-4', store: 'D3', arah: 'baca', nama: 'profil anak & hash PIN' },
@@ -90,6 +94,12 @@ export const aliranDalam = [
   { proses: 'P-6', store: 'D9', arah: 'baca', nama: 'riwayat asesmen' },
   { proses: 'P-6', store: 'D3', arah: 'tulis', nama: 'identitas pseudonim' },
   { proses: 'P-6', store: 'D4', arah: 'tulis', nama: 'hapus persetujuan' },
+  { proses: 'P-6', store: 'D4', arah: 'baca', nama: 'status persetujuan & izin TBM' },
+  { proses: 'P-6', store: 'D5', arah: 'baca', nama: 'bab level aktif' },
+  { proses: 'P-6', store: 'D7', arah: 'baca', nama: 'skor bab & ketuntasan' },
+  { proses: 'P-6', store: 'D9', arah: 'tulis', nama: 'kosongkan catatan pedagogis' },
+  { proses: 'P-6', store: 'D10', arah: 'tulis', nama: 'jejak anonimisasi' },
+  { proses: 'P-6', store: 'D10', arah: 'baca', nama: 'jejak terakhir siswa lulus/pindah' },
 ];
 
 export const aliranAntarProses = [

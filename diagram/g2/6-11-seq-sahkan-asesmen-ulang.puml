@@ -50,7 +50,7 @@ else sah
       end
     end
     ae -> s : terapkanHasilAsesmenUlang(k, levelBaru)
-    note right of s : TETAP_PADA_LEVEL_REMEDIAL → REMEDIAL_BAB,\ngagal beruntun + 1; bila ≥ 3 →\nPerlu Pendampingan Khusus (non-klinis)
+    note right of s : TETAP_PADA_LEVEL_REMEDIAL, status dihitung ulang:\nada bab remedial → REMEDIAL_BAB;\ntanpa bab remedial (Level 1, gagal karena observasi)\n→ tetap SIAP_ASESMEN_ULANG.\nGagal beruntun + 1; bila ≥ 3 →\nPerlu Pendampingan Khusus (non-klinis)
   end
   ae -> rw : asesmenUlang(...)
   ae -> se : tandaiDisahkan()

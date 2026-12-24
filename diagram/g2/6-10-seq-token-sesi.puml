@@ -25,19 +25,20 @@ end
 == di Perangkat Kelas (wajib online) ==
 A -> up : ketik token
 up -> ae : masukSesi(token)
-ae -> se : bisaDimasukiOleh(pk, waktu)
-se -> pk : terikatKe(r)
-alt token tak dikenal, sudah terpakai, atau lewat kedaluwarsaPada
+alt perangkat masih terkunci (5 kali gagal, 60 detik)
+  ae --> up : 429, numpad terkunci
+else token tak dikenal, sudah terpakai, atau lewat kedaluwarsaPada
   opt lewat kedaluwarsaPada
     ae -> se : tandaiKedaluwarsa(waktu)
   end
+  ae -> ae : catat gagal per perangkat
   ae --> up : 422
-  opt 5 kali salah berturut-turut
-    up -> up : kunci numpad 60 detik
-  end
-else perangkat dari rombel lain
+else token milik rombel lain
+  ae -> ae : catat gagal per perangkat
   ae --> up : 403
 else sah
+  ae -> se : bisaDimasukiOleh(pk, waktu)
+  se -> pk : terikatKe(r)
   ae -> se : mulai(pk, waktu)
   note right of se : MENUNGGU → DIKERJAKAN
   ae -> so : tanpaKunci()
@@ -45,7 +46,7 @@ else sah
   A -> up : jawab soal semua bab di level aktif
   up -> ae : kirimJawaban(idSesi, jawaban)
   ae -> se : kirimJawaban(j, waktu)
-  note right of se : DIKERJAKAN → DIKIRIM
+  note right of se : DIKERJAKAN → DIKIRIM; tetap diterima\nwalau sudah lewat 60 menit
   up --> A : "Jawaban terkirim, kembalikan ke Bu Guru"
 end
 @enduml

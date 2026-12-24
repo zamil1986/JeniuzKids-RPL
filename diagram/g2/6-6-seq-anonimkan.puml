@@ -8,6 +8,7 @@ participant "ks :\nKepalaSekolah" as ks
 participant "s :\nSiswa" as s
 G -> rp : ubahStatusKeanggotaan(idSiswa, LULUS)
 rp -> s : ubahKeanggotaan(st)
+rp -> rp : INSERT jejak_perubahan\n(LULUS, guru, waktu)
 K -> ui : Anonimkan + ketik nama
 ui -> rp : anonimkanSiswa(idSiswa,\nkonfirmasiNama)
 rp -> ks : bolehMenganonimkan(s)
@@ -15,11 +16,13 @@ alt bukan kepala sekolah
   rp --> ui : 403
 else siswa masih AKTIF
   rp --> ui : 422
-else nama tidak cocok
+else sudah dianonimkan atau\nnama tidak cocok
   rp --> ui : 422
 else
   rp -> s : anonimkan(pseudonim, waktu)
-  rp -> rp : hapus persetujuan wali\n+ berkas form fisik
+  rp -> rp : lepas wali, hapus persetujuan,\nkosongkan catatan pedagogis
+  rp -> rp : INSERT jejak_perubahan\n(ANONIMISASI, kepsek, waktu)
+  rp -> rp : hapus berkas form fisik\nsesudah transaksi berhasil
   rp --> ui : "Siswa-7F3A"
 end
 @enduml

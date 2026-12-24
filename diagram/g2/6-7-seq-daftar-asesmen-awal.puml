@@ -19,6 +19,7 @@ rp -> r : bisaMenerima()
 alt kuota penuh: 28 siswa AKTIF
   rp --> ui1 : GalatJeniuzKids 422
 else masih ada kuota
+  rp -> rp : buat akun wali, atau tautkan bila username wali sudah ada
   rp -> pin : buat(pin, salt)
   rp -> r : daftarkan(data)
   r --> rp : s [BELUM_ASESMEN_AWAL, persetujuan MENUNGGU]
@@ -39,6 +40,7 @@ else
   else sah
     ae -> s : tetapkanLevelAwal(l)
     note right of s : BELUM_ASESMEN_AWAL → BERLATIH
+    ae -> ae : siapkan status_bab_siswa semua bab level itu
     ae -> rw : asesmenAwal(...)
     ae --> ui2 : level aktif, status BERLATIH
   end

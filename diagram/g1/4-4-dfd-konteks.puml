@@ -24,7 +24,7 @@ hide stereotype
 left to right direction
 rectangle "Guru Kelas" <<entitas>> as GURU
 rectangle "Kepala Sekolah" <<entitas>> as KEPSEK
-rectangle "0\nSistem CeRiMut" <<proses>> as SISTEM
+rectangle "0\nSistem JeniuzKids" <<proses>> as SISTEM
 rectangle "Siswa" <<entitas>> as SISWA
 rectangle "Wali" <<entitas>> as WALI
 rectangle "Relawan TBM" <<entitas>> as TBM

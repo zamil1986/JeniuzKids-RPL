@@ -10,7 +10,7 @@ mp -> mp : hitung ukuran paket:\nJSON + WebP + audio
 mp -> vm : periksaBab(b, soal, ukuranKb)
 alt ada pelanggaran
   vm --> mp : daftar galat
-  mp --> ui : 422 + daftar galat\n(< 40% PEMAHAMAN_ISI,\naudio L1 hilang, > 1.536 KB)
+  mp --> ui : 422 + kode galat pertama\n(< 40% PEMAHAMAN_ISI,\naudio L1 hilang, > 1.536 KB)
 else lolos
   mp -> mp : INSERT materi_bab + soal\n(ukuranPaketKb)
   mp --> ui : bab tersimpan

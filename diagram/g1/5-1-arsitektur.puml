@@ -1,5 +1,5 @@
 @startuml
-' Gambar 5.1 Arsitektur CeRiMut: modular monolith + PWA offline-first (ADR-0001)
+' Gambar 5.1 Arsitektur JeniuzKids: modular monolith Serverpod + dua aplikasi Flutter (ADR-0008, ADR-0012)
 skinparam defaultFontName "Times New Roman"
 skinparam defaultFontSize 13
 skinparam shadowing false
@@ -9,44 +9,50 @@ skinparam rectangle {
   BackgroundColor #FFFFFF
 }
 
-rectangle "HP Bersama / HP Guru / Perangkat Kelas (Android 8+, RAM 2 GB)" as hp {
-  rectangle "PWA apps/mobile\nReact + Vite + Tailwind" as pwa
-  rectangle "Service Worker (Workbox)\ncache aset & paket" as sw
-  rectangle "IndexedDB (Dexie)\nprofil_anak, paket_level,\nantrean_latihan" as idb
-  rectangle "packages/domain\naturan bisnis murni" as dom1
-  rectangle "packages/tampilan\ntoken & ikon" as tampil
+rectangle "HP Bersama / Perangkat Kelas (Android 8+, RAM 2 GB)" as hp {
+  rectangle "apps/mobile — JeniuzKids\nFlutter + Riverpod" as mobile
+  rectangle "drift (SQLite)\nprofil_anak, paket_level,\nantrean_latihan, pin_gagal" as drift
+  rectangle "Folder paket\naudio & ilustrasi soal" as folder
 }
-
-rectangle "Server (1 instance HTTPS, docker compose)" as srv {
-  rectangle "apps/api — Fastify (modular monolith)" as api {
-    rectangle "rombel-pdp" as m1
-    rectangle "materi-paket" as m2
+rectangle "Peramban Guru Kelas / Kepala Sekolah" as peramban {
+  rectangle "apps/web — JeniuzKids Sekolah\nFlutter web + Riverpod (selalu online)" as web
+}
+rectangle "Paket Dart bersama (ikut dikompilasi ke kedua aplikasi)" as bersama {
+  rectangle "packages/tampilan\ntema, ikon, avatar" as tampil
+  rectangle "packages/domain\naturan bisnis murni" as dom1
+  rectangle "jeniuzkids_client\nklien RPC" as klien
+}
+rectangle "Server (docker compose di laptop kelompok)" as srv {
+  rectangle "jeniuzkids_server — Serverpod (modular monolith)" as api {
+    rectangle "JWT, peran, kepemilikan,\nconsent gate" as mw
+    rectangle "akun" as m0
+    rectangle "rombelPdp" as m1
+    rectangle "materiPaket" as m2
     rectangle "sinkronisasi" as m3
     rectangle "asesmen" as m4
     rectangle "pelaporan" as m5
-    rectangle "Middleware: JWT, RBAC,\nconsent gate, validasi skema" as mw
   }
   rectangle "packages/domain\n(fungsi yang sama)" as dom2
-  database "PostgreSQL 16\n11 tabel" as db
-  rectangle "Volume berkas\nform persetujuan" as vol
+  database "PostgreSQL 16\n12 tabel" as db
+  rectangle "Storage berkas\naudio, ilustrasi,\nform persetujuan" as vol
 }
 
-pwa --> sw
-pwa --> idb
-pwa --> dom1
-pwa --> tampil
-pwa -down-> mw : "HTTPS / JSON\n(batch sinkron saat online)"
+mobile --> drift
+mobile --> folder
+mobile --> tampil
+mobile --> dom1
+mobile --> klien
+web --> tampil
+web --> dom1
+web --> klien
+klien -down-> mw : "RPC Serverpod lewat HTTP\n(batch sinkron saat online)"
+mw --> m0
 mw --> m1
 mw --> m2
 mw --> m3
 mw --> m4
 mw --> m5
-m3 --> dom2
-m4 --> dom2
-m1 --> db
-m2 --> db
-m3 --> db
-m4 --> db
-m5 --> db
-m1 --> vol
+api --> dom2
+api --> db
+api --> vol
 @enduml

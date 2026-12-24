@@ -16,36 +16,39 @@ P -> ui : Sinkronkan Sekarang (atau otomatis saat online)
 ui -> ps : sinkronkan
 ps -> an : tertunda()
 ps -> ep : kirimLatihanBatch(batch)
-note over ep, kp : satu transaksi basis data
 loop tiap item batch
-  ep -> ot : periksa(pengirim, p, s, pw, sudahAda)
-  alt pengirim Wali
-    ot -> ak : waliDari(s)
-  else pengirim Relawan TBM
-    ot -> ak : membina(s, pw)
-    ak -> pw : menjadikanBinaan()
-    ak -> pw : izinTbmBerlakuPada(waktuKerja)
-  end
-  alt DUPLIKAT: idPercobaanLokal sudah ada
-    ep -> ep : masukkan ke ack_ids, tanpa INSERT
-  else DITOLAK
-    ep -> ep : masukkan ke ditolak[] (ERR_TIDAK_BERHAK); batch jalan terus
-  else DITERIMA
-    ep -> ep : INSERT riwayat_latihan + idPerangkat; ack
-    ep -> sb : terapkanPercobaan(p, b)
-    sb -> p : tuntasUntuk(b)
-    opt bab sedang Remedial Bab
-      sb -> p : dikerjakanSesudah(waktuRemedialDitetapkan)
-      note right of sb : penanda hilang hanya bila percobaan tuntas\ndikerjakan SESUDAH penanda dipasang
+  note over ep, kp : satu transaksi per item, baris siswa dikunci
+  alt DUPLIKAT: sudah tersimpan dari pendamping yang sama
+    ep -> ep : masukkan ke ack_ids, tanpa INSERT dan tanpa memeriksa hak lagi
+  else belum tersimpan dari pendamping ini
+    ep -> ot : periksa(pengirim, p, s, pw, sudahAda)
+    alt pengirim Wali
+      ot -> ak : waliDari(s)
+    else pengirim Relawan TBM
+      ot -> ak : membina(s, pw)
+      ak -> pw : menjadikanBinaan()
+      ak -> pw : izinTbmBerlakuPada(waktuKerja)
+    end
+    alt DITOLAK
+      ep -> ep : masukkan ke ditolak[] + kode galat; batch jalan terus
+    else DUPLIKAT: sudah tersimpan dari pendamping lain
+      ep -> ep : masukkan ke ack_ids, tanpa INSERT
+    else DITERIMA
+      ep -> ep : INSERT riwayat_latihan + idPerangkat; ack
+      ep -> sb : terapkanPercobaan(p, b)
+      sb -> p : tuntasUntuk(b)
+      opt bab sedang Remedial Bab
+        sb -> p : dikerjakanSesudah(waktuRemedialDitetapkan)
+        note right of sb : penanda hilang hanya bila percobaan tuntas\ndikerjakan SESUDAH penanda dipasang
+      end
+      ep -> s : hitungUlangStatus(sb, jumlahBab)
+      s -> kp : progresLevel(sb, jumlahBab)
+      kp -> kp : bulatkan(nilai)
+      s -> kp : statusBelajar(sb, jumlahBab)
     end
   end
 end
-loop tiap siswa yang status babnya berubah
-  ep -> s : hitungUlangStatus(sb, jumlahBab)
-  s -> kp : progresLevel(sb, jumlahBab)
-  kp -> kp : bulatkan(nilai)
-  s -> kp : statusBelajar(sb, jumlahBab)
-end
+ep -> ep : tiap siswa di batch: ringkasan, atau profil_dicabut bila hak sudah hilang
 ep --> ps : ack_ids, ditolak[], ringkasan_siswa, profil_dicabut[]
 ps -> an : tandaiDiterima(ids)
 opt profil_dicabut tidak kosong

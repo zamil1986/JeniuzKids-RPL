@@ -84,6 +84,11 @@ export const entitas = [
     ['nilai_total', 'NUMERIC(5,2)', '0–100', ''], ['keputusan_asesmen', 'VARCHAR(30)', '4 keputusan', ''],
     ['catatan_pedagogis_guru', 'TEXT', 'wajib bila level ≠ rekomendasi', 'Validasi istilah klinis'], ['waktu_mulai, waktu_pengesahan', 'TIMESTAMPTZ', 'NOT NULL', 'MD-01'],
   ] },
+  { id: 'E-12', nama: 'jejak_perubahan', store: 'D10', atribut: [
+    ['id', 'UUID', 'PK', 'Hanya INSERT (ADR-0011)'], ['id_siswa', 'UUID', 'FK siswa, NOT NULL', ''],
+    ['jenis_perubahan', 'VARCHAR(15)', 'AKTIF / LULUS / PINDAH / ANONIMISASI', ''], ['id_pengguna_pelaku', 'UUID', 'FK pengguna, NOT NULL', 'Siapa yang mengubah'],
+    ['waktu', 'TIMESTAMPTZ', 'NOT NULL', 'Kapan diubah'],
+  ] },
 ];
 
 export const kardinalitas = [

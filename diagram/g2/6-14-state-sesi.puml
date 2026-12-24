@@ -3,9 +3,13 @@
 [*] --> MENUNGGU : terbitkan(s,\ntokenAktif, waktu)\n[siswa SIAP_\nASESMEN_ULANG]
 MENUNGGU --> DIKERJAKAN : mulai(pk, waktu)\n[bisaDimasukiOleh(\npk, waktu)]
 MENUNGGU --> KEDALUWARSA : tandaiKedaluwarsa(\nwaktu)\n[waktu ≥\nkedaluwarsaPada]
-DIKERJAKAN --> DIKIRIM : kirimJawaban(j, waktu)\n[waktu <\nkedaluwarsaPada]
-DIKERJAKAN --> KEDALUWARSA : tandaiKedaluwarsa(\nwaktu)\n[waktu ≥\nkedaluwarsaPada] (usulan G2)
+DIKERJAKAN --> DIKIRIM : kirimJawaban(j, waktu)\n[dari perangkat\npembuka sesi]
 DIKIRIM --> DISAHKAN : tandaiDisahkan()\n[guru.bolehMengesahkan(s)]
 DISAHKAN --> [*]
 KEDALUWARSA --> [*]
+note right of DIKERJAKAN
+  Batas 60 menit hanya untuk
+  memasukkan token. Jawaban yang
+  terlambat tetap diterima.
+end note
 @enduml

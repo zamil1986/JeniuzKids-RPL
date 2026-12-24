@@ -50,7 +50,7 @@ function panah(daftar) {
 
 // Konteks
 {
-  const sistem = 'rectangle "0\\nSistem CeRiMut" <<proses>> as SISTEM';
+  const sistem = 'rectangle "0\\nSistem JeniuzKids" <<proses>> as SISTEM';
   const daftar = aliranLuar.map((a) => ({ dari: a.dari, ke: a.ke, nama: a.nama }));
   writeFileSync(`${DIAGRAM}/4-4-dfd-konteks.puml`, `${kepala('DFD Konteks')}left to right direction
 ${entitasLuar.filter(e=>['GURU','KEPSEK'].includes(e.id)).map(ent).join('\n')}
@@ -91,7 +91,7 @@ ${store.map(sto).join('\n')}
 ${panah([...luar, ...antar])}
 ${panahStore(aliranDalam)}
 legend bottom
-A01–A21 = aliran ke/dari entitas luar (Tabel F.1). Panah ke/dari D1–D9 = baca/tulis rekaman utuh (Tabel F.2).
+A01–A21 = aliran ke/dari entitas luar (Tabel F.1). Panah ke/dari D1–D10 = baca/tulis rekaman utuh (Tabel F.2).
 endlegend
 @enduml
 `);

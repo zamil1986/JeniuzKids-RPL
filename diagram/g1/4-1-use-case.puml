@@ -1,5 +1,5 @@
 @startuml
-' Gambar 4.1 Use Case Diagram CeRiMut (G1 v2)
+' Gambar 4.1 Use Case Diagram JeniuzKids (G1 v2)
 skinparam defaultFontName "Times New Roman"
 skinparam defaultFontSize 14
 skinparam shadowing false
@@ -16,7 +16,7 @@ actor "Wali" as Wali
 actor "Relawan TBM" as TBM
 actor "Kepala Sekolah" as Kepsek
 
-rectangle "Sistem CeRiMut" {
+rectangle "Sistem JeniuzKids" {
   usecase "UC-01\nKelola Rombel &\nDaftarkan Siswa" as UC01
   usecase "UC-02\nAsesmen Awal &\nSahkan Level" as UC02
   usecase "UC-03\nKelola Bab & Soal" as UC03

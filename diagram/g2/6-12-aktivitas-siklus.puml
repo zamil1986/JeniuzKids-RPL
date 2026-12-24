@@ -51,13 +51,19 @@ if (Nilai Total ≥ 80,00?) then (ya)
   :Unduh paket level baru;
 else (tidak)
   |Server JeniuzKids|
-  :Pasang Remedial Bab\npada bab < 80,\ngagal beruntun + 1;
+  :Gagal beruntun + 1;
   if (gagal beruntun ≥ 3?) then (ya)
     :Tandai Perlu\nPendampingan Khusus;
   else (tidak)
   endif
-  |Pendamping|
-  :Dampingi latihan ulang\nbab remedial (kembali\nke siklus latihan);
+  if (Ada bab < 80?) then (ya)
+    :Pasang Remedial Bab\npada bab < 80;
+    |Pendamping|
+    :Dampingi latihan ulang\nbab remedial (kembali\nke siklus latihan);
+  else (tidak, hanya Level 1)
+    |Guru Kelas|
+    :Siswa tetap Siap Asesmen\nUlang; buat token lagi\nbila anak sudah siap;
+  endif
 endif
 stop
 @enduml

@@ -3,8 +3,9 @@
 [*] --> MENUNGGU : daftarkan(data)\n[bisaMenerima()]
 MENUNGGU --> DISETUJUI : setujui(metode, waktu)\n[Wali digital ∨\nform fisik diunggah]
 DISETUJUI --> DISETUJUI : aturIzinTbm(\naktif, waktu)\n[diminta Wali]
+MENUNGGU --> DICABUT : cabut(waktu)\n[ditolak Wali]
 DISETUJUI --> DICABUT : cabut(waktu)\n[diminta Wali]
-DICABUT --> DISETUJUI : setujui(metode, waktu)\n[persetujuan\nbaru Wali]\n(usulan G2)
+DICABUT --> DISETUJUI : setujui(metode, waktu)\n[persetujuan\nbaru Wali]
 MENUNGGU --> [*] : anonimkan(\npseudonim, waktu)\n[LULUS ∨ PINDAH]
 DISETUJUI --> [*] : anonimkan(\npseudonim, waktu)\n[LULUS ∨ PINDAH]
 DICABUT --> [*] : anonimkan(\npseudonim, waktu)\n[LULUS ∨ PINDAH]

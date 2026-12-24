@@ -63,7 +63,7 @@ enum KeputusanAsesmen {
 }
 Siswa "1" -- "0..*" SesiAsesmenUlang
 SesiAsesmenUlang "1" -- "0..1" RiwayatAsesmen : disahkan menjadi
-Siswa "1" -- "1..*" RiwayatAsesmen
+Siswa "1" -- "0..*" RiwayatAsesmen
 RiwayatAsesmen "1" *-- "0..1" ObservasiLisan
 SesiAsesmenUlang --> StatusSesi
 RiwayatAsesmen --> KeputusanAsesmen

@@ -27,7 +27,12 @@ opt ada sinyal (sekali per level)
   else level di atas level aktif
     mp --> ul : 403
   else
-    mp --> ul : paket (bab, soal, audio) disimpan di drift
+    mp --> ul : bab, soal, dan nama berkas
+    loop tiap berkas soal
+      ul -> mp : audioSoal(idSiswa, idSoal) / ilustrasiSoal(idSiswa, idSoal)
+      mp --> ul : isi berkas
+    end
+    ul -> ul : pasang paket di drift setelah semua berkas lengkap
   end
 end
 == tanpa internet ==
