@@ -1,6 +1,6 @@
 # 05 — `docker compose` PostgreSQL 16 dan `.env.example`
 
-Status: done (8211e72)
+Status: done (b55268e)
 Blocked by: 01
 Fase: F0 Fondasi repo · Spec: ../spec.md
 Pemilik (usulan): Muhammad Zamil

@@ -1,6 +1,6 @@
 # 04 — Skrip `periksa` di root (seam uji F0)
 
-Status: done (07cb6d0)
+Status: done (2a6b8dc)
 Blocked by: 02, 03
 Fase: F0 Fondasi repo · Spec: ../spec.md
 Pemilik (usulan): Muhammad Zamil

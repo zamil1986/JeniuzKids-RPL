@@ -18,3 +18,8 @@ node_modules/
 /Dokumen Proyek RPL/Instructions/
 /Dokumen Proyek RPL/**/*.zip
 /Dokumen Proyek RPL/**/*.docx
+/Dokumen Proyek RPL/sumber-g1/catatan.mjs
+/Dokumen Proyek RPL/sumber-g2/catatan.mjs
+
+# P05 memuat transkrip wawancara guru dan surat izin bertanda tangan
+*_P05_v1.pdf

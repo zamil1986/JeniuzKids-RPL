@@ -215,4 +215,4 @@ Tautan video demo (≤ 3 menit) ditambahkan di sini setelah direkam.
 - [`docs/adr/`](docs/adr/): catatan keputusan arsitektur.
 - [`docs/roadmap.md`](docs/roadmap.md): fase pengerjaan dan tenggat.
 - [`diagram/`](diagram/): sumber PlantUML diagram G1 dan G2.
-- Dokumen gate (PDF): [G1](docs/RPL20251_UG1_Cerimut_G1_v2.pdf), [G2](docs/RPL20251_UG1_Cerimut_G2_v1.pdf), [P05](docs/RPL20251_UG1_Cerimut_P05_v1.pdf).
+- Dokumen gate (PDF): [G1](docs/RPL20251_UG1_Cerimut_G1_v2.pdf), [G2](docs/RPL20251_UG1_Cerimut_G2_v1.pdf). P05 tidak ada di repo publik karena memuat transkrip wawancara.

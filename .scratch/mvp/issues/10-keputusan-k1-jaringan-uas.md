@@ -1,6 +1,6 @@
 # 10 — Keputusan K-1: demo UAS di jaringan lokal tanpa internet
 
-Status: done (9b3adc0)
+Status: done (8c322fe)
 Blocked by: —
 Fase: Keputusan · Spec: ../spec.md
 Pemilik (usulan): Muhammad Zamil

@@ -1,6 +1,6 @@
 # 06 — CI GitHub Actions
 
-Status: done (fe4e526)
+Status: done (294c60a)
 Blocked by: 04, 05
 Fase: F0 Fondasi repo · Spec: ../spec.md
 Pemilik (usulan): Muhammad Zamil

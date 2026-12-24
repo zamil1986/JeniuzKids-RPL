@@ -1,6 +1,6 @@
 # 15 — Domain: Progres Level dan state machine status belajar
 
-Status: done (b4ff0f5)
+Status: done (0c02662)
 Blocked by: 14
 Fase: F1 packages/domain · Spec: ../spec.md
 Pemilik (usulan): Muhammad Zamil

@@ -1,6 +1,6 @@
 # 03 — Nunito TTF agar `flutter test` di `packages/tampilan` hijau
 
-Status: done (f91b9e6)
+Status: done (b4973b5)
 Blocked by: 02
 Fase: F0 Fondasi repo · Spec: ../spec.md
 Pemilik (usulan): In Sola Scriptura
@@ -17,4 +17,4 @@ Pemilik (usulan): In Sola Scriptura
 
 ## Comments
 
-- 2026-12-09: Setelah TTF dipasang, `flutter test` masih gagal karena `phosphor_flutter` 2.1.0 tidak kompatibel dengan Flutter 3.44+ (`IconData` final). Atas keputusan pemilik, huruf ikon Phosphor dibundel sendiri (602782f, [ADR-0010](../../../docs/adr/0010-ikon-phosphor-dibundel-tanpa-phosphor-flutter.md)). Uji `AvatarProfil` juga diperbaiki: inisial dikeluarkan dari semantik agar labelnya tetap "Avatar <hewan>".
+- 2026-12-09: Setelah TTF dipasang, `flutter test` masih gagal karena `phosphor_flutter` 2.1.0 tidak kompatibel dengan Flutter 3.44+ (`IconData` final). Atas keputusan pemilik, huruf ikon Phosphor dibundel sendiri (2f40182, [ADR-0010](../../../docs/adr/0010-ikon-phosphor-dibundel-tanpa-phosphor-flutter.md)). Uji `AvatarProfil` juga diperbaiki: inisial dikeluarkan dari semantik agar labelnya tetap "Avatar <hewan>".

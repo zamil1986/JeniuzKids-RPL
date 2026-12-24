@@ -1,6 +1,6 @@
 # 14 — Domain: skor percobaan, Skor Bab, Bab Tuntas, dan penghapusan remedial
 
-Status: done (39f20b5)
+Status: done (ebfff44)
 Blocked by: 13
 Fase: F1 packages/domain · Spec: ../spec.md
 Pemilik (usulan): Muhammad Zamil

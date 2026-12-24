@@ -1,6 +1,6 @@
 # 39 — Irisan: lencana status dan "terakhir sinkron" di Dasbor Guru
 
-Status: done (6eba907)
+Status: done (2891be8)
 Blocked by: 30, 36
 Fase: F3+F5 · Spec: ../spec.md
 Pemilik (usulan): Nadine Berliana Haty Imany

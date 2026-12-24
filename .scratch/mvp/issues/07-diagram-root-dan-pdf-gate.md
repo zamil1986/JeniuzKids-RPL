@@ -1,6 +1,6 @@
 # 07 — Pindahkan diagram ke `diagram/` root dan PDF gate ke `docs/`
 
-Status: done (48736fe)
+Status: done (24fd677)
 Blocked by: 01
 Fase: F0 Fondasi repo · Spec: ../spec.md
 Pemilik (usulan): Muhammad Zamil

@@ -1,6 +1,6 @@
 # 02 — Pub workspace root dan kerangka `packages/domain`
 
-Status: done (10c0bd4)
+Status: done (14de7ad)
 Blocked by: 01
 Fase: F0 Fondasi repo · Spec: ../spec.md
 Pemilik (usulan): Muhammad Zamil

@@ -1,6 +1,6 @@
 # 22 — Model 12 tabel, constraint SQL tangan, dan `GalatJeniuzKids`
 
-Status: done (94adbb0)
+Status: done (7abe8b2)
 Blocked by: 21, 11
 Fase: F2 Server inti · Spec: ../spec.md
 Pemilik (usulan): Muhammad Zamil

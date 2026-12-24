@@ -1,6 +1,6 @@
 # 11 — Keputusan K-2: jejak perubahan status keanggotaan dan anonimisasi
 
-Status: done (399594a)
+Status: done (f0bd180)
 Blocked by: —
 Fase: Keputusan · Spec: ../spec.md
 Pemilik (usulan): Tim

@@ -1,6 +1,6 @@
 # 37 — Irisan: sinkronisasi di HP, banner, dan profil dicabut
 
-Status: done (2ee03ac)
+Status: done (de87cb8)
 Blocked by: 35, 36
 Fase: F4 · Spec: ../spec.md
 Pemilik (usulan): Muhammad Zamil

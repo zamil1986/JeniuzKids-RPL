@@ -1,6 +1,6 @@
 # 08 — README root
 
-Status: done (aae9e3b)
+Status: done (6b7e336)
 Blocked by: 04, 05, 07
 Fase: F0 Fondasi repo · Spec: ../spec.md
 Pemilik (usulan): Nadine Berliana Haty Imany
