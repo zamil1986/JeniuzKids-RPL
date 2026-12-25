@@ -1,6 +1,6 @@
 # 25 — Format konten seed, validator, dan konten draf Level 1
 
-Status: done (d5ce334)
+Status: done (28f915e)
 Blocked by: 19
 Fase: F6 Konten seed · Spec: ../spec.md
 Pemilik (usulan): Nadine (Literasi), In Sola (Numerasi)

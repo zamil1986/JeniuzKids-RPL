@@ -1,6 +1,6 @@
 # 32 — Irisan: Kelola Bab & Soal dengan validasi paket
 
-Status: done (783071c)
+Status: done (cbc6f57)
 Blocked by: 24, 28, 19
 Fase: F3+F5 · Spec: ../spec.md
 Pemilik (usulan): Naylla Aura Prastica

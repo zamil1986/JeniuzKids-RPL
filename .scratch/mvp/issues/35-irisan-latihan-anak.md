@@ -1,6 +1,6 @@
 # 35 — Irisan: Latihan Anak offline (Layar 1)
 
-Status: done (66dc6d2)
+Status: done (6c90cf2)
 Blocked by: 34, 15
 Fase: F4 · Spec: ../spec.md
 Pemilik (usulan): In Sola Scriptura

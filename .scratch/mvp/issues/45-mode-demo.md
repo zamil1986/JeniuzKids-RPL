@@ -1,6 +1,6 @@
 # 45 — Mode Demo di server, JeniuzKids, dan JeniuzKids Sekolah
 
-Status: done (467502d)
+Status: done (b87b16e)
 Blocked by: 37, 42, 44
 Fase: F7 · Spec: ../spec.md
 Pemilik (usulan): Muhammad Zamil

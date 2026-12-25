@@ -1,6 +1,6 @@
 # 13 — Domain: tipe dasar dan pembulatan 2 desimal half-up
 
-Status: done (264046e)
+Status: done (75ca2df)
 Blocked by: 02, 04
 Fase: F1 packages/domain · Spec: ../spec.md
 Pemilik (usulan): Muhammad Zamil

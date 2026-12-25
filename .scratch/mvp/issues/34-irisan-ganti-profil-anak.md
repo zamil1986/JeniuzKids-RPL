@@ -1,6 +1,6 @@
 # 34 — Irisan: Ganti Profil Anak offline dengan PIN (Layar 0 HP)
 
-Status: done (e85271a)
+Status: done (dc5e68a)
 Blocked by: 33, 20
 Fase: F4 · Spec: ../spec.md
 Pemilik (usulan): In Sola Scriptura

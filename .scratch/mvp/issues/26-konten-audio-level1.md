@@ -1,6 +1,6 @@
 # 26 — Audio soal Level 1 dari TTS
 
-Status: done (4005360)
+Status: done (7c8d2f3)
 Blocked by: 12, 25
 Fase: F6 Konten seed · Spec: ../spec.md
 Pemilik (usulan): In Sola Scriptura
@@ -16,4 +16,4 @@ Skrip yang membuat berkas audio MP3 (mono, 32 kbps, 22,05 kHz) untuk setiap soal
 
 ## Comments
 
-**Selesai (4005360):** 141 MP3 untuk 145 soal (teks sama memakai satu berkas), terbesar 31,5 KB; paket bab Level 1 135–275 KB. Nama berkas = 16 heksa SHA-256 `teks_audio_prompt`, jadi teks yang diubah otomatis menuntut audio baru. `url_audio_prompt` berisi kunci storage `private` (`konten/audio/tts/<hash>.mp3`), bukan URL publik (PRD §12 #36); tiket 33 mengambilnya lewat `session.storage.retrieveFile`.
+**Selesai (7c8d2f3):** 141 MP3 untuk 145 soal (teks sama memakai satu berkas), terbesar 31,5 KB; paket bab Level 1 135–275 KB. Nama berkas = 16 heksa SHA-256 `teks_audio_prompt`, jadi teks yang diubah otomatis menuntut audio baru. `url_audio_prompt` berisi kunci storage `private` (`konten/audio/tts/<hash>.mp3`), bukan URL publik (PRD §12 #36); tiket 33 mengambilnya lewat `session.storage.retrieveFile`.

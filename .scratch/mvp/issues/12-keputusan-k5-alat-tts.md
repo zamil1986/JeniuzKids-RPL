@@ -1,6 +1,6 @@
 # 12 — Keputusan K-5: alat TTS untuk audio soal Level 1
 
-Status: done (8c322fe)
+Status: done (2fb8d5e)
 Blocked by: —
 Fase: Keputusan · Spec: ../spec.md
 Pemilik (usulan): In Sola Scriptura

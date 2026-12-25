@@ -1,6 +1,6 @@
 # 19 — Domain: validasi istilah klinis, materi, kuota, dan kata sandi
 
-Status: done (3c326e6)
+Status: done (1e7c5a8)
 Blocked by: 13
 Fase: F1 packages/domain · Spec: ../spec.md
 Pemilik (usulan): Muhammad Zamil

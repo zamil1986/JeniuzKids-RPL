@@ -1,6 +1,6 @@
 # 44 — Irisan: Dasbor Kepala Sekolah dan Anonimisasi (Layar 5)
 
-Status: done (2deb43f)
+Status: done (75c56a7)
 Blocked by: 28, 24, 11
 Fase: F3+F5 · Spec: ../spec.md
 Pemilik (usulan): Nadine Berliana Haty Imany

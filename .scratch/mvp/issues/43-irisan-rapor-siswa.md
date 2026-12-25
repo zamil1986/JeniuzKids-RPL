@@ -1,6 +1,6 @@
 # 43 — Irisan: rapor siswa (tabel) untuk wali, guru, dan TBM
 
-Status: done (fd73a7d)
+Status: done (1a42019)
 Blocked by: 38, 36
 Fase: F3+F4 · Spec: ../spec.md
 Pemilik (usulan): Nadine Berliana Haty Imany

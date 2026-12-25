@@ -1,6 +1,6 @@
 # 31 — Irisan: asesmen awal dan pengesahan level (Layar 4 bagian awal)
 
-Status: done (cf0d548)
+Status: done (ec160b9)
 Blocked by: 30, 16, 19
 Fase: F3+F5 · Spec: ../spec.md
 Pemilik (usulan): Naylla Aura Prastica

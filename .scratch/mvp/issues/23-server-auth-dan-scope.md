@@ -1,6 +1,6 @@
 # 23 — Auth: IdP username/no. HP, bcrypt 12, JWT, 429, dan Scope lima peran
 
-Status: done (eaef374)
+Status: done (9e021bc)
 Blocked by: 22, 19, 20
 Fase: F2 Server inti · Spec: ../spec.md
 Pemilik (usulan): Muhammad Zamil

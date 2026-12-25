@@ -1,6 +1,6 @@
 # 38 — Irisan: Persetujuan Wali, Izin Berbagi TBM, dan Siswa Binaan
 
-Status: done (ffbda41)
+Status: done (ac06cd3)
 Blocked by: 29, 24, 18
 Fase: F3+F4 · Spec: ../spec.md
 Pemilik (usulan): Nadine Berliana Haty Imany

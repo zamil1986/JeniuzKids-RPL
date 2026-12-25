@@ -1,6 +1,6 @@
 # 18 — Domain: otorisasi item sinkronisasi dan Siswa Binaan
 
-Status: done (ee05b85)
+Status: done (7625d05)
 Blocked by: 13
 Fase: F1 packages/domain · Spec: ../spec.md
 Pemilik (usulan): Muhammad Zamil

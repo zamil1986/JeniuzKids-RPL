@@ -1,6 +1,6 @@
 # 41 — Irisan: Perangkat Kelas (Layar 6)
 
-Status: done (9ab0227)
+Status: done (cdfd15f)
 Blocked by: 29, 40, 20
 Fase: F4 · Spec: ../spec.md
 Pemilik (usulan): Naylla Aura Prastica

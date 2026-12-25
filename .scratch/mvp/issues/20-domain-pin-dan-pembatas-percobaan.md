@@ -1,6 +1,6 @@
 # 20 — Domain: hash PIN PBKDF2 dan pembatas percobaan
 
-Status: done (be5d02f)
+Status: done (f49e0bc)
 Blocked by: 13
 Fase: F1 packages/domain · Spec: ../spec.md
 Pemilik (usulan): Muhammad Zamil

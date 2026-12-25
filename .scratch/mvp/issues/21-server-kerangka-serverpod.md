@@ -1,6 +1,6 @@
 # 21 — Kerangka Serverpod `jeniuzkids_server` dan `jeniuzkids_client`
 
-Status: done (08e4a3b)
+Status: done (7401c4d)
 Blocked by: 04, 05
 Fase: F2 Server inti · Spec: ../spec.md
 Pemilik (usulan): Muhammad Zamil

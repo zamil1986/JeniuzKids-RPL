@@ -1,6 +1,6 @@
 # 36 — Irisan: `sinkronisasi.kirimLatihanBatch` di server
 
-Status: done (5829e14)
+Status: done (4ceaad1)
 Blocked by: 24, 15, 18
 Fase: F3 · Spec: ../spec.md
 Pemilik (usulan): Muhammad Zamil
