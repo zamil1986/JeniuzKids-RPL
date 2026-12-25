@@ -21,10 +21,21 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  periksa:
-    name: periksa
+  # Test server sendirian butuh belasan menit, jadi ./periksa dibagi dan
+  # bagiannya berjalan bersamaan. Tambah bagian server bila mulai lambat lagi.
+  periksa-bagian:
+    name: periksa (${{ matrix.bagian }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        bagian:
+          - selain-server
+          - server 1/4
+          - server 2/4
+          - server 3/4
+          - server 4/4
     steps:
       - uses: actions/checkout@v6
 
@@ -40,13 +51,29 @@ jobs:
 
       # Test jeniuzkids_server berjalan terhadap PostgreSQL sungguhan.
       - name: Siapkan .env
+        if: startsWith(matrix.bagian, 'server')
         run: cp .env.example .env
 
       - name: Jalankan postgres untuk test server
+        if: startsWith(matrix.bagian, 'server')
         run: docker compose up -d --wait --wait-timeout 120 postgres
 
-      - name: ./periksa
-        run: ./periksa
+      - name: ./periksa ${{ matrix.bagian }}
+        run: ./periksa ${{ matrix.bagian }}
+
+  # Status wajib di proteksi branch: hijau hanya bila semua bagian hijau.
+  # always() perlu, karena job yang dilewati dianggap lolos oleh GitHub.
+  periksa:
+    name: periksa
+    needs: periksa-bagian
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Semua bagian hijau
+        run: |
+          echo "Hasil semua bagian: ${{ needs.periksa-bagian.result }}"
+          test "${{ needs.periksa-bagian.result }}" = success
 
   basis-data:
     name: basis-data

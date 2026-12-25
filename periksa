@@ -3,6 +3,15 @@
 # Test jeniuzkids_server butuh PostgreSQL: docker compose up -d --wait postgres
 # Berjalan di macOS dan Ubuntu (POSIX sh). Berhenti di galat pertama.
 # Daftar anggota dibaca dari `workspace:` di pubspec.yaml root.
+#
+#   ./periksa                 semuanya
+#   ./periksa selain-server   analyze dan test semua paket selain server
+#   ./periksa server 2/4      bagian ke-2 dari 4 test jeniuzkids_server
+#
+# Dua bentuk terakhir dipakai CI agar bagian-bagiannya berjalan bersamaan.
+# Test server dibagi per berkas, jadi urutan di dalam satu berkas tetap utuh.
+# Jangan menjalankan dua bagian bersamaan di folder yang sama: keduanya berebut
+# .dart_tool. Pakai checkout terpisah, seperti di CI.
 
 set -eu
 
@@ -17,6 +26,34 @@ gagal() {
 langkah() {
   echo
   echo "==> $1"
+}
+
+salah_pakai() {
+  echo "Pakai: ./periksa [selain-server | server <bagian>/<jumlah>]" >&2
+  exit 2
+}
+
+CAKUPAN=${1:-semua}
+BAGIAN=1
+JUMLAH=1
+case "$CAKUPAN" in
+  semua | selain-server) [ $# -le 1 ] || salah_pakai ;;
+  server)
+    [ $# -eq 2 ] || salah_pakai
+    BAGIAN=${2%%/*}
+    JUMLAH=${2#*/}
+    case "$2" in */*) ;; *) salah_pakai ;; esac
+    case "$BAGIAN$JUMLAH" in *[!0-9]*) salah_pakai ;; esac
+    [ -n "$BAGIAN" ] && [ -n "$JUMLAH" ] || salah_pakai
+    [ "$BAGIAN" -ge 1 ] && [ "$BAGIAN" -le "$JUMLAH" ] || salah_pakai
+    ;;
+  *) salah_pakai ;;
+esac
+
+# Cetak berkas test (relatif terhadap paket $1) untuk bagian yang diminta.
+berkas_bagian() {
+  (cd "$1" && find test -name '*_test.dart') | LC_ALL=C sort |
+    awk -v b="$BAGIAN" -v n="$JUMLAH" '(NR - 1) % n == b - 1'
 }
 
 # Cetak path anggota workspace, satu per baris.
@@ -40,18 +77,20 @@ ANGGOTA=$(anggota_workspace)
 langkah "dart pub get (root)"
 dart pub get || gagal "dart pub get"
 
-langkah "dart analyze --fatal-infos (seluruh workspace)"
-LOG_ANALYZE=$(mktemp)
-trap 'rm -f "$LOG_ANALYZE"' EXIT
-status_analyze=0
-dart analyze --fatal-infos >"$LOG_ANALYZE" 2>&1 || status_analyze=$?
-cat "$LOG_ANALYZE"
-if [ "$status_analyze" -ne 0 ]; then
-  bermasalah=""
-  for paket in $ANGGOTA; do
-    grep -q " - $paket/" "$LOG_ANALYZE" && bermasalah="$bermasalah $paket"
-  done
-  gagal "dart analyze${bermasalah:+ di}${bermasalah:- (lihat keluaran di atas)}"
+if [ "$CAKUPAN" != server ]; then
+  langkah "dart analyze --fatal-infos (seluruh workspace)"
+  LOG_ANALYZE=$(mktemp)
+  trap 'rm -f "$LOG_ANALYZE"' EXIT
+  status_analyze=0
+  dart analyze --fatal-infos >"$LOG_ANALYZE" 2>&1 || status_analyze=$?
+  cat "$LOG_ANALYZE"
+  if [ "$status_analyze" -ne 0 ]; then
+    bermasalah=""
+    for paket in $ANGGOTA; do
+      grep -q " - $paket/" "$LOG_ANALYZE" && bermasalah="$bermasalah $paket"
+    done
+    gagal "dart analyze${bermasalah:+ di}${bermasalah:- (lihat keluaran di atas)}"
+  fi
 fi
 
 for paket in $ANGGOTA; do
@@ -61,8 +100,17 @@ for paket in $ANGGOTA; do
     continue
   fi
   if [ -f "$paket/env-lokal.sh" ]; then
+    [ "$CAKUPAN" != selain-server ] || continue
     # Paket ini butuh PostgreSQL dari docker compose (mis. jeniuzkids_server).
-    langkah "$paket: dart test (PostgreSQL dari docker compose)"
+    berkas=""
+    keterangan="PostgreSQL dari docker compose"
+    if [ "$CAKUPAN" = server ]; then
+      berkas=$(berkas_bagian "$paket")
+      # Tanpa berkas, `dart test` akan menjalankan semuanya.
+      [ -n "$berkas" ] || gagal "bagian $BAGIAN/$JUMLAH di $paket tidak berisi test"
+      keterangan="$keterangan, bagian $BAGIAN/$JUMLAH"
+    fi
+    langkah "$paket: dart test ($keterangan)"
     (
       JENIUZKIDS_ROOT="$ROOT"
       . "$paket/env-lokal.sh"
@@ -72,8 +120,11 @@ for paket in $ANGGOTA; do
         echo "periksa: nyalakan dulu: docker compose up -d --wait postgres" >&2
         exit 1
       fi
-      cd "$paket" && dart test
+      # shellcheck disable=SC2086 # path test tidak memuat spasi
+      cd "$paket" && dart test $berkas
     ) || gagal "test di $paket"
+  elif [ "$CAKUPAN" = server ]; then
+    continue
   elif grep -Eq '^[ 	]+sdk:[ 	]*["'"'"']?flutter["'"'"']?[ 	]*(#.*)?$' "$paket/pubspec.yaml"; then
     langkah "$paket: flutter test"
     (cd "$paket" && flutter test) || gagal "test di $paket"
@@ -84,4 +135,8 @@ for paket in $ANGGOTA; do
 done
 
 echo
-echo "periksa: semua hijau."
+if [ "$CAKUPAN" = semua ]; then
+  echo "periksa: semua hijau."
+else
+  echo "periksa: $* hijau."
+fi

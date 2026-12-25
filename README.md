@@ -58,7 +58,7 @@ curl http://localhost:8080/readyz     # jawaban 200 = server dan basis data seha
 ./periksa
 ```
 
-`./periksa` berakhir dengan `periksa: semua hijau.` bila semuanya lolos. Cara menjalankan server langsung di laptop (tanpa container server) ada di [README server](jeniuzkids_server/README.md).
+`./periksa` berakhir dengan `periksa: semua hijau.` bila semuanya lolos. Untuk sebagian saja: `./periksa selain-server` (tanpa PostgreSQL) atau `./periksa server 1/4` (seperempat test server). Cara menjalankan server langsung di laptop (tanpa container server) ada di [README server](jeniuzkids_server/README.md).
 
 Untuk mematikan: `docker compose down`. Data PostgreSQL tetap tersimpan di volume `postgres_data`.
 
