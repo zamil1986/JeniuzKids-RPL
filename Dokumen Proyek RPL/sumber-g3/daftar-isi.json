@@ -1,0 +1,142 @@
+[
+ {
+  "level": 1,
+  "teks": "BAB 0 IDENTITAS, RIWAYAT VERSI, DAN PEMBAGIAN KERJA",
+  "cari": "BAB 0"
+ },
+ {
+  "level": 2,
+  "teks": "0.1 Identitas dan Ruang Lingkup",
+  "cari": "0.1 Identitas dan Ruang Lingkup"
+ },
+ {
+  "level": 2,
+  "teks": "0.2 Riwayat Versi",
+  "cari": "0.2 Riwayat Versi"
+ },
+ {
+  "level": 2,
+  "teks": "0.3 Pembagian Kerja G3",
+  "cari": "0.3 Pembagian Kerja G3"
+ },
+ {
+  "level": 2,
+  "teks": "0.4 Tindak Lanjut Review G2",
+  "cari": "0.4 Tindak Lanjut Review G2"
+ },
+ {
+  "level": 1,
+  "teks": "BAB VII RENCANA DAN KASUS UJI",
+  "cari": "BAB VII"
+ },
+ {
+  "level": 2,
+  "teks": "7.1 Rencana Uji",
+  "cari": "7.1 Rencana Uji"
+ },
+ {
+  "level": 2,
+  "teks": "7.2 Teknik Perancangan Kasus Uji",
+  "cari": "7.2 Teknik Perancangan Kasus Uji"
+ },
+ {
+  "level": 2,
+  "teks": "7.3 Equivalence Partitioning dan Boundary Value Analysis",
+  "cari": "7.3 Equivalence Partitioning dan Boundary Value Analysis"
+ },
+ {
+  "level": 2,
+  "teks": "7.4 Decision Table Hasil Asesmen Ulang",
+  "cari": "7.4 Decision Table Hasil Asesmen Ulang"
+ },
+ {
+  "level": 2,
+  "teks": "7.5 Uji Non-Fungsional Konteks 3T",
+  "cari": "7.5 Uji Non-Fungsional Konteks 3T"
+ },
+ {
+  "level": 2,
+  "teks": "7.6 Daftar Kasus Uji",
+  "cari": "7.6 Daftar Kasus Uji"
+ },
+ {
+  "level": 2,
+  "teks": "7.7 Contoh Kasus Uji Lengkap",
+  "cari": "7.7 Contoh Kasus Uji Lengkap"
+ },
+ {
+  "level": 1,
+  "teks": "BAB VIII RENCANA PENJAMINAN MUTU (SQA)",
+  "cari": "BAB VIII"
+ },
+ {
+  "level": 2,
+  "teks": "8.1 Tujuan dan Lingkup Mutu",
+  "cari": "8.1 Tujuan dan Lingkup Mutu"
+ },
+ {
+  "level": 2,
+  "teks": "8.2 Peran dan Tanggung Jawab",
+  "cari": "8.2 Peran dan Tanggung Jawab"
+ },
+ {
+  "level": 2,
+  "teks": "8.3 Standar yang Dipakai",
+  "cari": "8.3 Standar yang Dipakai"
+ },
+ {
+  "level": 2,
+  "teks": "8.4 Strategi Review",
+  "cari": "8.4 Strategi Review"
+ },
+ {
+  "level": 2,
+  "teks": "8.5 Inspeksi Formal",
+  "cari": "8.5 Inspeksi Formal"
+ },
+ {
+  "level": 2,
+  "teks": "8.6 Metrik Mutu",
+  "cari": "8.6 Metrik Mutu"
+ },
+ {
+  "level": 2,
+  "teks": "8.7 Penanganan Cacat",
+  "cari": "8.7 Penanganan Cacat"
+ },
+ {
+  "level": 2,
+  "teks": "8.8 Risiko Mutu",
+  "cari": "8.8 Risiko Mutu"
+ },
+ {
+  "level": 1,
+  "teks": "BAB IX MATRIKS KETERTELUSURAN",
+  "cari": "BAB IX"
+ },
+ {
+  "level": 1,
+  "teks": "BAB X DEKLARASI PEMANFAATAN AI",
+  "cari": "BAB X"
+ },
+ {
+  "level": 1,
+  "teks": "LAMPIRAN A — RINCIAN KASUS UJI",
+  "cari": "LAMPIRAN A — RINCIAN KASUS UJI"
+ },
+ {
+  "level": 1,
+  "teks": "LAMPIRAN B — DAFTAR PERIKSA INSPEKSI",
+  "cari": "LAMPIRAN B — DAFTAR PERIKSA INSPEKSI"
+ },
+ {
+  "level": 1,
+  "teks": "LAMPIRAN C — LEMBAR PENCATATAN UJI",
+  "cari": "LAMPIRAN C — LEMBAR PENCATATAN UJI"
+ },
+ {
+  "level": 1,
+  "teks": "LAMPIRAN D — BERKAS SUMBER",
+  "cari": "LAMPIRAN D — BERKAS SUMBER"
+ }
+]
