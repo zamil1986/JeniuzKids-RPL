@@ -19,6 +19,7 @@ abstract class SoalAsesmenUlang
     required this.idBab,
     required this.nomorUrutBab,
     required this.kategoriKompetensi,
+    this.teksBacaan,
     required this.pertanyaanTeks,
     this.teksAudioPrompt,
     this.urlAudioPrompt,
@@ -33,6 +34,7 @@ abstract class SoalAsesmenUlang
     required _is.UuidValue idBab,
     required int nomorUrutBab,
     required String kategoriKompetensi,
+    String? teksBacaan,
     required String pertanyaanTeks,
     String? teksAudioPrompt,
     String? urlAudioPrompt,
@@ -48,6 +50,7 @@ abstract class SoalAsesmenUlang
       idBab: _is.UuidValueJsonExtension.fromJson(jsonSerialization['idBab']),
       nomorUrutBab: jsonSerialization['nomorUrutBab'] as int,
       kategoriKompetensi: jsonSerialization['kategoriKompetensi'] as String,
+      teksBacaan: jsonSerialization['teksBacaan'] as String?,
       pertanyaanTeks: jsonSerialization['pertanyaanTeks'] as String,
       teksAudioPrompt: jsonSerialization['teksAudioPrompt'] as String?,
       urlAudioPrompt: jsonSerialization['urlAudioPrompt'] as String?,
@@ -65,6 +68,10 @@ abstract class SoalAsesmenUlang
   int nomorUrutBab;
 
   String kategoriKompetensi;
+
+  /// Teks bacaan bab, hanya untuk soal `PEMAHAMAN_ISI`. Soal lain `null`,
+  /// karena bacaan babnya bisa memuat jawabannya.
+  String? teksBacaan;
 
   String pertanyaanTeks;
 
@@ -88,6 +95,7 @@ abstract class SoalAsesmenUlang
     _is.UuidValue? idBab,
     int? nomorUrutBab,
     String? kategoriKompetensi,
+    String? teksBacaan,
     String? pertanyaanTeks,
     String? teksAudioPrompt,
     String? urlAudioPrompt,
@@ -104,6 +112,7 @@ abstract class SoalAsesmenUlang
       'idBab': idBab.toJson(),
       'nomorUrutBab': nomorUrutBab,
       'kategoriKompetensi': kategoriKompetensi,
+      if (teksBacaan != null) 'teksBacaan': teksBacaan,
       'pertanyaanTeks': pertanyaanTeks,
       if (teksAudioPrompt != null) 'teksAudioPrompt': teksAudioPrompt,
       if (urlAudioPrompt != null) 'urlAudioPrompt': urlAudioPrompt,
@@ -122,6 +131,7 @@ abstract class SoalAsesmenUlang
       'idBab': idBab.toJson(),
       'nomorUrutBab': nomorUrutBab,
       'kategoriKompetensi': kategoriKompetensi,
+      if (teksBacaan != null) 'teksBacaan': teksBacaan,
       'pertanyaanTeks': pertanyaanTeks,
       if (teksAudioPrompt != null) 'teksAudioPrompt': teksAudioPrompt,
       if (urlAudioPrompt != null) 'urlAudioPrompt': urlAudioPrompt,
@@ -146,6 +156,7 @@ class _SoalAsesmenUlangImpl extends SoalAsesmenUlang {
     required _is.UuidValue idBab,
     required int nomorUrutBab,
     required String kategoriKompetensi,
+    String? teksBacaan,
     required String pertanyaanTeks,
     String? teksAudioPrompt,
     String? urlAudioPrompt,
@@ -158,6 +169,7 @@ class _SoalAsesmenUlangImpl extends SoalAsesmenUlang {
          idBab: idBab,
          nomorUrutBab: nomorUrutBab,
          kategoriKompetensi: kategoriKompetensi,
+         teksBacaan: teksBacaan,
          pertanyaanTeks: pertanyaanTeks,
          teksAudioPrompt: teksAudioPrompt,
          urlAudioPrompt: urlAudioPrompt,
@@ -176,6 +188,7 @@ class _SoalAsesmenUlangImpl extends SoalAsesmenUlang {
     _is.UuidValue? idBab,
     int? nomorUrutBab,
     String? kategoriKompetensi,
+    Object? teksBacaan = _Undefined,
     String? pertanyaanTeks,
     Object? teksAudioPrompt = _Undefined,
     Object? urlAudioPrompt = _Undefined,
@@ -189,6 +202,7 @@ class _SoalAsesmenUlangImpl extends SoalAsesmenUlang {
       idBab: idBab ?? this.idBab,
       nomorUrutBab: nomorUrutBab ?? this.nomorUrutBab,
       kategoriKompetensi: kategoriKompetensi ?? this.kategoriKompetensi,
+      teksBacaan: teksBacaan is String? ? teksBacaan : this.teksBacaan,
       pertanyaanTeks: pertanyaanTeks ?? this.pertanyaanTeks,
       teksAudioPrompt: teksAudioPrompt is String?
           ? teksAudioPrompt

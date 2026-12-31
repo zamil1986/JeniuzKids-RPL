@@ -106,6 +106,7 @@ class _Soal extends StatelessWidget {
           style: Theme.of(context).textTheme.labelMedium,
         ),
         BagianSoal(
+          bacaan: soal.teksBacaan,
           pertanyaan: soal.pertanyaanTeks,
           opsi: {'A': soal.opsiA, 'B': soal.opsiB, 'C': soal.opsiC},
           pilihan: keadaan.pilihan,

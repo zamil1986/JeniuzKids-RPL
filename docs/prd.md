@@ -140,6 +140,7 @@ SIAP_ASESMEN_ULANG --(asesmen ulang gagal)-------------> REMEDIAL_BAB (dihitung 
    - Berlaku 60 menit dan hanya bisa dipakai sekali. Batas 60 menit hanya berlaku untuk memasukkan token; jawaban sesi yang sudah dibuka tetap diterima walau dikirim sesudahnya. Token yang tidak dipakai sampai batasnya menjadi `KEDALUWARSA`.
 2. Siswa mengetik token di **Perangkat Kelas** milik rombelnya.
    - Perangkat menampilkan nama panggilan siswa, lalu soal asesmen ulang untuk **semua bab di level aktif** (2–3 soal per bab).
+   - Soal `PEMAHAMAN_ISI` tampil bersama teks bacaan babnya. Soal lain tampil tanpa bacaan, karena bacaan itu bisa memuat jawabannya.
    - Setelah 5 kali salah token, perangkat terkunci selama 60 detik.
 3. Jawaban dikirim ke server (perangkat kelas harus online).
 4. Guru meninjau di JeniuzKids Sekolah (bisa dibuka di peramban HP guru):

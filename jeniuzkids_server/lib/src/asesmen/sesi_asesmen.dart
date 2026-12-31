@@ -206,6 +206,10 @@ Future<SesiAsesmenMasuk> masukSesi(
             idBab: bab.id!,
             nomorUrutBab: bab.nomorUrutBab,
             kategoriKompetensi: bab.kategoriKompetensi,
+            teksBacaan:
+                s.jenisKompetensiSoal == JenisKompetensiSoal.pemahamanIsi.kode
+                ? bab.teksBacaan
+                : null,
             pertanyaanTeks: s.pertanyaanTeks,
             teksAudioPrompt: s.teksAudioPrompt,
             urlAudioPrompt: s.urlAudioPrompt,
