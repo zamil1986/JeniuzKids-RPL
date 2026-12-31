@@ -22,12 +22,18 @@ final _idSoal1 = UuidValue.fromString('c1000000-0000-4000-8000-000000000001');
 final _idSoal2 = UuidValue.fromString('c1000000-0000-4000-8000-000000000002');
 const _tokenBenar = '4821';
 
-SoalAsesmenUlang _soal(UuidValue id, String pertanyaan, {String? audio}) =>
+SoalAsesmenUlang _soal(
+  UuidValue id,
+  String pertanyaan, {
+  String? audio,
+  String? bacaan,
+}) =>
     SoalAsesmenUlang(
       id: id,
       idBab: UuidValue.fromString('b1000000-0000-4000-8000-000000000001'),
       nomorUrutBab: 1,
       kategoriKompetensi: 'LITERASI',
+      teksBacaan: bacaan,
       pertanyaanTeks: pertanyaan,
       urlAudioPrompt: audio,
       opsiA: 'sapi',
@@ -67,7 +73,11 @@ class _Server {
             namaPanggilan: 'Budi',
             soal: [
               _soal(_idSoal1, 'Mana hewan?', audio: 'konten/audio/1.mp3'),
-              _soal(_idSoal2, 'Mana tanaman?'),
+              _soal(
+                _idSoal2,
+                'Mana tanaman?',
+                bacaan: 'Pak Darto menanam padi di sawah.',
+              ),
             ],
           ),
         );
@@ -218,6 +228,38 @@ void main() {
     expect(find.text('Ketik token dari Bu Guru'), findsOneWidget);
     expect(find.textContaining('Budi'), findsNothing);
     expect(tester.widget<Numpad>(find.byType(Numpad)).isi, isEmpty);
+  });
+
+  testWidgets('teks bacaan tampil di atas pertanyaan yang membutuhkannya',
+      (tester) async {
+    await bukaSoalPertama(tester);
+    final bacaan = find.text('Pak Darto menanam padi di sawah.');
+    expect(bacaan, findsNothing);
+
+    await ketuk(tester, 'sapi');
+    await ketuk(tester, 'Lanjut');
+    expect(bacaan, findsOneWidget);
+    expect(
+      tester.getBottomLeft(bacaan).dy,
+      lessThan(tester.getTopLeft(find.text('Mana tanaman?')).dy),
+    );
+  });
+
+  testWidgets('di HP kecil, soal berikutnya dibuka dari bacaannya',
+      (tester) async {
+    tester.view
+      ..physicalSize = const Size(360, 640)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await bukaSoalPertama(tester);
+    await ketuk(tester, 'sapi');
+    await ketuk(tester, 'Lanjut');
+
+    expect(
+      find.text('Pak Darto menanam padi di sawah.').hitTestable(),
+      findsOneWidget,
+    );
+    expect(find.text('Soal 2 dari 2').hitTestable(), findsOneWidget);
   });
 
   testWidgets(

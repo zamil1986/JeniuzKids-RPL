@@ -125,7 +125,6 @@ class _SesiLatihanState extends ConsumerState<SesiLatihan> {
     }
     final soal = widget.bab.soal[_nomor];
     final terakhir = _nomor == widget.bab.soal.length - 1;
-    final bacaan = widget.bab.teksBacaan;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: Ruang.r4,
@@ -143,17 +142,9 @@ class _SesiLatihanState extends ConsumerState<SesiLatihan> {
           'Soal ${_nomor + 1} dari ${widget.bab.soal.length}',
           style: TeksAnak.label,
         ),
-        if (bacaan != null && bacaan.isNotEmpty)
-          Container(
-            padding: const EdgeInsets.all(Ruang.r4),
-            decoration: const BoxDecoration(
-              color: WarnaJeniuzKids.permukaanRedup,
-              borderRadius: BorderRadius.all(RadiusJeniuzKids.sedang),
-            ),
-            child: Text(bacaan, style: TeksAnak.bacaan),
-          ),
         BagianSoal(
           key: ValueKey(soal.id),
+          bacaan: widget.bab.teksBacaan,
           pertanyaan: soal.pertanyaanTeks,
           opsi: {'A': soal.opsiA, 'B': soal.opsiB, 'C': soal.opsiC},
           pilihan: _jawaban[_nomor],

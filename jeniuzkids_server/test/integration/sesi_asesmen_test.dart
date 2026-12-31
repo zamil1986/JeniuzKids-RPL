@@ -168,6 +168,34 @@ void main() {
           expect((await sesi(token.idSesi)).statusSesi, 'MENUNGGU');
         },
       );
+
+      test('hanya soal pemahaman isi yang membawa teks bacaan babnya', () async {
+        final token = await endpoints.asesmen.buatToken(
+          await bantuan.guru(),
+          siti.id!,
+        );
+        final masuk = await endpoints.asesmen.masukSesi(
+          await bantuan.perangkat3A(),
+          token.token,
+        );
+        String? bacaanUntuk(String pertanyaan) => masuk.soal
+            .singleWhere((s) => s.pertanyaanTeks == pertanyaan)
+            .teksBacaan;
+
+        // Bab 2 dan Bab 5 Level 2 (konten/level_2).
+        expect(
+          bacaanUntuk('Siapa yang pergi ke sawah?'),
+          startsWith('Pak Darto pergi ke sawah pagi-pagi.'),
+        );
+        expect(
+          bacaanUntuk('Siapa pemilik Si Belang?'),
+          startsWith('Sari punya seekor kucing.'),
+        );
+        // Bacaan bab memuat kata yang ditanyakan (Literasi) atau cara
+        // menghitungnya (Numerasi), jadi tidak ikut dikirim.
+        expect(bacaanUntuk("Pilih tulisan 'caping'."), isNull);
+        expect(bacaanUntuk('19 − 6 = ...'), isNull);
+      });
     });
 
     group('kirimJawaban dan tinjauanSesi', () {

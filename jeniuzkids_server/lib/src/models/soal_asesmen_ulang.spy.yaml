@@ -6,6 +6,9 @@ fields:
   idBab: UuidValue
   nomorUrutBab: int
   kategoriKompetensi: String
+  ### Teks bacaan bab, hanya untuk soal `PEMAHAMAN_ISI`. Soal lain `null`,
+  ### karena bacaan babnya bisa memuat jawabannya.
+  teksBacaan: String?
   pertanyaanTeks: String
   teksAudioPrompt: String?
   urlAudioPrompt: String?

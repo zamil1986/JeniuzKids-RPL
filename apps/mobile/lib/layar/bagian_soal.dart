@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:jeniuzkids_tampilan/jeniuzkids_tampilan.dart';
 
-/// Satu soal pilihan ganda untuk anak: tombol "Dengarkan", teks bacaan, dan
-/// tiga kartu jawaban A/B/C. Pakai di bawah tema `Register.anak`.
+/// Satu soal pilihan ganda untuk anak: teks bacaan, tombol "Dengarkan",
+/// pertanyaan, dan tiga kartu jawaban A/B/C. Pakai di bawah tema `Register.anak`.
 class BagianSoal extends StatelessWidget {
   const BagianSoal({
     super.key,
@@ -10,6 +10,7 @@ class BagianSoal extends StatelessWidget {
     required this.opsi,
     required this.pilihan,
     required this.onPilih,
+    this.bacaan,
     this.punyaAudio = false,
     this.onDengarkan,
   });
@@ -25,6 +26,9 @@ class BagianSoal extends StatelessWidget {
   /// `null` mematikan semua kartu, mis. selama jawaban dikirim.
   final ValueChanged<String>? onPilih;
 
+  /// Teks bacaan di atas pertanyaan; `null` atau kosong tidak ditampilkan.
+  final String? bacaan;
+
   /// `false` menyembunyikan tombol "Dengarkan".
   final bool punyaAudio;
 
@@ -36,6 +40,15 @@ class BagianSoal extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: Ruang.r4,
         children: [
+          if (bacaan case final bacaan? when bacaan.isNotEmpty)
+            Container(
+              padding: const EdgeInsets.all(Ruang.r4),
+              decoration: const BoxDecoration(
+                color: WarnaJeniuzKids.permukaanRedup,
+                borderRadius: BorderRadius.all(RadiusJeniuzKids.sedang),
+              ),
+              child: Text(bacaan, style: TeksAnak.bacaan),
+            ),
           if (punyaAudio)
             OutlinedButton.icon(
               onPressed: onDengarkan,
