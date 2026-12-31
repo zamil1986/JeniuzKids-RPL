@@ -1,7 +1,7 @@
 // Membangkitkan RPL20251_UG1_Cerimut_G3_v1.docx (snapshot G3: Bab 0, VII–X, lampiran). Jalankan lewat bangun.sh.
 import { writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { Document, Packer, Paragraph, TextRun, AlignmentType, ImageRun, Footer, PageNumber, NumberFormat, PageBreak } from 'docx';
-import { FONT, judulBab, judulTanpaNomor, subbab, paragraf, daftar, captionTabel, tabel, tabelLabel, tabelPolos } from './gaya.mjs';
+import { FONT, judulBab, judulTanpaNomor, subbab, paragraf, captionTabel, tabel, tabelLabel, tabelPolos } from './gaya.mjs';
 import { kebutuhan } from '../sumber-g1/isi/kebutuhan.mjs';
 import { useCase, pspec } from '../sumber-g1/isi/model.mjs';
 import { traceKelas } from '../sumber-g2/isi/bab6.mjs';
@@ -111,14 +111,14 @@ function bab7() {
       ['Sistem', 'Alur use case lengkap di JeniuzKids (Android) dan JeniuzKids Sekolah (web) dengan server di laptop', 'Manual oleh anggota yang bukan penulis kode', String(lv('sistem'))],
     ], [0.11, 0.45, 0.33, 0.11], { ukuran: 18 }),
     ...tabel('7.2', 'Lingkungan uji, data uji, dan kriteria selesai', ['Unsur', 'Ketentuan'], [
-      ['Perangkat', [`HP A: ${isi(lingkungan.hpA, 'tipe, versi Android, RAM')}. HP B: ${isi(lingkungan.hpB, 'tipe, versi Android, RAM')}.`, 'Laptop server: Docker dengan `jeniuzkids_server` dan PostgreSQL 16; peramban untuk JeniuzKids Sekolah. HP dan laptop tersambung ke satu *hotspot* tanpa internet.']],
+      ['Perangkat', [`HP A: ${isi(lingkungan.hpA, 'tipe, versi Android, RAM')}. HP B: ${isi(lingkungan.hpB, 'tipe, versi Android, RAM')}.`, 'Laptop server (Victus, Windows): Docker dengan `jeniuzkids_server` dan PostgreSQL 16; peramban untuk JeniuzKids Sekolah. HP dan laptop tersambung ke satu *hotspot* tanpa internet.']],
       ['Data uji', 'Seed fiktif SDN Jlarem 1: Kelas I-A (27 siswa aktif) dan III-A (26 aktif, 1 lulus), dengan siswa contoh Andi, Budi, Siti, Citra, dan Rina. Data dikembalikan dengan Reset Data Demo sebelum tiap rangkaian. Tidak ada data anak sungguhan.'],
-      ['Jadwal', 'Uji otomatis: setiap perubahan kode. Uji sistem: 30–31 Desember 2026. Uji 7 hari tanpa internet: 26 Desember 2026 – 2 Januari 2027.'],
+      ['Jadwal', 'Uji otomatis: setiap perubahan kode. Uji sistem: setelah G3 diunggah, sebelum UAS. Uji 7 hari tanpa internet: 26 Desember 2026 – 2 Januari 2027.'],
       ['Aturan status', '"Lulus" hanya ditulis setelah kasus benar-benar dijalankan. Status kasus otomatis dibaca dari rekaman hasil uji, bukan diketik. Kasus manual wajib punya hasil aktual, penguji, dan tanggal.'],
       ['Kriteria selesai', '(1) Setiap REQ Must punya minimal satu kasus uji sistem; (2) semua kasus uji REQ Must lulus; (3) tidak ada cacat kritis atau mayor yang terbuka; (4) semua batas waktu diukur, bukan diperkirakan.'],
       ['Uji ulang', 'Setelah cacat diperbaiki, kasus yang gagal dan seluruh uji otomatis dijalankan lagi.'],
     ], [0.17, 0.83], { ukuran: 18 }),
-    paragraf(`**Hasil sampai versi ini.** Pada ${new Date(`${hasilUji.tanggal}T00:00`).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}, ${ringkas.totalUjiLulus} dari ${ringkas.totalUji} uji otomatis di repositori lulus (domain ${j.domain.total}, server ${j.server.total}, aplikasi Android ${j.mobile.total}, web ${j.web.total}, tampilan ${j.tampilan.total}). Dari ${kasus.length} kasus uji dokumen ini, ${ringkas.lulus} lulus, ${ringkas.gagal} gagal, dan ${ringkas.belum} belum dijalankan. Sebanyak ${ringkas.negatif} kasus (${Math.round((ringkas.negatif / kasus.length) * 100)}%) adalah uji negatif. Kasus unit dan integrasi bisa dijalankan ulang di laptop tanpa internet; perintahnya tertulis di Lampiran A.`),
+    paragraf(`**Hasil sampai versi ini.** Pada ${new Date(`${hasilUji.tanggal}T00:00`).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}, ${ringkas.totalUjiLulus} dari ${ringkas.totalUji} uji otomatis di repositori lulus (domain ${j.domain.total}, server ${j.server.total}, aplikasi Android ${j.mobile.total}, web ${j.web.total}, tampilan ${j.tampilan.total}). Dari ${kasus.length} kasus uji dokumen ini, ${ringkas.lulus} lulus, ${ringkas.gagal} gagal, dan ${ringkas.belum} belum dijalankan. Sebanyak ${ringkas.negatif} kasus (${Math.round((ringkas.negatif / kasus.length) * 100)}%) adalah uji negatif. ${ringkas.belum ? `Kasus uji sistem dijalankan setelah G3 diunggah, sehingga kriteria selesai (2)${cacat.kritisMayorTerbuka ? ', (3),' : ''} dan (4) belum terpenuhi. Kebutuhan yang terkait berstatus "sebagian" di Bab 9. ` : ''}Kasus unit dan integrasi bisa dijalankan ulang di laptop tanpa internet; perintahnya tertulis di Lampiran A.`),
     paragraf('**Uji fitur AI tidak berlaku.** JeniuzKids tidak memakai AI saat berjalan: skor, saran level, dan Nilai Total dihitung dengan rumus tetap. AI hanya dipakai menyusun draf soal dan audio seed, yang ditandai `draf: true` dan wajib ditinjau manusia (RSK-04).'),
 
     sub('7.2 Teknik Perancangan Kasus Uji'),
@@ -204,7 +204,7 @@ function bab8() {
       ['Konten soal dan audio', 'Sebelum tanda `draf` dilepas', 'Anggota tim, idealnya bersama guru', 'Mendengarkan audio dan mengerjakan soalnya'],
     ], [0.2, 0.25, 0.25, 0.3], { ukuran: 18 }),
     sub('8.5 Inspeksi Formal'),
-    paragraf(`Objek inspeksi adalah kode penerimaan hasil latihan: \`kirim_latihan.dart\` di server dan \`otorisasi_sinkron.dart\` di domain (352 baris). Modul ini dipilih karena kesalahannya bisa menghilangkan hasil latihan atau menerima kiriman dari orang yang tidak berhak (RSK-02). Moderator dan pencatat: Nadine; penulis: Zamil; inspektur: Naylla dan In Sola. Tahapnya: membagikan berkas dan daftar periksa (Lampiran B), membaca sendiri-sendiri, rapat 60–90 menit untuk mencatat temuan tanpa membahas perbaikannya, perbaikan oleh penulis, lalu pemeriksaan ulang oleh moderator. Tanggal rapat: ${isi(inspeksi.tanggal, 'tanggal dan jam')}; commit yang diperiksa: ${isi(inspeksi.commit, 'commit')}.`),
+    paragraf(`Objek inspeksi adalah \`otorisasi_sinkron.dart\` di \`packages/domain\` (115 baris), yaitu aturan yang menentukan kiriman latihan siapa yang diterima server. Berkas ini dipilih karena kesalahannya bisa menolak hasil latihan yang sah atau menerima kiriman dari orang yang tidak berhak (RSK-02). Moderator dan pencatat: Nadine; penulis: Zamil; inspektur: Naylla dan In Sola. Inspeksi dilakukan tanpa rapat: (1) moderator membagikan berkas dan daftar periksa (Lampiran B); (2) tiap inspektur membaca sendiri dan mengirim temuan beserta nomor barisnya secara tertulis; (3) moderator menggabungkan temuan yang sama dan menetapkan kelasnya; (4) penulis memperbaiki; (5) moderator memeriksa ulang sebelum menutup temuan. Tanggal inspeksi: ${isi(inspeksi.tanggal, 'tanggal')}; commit yang diperiksa: ${isi(inspeksi.commit, 'commit')}.`),
     ...tabel('8.4', 'Log temuan inspeksi', ['No.', 'Lokasi', 'Deskripsi', 'Kelas', 'Tindakan', 'Status penutupan'], log, [0.06, 0.2, 0.32, 0.09, 0.2, 0.13], { ukuran: 17 }),
     ...(inspeksi.temuan.length ? [paragraf(`Rekap: ${hitung('kritis')} kritis, ${hitung('mayor')} mayor, ${hitung('minor')} minor, ${hitung('saran')} saran.`)] : []),
     sub('8.6 Metrik Mutu'),
@@ -215,7 +215,7 @@ function bab8() {
       ['M4. Analisis kode dan uji otomatis di `main`', '0 galat', 'Job CI pada commit terakhir', ciHijau ? 'Hijau' : `Di laptop: 0 temuan analisis, ${ringkas.totalUjiLulus}/${ringkas.totalUji} uji lulus. CI belum hijau penuh.`],
       ['M5. Percobaan latihan yang hilang saat sinkronisasi (MD-02)', '0%', '(Percobaan di HP − percobaan di server) ÷ percobaan di HP, pada TC-027 dan TC-028', `TC-028: 0%. TC-027: ${kasus.find((k) => k.id === 'TC-027').status}`],
     ], [0.27, 0.1, 0.35, 0.28], { ukuran: 17 }),
-    paragraf(`Catatan M4: ${ci}`),
+    paragraf(`${cacat.catatan ? `Catatan M3: ${cacat.catatan} ` : ''}Catatan M4: ${ci}`),
     sub('8.7 Penanganan Cacat'),
     paragraf('Cacat dicatat sebagai GitHub Issue di repositori proyek dengan isi: ID kasus uji, langkah, hasil harapan, hasil aktual, tangkapan layar, dan kelas. Data pribadi tidak boleh ikut tercatat. Cacat ditutup oleh pelapornya setelah kasus uji yang sama lulus, bukan oleh yang memperbaiki.'),
     ...tabel('8.6', 'Kelas cacat dan eskalasi', ['Kelas', 'Artinya', 'Tenggat dan eskalasi'], [
@@ -226,12 +226,12 @@ function bab8() {
     ], [0.1, 0.42, 0.48], { ukuran: 18 }),
     sub('8.8 Risiko Mutu'),
     ...tabel('8.7', 'Risiko mutu dan mitigasinya', ['ID', 'Risiko', 'Dampak', 'Mitigasi'], [
-      ['RSK-02', 'Cacat sinkronisasi: percobaan ganda, remedial hilang, profil terlambat dicabut', 'Hasil latihan hilang; keputusan level salah', 'TC-027 s.d. TC-033 dan TC-037; inspeksi formal pada modul ini'],
+      ['RSK-02', 'Cacat sinkronisasi: percobaan ganda, remedial hilang, profil terlambat dicabut', 'Hasil latihan hilang; keputusan level salah', 'TC-027 s.d. TC-033 dan TC-037; inspeksi formal pada aturan otorisasinya (8.5)'],
       ['RSK-03', 'HP tidak bisa menjangkau server di laptop saat UAS', 'Demo berhenti', 'Uji sistem memakai *hotspot* tanpa internet yang sama dengan UAS; alamat server bisa diganti di layar masuk'],
       ['RSK-04', 'Soal dan audio masih draf buatan AI', 'Anak menerima soal keliru', 'Tanda `draf: true`; tinjauan manusia sebelum tanda dilepas; uji konten otomatis'],
       ['RSK-06', 'Repositori publik memuat data pribadi atau kredensial', 'Melanggar privasi dan UU PDP', 'Seed fiktif; `.env` tidak disimpan di Git; pemeriksaan sebelum repositori dibuka'],
       ['RSK-07', 'Kasus uji ditulis "lulus" padahal tidak', 'Klaim palsu saat UAS', 'Status otomatis dibaca dari rekaman; pembangkit dokumen berhenti bila kasus manual "lulus" tanpa bukti'],
-      ['RSK-08', 'Uji sistem hanya punya dua hari (30–31 Desember)', 'Cacat ditemukan terlalu dekat dengan tenggat', 'Kasus REQ Must dijalankan lebih dulu; fitur dibekukan; cacat minor ditunda'],
+      ['RSK-08', 'Uji sistem baru dijalankan setelah G3 diunggah', 'Cacat ditemukan terlalu dekat dengan UAS; banyak kebutuhan masih "sebagian" di G3', 'Kasus REQ Must dijalankan lebih dulu; fitur dibekukan; cacat minor ditunda'],
     ], [0.09, 0.3, 0.23, 0.38], { ukuran: 17, tanpaSpasi: true }),
   ];
 }
@@ -277,7 +277,8 @@ function bab10() {
       ['Uji otomatis TC-001 s.d. TC-008', 'Claude Code', 'Kode uji `decision_table_asesmen_ulang_test.dart`', 'Dijalankan dengan `dart test`; hasil harapan dihitung dari rumus di PRD §5.6.'],
       ['Bab 8 dan Lampiran B', 'Claude Code', 'Rencana SQA, daftar periksa inspeksi, dan format log. Temuan inspeksi tidak dibuat AI.', `Rencana: dibaca silang oleh penanggung jawab SQA sebelum unggah.${setuju}`],
       ['Bab 9', 'Claude Code', 'Pembangkit matriks; status dihitung dari hasil uji', 'Kolom lama sama dengan G2; status tidak bisa "jalan" bila ada uji yang belum lulus.'],
-      ['Kode aplikasi dan konten seed', 'Claude Code', 'Sebagian besar kode serta draf soal dan audio', `Uji otomatis (Tabel 7.6) dan tanda \`draf: true\` pada konten. ${inspeksi.temuan.length >= 5 ? 'Inspeksi formal pada modul sinkronisasi (8.5).' : 'Inspeksi formal (8.5) dijadwalkan, belum dilakukan.'}`],
+      ['Kode aplikasi dan konten seed', 'Claude Code', 'Sebagian besar kode serta draf soal dan audio', `Uji otomatis (Tabel 7.6) dan tanda \`draf: true\` pada konten. ${inspeksi.temuan.length >= 5 ? 'Inspeksi formal pada aturan otorisasi sinkronisasi (8.5).' : 'Inspeksi formal (8.5) belum dilakukan.'}`],
+      ['Perbaikan cacat dan pencarian cacat', 'Claude Code', 'Menemukan issue #2 dan #3 dengan membandingkan kode dan prototipe tampilan; menulis perbaikan issue #2 (PR #4) beserta ujinya', 'Uji dibuat gagal dulu, lalu lulus setelah perbaikan; CI hijau; PR ditinjau Nadine. Uji ulang di HP belum dilakukan.'],
     ].map((b) => [b[0], b[1], b[2].replace('47', String(kasus.length)), b[3]]), [0.17, 0.15, 0.34, 0.34], { ukuran: 18 }),
     captionTabel('10.2', 'Keluaran AI yang ditolak atau dikoreksi anggota saat meninjau G3'),
     ...tabel(null, null, ['Anggota', 'Keluaran AI', 'Alasan ditolak', 'Yang kami lakukan'],
@@ -294,20 +295,19 @@ function lampiran() {
     ...kasus.flatMap((k) => kartu(k)),
 
     tanpaNomor('Lampiran B — Daftar Periksa Inspeksi'),
-    ...daftar(['`jeniuzkids_server/lib/src/sinkronisasi/kirim_latihan.dart`', '`packages/domain/lib/src/otorisasi_sinkron.dart`'], false),
-    paragraf('Setiap inspektur mengisi daftar ini sendiri sebelum rapat dan membawa catatan lokasinya (berkas dan nomor baris). Jawaban "tidak" atau "ragu" menjadi bahan temuan di Tabel 8.4.', { tanpaIndent: true }),
-    ...tabel('B.1', 'Daftar periksa kirim_latihan.dart dan otorisasi_sinkron.dart', ['No.', 'Pertanyaan', 'Rujukan', 'Ya / Tidak / Ragu', 'Lokasi'], [
-      ['Apakah UUID yang sudah tersimpan dijawab diterima tanpa menambah baris riwayat?', 'REQ-F06, TC-032'],
-      ['Bila dua HP mengirim UUID yang sama pada saat bersamaan, apakah tetap hanya satu baris tersimpan?', 'REQ-F06'],
-      ['Apakah satu item yang ditolak tidak membatalkan item lain dalam batch?', 'REQ-F06, TC-037'],
-      ['Apakah penyimpanan riwayat dan status bab terjadi dalam satu transaksi?', 'MD-02'],
+    paragraf('Berkas: `packages/domain/lib/src/otorisasi_sinkron.dart`. Setiap inspektur mengisi daftar ini sendiri dan mencatat nomor barisnya. Jawaban "tidak" atau "ragu" menjadi bahan temuan di Tabel 8.4.', { tanpaIndent: true }),
+    ...tabel('B.1', 'Daftar periksa otorisasi_sinkron.dart', ['No.', 'Pertanyaan', 'Rujukan', 'Ya / Tidak / Ragu', 'Baris'], [
+      ['Apakah kiriman untuk siswa yang tidak berstatus Aktif selalu ditolak?', 'PRD §5.8, §5.11'],
       ['Apakah Wali hanya bisa mengirim latihan anaknya sendiri?', 'REQ-N02'],
-      ['Apakah izin Relawan TBM dibandingkan dengan waktu kerja asli, bukan waktu tiba di server?', 'ADR-0003, TC-037'],
-      ['Bagaimana bila jam di HP salah, misalnya waktu kerja di masa depan?', 'ADR-0003'],
-      ['Apakah latihan sebelum Remedial Bab dipasang tidak menghapus penandanya?', 'REQ-F08, TC-033'],
-      ['Apakah Skor Bab tidak pernah turun oleh skor yang lebih rendah?', 'REQ-F05'],
-      ['Apakah status belajar dihitung oleh fungsi di `packages/domain`, bukan ditulis ulang di server?', 'ADR-0008'],
-      ['Apakah batch yang sangat besar atau isian yang tidak sah ditangani tanpa galat server?', 'REQ-F06'],
+      ['Apakah Relawan TBM hanya bisa mengirim untuk Siswa Binaan, yaitu persetujuan wali disetujui dan izin TBM aktif?', 'REQ-F09, PRD §5.9'],
+      ['Setelah izin TBM dicabut, apakah yang dibandingkan waktu kerja asli, bukan waktu tiba di server?', 'ADR-0003, TC-037'],
+      ['Bagaimana bila jam di HP salah, misalnya waktu kerja di masa depan atau terlalu lampau?', 'ADR-0003'],
+      ['Apakah peran selain Wali dan Relawan TBM selalu ditolak?', 'REQ-N02'],
+      ['Apakah latihan ditolak bila asesmen awal belum disahkan atau babnya di atas level aktif?', 'PRD §5.2, §5.3'],
+      ['Apakah skor di luar 0–100 ditolak, dan 0 serta 100 diterima?', 'REQ-F05'],
+      ['Apakah aturan pencabutan profil sejalan dengan aturan penerimaan kiriman?', 'PRD §5.8'],
+      ['Apakah berkas ini bebas dari basis data, jaringan, dan pembacaan jam sistem?', 'ADR-0008'],
+      ['Apakah setiap penolakan memakai kode galat yang tepat?', 'PRD §8'],
       ['Apakah nama dan komentar memakai istilah glosarium dan sesuai dengan yang dilakukan kode?', 'CONTEXT.md'],
     ].map(([t, r], i) => [String(i + 1), t, r, '', '']), [0.06, 0.48, 0.18, 0.14, 0.14], { ukuran: 18 }),
 
