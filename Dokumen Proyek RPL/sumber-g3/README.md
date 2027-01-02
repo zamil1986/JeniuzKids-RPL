@@ -9,6 +9,6 @@ Setelah mengisi, bangun ulang dokumennya (pertama kali jalankan `npm ci`):
 
     ./bangun.sh
 
-Skrip menyebut isian yang masih kosong, dan berhenti bila ada status "lulus" tanpa bukti. Sebelum unggah, `./bangun.sh --final` harus berhasil.
+Skrip menyebut isian yang masih kosong, dan berhenti bila ada status "lulus" tanpa bukti. Sebelum unggah, `./bangun.sh --final` harus berhasil. Bila `isianDitutup` di `isi/tim.mjs` terisi tanggal, isian yang masih kosong ditulis "belum dilaksanakan" dan tidak menghentikan skrip.
 
 `rekam-uji.sh` menjalankan ulang semua uji otomatis dan memperbarui `hasil-uji.json`. Jalankan setelah kode berubah dan sudah di-commit. Butuh Docker.

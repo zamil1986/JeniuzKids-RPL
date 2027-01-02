@@ -10,10 +10,12 @@ konversi() { soffice -env:UserInstallation="file://$LO_PROFIL" --headless --conv
 
 node periksa.mjs "$@"
 rm -f halaman.json lebar-toc.json
-node build.mjs && konversi
+node build.mjs
+konversi
 swift alat/teks-halaman.swift $DOC.pdf > halaman-teks.json
 node hitung-halaman.mjs >/dev/null
 swift alat/lebar-teks.swift daftar-isi.json > lebar-toc.json
-node build.mjs && konversi
+node build.mjs
+konversi
 swift alat/teks-halaman.swift $DOC.pdf > halaman-teks.json
 node hitung-halaman.mjs

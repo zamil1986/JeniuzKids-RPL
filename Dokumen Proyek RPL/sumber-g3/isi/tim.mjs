@@ -1,7 +1,12 @@
-// SATU-SATUNYA berkas (selain hasil-manual.json) yang diisi tim. Isian kosong tampil sebagai [ISI …] di dokumen.
+// SATU-SATUNYA berkas (selain hasil-manual.json) yang diisi tim. Isian kosong tampil sebagai [ISI …] di dokumen,
+// atau sebagai "belum dilaksanakan" bila isianDitutup terisi.
 // Jangan mengarang: temuan inspeksi, hasil uji, dan keluaran AI yang ditolak harus benar-benar terjadi.
 
-export const dokumen = { versi: '0.9 (draf)', tanggal: '25 Desember 2026' }; // ganti ke 1.0 dan tanggal unggah saat final
+export const dokumen = { versi: '1.0', tanggal: '3 Januari 2027' }; // tanggal unggah
+
+// Tanggal isian tim ditutup (keputusan Zamil, 2 Januari 2027). Sesudah ini, isian yang masih kosong ditulis
+// "belum dilaksanakan" di dokumen dan `--final` menerimanya. Kosongkan lagi ('') untuk menagih isian.
+export const isianDitutup = '2 Januari 2027';
 
 // Ubah ke true setelah keempat anggota setuju bahwa pembagian kerja dan peran di dokumen ini sesuai kenyataan.
 export const pembagianDisetujui = false;
@@ -15,18 +20,21 @@ export const lingkungan = {
 };
 
 export const inspeksi = {
-  tanggal: '', // mis. '28 Desember 2026, 19.00–20.15'
+  tanggal: '', // mis. '1 Januari 2027'
   commit: '', // commit yang diperiksa
   // ['lokasi (berkas:baris)', 'deskripsi', 'kritis|mayor|minor|saran', 'tindakan', 'terbuka|ditutup (commit)', 'penemu']
   temuan: [],
 };
 
 // Cacat dari GitHub Issues (Tabel 8.4, metrik 3). null = belum dihitung.
-export const cacat = { tanggal: '', kritisMayorTerbuka: null, total: null };
+export const cacat = {
+  tanggal: '2 Januari 2027', kritisMayorTerbuka: 1, total: 2,
+  catatan: 'cacat mayor yang terbuka adalah issue #2 (teks bacaan tidak tampil di asesmen ulang). Perbaikannya sudah masuk `main` lewat PR #4, tetapi issue baru ditutup setelah TC-018 dan TC-034 lulus di HP.',
+};
 
 // Hasil CI di `main` untuk metrik 4.
-export const ci = 'Pada 25 Desember 2026 (commit d5f5982) job `basis-data` dan `apk` hijau, tetapi job `periksa` pada percobaan pertama dihentikan karena melewati batas 20 menit. Uji server lalu dibagi menjadi beberapa bagian di commit d99cd10. Metrik ini baru terpenuhi setelah CI commit itu hijau di `main`.';
-export const ciHijau = false;
+export const ci = 'pada 31 Desember 2026 (commit 6d54c0d) semua job CI di `main` lulus: `periksa`, `basis-data`, dan `apk`.';
+export const ciHijau = true;
 
 // Keluaran AI yang benar-benar ditolak atau dikoreksi anggota saat meninjau G3: [keluaran, alasan, yang kami lakukan]
 export const penolakanAI = {
