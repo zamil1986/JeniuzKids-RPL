@@ -1,4 +1,4 @@
-// Memeriksa G3 terhadap ketentuan panduan §7. `node periksa.mjs` dipakai bangun.sh; `--final` juga menolak isian kosong.
+// Memeriksa G3 terhadap ketentuan panduan §7. `node periksa.mjs` dipakai bangun.sh; `--final` juga menolak isian kosong, kecuali isianDitutup di isi/tim.mjs terisi.
 import { kebutuhan } from '../sumber-g1/isi/kebutuhan.mjs';
 import { kasus, hasilUji, hasilManual, STATUS, ringkas } from './isi/olah.mjs';
 import * as tim from './isi/tim.mjs';
@@ -46,7 +46,7 @@ for (const [n, p] of Object.entries(penolakanAI)) if (!p) kosong.push(`keluaran 
 console.log(`Kasus uji ${kasus.length} (${ringkas.lulus} lulus, ${ringkas.gagal} gagal, ${ringkas.belum} belum dijalankan); negatif ${ringkas.negatif} (${Math.round((ringkas.negatif / kasus.length) * 100)}%); REQ Must tercakup ${ringkas.mustPunyaTc}/${ringkas.must.length}`);
 const belum = kasus.filter((k) => k.status === 'belum dijalankan').map((k) => k.id);
 if (belum.length) console.log(`Belum dijalankan (boleh, asal ditulis jujur): ${belum.join(', ')}`);
-if (kosong.length) console.log(`Masih kosong (${kosong.length}):\n  ${kosong.join('\n  ')}`);
+if (kosong.length) console.log(`${tim.isianDitutup ? 'Ditulis "belum dilaksanakan"' : 'Masih kosong'} (${kosong.length}):\n  ${kosong.join('\n  ')}`);
 if (salah.length) { console.error(`PELANGGARAN (${salah.length}):\n  ${salah.join('\n  ')}`); process.exit(1); }
-if (process.argv.includes('--final') && kosong.length) { console.error('Belum final: masih ada isian kosong.'); process.exit(1); }
+if (process.argv.includes('--final') && kosong.length && !tim.isianDitutup) { console.error('Belum final: masih ada isian kosong.'); process.exit(1); }
 console.log('periksa.mjs: tidak ada pelanggaran');

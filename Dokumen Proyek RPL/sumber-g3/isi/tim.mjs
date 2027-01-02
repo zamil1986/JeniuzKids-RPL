@@ -1,7 +1,12 @@
-// SATU-SATUNYA berkas (selain hasil-manual.json) yang diisi tim. Isian kosong tampil sebagai [ISI …] di dokumen.
+// SATU-SATUNYA berkas (selain hasil-manual.json) yang diisi tim. Isian kosong tampil sebagai [ISI …] di dokumen,
+// atau sebagai "belum dilaksanakan" bila isianDitutup terisi.
 // Jangan mengarang: temuan inspeksi, hasil uji, dan keluaran AI yang ditolak harus benar-benar terjadi.
 
-export const dokumen = { versi: '0.95 (draf)', tanggal: '31 Desember 2026' }; // ganti ke 1.0 dan tanggal unggah saat final
+export const dokumen = { versi: '1.0', tanggal: '3 Januari 2027' }; // tanggal unggah
+
+// Tanggal isian tim ditutup (keputusan Zamil, 2 Januari 2027). Sesudah ini, isian yang masih kosong ditulis
+// "belum dilaksanakan" di dokumen dan `--final` menerimanya. Kosongkan lagi ('') untuk menagih isian.
+export const isianDitutup = '2 Januari 2027';
 
 // Ubah ke true setelah keempat anggota setuju bahwa pembagian kerja dan peran di dokumen ini sesuai kenyataan.
 export const pembagianDisetujui = false;
@@ -23,7 +28,7 @@ export const inspeksi = {
 
 // Cacat dari GitHub Issues (Tabel 8.4, metrik 3). null = belum dihitung.
 export const cacat = {
-  tanggal: '31 Desember 2026', kritisMayorTerbuka: 1, total: 2,
+  tanggal: '2 Januari 2027', kritisMayorTerbuka: 1, total: 2,
   catatan: 'cacat mayor yang terbuka adalah issue #2 (teks bacaan tidak tampil di asesmen ulang). Perbaikannya sudah masuk `main` lewat PR #4, tetapi issue baru ditutup setelah TC-018 dan TC-034 lulus di HP.',
 };
 

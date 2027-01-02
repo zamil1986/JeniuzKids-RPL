@@ -7,7 +7,7 @@ import { useCase, pspec } from '../sumber-g1/isi/model.mjs';
 import { traceKelas } from '../sumber-g2/isi/bab6.mjs';
 import { belumTercakup } from './isi/kasus.mjs';
 import { kasus, statusReq, rentang, ringkas, hasilUji } from './isi/olah.mjs';
-import { dokumen, pembagianDisetujui, reviewG2, lingkungan, inspeksi, cacat, ci, ciHijau, penolakanAI } from './isi/tim.mjs';
+import { dokumen, isianDitutup, pembagianDisetujui, reviewG2, lingkungan, inspeksi, cacat, ci, ciHijau, penolakanAI } from './isi/tim.mjs';
 
 const KELUARAN = '../RPL20251_UG1_Cerimut_G3_v1.docx';
 const halaman = existsSync('halaman.json') ? JSON.parse(readFileSync('halaman.json', 'utf8')) : {};
@@ -15,8 +15,10 @@ const daftarIsi = [];
 const bab = (r, j) => { daftarIsi.push({ level: 1, teks: `BAB ${r} ${j.toUpperCase()}`, cari: `BAB ${r}` }); return judulBab(r, j); };
 const sub = (t) => { daftarIsi.push({ level: 2, teks: t, cari: t }); return subbab(t); };
 const tanpaNomor = (t) => { daftarIsi.push({ level: 1, teks: t.toUpperCase(), cari: t.toUpperCase() }); return judulTanpaNomor(t, true); };
-const isi = (nilai, apa) => nilai || `**[ISI: ${apa}]**`;
-const setuju = pembagianDisetujui ? '' : ' **[ISI: konfirmasi tim]**';
+// Isian kosong: ditagih sebagai [ISI …], atau ditulis apa adanya sesudah isian tim ditutup.
+const kosongkan = (apa, tertutup) => isianDitutup ? tertutup : `**[ISI: ${apa}]**`;
+const isi = (nilai, apa, tertutup) => nilai || kosongkan(apa, tertutup);
+const capPembagian = pembagianDisetujui ? '' : isianDitutup ? ' (rencana; persetujuan anggota belum dilaksanakan)' : ' [ISI: konfirmasi tim]';
 const persen = (a, b) => `${((a / b) * 100).toFixed(a === b ? 0 : 1).replace('.', ',')}%`;
 const kapital = (s) => s[0].toUpperCase() + s.slice(1);
 
@@ -73,10 +75,10 @@ function bab0() {
       ['0.1–1.1', '3–21 Okt 2026', 'P03–G1', 'Kajian domain, 22 kebutuhan, model terstruktur, desain konseptual, matriks ketertelusuran.', 'Seluruh anggota'],
       ['2.0', '16 Nov 2026', 'G1 (revisi)', 'Diselaraskan dengan PRD v2; diagram dibuat ulang dengan berkas sumber.', 'Muhammad Zamil, dibantu Claude'],
       ['G2 1.0', '3 Des 2026', 'G2', 'Bab 6 baru (model berorientasi objek); matriks ketertelusuran v2; deklarasi AI.', 'Muhammad Zamil, dibantu Claude'],
-      [`G3 ${dokumen.versi}`, dokumen.tanggal, 'G3', 'Bab 7 (rencana dan kasus uji) dan Bab 8 (rencana SQA) baru; kolom Kasus uji dan Status di aplikasi terisi, karena server dan kedua aplikasi sudah dibangun sejak G2.', `Draf: Muhammad Zamil, dibantu Claude; ditinjau seluruh anggota${setuju}`],
+      [`G3 ${dokumen.versi}`, dokumen.tanggal, 'G3', 'Bab 7 (rencana dan kasus uji) dan Bab 8 (rencana SQA) baru; kolom Kasus uji dan Status di aplikasi terisi, karena server dan kedua aplikasi sudah dibangun sejak G2.', `Draf: Muhammad Zamil, dibantu Claude; ${pembagianDisetujui ? 'ditinjau seluruh anggota' : kosongkan('konfirmasi tim', 'tinjauan versi ini oleh anggota lain belum dilaksanakan')}`],
     ], [0.1, 0.13, 0.1, 0.46, 0.21], { ukuran: 18 }),
     sub('0.3 Pembagian Kerja G3'),
-    ...tabel('0.2', `Pembagian kerja G3${pembagianDisetujui ? '' : ' [ISI: konfirmasi tim]'}`, ['Anggota', 'Bagian G3', 'Tugas uji dan mutu'], [
+    ...tabel('0.2', `Pembagian kerja G3${capPembagian}`, ['Anggota', 'Bagian G3', 'Tugas uji dan mutu'], [
       ['Muhammad Zamil', 'Uji sinkronisasi (TC-028 s.d. TC-033) dan bukti uji otomatis', 'Penulis kode yang diinspeksi; menyiapkan server uji; memperbaiki cacat'],
       ['Naylla Aura Prastica', 'Kasus uji (7.3–7.6) dan matriks ketertelusuran (Bab 9)', 'Penguji sistem untuk kasus fungsional; inspektur'],
       ['In Sola Scriptura', 'Uji non-fungsional (7.5)', 'Penguji sistem untuk kasus NFR; inspektur'],
@@ -84,7 +86,7 @@ function bab0() {
     ], [0.27, 0.36, 0.37], { ukuran: 18 }),
     sub('0.4 Tindak Lanjut Review G2'),
     ...tabel('0.3', 'Temuan Review G2 dan tindak lanjutnya', ['No.', 'Temuan dosen', 'Tindak lanjut', 'Lokasi'],
-      (reviewG2.length ? reviewG2 : [['**[ISI: temuan Review G2]**', '**[ISI]**', '**[ISI]**']]).map((r, i) => [String(i + 1), ...r]), [0.07, 0.4, 0.37, 0.16], { ukuran: 18, tanpaSpasi: true }),
+      (reviewG2.length ? reviewG2 : [[kosongkan('temuan Review G2', 'Belum dilaksanakan: temuan Review G2 belum dicatat oleh tim'), kosongkan('tindak lanjut', 'Belum dilaksanakan'), kosongkan('lokasi', '—')]]).map((r, i) => [String(i + 1), ...r]), [0.07, 0.4, 0.37, 0.16], { ukuran: 18, tanpaSpasi: true }),
   ];
 }
 
@@ -111,9 +113,9 @@ function bab7() {
       ['Sistem', 'Alur use case lengkap di JeniuzKids (Android) dan JeniuzKids Sekolah (web) dengan server di laptop', 'Manual oleh anggota yang bukan penulis kode', String(lv('sistem'))],
     ], [0.11, 0.45, 0.33, 0.11], { ukuran: 18 }),
     ...tabel('7.2', 'Lingkungan uji, data uji, dan kriteria selesai', ['Unsur', 'Ketentuan'], [
-      ['Perangkat', [`HP A: ${isi(lingkungan.hpA, 'tipe, versi Android, RAM')}. HP B: ${isi(lingkungan.hpB, 'tipe, versi Android, RAM')}.`, 'Laptop server (Victus, Windows): Docker dengan `jeniuzkids_server` dan PostgreSQL 16; peramban untuk JeniuzKids Sekolah. HP dan laptop tersambung ke satu *hotspot* tanpa internet.']],
+      ['Perangkat', [`HP A: ${isi(lingkungan.hpA, 'tipe, versi Android, RAM', 'pencatatan tipe belum dilaksanakan')}. HP B: ${isi(lingkungan.hpB, 'tipe, versi Android, RAM', 'pencatatan tipe belum dilaksanakan')}.`, 'Laptop server (Victus, Windows): Docker dengan `jeniuzkids_server` dan PostgreSQL 16; peramban untuk JeniuzKids Sekolah. HP dan laptop tersambung ke satu *hotspot* tanpa internet.']],
       ['Data uji', 'Seed fiktif SDN Jlarem 1: Kelas I-A (27 siswa aktif) dan III-A (26 aktif, 1 lulus), dengan siswa contoh Andi, Budi, Siti, Citra, dan Rina. Data dikembalikan dengan Reset Data Demo sebelum tiap rangkaian. Tidak ada data anak sungguhan.'],
-      ['Jadwal', 'Uji otomatis: setiap perubahan kode. Uji sistem: setelah G3 diunggah, sebelum UAS. Uji 7 hari tanpa internet: 26 Desember 2026 – 2 Januari 2027.'],
+      ['Jadwal', 'Uji otomatis: setiap perubahan kode. Uji sistem: setelah G3 diunggah, sebelum UAS. Uji 7 hari tanpa internet: direncanakan 26 Desember 2026 – 2 Januari 2027; sampai versi ini hasilnya belum dicatat.'],
       ['Aturan status', '"Lulus" hanya ditulis setelah kasus benar-benar dijalankan. Status kasus otomatis dibaca dari rekaman hasil uji, bukan diketik. Kasus manual wajib punya hasil aktual, penguji, dan tanggal.'],
       ['Kriteria selesai', '(1) Setiap REQ Must punya minimal satu kasus uji sistem; (2) semua kasus uji REQ Must lulus; (3) tidak ada cacat kritis atau mayor yang terbuka; (4) semua batas waktu diukur, bukan diperkirakan.'],
       ['Uji ulang', 'Setelah cacat diperbaiki, kasus yang gagal dan seluruh uji otomatis dijalankan lagi.'],
@@ -174,7 +176,8 @@ function bab7() {
 
 // ============================== BAB 8 ==============================
 function bab8() {
-  const kosongLog = Array.from({ length: 5 }, () => ['**[ISI]**', '', '', '', '']);
+  const kosongLog = isianDitutup ? [['—', `Inspeksi belum dilaksanakan sampai ${isianDitutup}, sehingga belum ada temuan`, '—', '—', '—']] : Array.from({ length: 5 }, () => ['**[ISI]**', '', '', '', '']);
+  const adaInspeksi = inspeksi.temuan.length > 0;
   const log = (inspeksi.temuan.length ? inspeksi.temuan.map((t) => t.slice(0, 5)) : kosongLog).map((t, i) => [String(i + 1), ...t]);
   const hitung = (kelas) => inspeksi.temuan.filter((t) => t[2] === kelas).length;
   return [
@@ -182,7 +185,7 @@ function bab8() {
     sub('8.1 Tujuan dan Lingkup Mutu'),
     paragraf('Rencana ini meringkas kerangka IEEE 730 untuk proyek satu semester. Tujuannya tiga: keputusan level anak selalu mengikuti aturan yang sama, hasil latihan tidak pernah hilang, dan data anak hanya terlihat oleh yang berhak. Lingkupnya kode di repositori JeniuzKids, dokumen G1–G3, dan konten seed. Mutu pedagogis soal di luar draf seed tidak dinilai karena membutuhkan ahli.'),
     sub('8.2 Peran dan Tanggung Jawab'),
-    ...tabel('8.1', `Peran mutu tiap anggota${pembagianDisetujui ? '' : ' [ISI: konfirmasi tim]'}`, ['Anggota', 'Tanggung jawab terhadap mutu'], [
+    ...tabel('8.1', `Peran mutu tiap anggota${capPembagian}`, ['Anggota', 'Tanggung jawab terhadap mutu'], [
       ['Nadine Berliana Haty Imany', 'Penanggung jawab SQA: memimpin inspeksi, mengisi metrik, memutuskan apakah kriteria selesai terpenuhi'],
       ['Naylla Aura Prastica', 'Menjaga setiap REQ tertelusur ke kasus uji; menjalankan uji sistem fungsional; mencatat cacat'],
       ['In Sola Scriptura', 'Menjalankan dan mengukur uji NFR; memeriksa keterbacaan layar anak'],
@@ -199,12 +202,12 @@ function bab8() {
     sub('8.4 Strategi Review'),
     ...tabel('8.3', 'Apa yang direview, kapan, dan oleh siapa', ['Objek', 'Kapan', 'Oleh', 'Cara'], [
       ['Perubahan kode', 'Setiap *pull request*, mulai G3', 'Satu anggota selain penulisnya', 'Review PR; CI harus hijau sebelum digabung'],
-      ['Modul berisiko tinggi', 'Sekali sebelum G3 diunggah', 'Seluruh anggota', 'Inspeksi formal (8.5)'],
+      ['Modul berisiko tinggi', adaInspeksi ? 'Sekali sebelum G3 diunggah' : 'Direncanakan sekali sebelum G3 diunggah; belum dilaksanakan', 'Seluruh anggota', 'Inspeksi formal (8.5)'],
       ['Dokumen gate', 'Paling lambat sehari sebelum unggah', 'Anggota yang tidak menulis bagian itu', 'Baca silang dengan daftar ketentuan panduan'],
       ['Konten soal dan audio', 'Sebelum tanda `draf` dilepas', 'Anggota tim, idealnya bersama guru', 'Mendengarkan audio dan mengerjakan soalnya'],
     ], [0.2, 0.25, 0.25, 0.3], { ukuran: 18 }),
     sub('8.5 Inspeksi Formal'),
-    paragraf(`Objek inspeksi adalah \`otorisasi_sinkron.dart\` di \`packages/domain\` (115 baris), yaitu aturan yang menentukan kiriman latihan siapa yang diterima server. Berkas ini dipilih karena kesalahannya bisa menolak hasil latihan yang sah atau menerima kiriman dari orang yang tidak berhak (RSK-02). Moderator dan pencatat: Nadine; penulis: Zamil; inspektur: Naylla dan In Sola. Inspeksi dilakukan tanpa rapat: (1) moderator membagikan berkas dan daftar periksa (Lampiran B); (2) tiap inspektur membaca sendiri dan mengirim temuan beserta nomor barisnya secara tertulis; (3) moderator menggabungkan temuan yang sama dan menetapkan kelasnya; (4) penulis memperbaiki; (5) moderator memeriksa ulang sebelum menutup temuan. Tanggal inspeksi: ${isi(inspeksi.tanggal, 'tanggal')}; commit yang diperiksa: ${isi(inspeksi.commit, 'commit')}.`),
+    paragraf(`Objek inspeksi adalah \`otorisasi_sinkron.dart\` di \`packages/domain\` (115 baris), yaitu aturan yang menentukan kiriman latihan siapa yang diterima server. Berkas ini dipilih karena kesalahannya bisa menolak hasil latihan yang sah atau menerima kiriman dari orang yang tidak berhak (RSK-02). Moderator dan pencatat: Nadine; penulis: Zamil; inspektur: Naylla dan In Sola. ${adaInspeksi ? 'Inspeksi dilakukan' : `**Inspeksi ini belum dilaksanakan sampai ${isianDitutup || 'versi ini'}.** Caranya sudah ditetapkan,`} tanpa rapat: (1) moderator membagikan berkas dan daftar periksa (Lampiran B); (2) tiap inspektur membaca sendiri dan mengirim temuan beserta nomor barisnya secara tertulis; (3) moderator menggabungkan temuan yang sama dan menetapkan kelasnya; (4) penulis memperbaiki; (5) moderator memeriksa ulang sebelum menutup temuan. Tanggal inspeksi: ${isi(inspeksi.tanggal, 'tanggal', 'belum dilaksanakan')}; commit yang diperiksa: ${isi(inspeksi.commit, 'commit', 'belum ada')}.`),
     ...tabel('8.4', 'Log temuan inspeksi', ['No.', 'Lokasi', 'Deskripsi', 'Kelas', 'Tindakan', 'Status penutupan'], log, [0.06, 0.2, 0.32, 0.09, 0.2, 0.13], { ukuran: 17 }),
     ...(inspeksi.temuan.length ? [paragraf(`Rekap: ${hitung('kritis')} kritis, ${hitung('mayor')} mayor, ${hitung('minor')} minor, ${hitung('saran')} saran.`)] : []),
     sub('8.6 Metrik Mutu'),
@@ -226,7 +229,7 @@ function bab8() {
     ], [0.1, 0.42, 0.48], { ukuran: 18 }),
     sub('8.8 Risiko Mutu'),
     ...tabel('8.7', 'Risiko mutu dan mitigasinya', ['ID', 'Risiko', 'Dampak', 'Mitigasi'], [
-      ['RSK-02', 'Cacat sinkronisasi: percobaan ganda, remedial hilang, profil terlambat dicabut', 'Hasil latihan hilang; keputusan level salah', 'TC-027 s.d. TC-033 dan TC-037; inspeksi formal pada aturan otorisasinya (8.5)'],
+      ['RSK-02', 'Cacat sinkronisasi: percobaan ganda, remedial hilang, profil terlambat dicabut', 'Hasil latihan hilang; keputusan level salah', 'TC-027 s.d. TC-033 dan TC-037; inspeksi formal pada aturan otorisasinya (8.5)' + (adaInspeksi ? '' : ', yang belum dilaksanakan')],
       ['RSK-03', 'HP tidak bisa menjangkau server di laptop saat UAS', 'Demo berhenti', 'Uji sistem memakai *hotspot* tanpa internet yang sama dengan UAS; alamat server bisa diganti di layar masuk'],
       ['RSK-04', 'Soal dan audio masih draf buatan AI', 'Anak menerima soal keliru', 'Tanda `draf: true`; tinjauan manusia sebelum tanda dilepas; uji konten otomatis'],
       ['RSK-06', 'Repositori publik memuat data pribadi atau kredensial', 'Melanggar privasi dan UU PDP', 'Seed fiktif; `.env` tidak disimpan di Git; pemeriksaan sebelum repositori dibuka'],
@@ -271,18 +274,19 @@ function bab9() {
 function bab10() {
   return [
     ...bab('X', 'Deklarasi Pemanfaatan AI'),
-    paragraf('Draf G3 disusun dengan bantuan besar dari AI. Tabel 10.1 menyebut bagian yang dibuat AI dan cara memeriksanya. Hasil uji sistem, temuan inspeksi, dan keluaran AI yang ditolak hanya diisi oleh anggota.'),
+    paragraf('G3 disusun dengan bantuan besar dari AI. Tabel 10.1 menyebut bagian yang dibuat AI dan cara memeriksanya. Hasil uji sistem, temuan inspeksi, dan keluaran AI yang ditolak hanya diisi oleh anggota.'),
     ...tabel('10.1', 'Deklarasi AI G3', ['Artefak', 'Alat', 'Bagian yang dibuat AI', 'Cara verifikasi'], [
       ['Bab 7 dan Lampiran A', 'Claude (Anthropic) lewat Claude Code', 'Rancangan 47 kasus uji, tabel EP/BVA, decision table, dan narasi. Keputusan jumlah kasus, teknik, dan batas pengukuran disetujui Muhammad Zamil sebelum ditulis.', 'Hasil harapan diambil dari G1 dan PRD, bukan dari keluaran program. `periksa.mjs` mencocokkan tiap kasus otomatis dengan uji yang benar-benar lulus.'],
       ['Uji otomatis TC-001 s.d. TC-008', 'Claude Code', 'Kode uji `decision_table_asesmen_ulang_test.dart`', 'Dijalankan dengan `dart test`; hasil harapan dihitung dari rumus di PRD §5.6.'],
-      ['Bab 8 dan Lampiran B', 'Claude Code', 'Rencana SQA, daftar periksa inspeksi, dan format log. Temuan inspeksi tidak dibuat AI.', `Rencana: dibaca silang oleh penanggung jawab SQA sebelum unggah.${setuju}`],
+      ['Bab 8 dan Lampiran B', 'Claude Code', 'Rencana SQA, daftar periksa inspeksi, dan format log. Temuan inspeksi tidak dibuat AI.', pembagianDisetujui ? 'Rencana: dibaca silang oleh penanggung jawab SQA sebelum unggah.' : kosongkan('baca silang', 'Baca silang oleh penanggung jawab SQA belum dilaksanakan.')],
       ['Bab 9', 'Claude Code', 'Pembangkit matriks; status dihitung dari hasil uji', 'Kolom lama sama dengan G2; status tidak bisa "jalan" bila ada uji yang belum lulus.'],
-      ['Kode aplikasi dan konten seed', 'Claude Code', 'Sebagian besar kode serta draf soal dan audio', `Uji otomatis (Tabel 7.6) dan tanda \`draf: true\` pada konten. ${inspeksi.temuan.length >= 5 ? 'Inspeksi formal pada aturan otorisasi sinkronisasi (8.5).' : 'Inspeksi formal (8.5) belum dilakukan.'}`],
-      ['Perbaikan cacat dan pencarian cacat', 'Claude Code', 'Menemukan issue #2 dan #3 dengan membandingkan kode dan prototipe tampilan; menulis perbaikan issue #2 (PR #4) beserta ujinya', 'Uji dibuat gagal dulu, lalu lulus setelah perbaikan; CI hijau; PR ditinjau Nadine. Uji ulang di HP belum dilakukan.'],
+      ['Kode aplikasi dan konten seed', 'Claude Code', 'Sebagian besar kode serta draf soal dan audio', `Uji otomatis (Tabel 7.6) dan tanda \`draf: true\` pada konten. ${inspeksi.temuan.length >= 5 ? 'Inspeksi formal pada aturan otorisasi sinkronisasi (8.5).' : 'Inspeksi formal (8.5) belum dilaksanakan.'}`],
+      ['Perbaikan cacat dan pencarian cacat', 'Claude Code', 'Menemukan issue #2 dan #3 dengan membandingkan kode dan prototipe tampilan; menulis perbaikan issue #2 (PR #4) beserta ujinya', 'Uji dibuat gagal dulu, lalu lulus setelah perbaikan; CI hijau; PR ditinjau Nadine. Uji ulang di HP belum dilaksanakan.'],
+      ...(isianDitutup ? [['Penutupan dokumen ini', 'Claude Code', 'Menulis keterangan "belum dilaksanakan" pada bagian yang isiannya belum diterima dari anggota, atas keputusan Muhammad Zamil', '`periksa.mjs` mendaftar setiap isian yang kosong. Pemakaian AI oleh tiga anggota lain belum dilaporkan, sehingga belum tercantum di tabel ini.']] : []),
     ].map((b) => [b[0], b[1], b[2].replace('47', String(kasus.length)), b[3]]), [0.17, 0.15, 0.34, 0.34], { ukuran: 18 }),
     captionTabel('10.2', 'Keluaran AI yang ditolak atau dikoreksi anggota saat meninjau G3'),
     ...tabel(null, null, ['Anggota', 'Keluaran AI', 'Alasan ditolak', 'Yang kami lakukan'],
-      Object.entries(penolakanAI).map(([n, p]) => [n, ...(p ?? ['**[ISI]**', '**[ISI]**', '**[ISI]**'])]), [0.2, 0.3, 0.27, 0.23], { ukuran: 18, tanpaSpasi: true }),
+      Object.entries(penolakanAI).map(([n, p]) => [n, ...(p ?? (isianDitutup ? ['Belum dilaksanakan: contohnya belum ditulis anggota ini', '—', '—'] : ['**[ISI]**', '**[ISI]**', '**[ISI]**']))]), [0.2, 0.3, 0.27, 0.23], { ukuran: 18, tanpaSpasi: true }),
   ];
 }
 
@@ -291,7 +295,7 @@ const kosong = (n, k) => Array.from({ length: n }, (_, i) => [String(i + 1), ...
 function lampiran() {
   return [
     tanpaNomor('Lampiran A — Rincian Kasus Uji'),
-    paragraf('Kasus otomatis dijalankan dengan perintah di baris Langkah. Untuk uji server, nyalakan dulu PostgreSQL (`docker compose up -d --wait postgres`) dan muat `. ./jeniuzkids_server/env-lokal.sh` dari akar repositori. Uji ini membuat basis data sementara sendiri, sehingga data demo tidak berubah. Uji manual dikerjakan dalam urutan ini agar prasyaratnya terpenuhi: (1) TC-011, 012, 020, 023; (2) Reset Data Demo, lalu TC-026, 029, 018, 046, 034; (3) Reset, lalu TC-019, 035, 036; (4) Reset, lalu TC-040, 042, 043, 045, 047. TC-027 memakai HP tersendiri dan ditutup pada 2 Januari 2027.', { tanpaIndent: true }),
+    paragraf('Kasus otomatis dijalankan dengan perintah di baris Langkah. Untuk uji server, nyalakan dulu PostgreSQL (`docker compose up -d --wait postgres`) dan muat `. ./jeniuzkids_server/env-lokal.sh` dari akar repositori. Uji ini membuat basis data sementara sendiri, sehingga data demo tidak berubah. Uji manual dikerjakan dalam urutan ini agar prasyaratnya terpenuhi: (1) TC-011, 012, 020, 023; (2) Reset Data Demo, lalu TC-026, 029, 018, 046, 034; (3) Reset, lalu TC-019, 035, 036; (4) Reset, lalu TC-040, 042, 043, 045, 047. TC-027 memakai HP tersendiri dan direncanakan ditutup pada 2 Januari 2027.', { tanpaIndent: true }),
     ...kasus.flatMap((k) => kartu(k)),
 
     tanpaNomor('Lampiran B — Daftar Periksa Inspeksi'),
